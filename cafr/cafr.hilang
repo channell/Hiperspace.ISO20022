@@ -1,0 +1,36 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+
+%json;
+%markdown;
+%xml;
+%domain(ISO20022cafr);
+
+%import("../Hilang/cafr.001.001.03.hilang");
+%import("../Hilang/cafr.002.001.03.hilang");
+%import("../Hilang/cafr.003.001.03.hilang");
+%import("../Hilang/cafr.004.001.03.hilang");
+
+entity ISO20022.Document 
+(
+    @XmlElement FrdRptgInitn                             : ISO20022.Cafr001001.FraudReportingInitiationV03,
+    @XmlElement FrdRptgRspn                              : ISO20022.Cafr002001.FraudReportingResponseV03,
+    @XmlElement FrdDspstnInitn                           : ISO20022.Cafr003001.FraudDispositionInitiationV03,
+    @XmlElement FrdDspstnRspn                            : ISO20022.Cafr004001.FraudDispositionResponseV03,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(FrdRptgInitn),
+        validElement(FrdRptgRspn),
+        validElement(FrdDspstnInitn),
+        validElement(FrdDspstnRspn)
+        )
+];
+

@@ -1,0 +1,184 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+%json;
+%xml;
+%markdown;
+
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.032.001.01"), ValidationCheck
+value ISO20022.Auth032001.ActiveCurrencyAnd13DecimalAmount #74409  
+{
+    @XmlText Value              : Decimal #1  ,
+    @XmlAttribute Ccy              : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("Value", Value), 
+        validRequired ("Ccy", Ccy), 
+        validPattern ("Ccy", Ccy, "[A-Z]{3,3}")) #74408  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.032.001.01"), ValidationCheck
+value ISO20022.Auth032001.ActiveCurrencyAndAmount #74411  
+{
+    @XmlText Value              : Decimal #1  ,
+    @XmlAttribute Ccy              : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("Value", Value), 
+        validRequired ("Ccy", Ccy), 
+        validPattern ("Ccy", Ccy, "[A-Z]{3,3}")) #74410  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.032.001.01"), ValidationCheck
+type ISO20022.Auth032001.Document
+{
+}
+[
+    @XmlElement FinInstrmRptgEqtyTrnsprncyDataRpt : ISO20022.Auth032001.FinancialInstrumentReportingEquityTransparencyDataReportV01,
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(FinInstrmRptgEqtyTrnsprncyDataRpt))
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:auth.032.001.01")
+enum ISO20022.Auth032001.EquityInstrumentReportingClassification1Code
+{
+    @XmlEnum ("CRFT") CRFT          ,
+    @XmlEnum ("DPRS") DPRS          ,
+    @XmlEnum ("ETFS") ETFS          ,
+    @XmlEnum ("OTHR") OTHR          ,
+    @XmlEnum ("SHRS") SHRS          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.032.001.01"), ValidationCheck
+entity ISO20022.Auth032001.FinancialInstrumentReportingEquityTransparencyDataReportV01 #74413  
+(
+    @XmlElement SplmtryData        : List<ISO20022.Auth032001.SupplementaryData1> #1  ,
+    @XmlElement EqtyTrnsprncyData  : List<ISO20022.Auth032001.TransparencyDataReport11> #2  ,
+    @XmlElement RptHdr             : ISO20022.Auth032001.SecuritiesMarketReportHeader1 #3  ,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("SplmtryData", SplmtryData), 
+        validElement(SplmtryData), 
+        validRequired ("EqtyTrnsprncyData", EqtyTrnsprncyData), 
+        validList ("EqtyTrnsprncyData", EqtyTrnsprncyData), 
+        validElement(EqtyTrnsprncyData), 
+        validElement(RptHdr)) #74412  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.032.001.01"), ValidationCheck
+value ISO20022.Auth032001.Period2 #74415  
+{
+    @XmlElement ToDt               : DateTime #1  ,
+    @XmlElement FrDt               : DateTime #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #74414  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.032.001.01"), ValidationCheck, AnyKey
+value ISO20022.Auth032001.Period4Choice #74417  
+{
+    @XmlElement FrDtToDt           : ISO20022.Auth032001.Period2 #1  ,
+    @XmlElement ToDt               : DateTime #2  ,
+    @XmlElement FrDt               : DateTime #3  ,
+    @XmlElement Dt                 : DateTime #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(FrDtToDt), 
+        validChoice (FrDtToDt, ToDt, FrDt, Dt)) #74416  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.032.001.01"), ValidationCheck
+value ISO20022.Auth032001.SecuritiesMarketReportHeader1 #74419  
+{
+    @XmlElement SubmissnDtTm       : DateTime #1  ,
+    @XmlElement RptgPrd            : ISO20022.Auth032001.Period4Choice #2  ,
+    @XmlElement RptgNtty           : ISO20022.Auth032001.TradingVenueIdentification1Choice #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(RptgPrd), 
+        validElement(RptgNtty)) #74418  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.032.001.01"), ValidationCheck
+value ISO20022.Auth032001.SupplementaryData1 #74421  
+{
+    @XmlElement Envlp              : ISO20022.Auth032001.SupplementaryDataEnvelope1 #1  ,
+    @XmlElement PlcAndNm           : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Envlp)) #74420  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.032.001.01"), ValidationCheck
+value ISO20022.Auth032001.SupplementaryDataEnvelope1 #74423  
+{
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #74422  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:auth.032.001.01")
+enum ISO20022.Auth032001.TradingVenue2Code
+{
+    @XmlEnum ("CTPS") CTPS          ,
+    @XmlEnum ("APPA") APPA          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.032.001.01"), ValidationCheck, AnyKey
+value ISO20022.Auth032001.TradingVenueIdentification1Choice #74425  
+{
+    @XmlElement Othr               : ISO20022.Auth032001.TradingVenueIdentification2 #1  ,
+    @XmlElement NtlCmptntAuthrty   : String #2  ,
+    @XmlElement MktIdCd            : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Othr), 
+        validPattern ("NtlCmptntAuthrty", NtlCmptntAuthrty, "[A-Z]{2,2)"), 
+        validPattern ("MktIdCd", MktIdCd, "[A-Z0-9]{4,4)"), 
+        validChoice (Othr, NtlCmptntAuthrty, MktIdCd)) #74424  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.032.001.01"), ValidationCheck
+value ISO20022.Auth032001.TradingVenueIdentification2 #74427  
+{
+    @XmlElement Tp                 : String #1  ,
+    @XmlElement Id                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #74426  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.032.001.01"), ValidationCheck
+value ISO20022.Auth032001.TransparencyDataReport11 #74429  
+{
+    @XmlElement InstrmPric         : ISO20022.Auth032001.ActiveCurrencyAnd13DecimalAmount #1  ,
+    @XmlElement IssncSz            : ISO20022.Auth032001.ActiveCurrencyAndAmount #2  ,
+    @XmlElement HldgsExcdgTtlVtngRghtThrshld : Decimal #3  ,
+    @XmlElement NbOutsdngInstrms   : Decimal #4  ,
+    @XmlElement FinInstrmClssfctn  : String #5  ,
+    @XmlElement RptgDt             : DateTime #6  ,
+    @XmlElement TradgVn            : String #7  ,
+    @XmlElement FullNm             : String #8  ,
+    @XmlElement Id                 : String #9  ,
+    @XmlElement TechRcrdId         : String #10  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(InstrmPric), 
+        validElement(IssncSz), 
+        validPattern ("TradgVn", TradgVn, "[A-Z0-9]{4,4)"), 
+        validPattern ("Id", Id, "[A-Z]{2,2)[A-Z0-9]{9,9)[0-9]{1,1)")) #74428  
+];

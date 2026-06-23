@@ -1,0 +1,219 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+%json;
+%xml;
+%markdown;
+
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.049.001.01"), ValidationCheck, AnyKey
+value ISO20022.Reda049001.AccountIdentification4Choice #31190  
+{
+    @XmlElement Othr               : ISO20022.Reda049001.GenericAccountIdentification1 #1  ,
+    @XmlElement IBAN               : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Othr), 
+        validPattern ("IBAN", IBAN, "[A-Z]{2,2}[0-9]{2,2}[a-zA-Z0-9]{1,30}"), 
+        validChoice (Othr, IBAN)) #31189  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.049.001.01"), ValidationCheck
+value ISO20022.Reda049001.AccountLink7 #31192  
+{
+    @XmlElement CshSttlmInd        : String #1  ,
+    @XmlElement CollstnInd         : String #2  ,
+    @XmlElement DfltInd            : String #3  ,
+    @XmlElement VldTo              : ISO20022.Reda049001.DateAndDateTime2Choice #4  ,
+    @XmlElement VldFr              : ISO20022.Reda049001.DateAndDateTime2Choice #5  ,
+    @XmlElement CshAcct            : ISO20022.Reda049001.CashAccount38 #6  ,
+    @XmlElement BlckChainAdrOrWllt : ISO20022.Reda049001.BlockChainAddressWallet3 #7  ,
+    @XmlElement SctiesAcct         : ISO20022.Reda049001.SecuritiesAccount19 #8  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(VldTo), 
+        validElement(VldFr), 
+        validElement(CshAcct), 
+        validElement(BlckChainAdrOrWllt), 
+        validElement(SctiesAcct)) #31191  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.049.001.01"), ValidationCheck
+entity ISO20022.Reda049001.AccountLinkCreationRequestV01 #31194  
+(
+    @XmlElement SplmtryData        : List<ISO20022.Reda049001.SupplementaryData1> #1  ,
+    @XmlElement AcctLk             : List<ISO20022.Reda049001.AccountLink7> #2  ,
+    @XmlElement MsgHdr             : ISO20022.Reda049001.MessageHeader1 #3  ,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("SplmtryData", SplmtryData), 
+        validElement(SplmtryData), 
+        validRequired ("AcctLk", AcctLk), 
+        validList ("AcctLk", AcctLk), 
+        validElement(AcctLk), 
+        validElement(MsgHdr)) #31193  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.049.001.01"), ValidationCheck, AnyKey
+value ISO20022.Reda049001.AccountSchemeName1Choice #31196  
+{
+    @XmlElement Prtry              : String #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (validChoice (Prtry, Cd)) #31195  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.049.001.01"), ValidationCheck
+value ISO20022.Reda049001.BlockChainAddressWallet3 #31198  
+{
+    @XmlElement Nm                 : String #1  ,
+    @XmlElement Tp                 : ISO20022.Reda049001.GenericIdentification30 #2  ,
+    @XmlElement Id                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Tp)) #31197  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.049.001.01"), ValidationCheck
+value ISO20022.Reda049001.CashAccount38 #31200  
+{
+    @XmlElement Prxy               : ISO20022.Reda049001.ProxyAccountIdentification1 #1  ,
+    @XmlElement Nm                 : String #2  ,
+    @XmlElement Ccy                : String #3  ,
+    @XmlElement Tp                 : ISO20022.Reda049001.CashAccountType2Choice #4  ,
+    @XmlElement Id                 : ISO20022.Reda049001.AccountIdentification4Choice #5  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Prxy), 
+        validPattern ("Ccy", Ccy, "[A-Z]{3,3)"), 
+        validElement(Tp), 
+        validElement(Id)) #31199  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.049.001.01"), ValidationCheck, AnyKey
+value ISO20022.Reda049001.CashAccountType2Choice #31202  
+{
+    @XmlElement Prtry              : String #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (validChoice (Prtry, Cd)) #31201  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.049.001.01"), ValidationCheck, AnyKey
+value ISO20022.Reda049001.DateAndDateTime2Choice #31204  
+{
+    @XmlElement DtTm               : DateTime #1  ,
+    @XmlElement Dt                 : DateTime #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (validChoice (DtTm, Dt)) #31203  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.049.001.01"), ValidationCheck
+type ISO20022.Reda049001.Document
+{
+}
+[
+    @XmlElement AcctLkCreReq       : ISO20022.Reda049001.AccountLinkCreationRequestV01,
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(AcctLkCreReq))
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.049.001.01"), ValidationCheck
+value ISO20022.Reda049001.GenericAccountIdentification1 #31206  
+{
+    @XmlElement Issr               : String #1  ,
+    @XmlElement SchmeNm            : ISO20022.Reda049001.AccountSchemeName1Choice #2  ,
+    @XmlElement Id                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(SchmeNm)) #31205  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.049.001.01"), ValidationCheck
+value ISO20022.Reda049001.GenericIdentification30 #31208  
+{
+    @XmlElement SchmeNm            : String #1  ,
+    @XmlElement Issr               : String #2  ,
+    @XmlElement Id                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("Id", Id, "[a-zA-Z0-9]{4)")) #31207  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.049.001.01"), ValidationCheck
+value ISO20022.Reda049001.MessageHeader1 #31210  
+{
+    @XmlElement CreDtTm            : DateTime #1  ,
+    @XmlElement MsgId              : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #31209  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.049.001.01"), ValidationCheck
+value ISO20022.Reda049001.ProxyAccountIdentification1 #31212  
+{
+    @XmlElement Id                 : String #1  ,
+    @XmlElement Tp                 : ISO20022.Reda049001.ProxyAccountType1Choice #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Tp)) #31211  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.049.001.01"), ValidationCheck, AnyKey
+value ISO20022.Reda049001.ProxyAccountType1Choice #31214  
+{
+    @XmlElement Prtry              : String #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (validChoice (Prtry, Cd)) #31213  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.049.001.01"), ValidationCheck
+value ISO20022.Reda049001.SecuritiesAccount19 #31216  
+{
+    @XmlElement Nm                 : String #1  ,
+    @XmlElement Tp                 : ISO20022.Reda049001.GenericIdentification30 #2  ,
+    @XmlElement Id                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Tp)) #31215  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.049.001.01"), ValidationCheck
+value ISO20022.Reda049001.SupplementaryData1 #31218  
+{
+    @XmlElement Envlp              : ISO20022.Reda049001.SupplementaryDataEnvelope1 #1  ,
+    @XmlElement PlcAndNm           : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Envlp)) #31217  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.049.001.01"), ValidationCheck
+value ISO20022.Reda049001.SupplementaryDataEnvelope1 #31220  
+{
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #31219  
+];

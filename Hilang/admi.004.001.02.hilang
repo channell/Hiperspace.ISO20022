@@ -1,0 +1,46 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+%json;
+%xml;
+%markdown;
+
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:admi.004.001.02"), ValidationCheck
+type ISO20022.Admi004001.Document
+{
+}
+[
+    @XmlElement SysEvtNtfctn       : ISO20022.Admi004001.SystemEventNotificationV02,
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(SysEvtNtfctn))
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:admi.004.001.02"), ValidationCheck
+value ISO20022.Admi004001.Event2 #76727  
+{
+    @XmlElement EvtTm              : DateTime #1  ,
+    @XmlElement EvtDesc            : String #2  ,
+    @XmlElement EvtParam           : List<String> #3  ,
+    @XmlElement EvtCd              : String #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("EvtCd", EvtCd, "[a-zA-Z0-9]{1,4}")) #76726  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:admi.004.001.02"), ValidationCheck
+entity ISO20022.Admi004001.SystemEventNotificationV02 #76729  
+(
+    @XmlElement EvtInf             : ISO20022.Admi004001.Event2 #1  ,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(EvtInf)) #76728  
+];

@@ -1,0 +1,246 @@
+# auth.028.001.01
+```mermaid
+classDiagram
+    class Edge {
+        # From  : Node
+        # To  : Node
+        # TypeName  : String
+        + Name  : String
+    }
+    class ISO20022.Auth028001.DateTimePeriod1 {
+        + ToDtTm  : DateTime
+        + FrDtTm  : DateTime
+    }
+    class ISO20022.Auth028001.GenericValidationRuleIdentification1 {
+        + Issr  : String
+        + SchmeNm  : ISO20022.Auth028001.ValidationRuleSchemeName1Choice
+        + Desc  : String
+        + Id  : String
+    }
+    ISO20022.Auth028001.GenericValidationRuleIdentification1 *-- ISO20022.Auth028001.ValidationRuleSchemeName1Choice
+    class ISO20022.Auth028001.MoneyMarketStatisticalReportStatusAdviceV01 {
+        # SplmtryData  : List~ISO20022.Auth028001.SupplementaryData1~
+        # TxSts  : List~ISO20022.Auth028001.MoneyMarketTransactionStatus2~
+        # StsRptHdr  : ISO20022.Auth028001.MoneyMarketStatusReportHeader1
+    }
+    ISO20022.Auth028001.MoneyMarketStatisticalReportStatusAdviceV01 *-- ISO20022.Auth028001.SupplementaryData1
+    ISO20022.Auth028001.MoneyMarketStatisticalReportStatusAdviceV01 *-- ISO20022.Auth028001.MoneyMarketTransactionStatus2
+    ISO20022.Auth028001.MoneyMarketStatisticalReportStatusAdviceV01 *-- ISO20022.Auth028001.MoneyMarketStatusReportHeader1
+    class ISO20022.Auth028001.MoneyMarketStatusReportHeader1 {
+        + VldtnRule  : List~ISO20022.Auth028001.GenericValidationRuleIdentification1~
+        + RptSts  : String
+        + RptgPrd  : ISO20022.Auth028001.DateTimePeriod1
+        + RptgAgt  : String
+    }
+    ISO20022.Auth028001.MoneyMarketStatusReportHeader1 *-- ISO20022.Auth028001.GenericValidationRuleIdentification1
+    ISO20022.Auth028001.MoneyMarketStatusReportHeader1 *-- ISO20022.Auth028001.DateTimePeriod1
+    class ISO20022.Auth028001.MoneyMarketTransactionStatus2 {
+        + SplmtryData  : List~ISO20022.Auth028001.SupplementaryData1~
+        + VldtnRule  : List~ISO20022.Auth028001.GenericValidationRuleIdentification1~
+        + Sts  : String
+        + BrnchId  : String
+        + PrtryTxId  : String
+        + UnqTxIdr  : String
+    }
+    ISO20022.Auth028001.MoneyMarketTransactionStatus2 *-- ISO20022.Auth028001.SupplementaryData1
+    ISO20022.Auth028001.MoneyMarketTransactionStatus2 *-- ISO20022.Auth028001.GenericValidationRuleIdentification1
+    class ISO20022.Auth028001.StatisticalReportingStatus1Code {
+        CRPT = 
+        INCF = 
+        RMDR = 
+        RJCT = 
+        RCVD = 
+        PDNG = 
+        PART = 
+        ACTC = 
+        ACPT = 
+    }
+    class ISO20022.Auth028001.StatisticalReportingStatus2Code {
+        WARN = 
+        RJCT = 
+        ACPT = 
+    }
+    class ISO20022.Auth028001.SupplementaryData1 {
+        + Envlp  : ISO20022.Auth028001.SupplementaryDataEnvelope1
+        + PlcAndNm  : String
+    }
+    ISO20022.Auth028001.SupplementaryData1 *-- ISO20022.Auth028001.SupplementaryDataEnvelope1
+    class ISO20022.Auth028001.SupplementaryDataEnvelope1 {
+    }
+    class ISO20022.Auth028001.ValidationRuleSchemeName1Choice {
+        + Prtry  : String
+        + Cd  : String
+    }
+    class Node {
+        # SKey  : String
+        + TypeName  : String
+        + Name  : String
+        + Froms (From = this) : Edge
+        + Tos (To = this) : Edge
+    }
+```
+> The tables below contain descriptions of the members of each Element. 
+> The first column indicates the type of the member:
+> A ‘#’ indicates that the field is a key to the element, and a ‘+’ indicates that the field is a value.
+> The ‘*’ column contains a description for the element member.  
+> The ‘@’ column contains any properties for the member.
+> The ‘=’ column contains calculated values; or in the case of an enum, the serialized value.
+
+---
+
+## View Edge
+edge between nodes
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|#|From|Node||||
+|#|To|Node||||
+|#|TypeName|String||||
+|+|Name|String||||
+
+---
+
+## Value ISO20022.Auth028001.DateTimePeriod1
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|ToDtTm|DateTime||XmlElement()||
+|+|FrDtTm|DateTime||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|""|
+
+---
+
+## Type ISO20022.Auth028001.Document
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|MnyMktSttstclRptStsAdvc|ISO20022.Auth028001.MoneyMarketStatisticalReportStatusAdviceV01||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(MnyMktSttstclRptStsAdvc))|
+
+---
+
+## Value ISO20022.Auth028001.GenericValidationRuleIdentification1
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Issr|String||XmlElement()||
+|+|SchmeNm|ISO20022.Auth028001.ValidationRuleSchemeName1Choice||XmlElement()||
+|+|Desc|String||XmlElement()||
+|+|Id|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(SchmeNm))|
+
+---
+
+## Entity ISO20022.Auth028001.MoneyMarketStatisticalReportStatusAdviceV01
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|#|SplmtryData|List<ISO20022.Auth028001.SupplementaryData1>||XmlElement()||
+|#|TxSts|List<ISO20022.Auth028001.MoneyMarketTransactionStatus2>||XmlElement()||
+|#|StsRptHdr|ISO20022.Auth028001.MoneyMarketStatusReportHeader1||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validList("""TxSts""",TxSts),validElement(TxSts),validElement(StsRptHdr))|
+
+---
+
+## Value ISO20022.Auth028001.MoneyMarketStatusReportHeader1
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|VldtnRule|List<ISO20022.Auth028001.GenericValidationRuleIdentification1>||XmlElement()||
+|+|RptSts|String||XmlElement()||
+|+|RptgPrd|ISO20022.Auth028001.DateTimePeriod1||XmlElement()||
+|+|RptgAgt|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""VldtnRule""",VldtnRule),validElement(VldtnRule),validElement(RptgPrd),validPattern("""RptgAgt""",RptgAgt,"""[A-Z0-9]{18,18)[0-9]{2,2)"""))|
+
+---
+
+## Value ISO20022.Auth028001.MoneyMarketTransactionStatus2
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|SplmtryData|List<ISO20022.Auth028001.SupplementaryData1>||XmlElement()||
+|+|VldtnRule|List<ISO20022.Auth028001.GenericValidationRuleIdentification1>||XmlElement()||
+|+|Sts|String||XmlElement()||
+|+|BrnchId|String||XmlElement()||
+|+|PrtryTxId|String||XmlElement()||
+|+|UnqTxIdr|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validList("""VldtnRule""",VldtnRule),validElement(VldtnRule),validPattern("""BrnchId""",BrnchId,"""[A-Z0-9]{18,18)[0-9]{2,2)"""))|
+
+---
+
+## Enum ISO20022.Auth028001.StatisticalReportingStatus1Code
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+||CRPT|Int32||XmlEnum("""CRPT""")||
+||INCF|Int32||XmlEnum("""INCF""")||
+||RMDR|Int32||XmlEnum("""RMDR""")||
+||RJCT|Int32||XmlEnum("""RJCT""")||
+||RCVD|Int32||XmlEnum("""RCVD""")||
+||PDNG|Int32||XmlEnum("""PDNG""")||
+||PART|Int32||XmlEnum("""PART""")||
+||ACTC|Int32||XmlEnum("""ACTC""")||
+||ACPT|Int32||XmlEnum("""ACPT""")||
+
+---
+
+## Enum ISO20022.Auth028001.StatisticalReportingStatus2Code
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+||WARN|Int32||XmlEnum("""WARN""")||
+||RJCT|Int32||XmlEnum("""RJCT""")||
+||ACPT|Int32||XmlEnum("""ACPT""")||
+
+---
+
+## Value ISO20022.Auth028001.SupplementaryData1
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Envlp|ISO20022.Auth028001.SupplementaryDataEnvelope1||XmlElement()||
+|+|PlcAndNm|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(Envlp))|
+
+---
+
+## Value ISO20022.Auth028001.SupplementaryDataEnvelope1
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|""|
+
+---
+
+## Value ISO20022.Auth028001.ValidationRuleSchemeName1Choice
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Prtry|String||XmlElement()||
+|+|Cd|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validChoice(Prtry,Cd))|
+
+---
+
+## View Node
+node in a graph view of data
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|#|SKey|String||||
+|+|TypeName|String||||
+|+|Name|String||||
+||Froms|Edge|||From = this|
+||Tos|Edge|||To = this|
+

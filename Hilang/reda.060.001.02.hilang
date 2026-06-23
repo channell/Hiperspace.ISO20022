@@ -1,0 +1,210 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+%json;
+%xml;
+%markdown;
+
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:reda.060.001.02")
+enum ISO20022.Reda060001.AddressType2Code
+{
+    @XmlEnum ("DLVY") DLVY          ,
+    @XmlEnum ("MLTO") MLTO          ,
+    @XmlEnum ("BIZZ") BIZZ          ,
+    @XmlEnum ("HOME") HOME          ,
+    @XmlEnum ("PBOX") PBOX          ,
+    @XmlEnum ("ADDR") ADDR          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.060.001.02"), ValidationCheck, AnyKey
+value ISO20022.Reda060001.ClearingSystemIdentification2Choice #30898  
+{
+    @XmlElement Prtry              : String #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (validChoice (Prtry, Cd)) #30897  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.060.001.02"), ValidationCheck
+value ISO20022.Reda060001.CutOff1 #30900  
+{
+    @XmlElement ValDtOffset        : String #1  ,
+    @XmlElement CutOffTm           : DateTime #2  ,
+    @XmlElement Ccy                : String #3  ,
+    @XmlElement CutOffUpdId        : String #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("ValDtOffset", ValDtOffset, "0|-1|-2"), 
+        validPattern ("Ccy", Ccy, "[A-Z]{3,3}")) #30899  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.060.001.02"), ValidationCheck
+type ISO20022.Reda060001.Document
+{
+}
+[
+    @XmlElement NetgCutOffRefDataUpdReq : ISO20022.Reda060001.NettingCutOffReferenceDataUpdateRequestV02,
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(NetgCutOffRefDataUpdReq))
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.060.001.02"), ValidationCheck
+value ISO20022.Reda060001.NameAndAddress8 #30902  
+{
+    @XmlElement AltrntvIdr         : List<String> #1  ,
+    @XmlElement Adr                : ISO20022.Reda060001.PostalAddress1 #2  ,
+    @XmlElement Nm                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validListMax ("AltrntvIdr", AltrntvIdr, 10), 
+        validElement(Adr)) #30901  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.060.001.02"), ValidationCheck
+value ISO20022.Reda060001.NettingCutOff2 #30904  
+{
+    @XmlElement NewCutOff          : List<ISO20022.Reda060001.CutOff1> #1  ,
+    @XmlElement NetgId             : ISO20022.Reda060001.NettingIdentification2Choice #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("NewCutOff", NewCutOff), 
+        validList ("NewCutOff", NewCutOff), 
+        validElement(NewCutOff), 
+        validElement(NetgId)) #30903  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.060.001.02"), ValidationCheck
+entity ISO20022.Reda060001.NettingCutOffReferenceDataUpdateRequestV02 #30906  
+(
+    @XmlElement SplmtryData        : List<ISO20022.Reda060001.SupplementaryData1> #1  ,
+    @XmlElement NetgCutOffReq      : List<ISO20022.Reda060001.NettingCutOff2> #2  ,
+    @XmlElement ReqData            : ISO20022.Reda060001.RequestData2 #3  ,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("SplmtryData", SplmtryData), 
+        validElement(SplmtryData), 
+        validRequired ("NetgCutOffReq", NetgCutOffReq), 
+        validList ("NetgCutOffReq", NetgCutOffReq), 
+        validElement(NetgCutOffReq), 
+        validElement(ReqData)) #30905  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.060.001.02"), ValidationCheck, AnyKey
+value ISO20022.Reda060001.NettingIdentification2Choice #30908  
+{
+    @XmlElement NetgGrpId          : String #1  ,
+    @XmlElement TradPty            : ISO20022.Reda060001.PartyIdentification242Choice #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(TradPty), 
+        validChoice (NetgGrpId, TradPty)) #30907  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.060.001.02"), ValidationCheck, AnyKey
+value ISO20022.Reda060001.PartyIdentification242Choice #30910  
+{
+    @XmlElement PtyId              : ISO20022.Reda060001.PartyIdentification266 #1  ,
+    @XmlElement AnyBIC             : ISO20022.Reda060001.PartyIdentification265 #2  ,
+    @XmlElement NmAndAdr           : ISO20022.Reda060001.NameAndAddress8 #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(PtyId), 
+        validElement(AnyBIC), 
+        validElement(NmAndAdr), 
+        validChoice (PtyId, AnyBIC, NmAndAdr)) #30909  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.060.001.02"), ValidationCheck
+value ISO20022.Reda060001.PartyIdentification265 #30912  
+{
+    @XmlElement AltrntvIdr         : List<String> #1  ,
+    @XmlElement AnyBIC             : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validListMax ("AltrntvIdr", AltrntvIdr, 10), 
+        validPattern ("AnyBIC", AnyBIC, "[A-Z0-9]{4,4)[A-Z]{2,2)[A-Z0-9]{2,2)([A-Z0-9]{3,3)){0,1)")) #30911  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.060.001.02"), ValidationCheck
+value ISO20022.Reda060001.PartyIdentification266 #30914  
+{
+    @XmlElement LglNttyIdr         : String #1  ,
+    @XmlElement ClrSysId           : ISO20022.Reda060001.ClearingSystemIdentification2Choice #2  ,
+    @XmlElement Adr                : String #3  ,
+    @XmlElement AcctNb             : String #4  ,
+    @XmlElement AnyBIC             : ISO20022.Reda060001.PartyIdentification265 #5  ,
+    @XmlElement PtyNm              : String #6  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("LglNttyIdr", LglNttyIdr, "[A-Z0-9]{18,18)[0-9]{2,2)"), 
+        validElement(ClrSysId), 
+        validElement(AnyBIC)) #30913  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.060.001.02"), ValidationCheck
+value ISO20022.Reda060001.PostalAddress1 #30916  
+{
+    @XmlElement Ctry               : String #1  ,
+    @XmlElement CtrySubDvsn        : String #2  ,
+    @XmlElement TwnNm              : String #3  ,
+    @XmlElement PstCd              : String #4  ,
+    @XmlElement BldgNb             : String #5  ,
+    @XmlElement StrtNm             : String #6  ,
+    @XmlElement AdrLine            : List<String> #7  ,
+    @XmlElement AdrTp              : String #8  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("Ctry", Ctry, "[A-Z]{2,2)"), 
+        validListMax ("AdrLine", AdrLine, 5)) #30915  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.060.001.02"), ValidationCheck
+value ISO20022.Reda060001.RequestData2 #30918  
+{
+    @XmlElement NetSvcTp           : String #1  ,
+    @XmlElement NetSvcPtcptId      : ISO20022.Reda060001.PartyIdentification242Choice #2  ,
+    @XmlElement ReqSvcr            : ISO20022.Reda060001.PartyIdentification242Choice #3  ,
+    @XmlElement ReqdActvtnDt       : DateTime #4  ,
+    @XmlElement ReqTp              : String #5  ,
+    @XmlElement MsgId              : String #6  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(NetSvcPtcptId), 
+        validElement(ReqSvcr)) #30917  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.060.001.02"), ValidationCheck
+value ISO20022.Reda060001.SupplementaryData1 #30920  
+{
+    @XmlElement Envlp              : ISO20022.Reda060001.SupplementaryDataEnvelope1 #1  ,
+    @XmlElement PlcAndNm           : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Envlp)) #30919  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.060.001.02"), ValidationCheck
+value ISO20022.Reda060001.SupplementaryDataEnvelope1 #30922  
+{
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #30921  
+];

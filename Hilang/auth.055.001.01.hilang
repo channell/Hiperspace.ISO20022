@@ -1,0 +1,253 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+%json;
+%xml;
+%markdown;
+
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.055.001.01"), ValidationCheck
+value ISO20022.Auth055001.ActiveCurrencyAndAmount #73299  
+{
+    @XmlText Value              : Decimal #1  ,
+    @XmlAttribute Ccy              : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("Value", Value), 
+        validRequired ("Ccy", Ccy), 
+        validPattern ("Ccy", Ccy, "[A-Z]{3,3}")) #73298  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.055.001.01"), ValidationCheck
+value ISO20022.Auth055001.Amount3 #73301  
+{
+    @XmlElement RptgAmt            : ISO20022.Auth055001.ActiveCurrencyAndAmount #1  ,
+    @XmlElement OrgnlAmt           : ISO20022.Auth055001.ActiveCurrencyAndAmount #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(RptgAmt), 
+        validElement(OrgnlAmt)) #73300  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.055.001.01"), ValidationCheck
+value ISO20022.Auth055001.AmountAndDirection102 #73303  
+{
+    @XmlElement Sgn                : String #1  ,
+    @XmlElement Amt                : ISO20022.Auth055001.ActiveCurrencyAndAmount #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Amt)) #73302  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.055.001.01"), ValidationCheck
+entity ISO20022.Auth055001.CCPMemberRequirementsReportV01 #73305  
+(
+    @XmlElement SplmtryData        : List<ISO20022.Auth055001.SupplementaryData1> #1  ,
+    @XmlElement DfltFndRqrmnt      : List<ISO20022.Auth055001.DefaultFundRequirement1> #2  ,
+    @XmlElement EndOfDayRqrmnt     : List<ISO20022.Auth055001.EndOfDayRequirement2> #3  ,
+    @XmlElement IntraDayMrgnCall   : List<ISO20022.Auth055001.IntraDayMarginCall1> #4  ,
+    @XmlElement IntraDayRqrmntAmt  : List<ISO20022.Auth055001.IntraDayRequirement1> #5  ,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("SplmtryData", SplmtryData), 
+        validElement(SplmtryData), 
+        validRequired ("DfltFndRqrmnt", DfltFndRqrmnt), 
+        validList ("DfltFndRqrmnt", DfltFndRqrmnt), 
+        validElement(DfltFndRqrmnt), 
+        validRequired ("EndOfDayRqrmnt", EndOfDayRqrmnt), 
+        validList ("EndOfDayRqrmnt", EndOfDayRqrmnt), 
+        validElement(EndOfDayRqrmnt), 
+        validList ("IntraDayMrgnCall", IntraDayMrgnCall), 
+        validElement(IntraDayMrgnCall), 
+        validRequired ("IntraDayRqrmntAmt", IntraDayRqrmntAmt), 
+        validList ("IntraDayRqrmntAmt", IntraDayRqrmntAmt), 
+        validElement(IntraDayRqrmntAmt)) #73304  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.055.001.01"), ValidationCheck
+value ISO20022.Auth055001.DefaultFundRequirement1 #73307  
+{
+    @XmlElement Amt                : ISO20022.Auth055001.ActiveCurrencyAndAmount #1  ,
+    @XmlElement SvcId              : String #2  ,
+    @XmlElement ClrMmbId           : ISO20022.Auth055001.GenericIdentification165 #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Amt), 
+        validElement(ClrMmbId)) #73306  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.055.001.01"), ValidationCheck
+type ISO20022.Auth055001.Document
+{
+}
+[
+    @XmlElement CCPMmbRqrmntsRpt   : ISO20022.Auth055001.CCPMemberRequirementsReportV01,
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(CCPMmbRqrmntsRpt))
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.055.001.01"), ValidationCheck
+value ISO20022.Auth055001.EndOfDayRequirement2 #73309  
+{
+    @XmlElement MrgnAcctId         : ISO20022.Auth055001.GenericIdentification165 #1  ,
+    @XmlElement VartnMrgnRqrmnts   : ISO20022.Auth055001.AmountAndDirection102 #2  ,
+    @XmlElement InitlMrgnRqrmnts   : ISO20022.Auth055001.InitialMarginRequirement1 #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(MrgnAcctId), 
+        validElement(VartnMrgnRqrmnts), 
+        validElement(InitlMrgnRqrmnts)) #73308  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.055.001.01"), ValidationCheck
+value ISO20022.Auth055001.GenericIdentification165 #73311  
+{
+    @XmlElement SchmeNm            : String #1  ,
+    @XmlElement Issr               : String #2  ,
+    @XmlElement Desc               : String #3  ,
+    @XmlElement Id                 : String #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #73310  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.055.001.01"), ValidationCheck
+value ISO20022.Auth055001.GenericIdentification36 #73313  
+{
+    @XmlElement SchmeNm            : String #1  ,
+    @XmlElement Issr               : String #2  ,
+    @XmlElement Id                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #73312  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.055.001.01"), ValidationCheck
+value ISO20022.Auth055001.InitialMarginExposure1 #73315  
+{
+    @XmlElement CoreInd            : String #1  ,
+    @XmlElement Tp                 : ISO20022.Auth055001.MarginType2Choice #2  ,
+    @XmlElement Amt                : ISO20022.Auth055001.Amount3 #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Tp), 
+        validElement(Amt)) #73314  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.055.001.01"), ValidationCheck
+value ISO20022.Auth055001.InitialMarginRequirement1 #73317  
+{
+    @XmlElement Cdt                : ISO20022.Auth055001.ActiveCurrencyAndAmount #1  ,
+    @XmlElement InitlMrgnXpsr      : List<ISO20022.Auth055001.InitialMarginExposure1> #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Cdt), 
+        validRequired ("InitlMrgnXpsr", InitlMrgnXpsr), 
+        validList ("InitlMrgnXpsr", InitlMrgnXpsr), 
+        validElement(InitlMrgnXpsr)) #73316  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.055.001.01"), ValidationCheck
+value ISO20022.Auth055001.IntraDayMarginCall1 #73319  
+{
+    @XmlElement TmStmp             : DateTime #1  ,
+    @XmlElement IntraDayCall       : ISO20022.Auth055001.ActiveCurrencyAndAmount #2  ,
+    @XmlElement MrgnAcctId         : ISO20022.Auth055001.GenericIdentification165 #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(IntraDayCall), 
+        validElement(MrgnAcctId)) #73318  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.055.001.01"), ValidationCheck
+value ISO20022.Auth055001.IntraDayRequirement1 #73321  
+{
+    @XmlElement MrgnAcctId         : ISO20022.Auth055001.GenericIdentification165 #1  ,
+    @XmlElement AggtPeakLblty      : ISO20022.Auth055001.ActiveCurrencyAndAmount #2  ,
+    @XmlElement PeakVartnMrgnLblty : ISO20022.Auth055001.ActiveCurrencyAndAmount #3  ,
+    @XmlElement PeakInitlMrgnLblty : ISO20022.Auth055001.ActiveCurrencyAndAmount #4  ,
+    @XmlElement IntraDayMrgnCall   : ISO20022.Auth055001.ActiveCurrencyAndAmount #5  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(MrgnAcctId), 
+        validElement(AggtPeakLblty), 
+        validElement(PeakVartnMrgnLblty), 
+        validElement(PeakInitlMrgnLblty), 
+        validElement(IntraDayMrgnCall)) #73320  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.055.001.01"), ValidationCheck, AnyKey
+value ISO20022.Auth055001.MarginType2Choice #73323  
+{
+    @XmlElement Prtry              : ISO20022.Auth055001.GenericIdentification36 #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Prtry), 
+        validChoice (Prtry, Cd)) #73322  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:auth.055.001.01")
+enum ISO20022.Auth055001.MarginType2Code
+{
+    @XmlEnum ("OTHR") OTHR          ,
+    @XmlEnum ("DRAO") DRAO          ,
+    @XmlEnum ("JTDR") JTDR          ,
+    @XmlEnum ("SPMA") SPMA          ,
+    @XmlEnum ("CVMA") CVMA          ,
+    @XmlEnum ("CRAM") CRAM          ,
+    @XmlEnum ("LIRM") LIRM          ,
+    @XmlEnum ("BARM") BARM          ,
+    @XmlEnum ("WWRM") WWRM          ,
+    @XmlEnum ("SORM") SORM          ,
+    @XmlEnum ("MARM") MARM          ,
+    @XmlEnum ("UFMA") UFMA          ,
+    @XmlEnum ("SCMA") SCMA          ,
+    @XmlEnum ("SEMA") SEMA          ,
+    @XmlEnum ("CEMA") CEMA          ,
+    @XmlEnum ("COMA") COMA          ,
+    @XmlEnum ("ADFM") ADFM          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:auth.055.001.01")
+enum ISO20022.Auth055001.SchemeIdentificationType1Code
+{
+    @XmlEnum ("CLIM") CLIM          ,
+    @XmlEnum ("POSI") POSI          ,
+    @XmlEnum ("COLL") COLL          ,
+    @XmlEnum ("MARG") MARG          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.055.001.01"), ValidationCheck
+value ISO20022.Auth055001.SupplementaryData1 #73325  
+{
+    @XmlElement Envlp              : ISO20022.Auth055001.SupplementaryDataEnvelope1 #1  ,
+    @XmlElement PlcAndNm           : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Envlp)) #73324  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.055.001.01"), ValidationCheck
+value ISO20022.Auth055001.SupplementaryDataEnvelope1 #73327  
+{
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #73326  
+];

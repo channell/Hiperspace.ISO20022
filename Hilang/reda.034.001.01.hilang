@@ -1,0 +1,224 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+%json;
+%xml;
+%markdown;
+
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.034.001.01"), ValidationCheck
+value ISO20022.Reda034001.AuditTrail1 #31612  
+{
+    @XmlElement ApprvgUsr          : String #1  ,
+    @XmlElement InstgUsr           : String #2  ,
+    @XmlElement OprTmStmp          : DateTime #3  ,
+    @XmlElement NewFldVal          : String #4  ,
+    @XmlElement OdFldVal           : String #5  ,
+    @XmlElement FldNm              : String #6  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #31611  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.034.001.01"), ValidationCheck, AnyKey
+value ISO20022.Reda034001.AuditTrailOrBusinessError6Choice #31614  
+{
+    @XmlElement BizErr             : List<ISO20022.Reda034001.ErrorHandling5> #1  ,
+    @XmlElement AudtTrl            : List<ISO20022.Reda034001.AuditTrail1> #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("BizErr", BizErr), 
+        validList ("BizErr", BizErr), 
+        validElement(BizErr), 
+        validRequired ("AudtTrl", AudtTrl), 
+        validList ("AudtTrl", AudtTrl), 
+        validElement(AudtTrl), 
+        validChoice (BizErr, AudtTrl)) #31613  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.034.001.01"), ValidationCheck
+value ISO20022.Reda034001.DatePeriod2 #31616  
+{
+    @XmlElement ToDt               : DateTime #1  ,
+    @XmlElement FrDt               : DateTime #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #31615  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.034.001.01"), ValidationCheck, AnyKey
+value ISO20022.Reda034001.DatePeriodSearch1Choice #31618  
+{
+    @XmlElement NEQDt              : DateTime #1  ,
+    @XmlElement EQDt               : DateTime #2  ,
+    @XmlElement FrToDt             : ISO20022.Reda034001.DatePeriod2 #3  ,
+    @XmlElement ToDt               : DateTime #4  ,
+    @XmlElement FrDt               : DateTime #5  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(FrToDt), 
+        validChoice (NEQDt, EQDt, FrToDt, ToDt, FrDt)) #31617  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.034.001.01"), ValidationCheck
+type ISO20022.Reda034001.Document
+{
+}
+[
+    @XmlElement SctiesAudtTrlRpt   : ISO20022.Reda034001.SecuritiesAuditTrailReportV01,
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(SctiesAudtTrlRpt))
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.034.001.01"), ValidationCheck, AnyKey
+value ISO20022.Reda034001.ErrorHandling3Choice #31620  
+{
+    @XmlElement Prtry              : String #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (validChoice (Prtry, Cd)) #31619  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.034.001.01"), ValidationCheck
+value ISO20022.Reda034001.ErrorHandling5 #31622  
+{
+    @XmlElement Desc               : String #1  ,
+    @XmlElement Err                : ISO20022.Reda034001.ErrorHandling3Choice #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Err)) #31621  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.034.001.01"), ValidationCheck, AnyKey
+value ISO20022.Reda034001.IdentificationSource3Choice #31624  
+{
+    @XmlElement Prtry              : String #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (validChoice (Prtry, Cd)) #31623  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.034.001.01"), ValidationCheck
+value ISO20022.Reda034001.MessageHeader12 #31626  
+{
+    @XmlElement OrgnlBizInstr      : ISO20022.Reda034001.OriginalBusinessInstruction1 #1  ,
+    @XmlElement CreDtTm            : DateTime #2  ,
+    @XmlElement MsgId              : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(OrgnlBizInstr)) #31625  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.034.001.01"), ValidationCheck
+value ISO20022.Reda034001.OriginalBusinessInstruction1 #31628  
+{
+    @XmlElement CreDtTm            : DateTime #1  ,
+    @XmlElement MsgNmId            : String #2  ,
+    @XmlElement MsgId              : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #31627  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.034.001.01"), ValidationCheck
+value ISO20022.Reda034001.OtherIdentification1 #31630  
+{
+    @XmlElement Tp                 : ISO20022.Reda034001.IdentificationSource3Choice #1  ,
+    @XmlElement Sfx                : String #2  ,
+    @XmlElement Id                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Tp)) #31629  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.034.001.01"), ValidationCheck, AnyKey
+value ISO20022.Reda034001.SecuritiesAuditTrailOrOperationalError4Choice #31632  
+{
+    @XmlElement OprlErr            : List<ISO20022.Reda034001.ErrorHandling5> #1  ,
+    @XmlElement SctiesAudtTrlRpt   : List<ISO20022.Reda034001.SecuritiesAuditTrailReport4> #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("OprlErr", OprlErr), 
+        validList ("OprlErr", OprlErr), 
+        validElement(OprlErr), 
+        validRequired ("SctiesAudtTrlRpt", SctiesAudtTrlRpt), 
+        validList ("SctiesAudtTrlRpt", SctiesAudtTrlRpt), 
+        validElement(SctiesAudtTrlRpt), 
+        validChoice (OprlErr, SctiesAudtTrlRpt)) #31631  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.034.001.01"), ValidationCheck
+value ISO20022.Reda034001.SecuritiesAuditTrailReport4 #31634  
+{
+    @XmlElement FinInstrmId        : ISO20022.Reda034001.SecurityIdentification39 #1  ,
+    @XmlElement DtPrd              : ISO20022.Reda034001.DatePeriodSearch1Choice #2  ,
+    @XmlElement SctiesAudtTrlOrErr : ISO20022.Reda034001.AuditTrailOrBusinessError6Choice #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(FinInstrmId), 
+        validElement(DtPrd), 
+        validElement(SctiesAudtTrlOrErr)) #31633  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.034.001.01"), ValidationCheck
+entity ISO20022.Reda034001.SecuritiesAuditTrailReportV01 #31636  
+(
+    @XmlElement SplmtryData        : List<ISO20022.Reda034001.SupplementaryData1> #1  ,
+    @XmlElement RptOrErr           : ISO20022.Reda034001.SecuritiesAuditTrailOrOperationalError4Choice #2  ,
+    @XmlElement MsgHdr             : ISO20022.Reda034001.MessageHeader12 #3  ,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("SplmtryData", SplmtryData), 
+        validElement(SplmtryData), 
+        validElement(RptOrErr), 
+        validElement(MsgHdr)) #31635  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.034.001.01"), ValidationCheck
+value ISO20022.Reda034001.SecurityIdentification39 #31638  
+{
+    @XmlElement Desc               : String #1  ,
+    @XmlElement OthrId             : List<ISO20022.Reda034001.OtherIdentification1> #2  ,
+    @XmlElement ISIN               : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("OthrId", OthrId), 
+        validElement(OthrId), 
+        validPattern ("ISIN", ISIN, "[A-Z]{2,2)[A-Z0-9]{9,9)[0-9]{1,1)")) #31637  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.034.001.01"), ValidationCheck
+value ISO20022.Reda034001.SupplementaryData1 #31640  
+{
+    @XmlElement Envlp              : ISO20022.Reda034001.SupplementaryDataEnvelope1 #1  ,
+    @XmlElement PlcAndNm           : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Envlp)) #31639  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.034.001.01"), ValidationCheck
+value ISO20022.Reda034001.SupplementaryDataEnvelope1 #31642  
+{
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #31641  
+];

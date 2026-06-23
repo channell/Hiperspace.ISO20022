@@ -1,0 +1,177 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+%json;
+%xml;
+%markdown;
+
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.031.001.01"), ValidationCheck
+type ISO20022.Auth031001.Document
+{
+}
+[
+    @XmlElement FinInstrmRptgStsAdvc : ISO20022.Auth031001.FinancialInstrumentReportingStatusAdviceV01,
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(FinInstrmRptgStsAdvc))
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.031.001.01"), ValidationCheck
+entity ISO20022.Auth031001.FinancialInstrumentReportingStatusAdviceV01 #74431  
+(
+    @XmlElement SplmtryData        : List<ISO20022.Auth031001.SupplementaryData1> #1  ,
+    @XmlElement StsAdvc            : List<ISO20022.Auth031001.MessageReportHeader4> #2  ,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("SplmtryData", SplmtryData), 
+        validElement(SplmtryData), 
+        validRequired ("StsAdvc", StsAdvc), 
+        validList ("StsAdvc", StsAdvc), 
+        validElement(StsAdvc)) #74430  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.031.001.01"), ValidationCheck
+value ISO20022.Auth031001.GenericValidationRuleIdentification1 #74433  
+{
+    @XmlElement Issr               : String #1  ,
+    @XmlElement SchmeNm            : ISO20022.Auth031001.ValidationRuleSchemeName1Choice #2  ,
+    @XmlElement Desc               : String #3  ,
+    @XmlElement Id                 : String #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(SchmeNm)) #74432  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.031.001.01"), ValidationCheck
+value ISO20022.Auth031001.MessageReportHeader4 #74435  
+{
+    @XmlElement SplmtryData        : List<ISO20022.Auth031001.SupplementaryData1> #1  ,
+    @XmlElement RcrdSts            : List<ISO20022.Auth031001.StatusReportRecord3> #2  ,
+    @XmlElement MsgSts             : ISO20022.Auth031001.StatusAdviceReport3 #3  ,
+    @XmlElement MsgRptIdr          : String #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("SplmtryData", SplmtryData), 
+        validElement(SplmtryData), 
+        validList ("RcrdSts", RcrdSts), 
+        validElement(RcrdSts), 
+        validElement(MsgSts)) #74434  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.031.001.01"), ValidationCheck
+value ISO20022.Auth031001.NumberOfRecordsPerStatus1 #74437  
+{
+    @XmlElement DtldSts            : String #1  ,
+    @XmlElement DtldNbOfRcrds      : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("DtldNbOfRcrds", DtldNbOfRcrds, "[0-9]{1,15)")) #74436  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.031.001.01"), ValidationCheck
+value ISO20022.Auth031001.OriginalReportStatistics3 #74439  
+{
+    @XmlElement NbOfRcrdsPerSts    : List<ISO20022.Auth031001.NumberOfRecordsPerStatus1> #1  ,
+    @XmlElement TtlNbOfRcrds       : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("NbOfRcrdsPerSts", NbOfRcrdsPerSts), 
+        validList ("NbOfRcrdsPerSts", NbOfRcrdsPerSts), 
+        validElement(NbOfRcrdsPerSts), 
+        validPattern ("TtlNbOfRcrds", TtlNbOfRcrds, "[0-9]{1,15)")) #74438  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:auth.031.001.01")
+enum ISO20022.Auth031001.ReportingMessageStatus1Code
+{
+    @XmlEnum ("CRPT") CRPT          ,
+    @XmlEnum ("INCF") INCF          ,
+    @XmlEnum ("WARN") WARN          ,
+    @XmlEnum ("RMDR") RMDR          ,
+    @XmlEnum ("RJCT") RJCT          ,
+    @XmlEnum ("RCVD") RCVD          ,
+    @XmlEnum ("PART") PART          ,
+    @XmlEnum ("ACTC") ACTC          ,
+    @XmlEnum ("ACPT") ACPT          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:auth.031.001.01")
+enum ISO20022.Auth031001.ReportingRecordStatus1Code
+{
+    @XmlEnum ("WARN") WARN          ,
+    @XmlEnum ("RJPD") RJPD          ,
+    @XmlEnum ("RJCT") RJCT          ,
+    @XmlEnum ("RCVD") RCVD          ,
+    @XmlEnum ("PDNG") PDNG          ,
+    @XmlEnum ("ACPD") ACPD          ,
+    @XmlEnum ("ACPT") ACPT          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.031.001.01"), ValidationCheck
+value ISO20022.Auth031001.StatusAdviceReport3 #74441  
+{
+    @XmlElement Sttstcs            : ISO20022.Auth031001.OriginalReportStatistics3 #1  ,
+    @XmlElement MsgDt              : DateTime #2  ,
+    @XmlElement VldtnRule          : List<ISO20022.Auth031001.GenericValidationRuleIdentification1> #3  ,
+    @XmlElement Sts                : String #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Sttstcs), 
+        validList ("VldtnRule", VldtnRule), 
+        validElement(VldtnRule)) #74440  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.031.001.01"), ValidationCheck
+value ISO20022.Auth031001.StatusReportRecord3 #74443  
+{
+    @XmlElement SplmtryData        : List<ISO20022.Auth031001.SupplementaryData1> #1  ,
+    @XmlElement VldtnRule          : List<ISO20022.Auth031001.GenericValidationRuleIdentification1> #2  ,
+    @XmlElement Sts                : String #3  ,
+    @XmlElement OrgnlRcrdId        : String #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("SplmtryData", SplmtryData), 
+        validElement(SplmtryData), 
+        validList ("VldtnRule", VldtnRule), 
+        validElement(VldtnRule)) #74442  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.031.001.01"), ValidationCheck
+value ISO20022.Auth031001.SupplementaryData1 #74445  
+{
+    @XmlElement Envlp              : ISO20022.Auth031001.SupplementaryDataEnvelope1 #1  ,
+    @XmlElement PlcAndNm           : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Envlp)) #74444  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.031.001.01"), ValidationCheck
+value ISO20022.Auth031001.SupplementaryDataEnvelope1 #74447  
+{
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #74446  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.031.001.01"), ValidationCheck, AnyKey
+value ISO20022.Auth031001.ValidationRuleSchemeName1Choice #74449  
+{
+    @XmlElement Prtry              : String #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (validChoice (Prtry, Cd)) #74448  
+];

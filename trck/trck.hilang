@@ -1,0 +1,33 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+
+%json;
+%markdown;
+%xml;
+%domain(ISO20022trck);
+
+%import("../Hilang/trck.001.001.04.hilang");
+%import("../Hilang/trck.002.001.03.hilang");
+%import("../Hilang/trck.004.001.03.hilang");
+
+entity ISO20022.Document 
+(
+    @XmlElement PmtStsTrckrUpd                           : ISO20022.Trck001001.PaymentStatusTrackerUpdateV04,
+    @XmlElement PmtStsTrckrRpt                           : ISO20022.Trck002001.PaymentStatusTrackerReportV03,
+    @XmlElement PmtStsCstmrTrckrRpt                      : ISO20022.Trck004001.PaymentStatusCustomerTrackerReportV03,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(PmtStsTrckrUpd),
+        validElement(PmtStsTrckrRpt),
+        validElement(PmtStsCstmrTrckrRpt)
+        )
+];
+

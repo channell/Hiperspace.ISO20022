@@ -1,0 +1,623 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+%json;
+%xml;
+%markdown;
+
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03")
+enum ISO20022.Seev011001.AddressType2Code
+{
+    @XmlEnum ("DLVY") DLVY          ,
+    @XmlEnum ("MLTO") MLTO          ,
+    @XmlEnum ("BIZZ") BIZZ          ,
+    @XmlEnum ("HOME") HOME          ,
+    @XmlEnum ("PBOX") PBOX          ,
+    @XmlEnum ("ADDR") ADDR          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck
+entity ISO20022.Seev011001.AgentCANotificationStatusAdviceV03 #27682  
+(
+    @XmlElement CorpActnGnlInf     : ISO20022.Seev011001.CorporateActionGeneralInformation175 #1  ,
+    @XmlElement AgtDocIdAndSts     : ISO20022.Seev011001.AgentDocumentIdentificationAndStatus1Choice #2  ,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(CorpActnGnlInf), 
+        validElement(AgtDocIdAndSts)) #27681  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck, AnyKey
+value ISO20022.Seev011001.AgentDocumentIdentificationAndStatus1Choice #27684  
+{
+    @XmlElement AgtCANtfctnCxlReqIdAndSts : ISO20022.Seev011001.AgentNotificationCancellationIdentificationAndStatus1 #1  ,
+    @XmlElement AgtCANtfctnAdvcIdAndSts : ISO20022.Seev011001.AgentNotificationIdentificationAndStatus1 #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(AgtCANtfctnCxlReqIdAndSts), 
+        validElement(AgtCANtfctnAdvcIdAndSts), 
+        validChoice (AgtCANtfctnCxlReqIdAndSts, AgtCANtfctnAdvcIdAndSts)) #27683  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck
+value ISO20022.Seev011001.AgentNotificationCancellationIdentificationAndStatus1 #27686  
+{
+    @XmlElement Sts                : ISO20022.Seev011001.NotificationCancellationRequestStatus2Choice #1  ,
+    @XmlElement CreDtTm            : DateTime #2  ,
+    @XmlElement Id                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Sts)) #27685  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck
+value ISO20022.Seev011001.AgentNotificationIdentificationAndStatus1 #27688  
+{
+    @XmlElement Sts                : ISO20022.Seev011001.NotificationAdviceStatus2Choice #1  ,
+    @XmlElement CreDtTm            : DateTime #2  ,
+    @XmlElement Id                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Sts)) #27687  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03")
+enum ISO20022.Seev011001.CorporateActionEventProcessingType2Code
+{
+    @XmlEnum ("REOR") REOR          ,
+    @XmlEnum ("REDM") REDM          ,
+    @XmlEnum ("GENL") GENL          ,
+    @XmlEnum ("DISN") DISN          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck, AnyKey
+value ISO20022.Seev011001.CorporateActionEventProcessingType4Choice #27690  
+{
+    @XmlElement Prtry              : ISO20022.Seev011001.GenericIdentification30 #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Prtry), 
+        validChoice (Prtry, Cd)) #27689  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck, AnyKey
+value ISO20022.Seev011001.CorporateActionEventType107Choice #27692  
+{
+    @XmlElement Prtry              : ISO20022.Seev011001.GenericIdentification30 #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Prtry), 
+        validChoice (Prtry, Cd)) #27691  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03")
+enum ISO20022.Seev011001.CorporateActionEventType35Code
+{
+    @XmlEnum ("RCLA") RCLA          ,
+    @XmlEnum ("TNDP") TNDP          ,
+    @XmlEnum ("INFO") INFO          ,
+    @XmlEnum ("ACCU") ACCU          ,
+    @XmlEnum ("WRTH") WRTH          ,
+    @XmlEnum ("WTRC") WTRC          ,
+    @XmlEnum ("EXWA") EXWA          ,
+    @XmlEnum ("SUSP") SUSP          ,
+    @XmlEnum ("DLST") DLST          ,
+    @XmlEnum ("TEND") TEND          ,
+    @XmlEnum ("TREC") TREC          ,
+    @XmlEnum ("SPLF") SPLF          ,
+    @XmlEnum ("DVSE") DVSE          ,
+    @XmlEnum ("SOFF") SOFF          ,
+    @XmlEnum ("SMAL") SMAL          ,
+    @XmlEnum ("SHPR") SHPR          ,
+    @XmlEnum ("DVSC") DVSC          ,
+    @XmlEnum ("RHTS") RHTS          ,
+    @XmlEnum ("SPLR") SPLR          ,
+    @XmlEnum ("BIDS") BIDS          ,
+    @XmlEnum ("REMK") REMK          ,
+    @XmlEnum ("REDO") REDO          ,
+    @XmlEnum ("BPUT") BPUT          ,
+    @XmlEnum ("PRIO") PRIO          ,
+    @XmlEnum ("PDEF") PDEF          ,
+    @XmlEnum ("PLAC") PLAC          ,
+    @XmlEnum ("PINK") PINK          ,
+    @XmlEnum ("PRED") PRED          ,
+    @XmlEnum ("PCAL") PCAL          ,
+    @XmlEnum ("PARI") PARI          ,
+    @XmlEnum ("OTHR") OTHR          ,
+    @XmlEnum ("ODLT") ODLT          ,
+    @XmlEnum ("CERT") CERT          ,
+    @XmlEnum ("NOOF") NOOF          ,
+    @XmlEnum ("MRGR") MRGR          ,
+    @XmlEnum ("EXTM") EXTM          ,
+    @XmlEnum ("LIQU") LIQU          ,
+    @XmlEnum ("RHDI") RHDI          ,
+    @XmlEnum ("INTR") INTR          ,
+    @XmlEnum ("PPMT") PPMT          ,
+    @XmlEnum ("INCR") INCR          ,
+    @XmlEnum ("MCAL") MCAL          ,
+    @XmlEnum ("REDM") REDM          ,
+    @XmlEnum ("EXOF") EXOF          ,
+    @XmlEnum ("DTCH") DTCH          ,
+    @XmlEnum ("DRAW") DRAW          ,
+    @XmlEnum ("DRIP") DRIP          ,
+    @XmlEnum ("DVOP") DVOP          ,
+    @XmlEnum ("DSCL") DSCL          ,
+    @XmlEnum ("DETI") DETI          ,
+    @XmlEnum ("DECR") DECR          ,
+    @XmlEnum ("CREV") CREV          ,
+    @XmlEnum ("CONV") CONV          ,
+    @XmlEnum ("CONS") CONS          ,
+    @XmlEnum ("CLSA") CLSA          ,
+    @XmlEnum ("COOP") COOP          ,
+    @XmlEnum ("CHAN") CHAN          ,
+    @XmlEnum ("DVCA") DVCA          ,
+    @XmlEnum ("DRCA") DRCA          ,
+    @XmlEnum ("CAPI") CAPI          ,
+    @XmlEnum ("CAPG") CAPG          ,
+    @XmlEnum ("CAPD") CAPD          ,
+    @XmlEnum ("EXRI") EXRI          ,
+    @XmlEnum ("BONU") BONU          ,
+    @XmlEnum ("DFLT") DFLT          ,
+    @XmlEnum ("BRUP") BRUP          ,
+    @XmlEnum ("ATTI") ATTI          ,
+    @XmlEnum ("ACTV") ACTV          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck
+value ISO20022.Seev011001.CorporateActionGeneralInformation175 #27694  
+{
+    @XmlElement UndrlygScty        : ISO20022.Seev011001.FinancialInstrumentDescription5 #1  ,
+    @XmlElement MndtryVlntryEvtTp  : ISO20022.Seev011001.CorporateActionMandatoryVoluntary3Choice #2  ,
+    @XmlElement EvtTp              : ISO20022.Seev011001.CorporateActionEventType107Choice #3  ,
+    @XmlElement EvtPrcgTp          : ISO20022.Seev011001.CorporateActionEventProcessingType4Choice #4  ,
+    @XmlElement OffclCorpActnEvtId : String #5  ,
+    @XmlElement CorpActnEvtId      : String #6  ,
+    @XmlElement AgtId              : ISO20022.Seev011001.PartyIdentification129Choice #7  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(UndrlygScty), 
+        validElement(MndtryVlntryEvtTp), 
+        validElement(EvtTp), 
+        validElement(EvtPrcgTp), 
+        validElement(AgtId)) #27693  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03")
+enum ISO20022.Seev011001.CorporateActionMandatoryVoluntary1Code
+{
+    @XmlEnum ("VOLU") VOLU          ,
+    @XmlEnum ("CHOS") CHOS          ,
+    @XmlEnum ("MAND") MAND          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck, AnyKey
+value ISO20022.Seev011001.CorporateActionMandatoryVoluntary3Choice #27696  
+{
+    @XmlElement Prtry              : ISO20022.Seev011001.GenericIdentification30 #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Prtry), 
+        validChoice (Prtry, Cd)) #27695  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck
+type ISO20022.Seev011001.Document
+{
+}
+[
+    @XmlElement AgtCANtfctnStsAdvc : ISO20022.Seev011001.AgentCANotificationStatusAdviceV03,
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(AgtCANtfctnStsAdvc))
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck
+value ISO20022.Seev011001.FinancialInstrumentDescription5 #27698  
+{
+    @XmlElement SfkpgPlc           : ISO20022.Seev011001.SafekeepingPlaceFormat42Choice #1  ,
+    @XmlElement PlcOfListg         : ISO20022.Seev011001.MarketIdentification3Choice #2  ,
+    @XmlElement FinInstrmId        : ISO20022.Seev011001.SecurityIdentification19 #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(SfkpgPlc), 
+        validElement(PlcOfListg), 
+        validElement(FinInstrmId)) #27697  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck
+value ISO20022.Seev011001.GenericIdentification30 #27700  
+{
+    @XmlElement SchmeNm            : String #1  ,
+    @XmlElement Issr               : String #2  ,
+    @XmlElement Id                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("Id", Id, "[a-zA-Z0-9]{4)")) #27699  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck
+value ISO20022.Seev011001.GenericIdentification36 #27702  
+{
+    @XmlElement SchmeNm            : String #1  ,
+    @XmlElement Issr               : String #2  ,
+    @XmlElement Id                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #27701  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck
+value ISO20022.Seev011001.GenericIdentification78 #27704  
+{
+    @XmlElement Id                 : String #1  ,
+    @XmlElement Tp                 : ISO20022.Seev011001.GenericIdentification30 #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Tp)) #27703  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck, AnyKey
+value ISO20022.Seev011001.IdentificationSource3Choice #27706  
+{
+    @XmlElement Prtry              : String #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (validChoice (Prtry, Cd)) #27705  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck, AnyKey
+value ISO20022.Seev011001.MarketIdentification3Choice #27708  
+{
+    @XmlElement Desc               : String #1  ,
+    @XmlElement MktIdrCd           : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("MktIdrCd", MktIdrCd, "[A-Z0-9]{4,4)"), 
+        validChoice (Desc, MktIdrCd)) #27707  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck
+value ISO20022.Seev011001.NameAndAddress5 #27710  
+{
+    @XmlElement Adr                : ISO20022.Seev011001.PostalAddress1 #1  ,
+    @XmlElement Nm                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Adr)) #27709  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck, AnyKey
+value ISO20022.Seev011001.NotificationAdviceStatus2Choice #27712  
+{
+    @XmlElement RjctdSts           : ISO20022.Seev011001.NotificationRejectionReason2 #1  ,
+    @XmlElement PrcdSts            : ISO20022.Seev011001.NotificationProcessingStatus2 #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(RjctdSts), 
+        validElement(PrcdSts), 
+        validChoice (RjctdSts, PrcdSts)) #27711  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck
+value ISO20022.Seev011001.NotificationCancellationProcessingStatus2 #27714  
+{
+    @XmlElement AddtlInf           : String #1  ,
+    @XmlElement Sts                : ISO20022.Seev011001.ProcessedStatus2Format1Choice #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Sts)) #27713  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck
+value ISO20022.Seev011001.NotificationCancellationRejectionReason2 #27716  
+{
+    @XmlElement AddtlInf           : String #1  ,
+    @XmlElement Rsn                : List<ISO20022.Seev011001.RejectionReason11Format1Choice> #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("Rsn", Rsn), 
+        validList ("Rsn", Rsn), 
+        validElement(Rsn)) #27715  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck, AnyKey
+value ISO20022.Seev011001.NotificationCancellationRequestStatus2Choice #27718  
+{
+    @XmlElement RjctdSts           : ISO20022.Seev011001.NotificationCancellationRejectionReason2 #1  ,
+    @XmlElement PrcdSts            : ISO20022.Seev011001.NotificationCancellationProcessingStatus2 #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(RjctdSts), 
+        validElement(PrcdSts), 
+        validChoice (RjctdSts, PrcdSts)) #27717  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck
+value ISO20022.Seev011001.NotificationProcessingStatus2 #27720  
+{
+    @XmlElement AddtlInf           : String #1  ,
+    @XmlElement Sts                : ISO20022.Seev011001.ProcessedStatus1Format1Choice #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Sts)) #27719  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck
+value ISO20022.Seev011001.NotificationRejectionReason2 #27722  
+{
+    @XmlElement AddtlInf           : String #1  ,
+    @XmlElement Rsn                : List<ISO20022.Seev011001.RejectionReason6Format1Choice> #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("Rsn", Rsn), 
+        validList ("Rsn", Rsn), 
+        validElement(Rsn)) #27721  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck
+value ISO20022.Seev011001.OtherIdentification1 #27724  
+{
+    @XmlElement Tp                 : ISO20022.Seev011001.IdentificationSource3Choice #1  ,
+    @XmlElement Sfx                : String #2  ,
+    @XmlElement Id                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Tp)) #27723  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck, AnyKey
+value ISO20022.Seev011001.PartyIdentification129Choice #27726  
+{
+    @XmlElement LEI                : String #1  ,
+    @XmlElement NmAndAdr           : ISO20022.Seev011001.NameAndAddress5 #2  ,
+    @XmlElement PrtryId            : ISO20022.Seev011001.GenericIdentification36 #3  ,
+    @XmlElement AnyBIC             : String #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("LEI", LEI, "[A-Z0-9]{18,18)[0-9]{2,2)"), 
+        validElement(NmAndAdr), 
+        validElement(PrtryId), 
+        validPattern ("AnyBIC", AnyBIC, "[A-Z0-9]{4,4)[A-Z]{2,2)[A-Z0-9]{2,2)([A-Z0-9]{3,3)){0,1)"), 
+        validChoice (LEI, NmAndAdr, PrtryId, AnyBIC)) #27725  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck
+value ISO20022.Seev011001.PostalAddress1 #27728  
+{
+    @XmlElement Ctry               : String #1  ,
+    @XmlElement CtrySubDvsn        : String #2  ,
+    @XmlElement TwnNm              : String #3  ,
+    @XmlElement PstCd              : String #4  ,
+    @XmlElement BldgNb             : String #5  ,
+    @XmlElement StrtNm             : String #6  ,
+    @XmlElement AdrLine            : List<String> #7  ,
+    @XmlElement AdrTp              : String #8  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("Ctry", Ctry, "[A-Z]{2,2)"), 
+        validListMax ("AdrLine", AdrLine, 5)) #27727  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck, AnyKey
+value ISO20022.Seev011001.ProcessedStatus1Format1Choice #27730  
+{
+    @XmlElement Prtry              : ISO20022.Seev011001.GenericIdentification30 #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Prtry), 
+        validChoice (Prtry, Cd)) #27729  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03")
+enum ISO20022.Seev011001.ProcessedStatus2Code
+{
+    @XmlEnum ("COMP") COMP          ,
+    @XmlEnum ("RECE") RECE          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck, AnyKey
+value ISO20022.Seev011001.ProcessedStatus2Format1Choice #27732  
+{
+    @XmlElement Prtry              : ISO20022.Seev011001.GenericIdentification30 #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Prtry), 
+        validChoice (Prtry, Cd)) #27731  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03")
+enum ISO20022.Seev011001.ProcessedStatus7Code
+{
+    @XmlEnum ("PEND") PEND          ,
+    @XmlEnum ("PACK") PACK          ,
+    @XmlEnum ("WARN") WARN          ,
+    @XmlEnum ("SNAV") SNAV          ,
+    @XmlEnum ("SENT") SENT          ,
+    @XmlEnum ("RECE") RECE          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck, AnyKey
+value ISO20022.Seev011001.RejectionReason11Format1Choice #27734  
+{
+    @XmlElement Prtry              : ISO20022.Seev011001.GenericIdentification30 #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Prtry), 
+        validChoice (Prtry, Cd)) #27733  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck, AnyKey
+value ISO20022.Seev011001.RejectionReason6Format1Choice #27736  
+{
+    @XmlElement Prtry              : ISO20022.Seev011001.GenericIdentification30 #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Prtry), 
+        validChoice (Prtry, Cd)) #27735  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03")
+enum ISO20022.Seev011001.RejectionReason80Code
+{
+    @XmlEnum ("ISSC") ISSC          ,
+    @XmlEnum ("ISSR") ISSR          ,
+    @XmlEnum ("ROUN") ROUN          ,
+    @XmlEnum ("PBAS") PBAS          ,
+    @XmlEnum ("FRAC") FRAC          ,
+    @XmlEnum ("IDIS") IDIS          ,
+    @XmlEnum ("MDIS") MDIS          ,
+    @XmlEnum ("CINL") CINL          ,
+    @XmlEnum ("PTYP") PTYP          ,
+    @XmlEnum ("SERT") SERT          ,
+    @XmlEnum ("CSRT") CSRT          ,
+    @XmlEnum ("UNSP") UNSP          ,
+    @XmlEnum ("SUCH") SUCH          ,
+    @XmlEnum ("SUPR") SUPR          ,
+    @XmlEnum ("PRCH") PRCH          ,
+    @XmlEnum ("MPRI") MPRI          ,
+    @XmlEnum ("ODLT") ODLT          ,
+    @XmlEnum ("MFCF") MFCF          ,
+    @XmlEnum ("COND") COND          ,
+    @XmlEnum ("BACK") BACK          ,
+    @XmlEnum ("SFEE") SFEE          ,
+    @XmlEnum ("RITR") RITR          ,
+    @XmlEnum ("OVFL") OVFL          ,
+    @XmlEnum ("OVCH") OVCH          ,
+    @XmlEnum ("OVPR") OVPR          ,
+    @XmlEnum ("LAST") LAST          ,
+    @XmlEnum ("FIRS") FIRS          ,
+    @XmlEnum ("MAXP") MAXP          ,
+    @XmlEnum ("MINP") MINP          ,
+    @XmlEnum ("BIDI") BIDI          ,
+    @XmlEnum ("PROR") PROR          ,
+    @XmlEnum ("SECT") SECT          ,
+    @XmlEnum ("VALU") VALU          ,
+    @XmlEnum ("ACRU") ACRU          ,
+    @XmlEnum ("RDTE") RDTE          ,
+    @XmlEnum ("PERI") PERI          ,
+    @XmlEnum ("DISP") DISP          ,
+    @XmlEnum ("AGID") AGID          ,
+    @XmlEnum ("BDAY") BDAY          ,
+    @XmlEnum ("ELIG") ELIG          ,
+    @XmlEnum ("NPAT") NPAT          ,
+    @XmlEnum ("NOAC") NOAC          ,
+    @XmlEnum ("RESU") RESU          ,
+    @XmlEnum ("STAR") STAR          ,
+    @XmlEnum ("ENDP") ENDP          ,
+    @XmlEnum ("SECO") SECO          ,
+    @XmlEnum ("XRAT") XRAT          ,
+    @XmlEnum ("DFLT") DFLT          ,
+    @XmlEnum ("MCER") MCER          ,
+    @XmlEnum ("GAMN") GAMN          ,
+    @XmlEnum ("FAIL") FAIL          ,
+    @XmlEnum ("PDAY") PDAY          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03")
+enum ISO20022.Seev011001.RejectionReason81Code
+{
+    @XmlEnum ("DPRG") DPRG          ,
+    @XmlEnum ("DCAN") DCAN          ,
+    @XmlEnum ("REFI") REFI          ,
+    @XmlEnum ("FAIL") FAIL          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03")
+enum ISO20022.Seev011001.SafekeepingPlace1Code
+{
+    @XmlEnum ("SHHE") SHHE          ,
+    @XmlEnum ("NCSD") NCSD          ,
+    @XmlEnum ("ICSD") ICSD          ,
+    @XmlEnum ("CUST") CUST          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03")
+enum ISO20022.Seev011001.SafekeepingPlace2Code
+{
+    @XmlEnum ("ALLP") ALLP          ,
+    @XmlEnum ("SHHE") SHHE          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck, AnyKey
+value ISO20022.Seev011001.SafekeepingPlaceFormat42Choice #27738  
+{
+    @XmlElement Prtry              : ISO20022.Seev011001.GenericIdentification78 #1  ,
+    @XmlElement TpAndId            : ISO20022.Seev011001.SafekeepingPlaceTypeAndIdentification1 #2  ,
+    @XmlElement DgtlLdgrId         : String #3  ,
+    @XmlElement Ctry               : String #4  ,
+    @XmlElement Id                 : ISO20022.Seev011001.SafekeepingPlaceTypeAndText6 #5  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Prtry), 
+        validElement(TpAndId), 
+        validPattern ("DgtlLdgrId", DgtlLdgrId, "[1-9B-DF-HJ-NP-TV-XZ][0-9B-DF-HJ-NP-TV-XZ]{8,8)"), 
+        validPattern ("Ctry", Ctry, "[A-Z]{2,2)"), 
+        validElement(Id), 
+        validChoice (Prtry, TpAndId, DgtlLdgrId, Ctry, Id)) #27737  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck
+value ISO20022.Seev011001.SafekeepingPlaceTypeAndIdentification1 #27740  
+{
+    @XmlElement Id                 : String #1  ,
+    @XmlElement SfkpgPlcTp         : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("Id", Id, "[A-Z0-9]{4,4)[A-Z]{2,2)[A-Z0-9]{2,2)([A-Z0-9]{3,3)){0,1)")) #27739  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck
+value ISO20022.Seev011001.SafekeepingPlaceTypeAndText6 #27742  
+{
+    @XmlElement Id                 : String #1  ,
+    @XmlElement SfkpgPlcTp         : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #27741  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:seev.011.001.03"), ValidationCheck
+value ISO20022.Seev011001.SecurityIdentification19 #27744  
+{
+    @XmlElement Desc               : String #1  ,
+    @XmlElement OthrId             : List<ISO20022.Seev011001.OtherIdentification1> #2  ,
+    @XmlElement ISIN               : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("OthrId", OthrId), 
+        validElement(OthrId), 
+        validPattern ("ISIN", ISIN, "[A-Z]{2,2)[A-Z0-9]{9,9)[0-9]{1,1)")) #27743  
+];

@@ -1,0 +1,123 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+%json;
+%xml;
+%markdown;
+
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.036.001.01"), ValidationCheck
+value ISO20022.Acmt036001.AccountSwitchDetails1 #76743  
+{
+    @XmlElement Rspn               : List<ISO20022.Acmt036001.ResponseDetails1> #1  ,
+    @XmlElement BalTrfWndw         : String #2  ,
+    @XmlElement SwtchSts           : String #3  ,
+    @XmlElement SwtchTp            : String #4  ,
+    @XmlElement SwtchDt            : DateTime #5  ,
+    @XmlElement SwtchRcvdDtTm      : DateTime #6  ,
+    @XmlElement RtgUnqRefNb        : String #7  ,
+    @XmlElement UnqRefNb           : String #8  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("Rspn", Rspn), 
+        validElement(Rspn)) #76742  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.036.001.01"), ValidationCheck
+entity ISO20022.Acmt036001.AccountSwitchTerminationSwitchV01 #76745  
+(
+	@XmlElement MsgId : ISO20022.Acmt036001.MessageIdentification1 #1  ,
+)
+{
+    @XmlElement SplmtryData        : List<ISO20022.Acmt036001.SupplementaryData1> #2  ,
+    @XmlElement AcctSwtchDtls      : ISO20022.Acmt036001.AccountSwitchDetails1 #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("SplmtryData", SplmtryData), 
+        validElement(SplmtryData), 
+        validElement(AcctSwtchDtls), 
+        validElement(MsgId)) #76744  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:acmt.036.001.01")
+enum ISO20022.Acmt036001.BalanceTransferWindow1Code
+{
+    @XmlEnum ("EARL") EARL          ,
+    @XmlEnum ("DAYH") DAYH          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.036.001.01"), ValidationCheck
+type ISO20022.Acmt036001.Document
+{
+}
+[
+    @XmlElement AcctSwtchTermntnSwtch : ISO20022.Acmt036001.AccountSwitchTerminationSwitchV01,
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(AcctSwtchTermntnSwtch))
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.036.001.01"), ValidationCheck
+value ISO20022.Acmt036001.MessageIdentification1 #76747  
+{
+    @XmlElement CreDtTm            : DateTime #1  ,
+    @XmlElement Id                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #76746  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.036.001.01"), ValidationCheck
+value ISO20022.Acmt036001.ResponseDetails1 #76749  
+{
+    @XmlElement AddtlDtls          : String #1  ,
+    @XmlElement RspnCd             : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #76748  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.036.001.01"), ValidationCheck
+value ISO20022.Acmt036001.SupplementaryData1 #76751  
+{
+    @XmlElement Envlp              : ISO20022.Acmt036001.SupplementaryDataEnvelope1 #1  ,
+    @XmlElement PlcAndNm           : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Envlp)) #76750  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.036.001.01"), ValidationCheck
+value ISO20022.Acmt036001.SupplementaryDataEnvelope1 #76753  
+{
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #76752  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:acmt.036.001.01")
+enum ISO20022.Acmt036001.SwitchStatus1Code
+{
+    @XmlEnum ("TMTN") TMTN          ,
+    @XmlEnum ("REQU") REQU          ,
+    @XmlEnum ("REJT") REJT          ,
+    @XmlEnum ("REDE") REDE          ,
+    @XmlEnum ("REDT") REDT          ,
+    @XmlEnum ("COMP") COMP          ,
+    @XmlEnum ("BTRS") BTRS          ,
+    @XmlEnum ("BTRQ") BTRQ          ,
+    @XmlEnum ("ACPT") ACPT          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:acmt.036.001.01")
+enum ISO20022.Acmt036001.SwitchType1Code
+{
+    @XmlEnum ("PART") PART          ,
+    @XmlEnum ("FULL") FULL          ,
+};

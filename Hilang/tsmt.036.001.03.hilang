@@ -1,0 +1,150 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+%json;
+%xml;
+%markdown;
+
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:tsmt.036.001.03")
+enum ISO20022.Tsmt036001.Action2Code
+{
+    @XmlEnum ("CINR") CINR          ,
+    @XmlEnum ("ARRO") ARRO          ,
+    @XmlEnum ("ARBA") ARBA          ,
+    @XmlEnum ("SBDS") SBDS          ,
+    @XmlEnum ("UPDT") UPDT          ,
+    @XmlEnum ("WAIT") WAIT          ,
+    @XmlEnum ("ARES") ARES          ,
+    @XmlEnum ("ARCS") ARCS          ,
+    @XmlEnum ("ARDM") ARDM          ,
+    @XmlEnum ("RSBS") RSBS          ,
+    @XmlEnum ("RSTW") RSTW          ,
+    @XmlEnum ("SBTW") SBTW          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:tsmt.036.001.03"), ValidationCheck
+value ISO20022.Tsmt036001.BICIdentification1 #2726  
+{
+    @XmlElement BIC                : String #1  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("BIC", BIC, "[A-Z]{6,6}[A-Z2-9][A-NP-Z0-9]([A-Z0-9]{3,3}){0,1}")) #2725  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:tsmt.036.001.03")
+enum ISO20022.Tsmt036001.BaselineStatus3Code
+{
+    @XmlEnum ("DARQ") DARQ          ,
+    @XmlEnum ("SERQ") SERQ          ,
+    @XmlEnum ("SCRQ") SCRQ          ,
+    @XmlEnum ("CLRQ") CLRQ          ,
+    @XmlEnum ("RARQ") RARQ          ,
+    @XmlEnum ("AMRQ") AMRQ          ,
+    @XmlEnum ("COMP") COMP          ,
+    @XmlEnum ("ACTV") ACTV          ,
+    @XmlEnum ("ESTD") ESTD          ,
+    @XmlEnum ("PMTC") PMTC          ,
+    @XmlEnum ("CLSD") CLSD          ,
+    @XmlEnum ("PROP") PROP          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:tsmt.036.001.03"), ValidationCheck
+type ISO20022.Tsmt036001.Document
+{
+}
+[
+    @XmlElement StsXtnsnReqNtfctn  : ISO20022.Tsmt036001.StatusExtensionRequestNotificationV03,
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(StsXtnsnReqNtfctn))
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:tsmt.036.001.03"), ValidationCheck
+value ISO20022.Tsmt036001.DocumentIdentification3 #2728  
+{
+    @XmlElement Vrsn               : Decimal #1  ,
+    @XmlElement Id                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #2727  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:tsmt.036.001.03"), ValidationCheck
+value ISO20022.Tsmt036001.DocumentIdentification5 #2730  
+{
+    @XmlElement IdIssr             : ISO20022.Tsmt036001.BICIdentification1 #1  ,
+    @XmlElement Id                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(IdIssr)) #2729  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:tsmt.036.001.03"), ValidationCheck
+value ISO20022.Tsmt036001.MessageIdentification1 #2732  
+{
+    @XmlElement CreDtTm            : DateTime #1  ,
+    @XmlElement Id                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #2731  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:tsmt.036.001.03"), ValidationCheck
+value ISO20022.Tsmt036001.PendingActivity2 #2734  
+{
+    @XmlElement Desc               : String #1  ,
+    @XmlElement Tp                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #2733  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:tsmt.036.001.03"), ValidationCheck
+value ISO20022.Tsmt036001.SimpleIdentificationInformation #2736  
+{
+    @XmlElement Id                 : String #1  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #2735  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:tsmt.036.001.03"), ValidationCheck
+entity ISO20022.Tsmt036001.StatusExtensionRequestNotificationV03 #2738  
+(
+    @XmlElement ReqForActn         : ISO20022.Tsmt036001.PendingActivity2 #1  ,
+    @XmlElement Initr              : ISO20022.Tsmt036001.BICIdentification1 #2  ,
+    @XmlElement StsToBeXtnded      : ISO20022.Tsmt036001.TransactionStatus5 #3  ,
+    @XmlElement UsrTxRef           : List<ISO20022.Tsmt036001.DocumentIdentification5> #4  ,
+    @XmlElement EstblishdBaselnId  : ISO20022.Tsmt036001.DocumentIdentification3 #5  ,
+    @XmlElement TxId               : ISO20022.Tsmt036001.SimpleIdentificationInformation #6  ,
+    @XmlElement NtfctnId           : ISO20022.Tsmt036001.MessageIdentification1 #7  ,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(ReqForActn), 
+        validElement(Initr), 
+        validElement(StsToBeXtnded), 
+        validList ("UsrTxRef", UsrTxRef), 
+        validListMax ("UsrTxRef", UsrTxRef, 2), 
+        validElement(UsrTxRef), 
+        validElement(EstblishdBaselnId), 
+        validElement(TxId), 
+        validElement(NtfctnId)) #2737  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:tsmt.036.001.03"), ValidationCheck
+value ISO20022.Tsmt036001.TransactionStatus5 #2740  
+{
+    @XmlElement Desc               : String #1  ,
+    @XmlElement ChngDtTm           : DateTime #2  ,
+    @XmlElement Sts                : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #2739  
+];

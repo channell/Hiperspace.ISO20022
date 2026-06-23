@@ -1,0 +1,74 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+%json;
+%xml;
+%markdown;
+
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:tsmt.047.001.01"), ValidationCheck
+type ISO20022.Tsmt047001.Document
+{
+}
+[
+    @XmlElement SpclReq            : ISO20022.Tsmt047001.SpecialRequestV01,
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(SpclReq))
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:tsmt.047.001.01"), ValidationCheck
+value ISO20022.Tsmt047001.MessageIdentification1 #2538  
+{
+    @XmlElement CreDtTm            : DateTime #1  ,
+    @XmlElement Id                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #2537  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:tsmt.047.001.01"), ValidationCheck
+value ISO20022.Tsmt047001.Notification1 #2540  
+{
+    @XmlElement AddtlInf           : String #1  ,
+    @XmlElement Tp                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #2539  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:tsmt.047.001.01")
+enum ISO20022.Tsmt047001.NotificationType1Code
+{
+    @XmlEnum ("CSDS") CSDS          ,
+    @XmlEnum ("MWFT") MWFT          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:tsmt.047.001.01"), ValidationCheck
+value ISO20022.Tsmt047001.SimpleIdentificationInformation #2542  
+{
+    @XmlElement Id                 : String #1  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #2541  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:tsmt.047.001.01"), ValidationCheck
+entity ISO20022.Tsmt047001.SpecialRequestV01 #2544  
+(
+    @XmlElement Ntfctn             : ISO20022.Tsmt047001.Notification1 #1  ,
+    @XmlElement SubmitrTxRef       : ISO20022.Tsmt047001.SimpleIdentificationInformation #2  ,
+    @XmlElement TxId               : ISO20022.Tsmt047001.SimpleIdentificationInformation #3  ,
+    @XmlElement ReqId              : ISO20022.Tsmt047001.MessageIdentification1 #4  ,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Ntfctn), 
+        validElement(SubmitrTxRef), 
+        validElement(TxId), 
+        validElement(ReqId)) #2543  
+];

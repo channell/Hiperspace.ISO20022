@@ -1,0 +1,30 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+
+%json;
+%markdown;
+%xml;
+%domain(ISO20022casr);
+
+%import("../Hilang/casr.001.001.03.hilang");
+%import("../Hilang/casr.002.001.03.hilang");
+
+entity ISO20022.Document 
+(
+    @XmlElement SttlmRptgInitn                           : ISO20022.Casr001001.SettlementReportingInitiationV03,
+    @XmlElement SttlmRptgRspn                            : ISO20022.Casr002001.SettlementReportingResponseV03,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(SttlmRptgInitn),
+        validElement(SttlmRptgRspn)
+        )
+];
+

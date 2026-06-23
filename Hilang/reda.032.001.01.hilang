@@ -1,0 +1,91 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+%json;
+%xml;
+%markdown;
+
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.032.001.01"), ValidationCheck
+type ISO20022.Reda032001.Document
+{
+}
+[
+    @XmlElement SctiesAcctDeltnReq : ISO20022.Reda032001.SecuritiesAccountDeletionRequestV01,
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(SctiesAcctDeltnReq))
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.032.001.01"), ValidationCheck
+value ISO20022.Reda032001.GenericIdentification30 #31664  
+{
+    @XmlElement SchmeNm            : String #1  ,
+    @XmlElement Issr               : String #2  ,
+    @XmlElement Id                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("Id", Id, "[a-zA-Z0-9]{4}")) #31663  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.032.001.01"), ValidationCheck
+value ISO20022.Reda032001.MessageHeader1 #31666  
+{
+    @XmlElement CreDtTm            : DateTime #1  ,
+    @XmlElement MsgId              : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #31665  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.032.001.01"), ValidationCheck
+value ISO20022.Reda032001.SecuritiesAccount19 #31668  
+{
+    @XmlElement Nm                 : String #1  ,
+    @XmlElement Tp                 : ISO20022.Reda032001.GenericIdentification30 #2  ,
+    @XmlElement Id                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Tp)) #31667  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.032.001.01"), ValidationCheck
+entity ISO20022.Reda032001.SecuritiesAccountDeletionRequestV01 #31670  
+(
+    @XmlElement SplmtryData        : List<ISO20022.Reda032001.SupplementaryData1> #1  ,
+    @XmlElement AcctId             : ISO20022.Reda032001.SecuritiesAccount19 #2  ,
+    @XmlElement MsgHdr             : ISO20022.Reda032001.MessageHeader1 #3  ,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("SplmtryData", SplmtryData), 
+        validElement(SplmtryData), 
+        validElement(AcctId), 
+        validElement(MsgHdr)) #31669  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.032.001.01"), ValidationCheck
+value ISO20022.Reda032001.SupplementaryData1 #31672  
+{
+    @XmlElement Envlp              : ISO20022.Reda032001.SupplementaryDataEnvelope1 #1  ,
+    @XmlElement PlcAndNm           : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Envlp)) #31671  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:reda.032.001.01"), ValidationCheck
+value ISO20022.Reda032001.SupplementaryDataEnvelope1 #31674  
+{
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #31673  
+];

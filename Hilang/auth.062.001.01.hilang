@@ -1,0 +1,83 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+%json;
+%xml;
+%markdown;
+
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.062.001.01"), ValidationCheck
+entity ISO20022.Auth062001.CCPLiquidityStressTestingDefinitionReportV01 #73159  
+(
+    @XmlElement SplmtryData        : List<ISO20022.Auth062001.SupplementaryData1> #1  ,
+    @XmlElement LqdtyStrssScnroDef : List<ISO20022.Auth062001.LiquidityStressScenarioDefinition1> #2  ,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("SplmtryData", SplmtryData), 
+        validElement(SplmtryData), 
+        validRequired ("LqdtyStrssScnroDef", LqdtyStrssScnroDef), 
+        validList ("LqdtyStrssScnroDef", LqdtyStrssScnroDef), 
+        validElement(LqdtyStrssScnroDef)) #73158  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.062.001.01"), ValidationCheck
+type ISO20022.Auth062001.Document
+{
+}
+[
+    @XmlElement CCPLqdtyStrssTstgDefRpt : ISO20022.Auth062001.CCPLiquidityStressTestingDefinitionReportV01,
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(CCPLqdtyStrssTstgDefRpt))
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.062.001.01"), ValidationCheck
+value ISO20022.Auth062001.GenericIdentification168 #73161  
+{
+    @XmlElement SchmeNm            : String #1  ,
+    @XmlElement Issr               : String #2  ,
+    @XmlElement Desc               : String #3  ,
+    @XmlElement Id                 : String #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #73160  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.062.001.01"), ValidationCheck
+value ISO20022.Auth062001.LiquidityStressScenarioDefinition1 #73163  
+{
+    @XmlElement StrssCcy           : String #1  ,
+    @XmlElement Tp                 : String #2  ,
+    @XmlElement Desc               : String #3  ,
+    @XmlElement Id                 : ISO20022.Auth062001.GenericIdentification168 #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("StrssCcy", StrssCcy, "[A-Z]{3,3)"), 
+        validElement(Id)) #73162  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.062.001.01"), ValidationCheck
+value ISO20022.Auth062001.SupplementaryData1 #73165  
+{
+    @XmlElement Envlp              : ISO20022.Auth062001.SupplementaryDataEnvelope1 #1  ,
+    @XmlElement PlcAndNm           : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Envlp)) #73164  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.062.001.01"), ValidationCheck
+value ISO20022.Auth062001.SupplementaryDataEnvelope1 #73167  
+{
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #73166  
+];

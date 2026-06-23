@@ -1,0 +1,70 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+%json;
+%xml;
+%markdown;
+
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.063.001.02"), ValidationCheck, AnyKey
+value ISO20022.Camt063001.AcknowledgementDetails1Choice #50723  
+{
+    @XmlElement PayInCallRef       : String #1  ,
+    @XmlElement PayInSchdlRef      : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (validChoice (PayInCallRef, PayInSchdlRef)) #50722  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.063.001.02"), ValidationCheck
+type ISO20022.Camt063001.Document
+{
+}
+[
+    @XmlElement PayInEvtAck        : ISO20022.Camt063001.PayInEventAcknowledgementV02,
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(PayInEvtAck))
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.063.001.02"), ValidationCheck
+entity ISO20022.Camt063001.PayInEventAcknowledgementV02 #50725  
+(
+	@XmlElement MsgId : String #1  ,
+)
+{
+    @XmlElement SplmtryData        : List<ISO20022.Camt063001.SupplementaryData1> #2  ,
+    @XmlElement AckDtls            : ISO20022.Camt063001.AcknowledgementDetails1Choice #3  ,
+    @XmlElement SttlmSsnIdr        : String #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("SplmtryData", SplmtryData), 
+        validElement(SplmtryData), 
+        validElement(AckDtls), 
+        validPattern ("SttlmSsnIdr", SttlmSsnIdr, "[a-zA-Z0-9]{4}")) #50724  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.063.001.02"), ValidationCheck
+value ISO20022.Camt063001.SupplementaryData1 #50727  
+{
+    @XmlElement Envlp              : ISO20022.Camt063001.SupplementaryDataEnvelope1 #1  ,
+    @XmlElement PlcAndNm           : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Envlp)) #50726  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.063.001.02"), ValidationCheck
+value ISO20022.Camt063001.SupplementaryDataEnvelope1 #50729  
+{
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #50728  
+];

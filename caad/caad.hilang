@@ -1,0 +1,54 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+
+%json;
+%markdown;
+%xml;
+%domain(ISO20022caad);
+
+%import("../Hilang/caad.001.001.03.hilang");
+%import("../Hilang/caad.002.001.03.hilang");
+%import("../Hilang/caad.003.001.03.hilang");
+%import("../Hilang/caad.004.001.03.hilang");
+%import("../Hilang/caad.005.001.04.hilang");
+%import("../Hilang/caad.006.001.04.hilang");
+%import("../Hilang/caad.007.001.04.hilang");
+%import("../Hilang/caad.008.001.02.hilang");
+%import("../Hilang/caad.009.001.02.hilang");
+%import("../Hilang/caad.010.001.02.hilang");
+
+entity ISO20022.Document 
+(
+    @XmlElement BtchMgmtInitn                            : ISO20022.Caad001001.BatchManagementInitiationV03,
+    @XmlElement BtchMgmtRspn                             : ISO20022.Caad002001.BatchManagementResponseV03,
+    @XmlElement BtchTrfInitn                             : ISO20022.Caad003001.BatchTransferInitiationV03,
+    @XmlElement BtchTrfRspn                              : ISO20022.Caad004001.BatchTransferResponseV03,
+    @XmlElement RcncltnInitn                             : ISO20022.Caad005001.ReconciliationInitiationV04,
+    @XmlElement RcncltnRspn                              : ISO20022.Caad006001.ReconciliationResponseV04,
+    @XmlElement Err                                      : ISO20022.Caad007001.ErrorV04,
+    @XmlElement AdmstvInitn                              : ISO20022.Caad008001.AdministrativeInitiationV02,
+    @XmlElement AdmstvRspn                               : ISO20022.Caad009001.AdministrativeResponseV02,
+    @XmlElement CstmRpt                                  : ISO20022.Caad010001.CustomReportV02,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(BtchMgmtInitn),
+        validElement(BtchMgmtRspn),
+        validElement(BtchTrfInitn),
+        validElement(BtchTrfRspn),
+        validElement(RcncltnInitn),
+        validElement(RcncltnRspn),
+        validElement(Err),
+        validElement(AdmstvInitn),
+        validElement(AdmstvRspn),
+        validElement(CstmRpt)
+        )
+];
+

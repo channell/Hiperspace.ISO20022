@@ -1,0 +1,36 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+
+%json;
+%markdown;
+%xml;
+%domain(ISO20022canm);
+
+%import("../Hilang/canm.001.001.04.hilang");
+%import("../Hilang/canm.002.001.04.hilang");
+%import("../Hilang/canm.003.001.04.hilang");
+%import("../Hilang/canm.004.001.04.hilang");
+
+entity ISO20022.Document 
+(
+    @XmlElement NtwkMgmtInitn                            : ISO20022.Canm001001.NetworkManagementInitiationV04,
+    @XmlElement NtwkMgmtRspn                             : ISO20022.Canm002001.NetworkManagementResponseV04,
+    @XmlElement KeyXchgInitn                             : ISO20022.Canm003001.KeyExchangeInitiationV04,
+    @XmlElement KeyXchgRspn                              : ISO20022.Canm004001.KeyExchangeResponseV04,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(NtwkMgmtInitn),
+        validElement(NtwkMgmtRspn),
+        validElement(KeyXchgInitn),
+        validElement(KeyXchgRspn)
+        )
+];
+

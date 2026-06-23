@@ -1,0 +1,213 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+%json;
+%xml;
+%markdown;
+
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:auth.038.001.01")
+enum ISO20022.Auth038001.AddressType2Code
+{
+    @XmlEnum ("DLVY") DLVY          ,
+    @XmlEnum ("MLTO") MLTO          ,
+    @XmlEnum ("BIZZ") BIZZ          ,
+    @XmlEnum ("HOME") HOME          ,
+    @XmlEnum ("PBOX") PBOX          ,
+    @XmlEnum ("ADDR") ADDR          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.038.001.01"), ValidationCheck
+value ISO20022.Auth038001.ContactDetails2 #74037  
+{
+    @XmlElement Othr               : String #1  ,
+    @XmlElement EmailAdr           : String #2  ,
+    @XmlElement FaxNb              : String #3  ,
+    @XmlElement MobNb              : String #4  ,
+    @XmlElement PhneNb             : String #5  ,
+    @XmlElement Nm                 : String #6  ,
+    @XmlElement NmPrfx             : String #7  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("FaxNb", FaxNb, "\+[0-9]{1,3}-[0-9()+\-]{1,30}"), 
+        validPattern ("MobNb", MobNb, "\+[0-9]{1,3}-[0-9()+\-]{1,30}"), 
+        validPattern ("PhneNb", PhneNb, "\+[0-9]{1,3}-[0-9()+\-]{1,30}")) #74036  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.038.001.01"), ValidationCheck
+type ISO20022.Auth038001.Document
+{
+}
+[
+    @XmlElement InvcTaxRptStsAdvc  : ISO20022.Auth038001.InvoiceTaxReportStatusAdviceV01,
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(InvcTaxRptStsAdvc))
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.038.001.01"), ValidationCheck
+value ISO20022.Auth038001.GenericValidationRuleIdentification1 #74039  
+{
+    @XmlElement Issr               : String #1  ,
+    @XmlElement SchmeNm            : ISO20022.Auth038001.ValidationRuleSchemeName1Choice #2  ,
+    @XmlElement Desc               : String #3  ,
+    @XmlElement Id                 : String #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(SchmeNm)) #74038  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.038.001.01"), ValidationCheck
+entity ISO20022.Auth038001.InvoiceTaxReportStatusAdviceV01 #74041  
+(
+    @XmlElement SplmtryData        : List<ISO20022.Auth038001.SupplementaryData1> #1  ,
+    @XmlElement TxSts              : List<ISO20022.Auth038001.InvoiceTaxReportTransactionStatus1> #2  ,
+    @XmlElement StsRptHdr          : ISO20022.Auth038001.InvoiceTaxStatusReportHeader1 #3  ,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("SplmtryData", SplmtryData), 
+        validElement(SplmtryData), 
+        validList ("TxSts", TxSts), 
+        validElement(TxSts), 
+        validElement(StsRptHdr)) #74040  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.038.001.01"), ValidationCheck
+value ISO20022.Auth038001.InvoiceTaxReportTransactionStatus1 #74043  
+{
+    @XmlElement SplmtryData        : List<ISO20022.Auth038001.SupplementaryData1> #1  ,
+    @XmlElement VldtnRule          : List<ISO20022.Auth038001.GenericValidationRuleIdentification1> #2  ,
+    @XmlElement Sts                : String #3  ,
+    @XmlElement TaxRptId           : String #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("SplmtryData", SplmtryData), 
+        validElement(SplmtryData), 
+        validList ("VldtnRule", VldtnRule), 
+        validElement(VldtnRule)) #74042  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.038.001.01"), ValidationCheck
+value ISO20022.Auth038001.InvoiceTaxStatusReportHeader1 #74045  
+{
+    @XmlElement VldtnRule          : List<ISO20022.Auth038001.GenericValidationRuleIdentification1> #1  ,
+    @XmlElement RptSts             : String #2  ,
+    @XmlElement OrgnlMsgId         : ISO20022.Auth038001.MessageIdentification1 #3  ,
+    @XmlElement MsgId              : ISO20022.Auth038001.MessageIdentification1 #4  ,
+    @XmlElement TaxAuthrty         : ISO20022.Auth038001.TaxOrganisationIdentification1 #5  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("VldtnRule", VldtnRule), 
+        validElement(VldtnRule), 
+        validElement(OrgnlMsgId), 
+        validElement(MsgId), 
+        validElement(TaxAuthrty)) #74044  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.038.001.01"), ValidationCheck
+value ISO20022.Auth038001.MessageIdentification1 #74047  
+{
+    @XmlElement CreDtTm            : DateTime #1  ,
+    @XmlElement Id                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #74046  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:auth.038.001.01")
+enum ISO20022.Auth038001.NamePrefix1Code
+{
+    @XmlEnum ("MADM") MADM          ,
+    @XmlEnum ("MISS") MISS          ,
+    @XmlEnum ("MIST") MIST          ,
+    @XmlEnum ("DOCT") DOCT          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.038.001.01"), ValidationCheck
+value ISO20022.Auth038001.PostalAddress6 #74049  
+{
+    @XmlElement AdrLine            : List<String> #1  ,
+    @XmlElement Ctry               : String #2  ,
+    @XmlElement CtrySubDvsn        : String #3  ,
+    @XmlElement TwnNm              : String #4  ,
+    @XmlElement PstCd              : String #5  ,
+    @XmlElement BldgNb             : String #6  ,
+    @XmlElement StrtNm             : String #7  ,
+    @XmlElement SubDept            : String #8  ,
+    @XmlElement Dept               : String #9  ,
+    @XmlElement AdrTp              : String #10  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validListMax ("AdrLine", AdrLine, 7), 
+        validPattern ("Ctry", Ctry, "[A-Z]{2,2)")) #74048  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.038.001.01"), ValidationCheck
+value ISO20022.Auth038001.SupplementaryData1 #74051  
+{
+    @XmlElement Envlp              : ISO20022.Auth038001.SupplementaryDataEnvelope1 #1  ,
+    @XmlElement PlcAndNm           : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Envlp)) #74050  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.038.001.01"), ValidationCheck
+value ISO20022.Auth038001.SupplementaryDataEnvelope1 #74053  
+{
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #74052  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.038.001.01"), ValidationCheck
+value ISO20022.Auth038001.TaxOrganisationIdentification1 #74055  
+{
+    @XmlElement CtctDtls           : ISO20022.Auth038001.ContactDetails2 #1  ,
+    @XmlElement PstlAdr            : ISO20022.Auth038001.PostalAddress6 #2  ,
+    @XmlElement Nm                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(CtctDtls), 
+        validElement(PstlAdr)) #74054  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:auth.038.001.01")
+enum ISO20022.Auth038001.TaxReportingStatus1Code
+{
+    @XmlEnum ("PART") PART          ,
+    @XmlEnum ("ACTC") ACTC          ,
+    @XmlEnum ("WARN") WARN          ,
+    @XmlEnum ("CRPT") CRPT          ,
+    @XmlEnum ("INCF") INCF          ,
+    @XmlEnum ("RJCT") RJCT          ,
+    @XmlEnum ("RCVD") RCVD          ,
+    @XmlEnum ("ACPT") ACPT          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:auth.038.001.01")
+enum ISO20022.Auth038001.TaxReportingStatus2Code
+{
+    @XmlEnum ("WARN") WARN          ,
+    @XmlEnum ("RJCT") RJCT          ,
+    @XmlEnum ("ACPT") ACPT          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.038.001.01"), ValidationCheck, AnyKey
+value ISO20022.Auth038001.ValidationRuleSchemeName1Choice #74057  
+{
+    @XmlElement Prtry              : String #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (validChoice (Prtry, Cd)) #74056  
+];

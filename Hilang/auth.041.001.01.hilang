@@ -1,0 +1,168 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+%json;
+%xml;
+%markdown;
+
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.041.001.01"), ValidationCheck
+type ISO20022.Auth041001.Document
+{
+}
+[
+    @XmlElement FinInstrmRptgNonEqtyTradgActvtyRpt : ISO20022.Auth041001.FinancialInstrumentReportingNonEquityTradingActivityReportV01,
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(FinInstrmRptgNonEqtyTradgActvtyRpt))
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.041.001.01"), ValidationCheck
+entity ISO20022.Auth041001.FinancialInstrumentReportingNonEquityTradingActivityReportV01 #73973  
+(
+    @XmlElement SplmtryData        : List<ISO20022.Auth041001.SupplementaryData1> #1  ,
+    @XmlElement NonEqtyTrnsprncyData : List<ISO20022.Auth041001.TransparencyDataReport15> #2  ,
+    @XmlElement RptHdr             : ISO20022.Auth041001.SecuritiesMarketReportHeader1 #3  ,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("SplmtryData", SplmtryData), 
+        validElement(SplmtryData), 
+        validRequired ("NonEqtyTrnsprncyData", NonEqtyTrnsprncyData), 
+        validList ("NonEqtyTrnsprncyData", NonEqtyTrnsprncyData), 
+        validElement(NonEqtyTrnsprncyData), 
+        validElement(RptHdr)) #73972  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.041.001.01"), ValidationCheck
+value ISO20022.Auth041001.FromToQuantityRange2 #73975  
+{
+    @XmlElement ToQty              : Decimal #1  ,
+    @XmlElement FrQty              : Decimal #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #73974  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.041.001.01"), ValidationCheck
+value ISO20022.Auth041001.Period2 #73977  
+{
+    @XmlElement ToDt               : DateTime #1  ,
+    @XmlElement FrDt               : DateTime #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #73976  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.041.001.01"), ValidationCheck, AnyKey
+value ISO20022.Auth041001.Period4Choice #73979  
+{
+    @XmlElement FrDtToDt           : ISO20022.Auth041001.Period2 #1  ,
+    @XmlElement ToDt               : DateTime #2  ,
+    @XmlElement FrDt               : DateTime #3  ,
+    @XmlElement Dt                 : DateTime #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(FrDtToDt), 
+        validChoice (FrDtToDt, ToDt, FrDt, Dt)) #73978  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.041.001.01"), ValidationCheck
+value ISO20022.Auth041001.SecuritiesMarketReportHeader1 #73981  
+{
+    @XmlElement SubmissnDtTm       : DateTime #1  ,
+    @XmlElement RptgPrd            : ISO20022.Auth041001.Period4Choice #2  ,
+    @XmlElement RptgNtty           : ISO20022.Auth041001.TradingVenueIdentification1Choice #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(RptgPrd), 
+        validElement(RptgNtty)) #73980  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.041.001.01"), ValidationCheck
+value ISO20022.Auth041001.SupplementaryData1 #73983  
+{
+    @XmlElement Envlp              : ISO20022.Auth041001.SupplementaryDataEnvelope1 #1  ,
+    @XmlElement PlcAndNm           : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Envlp)) #73982  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.041.001.01"), ValidationCheck
+value ISO20022.Auth041001.SupplementaryDataEnvelope1 #73985  
+{
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #73984  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:auth.041.001.01")
+enum ISO20022.Auth041001.TradingVenue2Code
+{
+    @XmlEnum ("CTPS") CTPS          ,
+    @XmlEnum ("APPA") APPA          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.041.001.01"), ValidationCheck, AnyKey
+value ISO20022.Auth041001.TradingVenueIdentification1Choice #73987  
+{
+    @XmlElement Othr               : ISO20022.Auth041001.TradingVenueIdentification2 #1  ,
+    @XmlElement NtlCmptntAuthrty   : String #2  ,
+    @XmlElement MktIdCd            : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Othr), 
+        validPattern ("NtlCmptntAuthrty", NtlCmptntAuthrty, "[A-Z]{2,2)"), 
+        validPattern ("MktIdCd", MktIdCd, "[A-Z0-9]{4,4)"), 
+        validChoice (Othr, NtlCmptntAuthrty, MktIdCd)) #73986  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.041.001.01"), ValidationCheck
+value ISO20022.Auth041001.TradingVenueIdentification2 #73989  
+{
+    @XmlElement Tp                 : String #1  ,
+    @XmlElement Id                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #73988  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.041.001.01"), ValidationCheck
+value ISO20022.Auth041001.TransactionsBin2 #73991  
+{
+    @XmlElement Rg                 : ISO20022.Auth041001.FromToQuantityRange2 #1  ,
+    @XmlElement TtlNtnlAmt         : Decimal #2  ,
+    @XmlElement NbOfTxs            : Decimal #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Rg)) #73990  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.041.001.01"), ValidationCheck
+value ISO20022.Auth041001.TransparencyDataReport15 #73993  
+{
+    @XmlElement AggtdQttvData      : List<ISO20022.Auth041001.TransactionsBin2> #1  ,
+    @XmlElement NbTxs              : Decimal #2  ,
+    @XmlElement Sspnsn             : String #3  ,
+    @XmlElement TradgVn            : String #4  ,
+    @XmlElement RptgDt             : DateTime #5  ,
+    @XmlElement Id                 : String #6  ,
+    @XmlElement TechRcrdId         : String #7  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("AggtdQttvData", AggtdQttvData), 
+        validElement(AggtdQttvData), 
+        validPattern ("TradgVn", TradgVn, "[A-Z0-9]{4,4)"), 
+        validPattern ("Id", Id, "[A-Z]{2,2)[A-Z0-9]{9,9)[0-9]{1,1)")) #73992  
+];

@@ -1,0 +1,508 @@
+# auth.086.001.02
+```mermaid
+classDiagram
+    class Edge {
+        # From  : Node
+        # To  : Node
+        # TypeName  : String
+        + Name  : String
+    }
+    class ISO20022.Auth086001.ActiveOrHistoricCurrencyAndAmount {
+        + Value  : Decimal
+        + Ccy  : String
+    }
+    class ISO20022.Auth086001.AmountAndDirection53 {
+        + Sgn  : String
+        + Amt  : ISO20022.Auth086001.ActiveOrHistoricCurrencyAndAmount
+    }
+    ISO20022.Auth086001.AmountAndDirection53 *-- ISO20022.Auth086001.ActiveOrHistoricCurrencyAndAmount
+    class ISO20022.Auth086001.CashReuseData1 {
+        + CshRinvstmtRate  : Decimal
+        + RinvstdCsh  : List~ISO20022.Auth086001.ReinvestedCashTypeAndAmount1~
+    }
+    ISO20022.Auth086001.CashReuseData1 *-- ISO20022.Auth086001.ReinvestedCashTypeAndAmount1
+    class ISO20022.Auth086001.CollateralType19 {
+        + Csh  : List~ISO20022.Auth086001.CashReuseData1~
+        + Scty  : List~ISO20022.Auth086001.SecurityReuseData1~
+    }
+    ISO20022.Auth086001.CollateralType19 *-- ISO20022.Auth086001.CashReuseData1
+    ISO20022.Auth086001.CollateralType19 *-- ISO20022.Auth086001.SecurityReuseData1
+    class ISO20022.Auth086001.ContractModification3 {
+        + Lvl  : String
+        + ActnTp  : String
+    }
+    class ISO20022.Auth086001.CounterpartyData87 {
+        + NttyRspnsblForRpt  : ISO20022.Auth086001.OrganisationIdentification15Choice
+        + RptgCtrPty  : ISO20022.Auth086001.OrganisationIdentification15Choice
+        + RptSubmitgNtty  : ISO20022.Auth086001.OrganisationIdentification15Choice
+    }
+    ISO20022.Auth086001.CounterpartyData87 *-- ISO20022.Auth086001.OrganisationIdentification15Choice
+    ISO20022.Auth086001.CounterpartyData87 *-- ISO20022.Auth086001.OrganisationIdentification15Choice
+    ISO20022.Auth086001.CounterpartyData87 *-- ISO20022.Auth086001.OrganisationIdentification15Choice
+    class ISO20022.Auth086001.FundingSource3 {
+        + MktVal  : ISO20022.Auth086001.AmountAndDirection53
+        + Tp  : String
+    }
+    ISO20022.Auth086001.FundingSource3 *-- ISO20022.Auth086001.AmountAndDirection53
+    class ISO20022.Auth086001.FundingSourceType1Code {
+        UBOR = 
+        REPO = 
+        CSHS = 
+        BSHS = 
+        OTHR = 
+        FREE = 
+        SECL = 
+    }
+    class ISO20022.Auth086001.GenericIdentification175 {
+        + Issr  : String
+        + SchmeNm  : String
+        + Id  : String
+    }
+    class ISO20022.Auth086001.ModificationLevel1Code {
+        TCTN = 
+        PSTN = 
+    }
+    class ISO20022.Auth086001.OrganisationIdentification15Choice {
+        + AnyBIC  : String
+        + Othr  : ISO20022.Auth086001.OrganisationIdentification38
+        + LEI  : String
+    }
+    ISO20022.Auth086001.OrganisationIdentification15Choice *-- ISO20022.Auth086001.OrganisationIdentification38
+    class ISO20022.Auth086001.OrganisationIdentification38 {
+        + Dmcl  : String
+        + Nm  : String
+        + Id  : ISO20022.Auth086001.GenericIdentification175
+    }
+    ISO20022.Auth086001.OrganisationIdentification38 *-- ISO20022.Auth086001.GenericIdentification175
+    class ISO20022.Auth086001.ReconciliationFlag2 {
+        + ModSts  : String
+        + CollRcncltnSts  : String
+        + LnRcncltnSts  : String
+        + PairdSts  : String
+        + BothCtrPtiesRptg  : String
+        + RptTp  : String
+    }
+    class ISO20022.Auth086001.ReinvestedCashTypeAndAmount1 {
+        + RinvstdCshAmt  : ISO20022.Auth086001.ActiveOrHistoricCurrencyAndAmount
+        + Tp  : String
+    }
+    ISO20022.Auth086001.ReinvestedCashTypeAndAmount1 *-- ISO20022.Auth086001.ActiveOrHistoricCurrencyAndAmount
+    class ISO20022.Auth086001.ReinvestmentType1Code {
+        SDPU = 
+        REPM = 
+        MMFT = 
+        OCMP = 
+        OTHR = 
+    }
+    class ISO20022.Auth086001.ReportPeriodActivity1Code {
+        NOTX = 
+    }
+    class ISO20022.Auth086001.ReuseDataReportCorrection15 {
+        + SplmtryData  : List~ISO20022.Auth086001.SupplementaryData1~
+        + CtrctMod  : ISO20022.Auth086001.ContractModification3
+        + RcncltnFlg  : ISO20022.Auth086001.ReconciliationFlag2
+        + FndgSrc  : List~ISO20022.Auth086001.FundingSource3~
+        + RptgDtTm  : DateTime
+        + EvtDay  : DateTime
+        + CollCmpnt  : List~ISO20022.Auth086001.CollateralType19~
+        + CtrPty  : ISO20022.Auth086001.CounterpartyData87
+        + TechRcrdId  : String
+    }
+    ISO20022.Auth086001.ReuseDataReportCorrection15 *-- ISO20022.Auth086001.SupplementaryData1
+    ISO20022.Auth086001.ReuseDataReportCorrection15 *-- ISO20022.Auth086001.ContractModification3
+    ISO20022.Auth086001.ReuseDataReportCorrection15 *-- ISO20022.Auth086001.ReconciliationFlag2
+    ISO20022.Auth086001.ReuseDataReportCorrection15 *-- ISO20022.Auth086001.FundingSource3
+    ISO20022.Auth086001.ReuseDataReportCorrection15 *-- ISO20022.Auth086001.CollateralType19
+    ISO20022.Auth086001.ReuseDataReportCorrection15 *-- ISO20022.Auth086001.CounterpartyData87
+    class ISO20022.Auth086001.ReuseValue1Choice {
+        + Estmtd  : ISO20022.Auth086001.ActiveOrHistoricCurrencyAndAmount
+        + Actl  : ISO20022.Auth086001.ActiveOrHistoricCurrencyAndAmount
+    }
+    ISO20022.Auth086001.ReuseValue1Choice *-- ISO20022.Auth086001.ActiveOrHistoricCurrencyAndAmount
+    ISO20022.Auth086001.ReuseValue1Choice *-- ISO20022.Auth086001.ActiveOrHistoricCurrencyAndAmount
+    class ISO20022.Auth086001.SecuritiesFinancingReportingReusedCollateralDataTransactionStateReportV02 {
+        # SplmtryData  : List~ISO20022.Auth086001.SupplementaryData1~
+        # TradData  : ISO20022.Auth086001.TradeData37Choice
+    }
+    ISO20022.Auth086001.SecuritiesFinancingReportingReusedCollateralDataTransactionStateReportV02 *-- ISO20022.Auth086001.SupplementaryData1
+    ISO20022.Auth086001.SecuritiesFinancingReportingReusedCollateralDataTransactionStateReportV02 *-- ISO20022.Auth086001.TradeData37Choice
+    class ISO20022.Auth086001.SecurityReuseData1 {
+        + ReuseVal  : ISO20022.Auth086001.ReuseValue1Choice
+        + ISIN  : String
+    }
+    ISO20022.Auth086001.SecurityReuseData1 *-- ISO20022.Auth086001.ReuseValue1Choice
+    class ISO20022.Auth086001.SupplementaryData1 {
+        + Envlp  : ISO20022.Auth086001.SupplementaryDataEnvelope1
+        + PlcAndNm  : String
+    }
+    ISO20022.Auth086001.SupplementaryData1 *-- ISO20022.Auth086001.SupplementaryDataEnvelope1
+    class ISO20022.Auth086001.SupplementaryDataEnvelope1 {
+    }
+    class ISO20022.Auth086001.TradeData37Choice {
+        + Stat  : List~ISO20022.Auth086001.ReuseDataReportCorrection15~
+        + DataSetActn  : String
+    }
+    ISO20022.Auth086001.TradeData37Choice *-- ISO20022.Auth086001.ReuseDataReportCorrection15
+    class ISO20022.Auth086001.TradeRepositoryReportingType1Code {
+        TWOS = 
+        SWOS = 
+    }
+    class ISO20022.Auth086001.TransactionOperationType6Code {
+        EROR = 
+        MARU = 
+        MODI = 
+        NEWT = 
+        POSC = 
+        VALU = 
+        ETRM = 
+        CORR = 
+        COLU = 
+        REUU = 
+    }
+    class Node {
+        # SKey  : String
+        + TypeName  : String
+        + Name  : String
+        + Froms (From = this) : Edge
+        + Tos (To = this) : Edge
+    }
+```
+> The tables below contain descriptions of the members of each Element. 
+> The first column indicates the type of the member:
+> A ‘#’ indicates that the field is a key to the element, and a ‘+’ indicates that the field is a value.
+> The ‘*’ column contains a description for the element member.  
+> The ‘@’ column contains any properties for the member.
+> The ‘=’ column contains calculated values; or in the case of an enum, the serialized value.
+
+---
+
+## View Edge
+edge between nodes
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|#|From|Node||||
+|#|To|Node||||
+|#|TypeName|String||||
+|+|Name|String||||
+
+---
+
+## Value ISO20022.Auth086001.ActiveOrHistoricCurrencyAndAmount
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Value|Decimal||XmlText()||
+|+|Ccy|String||XmlAttribute()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""Value""",Value),validRequired("""Ccy""",Ccy),validPattern("""Ccy""",Ccy,"""[A-Z]{3,3}"""))|
+
+---
+
+## Value ISO20022.Auth086001.AmountAndDirection53
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Sgn|String||XmlElement()||
+|+|Amt|ISO20022.Auth086001.ActiveOrHistoricCurrencyAndAmount||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(Amt))|
+
+---
+
+## Value ISO20022.Auth086001.CashReuseData1
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|CshRinvstmtRate|Decimal||XmlElement()||
+|+|RinvstdCsh|List<ISO20022.Auth086001.ReinvestedCashTypeAndAmount1>||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""RinvstdCsh""",RinvstdCsh),validList("""RinvstdCsh""",RinvstdCsh),validElement(RinvstdCsh))|
+
+---
+
+## Value ISO20022.Auth086001.CollateralType19
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Csh|List<ISO20022.Auth086001.CashReuseData1>||XmlElement()||
+|+|Scty|List<ISO20022.Auth086001.SecurityReuseData1>||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Csh""",Csh),validElement(Csh),validList("""Scty""",Scty),validElement(Scty))|
+
+---
+
+## Value ISO20022.Auth086001.ContractModification3
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Lvl|String||XmlElement()||
+|+|ActnTp|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|""|
+
+---
+
+## Value ISO20022.Auth086001.CounterpartyData87
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|NttyRspnsblForRpt|ISO20022.Auth086001.OrganisationIdentification15Choice||XmlElement()||
+|+|RptgCtrPty|ISO20022.Auth086001.OrganisationIdentification15Choice||XmlElement()||
+|+|RptSubmitgNtty|ISO20022.Auth086001.OrganisationIdentification15Choice||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(NttyRspnsblForRpt),validElement(RptgCtrPty),validElement(RptSubmitgNtty))|
+
+---
+
+## Type ISO20022.Auth086001.Document
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|SctiesFincgRptgReusdCollDataTxStatRpt|ISO20022.Auth086001.SecuritiesFinancingReportingReusedCollateralDataTransactionStateReportV02||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(SctiesFincgRptgReusdCollDataTxStatRpt))|
+
+---
+
+## Value ISO20022.Auth086001.FundingSource3
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|MktVal|ISO20022.Auth086001.AmountAndDirection53||XmlElement()||
+|+|Tp|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(MktVal))|
+
+---
+
+## Enum ISO20022.Auth086001.FundingSourceType1Code
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+||UBOR|Int32||XmlEnum("""UBOR""")||
+||REPO|Int32||XmlEnum("""REPO""")||
+||CSHS|Int32||XmlEnum("""CSHS""")||
+||BSHS|Int32||XmlEnum("""BSHS""")||
+||OTHR|Int32||XmlEnum("""OTHR""")||
+||FREE|Int32||XmlEnum("""FREE""")||
+||SECL|Int32||XmlEnum("""SECL""")||
+
+---
+
+## Value ISO20022.Auth086001.GenericIdentification175
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Issr|String||XmlElement()||
+|+|SchmeNm|String||XmlElement()||
+|+|Id|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|""|
+
+---
+
+## Enum ISO20022.Auth086001.ModificationLevel1Code
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+||TCTN|Int32||XmlEnum("""TCTN""")||
+||PSTN|Int32||XmlEnum("""PSTN""")||
+
+---
+
+## Value ISO20022.Auth086001.OrganisationIdentification15Choice
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|AnyBIC|String||XmlElement()||
+|+|Othr|ISO20022.Auth086001.OrganisationIdentification38||XmlElement()||
+|+|LEI|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validPattern("""AnyBIC""",AnyBIC,"""[A-Z0-9]{4,4}[A-Z]{2,2}[A-Z0-9]{2,2}([A-Z0-9]{3,3}){0,1}"""),validElement(Othr),validPattern("""LEI""",LEI,"""[A-Z0-9]{18,18}[0-9]{2,2}"""),validChoice(AnyBIC,Othr,LEI))|
+
+---
+
+## Value ISO20022.Auth086001.OrganisationIdentification38
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Dmcl|String||XmlElement()||
+|+|Nm|String||XmlElement()||
+|+|Id|ISO20022.Auth086001.GenericIdentification175||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(Id))|
+
+---
+
+## Value ISO20022.Auth086001.ReconciliationFlag2
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|ModSts|String||XmlElement()||
+|+|CollRcncltnSts|String||XmlElement()||
+|+|LnRcncltnSts|String||XmlElement()||
+|+|PairdSts|String||XmlElement()||
+|+|BothCtrPtiesRptg|String||XmlElement()||
+|+|RptTp|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|""|
+
+---
+
+## Value ISO20022.Auth086001.ReinvestedCashTypeAndAmount1
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|RinvstdCshAmt|ISO20022.Auth086001.ActiveOrHistoricCurrencyAndAmount||XmlElement()||
+|+|Tp|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(RinvstdCshAmt))|
+
+---
+
+## Enum ISO20022.Auth086001.ReinvestmentType1Code
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+||SDPU|Int32||XmlEnum("""SDPU""")||
+||REPM|Int32||XmlEnum("""REPM""")||
+||MMFT|Int32||XmlEnum("""MMFT""")||
+||OCMP|Int32||XmlEnum("""OCMP""")||
+||OTHR|Int32||XmlEnum("""OTHR""")||
+
+---
+
+## Enum ISO20022.Auth086001.ReportPeriodActivity1Code
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+||NOTX|Int32||XmlEnum("""NOTX""")||
+
+---
+
+## Value ISO20022.Auth086001.ReuseDataReportCorrection15
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|SplmtryData|List<ISO20022.Auth086001.SupplementaryData1>||XmlElement()||
+|+|CtrctMod|ISO20022.Auth086001.ContractModification3||XmlElement()||
+|+|RcncltnFlg|ISO20022.Auth086001.ReconciliationFlag2||XmlElement()||
+|+|FndgSrc|List<ISO20022.Auth086001.FundingSource3>||XmlElement()||
+|+|RptgDtTm|DateTime||XmlElement()||
+|+|EvtDay|DateTime||XmlElement()||
+|+|CollCmpnt|List<ISO20022.Auth086001.CollateralType19>||XmlElement()||
+|+|CtrPty|ISO20022.Auth086001.CounterpartyData87||XmlElement()||
+|+|TechRcrdId|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validElement(CtrctMod),validElement(RcncltnFlg),validList("""FndgSrc""",FndgSrc),validElement(FndgSrc),validList("""CollCmpnt""",CollCmpnt),validElement(CollCmpnt),validElement(CtrPty))|
+
+---
+
+## Value ISO20022.Auth086001.ReuseValue1Choice
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Estmtd|ISO20022.Auth086001.ActiveOrHistoricCurrencyAndAmount||XmlElement()||
+|+|Actl|ISO20022.Auth086001.ActiveOrHistoricCurrencyAndAmount||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(Estmtd),validElement(Actl),validChoice(Estmtd,Actl))|
+
+---
+
+## Entity ISO20022.Auth086001.SecuritiesFinancingReportingReusedCollateralDataTransactionStateReportV02
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|#|SplmtryData|List<ISO20022.Auth086001.SupplementaryData1>||XmlElement()||
+|#|TradData|ISO20022.Auth086001.TradeData37Choice||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validElement(TradData))|
+
+---
+
+## Value ISO20022.Auth086001.SecurityReuseData1
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|ReuseVal|ISO20022.Auth086001.ReuseValue1Choice||XmlElement()||
+|+|ISIN|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(ReuseVal),validPattern("""ISIN""",ISIN,"""[A-Z]{2,2)[A-Z0-9]{9,9)[0-9]{1,1)"""))|
+
+---
+
+## Value ISO20022.Auth086001.SupplementaryData1
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Envlp|ISO20022.Auth086001.SupplementaryDataEnvelope1||XmlElement()||
+|+|PlcAndNm|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(Envlp))|
+
+---
+
+## Value ISO20022.Auth086001.SupplementaryDataEnvelope1
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|""|
+
+---
+
+## Value ISO20022.Auth086001.TradeData37Choice
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Stat|List<ISO20022.Auth086001.ReuseDataReportCorrection15>||XmlElement()||
+|+|DataSetActn|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""Stat""",Stat),validList("""Stat""",Stat),validElement(Stat),validChoice(Stat,DataSetActn))|
+
+---
+
+## Enum ISO20022.Auth086001.TradeRepositoryReportingType1Code
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+||TWOS|Int32||XmlEnum("""TWOS""")||
+||SWOS|Int32||XmlEnum("""SWOS""")||
+
+---
+
+## Enum ISO20022.Auth086001.TransactionOperationType6Code
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+||EROR|Int32||XmlEnum("""EROR""")||
+||MARU|Int32||XmlEnum("""MARU""")||
+||MODI|Int32||XmlEnum("""MODI""")||
+||NEWT|Int32||XmlEnum("""NEWT""")||
+||POSC|Int32||XmlEnum("""POSC""")||
+||VALU|Int32||XmlEnum("""VALU""")||
+||ETRM|Int32||XmlEnum("""ETRM""")||
+||CORR|Int32||XmlEnum("""CORR""")||
+||COLU|Int32||XmlEnum("""COLU""")||
+||REUU|Int32||XmlEnum("""REUU""")||
+
+---
+
+## View Node
+node in a graph view of data
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|#|SKey|String||||
+|+|TypeName|String||||
+|+|Name|String||||
+||Froms|Edge|||From = this|
+||Tos|Edge|||To = this|
+

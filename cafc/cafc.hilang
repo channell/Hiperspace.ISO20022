@@ -1,0 +1,30 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+
+%json;
+%markdown;
+%xml;
+%domain(ISO20022cafc);
+
+%import("../Hilang/cafc.001.001.03.hilang");
+%import("../Hilang/cafc.002.001.03.hilang");
+
+entity ISO20022.Document 
+(
+    @XmlElement FeeColltnInitn                           : ISO20022.Cafc001001.FeeCollectionInitiationV03,
+    @XmlElement FeeColltnRspn                            : ISO20022.Cafc002001.FeeCollectionResponseV03,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(FeeColltnInitn),
+        validElement(FeeColltnRspn)
+        )
+];
+

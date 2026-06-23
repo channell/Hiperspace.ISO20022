@@ -1,0 +1,30 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+
+%json;
+%markdown;
+%xml;
+%domain(ISO20022remt);
+
+%import("../Hilang/remt.001.001.06.hilang");
+%import("../Hilang/remt.002.001.03.hilang");
+
+entity ISO20022.Document 
+(
+    @XmlElement RmtAdvc                                  : ISO20022.Remt001001.RemittanceAdviceV06,
+    @XmlElement RmtLctnAdvc                              : ISO20022.Remt002001.RemittanceLocationAdviceV03,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(RmtAdvc),
+        validElement(RmtLctnAdvc)
+        )
+];
+

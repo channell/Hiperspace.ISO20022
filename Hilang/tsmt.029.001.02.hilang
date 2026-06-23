@@ -1,0 +1,85 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+%json;
+%xml;
+%markdown;
+
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:tsmt.029.001.02")
+enum ISO20022.Tsmt029001.BaselineStatus2Code
+{
+    @XmlEnum ("ACTV") ACTV          ,
+    @XmlEnum ("CLSD") CLSD          ,
+    @XmlEnum ("COMP") COMP          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:tsmt.029.001.02"), ValidationCheck
+type ISO20022.Tsmt029001.Document
+{
+}
+[
+    @XmlElement StsChngReqRjctn    : ISO20022.Tsmt029001.StatusChangeRequestRejectionV02,
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(StsChngReqRjctn))
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:tsmt.029.001.02"), ValidationCheck
+value ISO20022.Tsmt029001.MessageIdentification1 #2822  
+{
+    @XmlElement CreDtTm            : DateTime #1  ,
+    @XmlElement Id                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #2821  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:tsmt.029.001.02"), ValidationCheck
+value ISO20022.Tsmt029001.Reason2 #2824  
+{
+    @XmlElement Desc               : String #1  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #2823  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:tsmt.029.001.02"), ValidationCheck
+value ISO20022.Tsmt029001.SimpleIdentificationInformation #2826  
+{
+    @XmlElement Id                 : String #1  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #2825  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:tsmt.029.001.02"), ValidationCheck
+entity ISO20022.Tsmt029001.StatusChangeRequestRejectionV02 #2828  
+(
+    @XmlElement RjctnRsn           : ISO20022.Tsmt029001.Reason2 #1  ,
+    @XmlElement RjctdStsChng       : ISO20022.Tsmt029001.TransactionStatus3 #2  ,
+    @XmlElement SubmitrTxRef       : ISO20022.Tsmt029001.SimpleIdentificationInformation #3  ,
+    @XmlElement TxId               : ISO20022.Tsmt029001.SimpleIdentificationInformation #4  ,
+    @XmlElement RjctnId            : ISO20022.Tsmt029001.MessageIdentification1 #5  ,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(RjctnRsn), 
+        validElement(RjctdStsChng), 
+        validElement(SubmitrTxRef), 
+        validElement(TxId), 
+        validElement(RjctnId)) #2827  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:tsmt.029.001.02"), ValidationCheck
+value ISO20022.Tsmt029001.TransactionStatus3 #2830  
+{
+    @XmlElement Sts                : String #1  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #2829  
+];

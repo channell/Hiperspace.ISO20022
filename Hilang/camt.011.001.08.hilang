@@ -1,0 +1,451 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+%json;
+%xml;
+%markdown;
+
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08"), ValidationCheck, AnyKey
+value ISO20022.Camt011001.AccountIdentification4Choice #55591  
+{
+    @XmlElement Othr               : ISO20022.Camt011001.GenericAccountIdentification1 #1  ,
+    @XmlElement IBAN               : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Othr), 
+        validPattern ("IBAN", IBAN, "[A-Z]{2,2}[0-9]{2,2}[a-zA-Z0-9]{1,30}"), 
+        validChoice (Othr, IBAN)) #55590  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08"), ValidationCheck, AnyKey
+value ISO20022.Camt011001.AccountSchemeName1Choice #55593  
+{
+    @XmlElement Prtry              : String #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (validChoice (Prtry, Cd)) #55592  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08"), ValidationCheck
+value ISO20022.Camt011001.ActiveCurrencyAndAmount #55595  
+{
+    @XmlText Value              : Decimal #1  ,
+    @XmlAttribute Ccy              : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("Value", Value), 
+        validRequired ("Ccy", Ccy), 
+        validPattern ("Ccy", Ccy, "[A-Z]{3,3}")) #55594  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08")
+enum ISO20022.Camt011001.AddressType2Code
+{
+    @XmlEnum ("DLVY") DLVY          ,
+    @XmlEnum ("MLTO") MLTO          ,
+    @XmlEnum ("BIZZ") BIZZ          ,
+    @XmlEnum ("HOME") HOME          ,
+    @XmlEnum ("PBOX") PBOX          ,
+    @XmlEnum ("ADDR") ADDR          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08"), ValidationCheck, AnyKey
+value ISO20022.Camt011001.AddressType3Choice #55597  
+{
+    @XmlElement Prtry              : ISO20022.Camt011001.GenericIdentification30 #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Prtry), 
+        validChoice (Prtry, Cd)) #55596  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08"), ValidationCheck, AnyKey
+value ISO20022.Camt011001.Amount2Choice #55599  
+{
+    @XmlElement AmtWthCcy          : ISO20022.Camt011001.ActiveCurrencyAndAmount #1  ,
+    @XmlElement AmtWthtCcy         : Decimal #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(AmtWthCcy), 
+        validChoice (AmtWthCcy, AmtWthtCcy)) #55598  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08"), ValidationCheck, AnyKey
+value ISO20022.Camt011001.Amount4Choice #55601  
+{
+    @XmlElement DcrAmt             : ISO20022.Camt011001.Amount2Choice #1  ,
+    @XmlElement IncrAmt            : ISO20022.Camt011001.Amount2Choice #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(DcrAmt), 
+        validElement(IncrAmt), 
+        validChoice (DcrAmt, IncrAmt)) #55600  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08"), ValidationCheck
+value ISO20022.Camt011001.BranchAndFinancialInstitutionIdentification8 #55603  
+{
+    @XmlElement BrnchId            : ISO20022.Camt011001.BranchData5 #1  ,
+    @XmlElement FinInstnId         : ISO20022.Camt011001.FinancialInstitutionIdentification23 #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(BrnchId), 
+        validElement(FinInstnId)) #55602  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08"), ValidationCheck
+value ISO20022.Camt011001.BranchData5 #55605  
+{
+    @XmlElement PstlAdr            : ISO20022.Camt011001.PostalAddress27 #1  ,
+    @XmlElement Nm                 : String #2  ,
+    @XmlElement LEI                : String #3  ,
+    @XmlElement Id                 : String #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(PstlAdr), 
+        validPattern ("LEI", LEI, "[A-Z0-9]{18,18}[0-9]{2,2}")) #55604  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08"), ValidationCheck, AnyKey
+value ISO20022.Camt011001.ClearingSystemIdentification2Choice #55607  
+{
+    @XmlElement Prtry              : String #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (validChoice (Prtry, Cd)) #55606  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08"), ValidationCheck
+value ISO20022.Camt011001.ClearingSystemMemberIdentification2 #55609  
+{
+    @XmlElement MmbId              : String #1  ,
+    @XmlElement ClrSysId           : ISO20022.Camt011001.ClearingSystemIdentification2Choice #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(ClrSysId)) #55608  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08")
+enum ISO20022.Camt011001.CreditDebitCode
+{
+    @XmlEnum ("DBIT") DBIT          ,
+    @XmlEnum ("CRDT") CRDT          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08"), ValidationCheck, AnyKey
+value ISO20022.Camt011001.DateAndDateTime2Choice #55611  
+{
+    @XmlElement DtTm               : DateTime #1  ,
+    @XmlElement Dt                 : DateTime #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (validChoice (DtTm, Dt)) #55610  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08"), ValidationCheck
+type ISO20022.Camt011001.Document
+{
+}
+[
+    @XmlElement ModfyLmt           : ISO20022.Camt011001.ModifyLimitV08,
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(ModfyLmt))
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08"), ValidationCheck, AnyKey
+value ISO20022.Camt011001.FinancialIdentificationSchemeName1Choice #55613  
+{
+    @XmlElement Prtry              : String #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (validChoice (Prtry, Cd)) #55612  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08"), ValidationCheck
+value ISO20022.Camt011001.FinancialInstitutionIdentification23 #55615  
+{
+    @XmlElement Othr               : ISO20022.Camt011001.GenericFinancialIdentification1 #1  ,
+    @XmlElement PstlAdr            : ISO20022.Camt011001.PostalAddress27 #2  ,
+    @XmlElement Nm                 : String #3  ,
+    @XmlElement LEI                : String #4  ,
+    @XmlElement ClrSysMmbId        : ISO20022.Camt011001.ClearingSystemMemberIdentification2 #5  ,
+    @XmlElement BICFI              : String #6  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Othr), 
+        validElement(PstlAdr), 
+        validPattern ("LEI", LEI, "[A-Z0-9]{18,18}[0-9]{2,2}"), 
+        validElement(ClrSysMmbId), 
+        validPattern ("BICFI", BICFI, "[A-Z0-9]{4,4}[A-Z]{2,2}[A-Z0-9]{2,2}([A-Z0-9]{3,3}){0,1}")) #55614  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08"), ValidationCheck
+value ISO20022.Camt011001.GenericAccountIdentification1 #55617  
+{
+    @XmlElement Issr               : String #1  ,
+    @XmlElement SchmeNm            : ISO20022.Camt011001.AccountSchemeName1Choice #2  ,
+    @XmlElement Id                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(SchmeNm)) #55616  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08"), ValidationCheck
+value ISO20022.Camt011001.GenericFinancialIdentification1 #55619  
+{
+    @XmlElement Issr               : String #1  ,
+    @XmlElement SchmeNm            : ISO20022.Camt011001.FinancialIdentificationSchemeName1Choice #2  ,
+    @XmlElement Id                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(SchmeNm)) #55618  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08"), ValidationCheck
+value ISO20022.Camt011001.GenericIdentification30 #55621  
+{
+    @XmlElement SchmeNm            : String #1  ,
+    @XmlElement Issr               : String #2  ,
+    @XmlElement Id                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("Id", Id, "[a-zA-Z0-9]{4}")) #55620  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08"), ValidationCheck
+value ISO20022.Camt011001.Limit10 #55623  
+{
+    @XmlElement CdtDbtInd          : String #1  ,
+    @XmlElement Amt                : ISO20022.Camt011001.Amount2Choice #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Amt)) #55622  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08"), ValidationCheck
+value ISO20022.Camt011001.Limit8 #55625  
+{
+    @XmlElement CdtDbtInd          : String #1  ,
+    @XmlElement Amt                : ISO20022.Camt011001.Amount2Choice #2  ,
+    @XmlElement StartDtTm          : ISO20022.Camt011001.DateAndDateTime2Choice #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Amt), 
+        validElement(StartDtTm)) #55624  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08"), ValidationCheck, AnyKey
+value ISO20022.Camt011001.LimitIdentification3Choice #55627  
+{
+    @XmlElement AllDflt            : ISO20022.Camt011001.LimitIdentification9 #1  ,
+    @XmlElement AllCur             : ISO20022.Camt011001.LimitIdentification9 #2  ,
+    @XmlElement Dflt               : ISO20022.Camt011001.LimitIdentification8 #3  ,
+    @XmlElement Cur                : ISO20022.Camt011001.LimitIdentification8 #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(AllDflt), 
+        validElement(AllCur), 
+        validElement(Dflt), 
+        validElement(Cur), 
+        validChoice (AllDflt, AllCur, Dflt, Cur)) #55626  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08"), ValidationCheck
+value ISO20022.Camt011001.LimitIdentification8 #55629  
+{
+    @XmlElement AcctId             : ISO20022.Camt011001.AccountIdentification4Choice #1  ,
+    @XmlElement AcctOwnr           : ISO20022.Camt011001.BranchAndFinancialInstitutionIdentification8 #2  ,
+    @XmlElement Tp                 : ISO20022.Camt011001.LimitType1Choice #3  ,
+    @XmlElement BilLmtCtrPtyId     : ISO20022.Camt011001.BranchAndFinancialInstitutionIdentification8 #4  ,
+    @XmlElement SysId              : ISO20022.Camt011001.SystemIdentification2Choice #5  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(AcctId), 
+        validElement(AcctOwnr), 
+        validElement(Tp), 
+        validElement(BilLmtCtrPtyId), 
+        validElement(SysId)) #55628  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08"), ValidationCheck
+value ISO20022.Camt011001.LimitIdentification9 #55631  
+{
+    @XmlElement AcctId             : ISO20022.Camt011001.AccountIdentification4Choice #1  ,
+    @XmlElement AcctOwnr           : ISO20022.Camt011001.BranchAndFinancialInstitutionIdentification8 #2  ,
+    @XmlElement Tp                 : ISO20022.Camt011001.LimitType1Choice #3  ,
+    @XmlElement SysId              : ISO20022.Camt011001.SystemIdentification2Choice #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(AcctId), 
+        validElement(AcctOwnr), 
+        validElement(Tp), 
+        validElement(SysId)) #55630  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08"), ValidationCheck
+value ISO20022.Camt011001.LimitStructure5 #55633  
+{
+    @XmlElement LmtValAmdmnt       : ISO20022.Camt011001.Amount4Choice #1  ,
+    @XmlElement OdLmtValSet        : ISO20022.Camt011001.Limit10 #2  ,
+    @XmlElement NewLmtValSet       : ISO20022.Camt011001.Limit8 #3  ,
+    @XmlElement LmtId              : ISO20022.Camt011001.LimitIdentification3Choice #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(LmtValAmdmnt), 
+        validElement(OdLmtValSet), 
+        validElement(NewLmtValSet), 
+        validElement(LmtId)) #55632  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08"), ValidationCheck, AnyKey
+value ISO20022.Camt011001.LimitType1Choice #55635  
+{
+    @XmlElement Prtry              : String #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (validChoice (Prtry, Cd)) #55634  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08")
+enum ISO20022.Camt011001.LimitType3Code
+{
+    @XmlEnum ("EXGT") EXGT          ,
+    @XmlEnum ("ACOL") ACOL          ,
+    @XmlEnum ("UCDT") UCDT          ,
+    @XmlEnum ("TDLF") TDLF          ,
+    @XmlEnum ("TDLC") TDLC          ,
+    @XmlEnum ("SPLF") SPLF          ,
+    @XmlEnum ("SPLC") SPLC          ,
+    @XmlEnum ("DIDB") DIDB          ,
+    @XmlEnum ("GLBL") GLBL          ,
+    @XmlEnum ("INBI") INBI          ,
+    @XmlEnum ("NELI") NELI          ,
+    @XmlEnum ("DISC") DISC          ,
+    @XmlEnum ("MAND") MAND          ,
+    @XmlEnum ("BILI") BILI          ,
+    @XmlEnum ("MULT") MULT          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08"), ValidationCheck, AnyKey
+value ISO20022.Camt011001.MarketInfrastructureIdentification1Choice #55637  
+{
+    @XmlElement Prtry              : String #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (validChoice (Prtry, Cd)) #55636  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08"), ValidationCheck
+value ISO20022.Camt011001.MessageHeader1 #55639  
+{
+    @XmlElement CreDtTm            : DateTime #1  ,
+    @XmlElement MsgId              : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #55638  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08"), ValidationCheck
+entity ISO20022.Camt011001.ModifyLimitV08 #55641  
+(
+    @XmlElement SplmtryData        : List<ISO20022.Camt011001.SupplementaryData1> #1  ,
+    @XmlElement LmtDtls            : List<ISO20022.Camt011001.LimitStructure5> #2  ,
+    @XmlElement MsgHdr             : ISO20022.Camt011001.MessageHeader1 #3  ,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("SplmtryData", SplmtryData), 
+        validElement(SplmtryData), 
+        validList ("LmtDtls", LmtDtls), 
+        validElement(LmtDtls), 
+        validElement(MsgHdr)) #55640  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08"), ValidationCheck
+value ISO20022.Camt011001.PostalAddress27 #55643  
+{
+    @XmlElement AdrLine            : List<String> #1  ,
+    @XmlElement Ctry               : String #2  ,
+    @XmlElement CtrySubDvsn        : String #3  ,
+    @XmlElement DstrctNm           : String #4  ,
+    @XmlElement TwnLctnNm          : String #5  ,
+    @XmlElement TwnNm              : String #6  ,
+    @XmlElement PstCd              : String #7  ,
+    @XmlElement Room               : String #8  ,
+    @XmlElement PstBx              : String #9  ,
+    @XmlElement UnitNb             : String #10  ,
+    @XmlElement Flr                : String #11  ,
+    @XmlElement BldgNm             : String #12  ,
+    @XmlElement BldgNb             : String #13  ,
+    @XmlElement StrtNm             : String #14  ,
+    @XmlElement SubDept            : String #15  ,
+    @XmlElement Dept               : String #16  ,
+    @XmlElement CareOf             : String #17  ,
+    @XmlElement AdrTp              : ISO20022.Camt011001.AddressType3Choice #18  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validListMax ("AdrLine", AdrLine, 7), 
+        validPattern ("Ctry", Ctry, "[A-Z]{2,2)"), 
+        validElement(AdrTp)) #55642  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08"), ValidationCheck
+value ISO20022.Camt011001.SupplementaryData1 #55645  
+{
+    @XmlElement Envlp              : ISO20022.Camt011001.SupplementaryDataEnvelope1 #1  ,
+    @XmlElement PlcAndNm           : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Envlp)) #55644  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08"), ValidationCheck
+value ISO20022.Camt011001.SupplementaryDataEnvelope1 #55647  
+{
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #55646  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:camt.011.001.08"), ValidationCheck, AnyKey
+value ISO20022.Camt011001.SystemIdentification2Choice #55649  
+{
+    @XmlElement Ctry               : String #1  ,
+    @XmlElement MktInfrstrctrId    : ISO20022.Camt011001.MarketInfrastructureIdentification1Choice #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("Ctry", Ctry, "[A-Z]{2,2)"), 
+        validElement(MktInfrstrctrId), 
+        validChoice (Ctry, MktInfrstrctrId)) #55648  
+];

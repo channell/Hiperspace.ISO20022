@@ -1,0 +1,451 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+%json;
+%xml;
+%markdown;
+
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:fxtr.034.001.02"), ValidationCheck
+value ISO20022.Fxtr034001.ActiveCurrencyAnd13DecimalAmount #36805  
+{
+    @XmlText Value              : Decimal #1  ,
+    @XmlAttribute Ccy              : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("Value", Value), 
+        validRequired ("Ccy", Ccy), 
+        validPattern ("Ccy", Ccy, "[A-Z]{3,3}")) #36804  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:fxtr.034.001.02"), ValidationCheck
+value ISO20022.Fxtr034001.ActiveCurrencyAndAmount #36807  
+{
+    @XmlText Value              : Decimal #1  ,
+    @XmlAttribute Ccy              : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("Value", Value), 
+        validRequired ("Ccy", Ccy), 
+        validPattern ("Ccy", Ccy, "[A-Z]{3,3}")) #36806  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:fxtr.034.001.02"), ValidationCheck
+value ISO20022.Fxtr034001.AgreedRate3 #36809  
+{
+    @XmlElement QtdCcy             : String #1  ,
+    @XmlElement UnitCcy            : String #2  ,
+    @XmlElement XchgRate           : Decimal #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("QtdCcy", QtdCcy, "[A-Z]{3,3}"), 
+        validPattern ("UnitCcy", UnitCcy, "[A-Z]{3,3}")) #36808  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:fxtr.034.001.02"), ValidationCheck
+value ISO20022.Fxtr034001.AlternateIdentification1 #36811  
+{
+    @XmlElement IdSrc              : ISO20022.Fxtr034001.IdentificationSource1Choice #1  ,
+    @XmlElement Id                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(IdSrc)) #36810  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:fxtr.034.001.02")
+enum ISO20022.Fxtr034001.ClearingMethod1Code
+{
+    @XmlEnum ("NENE") NENE          ,
+    @XmlEnum ("NEMA") NEMA          ,
+    @XmlEnum ("GRNE") GRNE          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:fxtr.034.001.02")
+enum ISO20022.Fxtr034001.ConfirmationRequest1Code
+{
+    @XmlEnum ("STAT") STAT          ,
+    @XmlEnum ("CNRR") CNRR          ,
+    @XmlEnum ("CONF") CONF          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:fxtr.034.001.02"), ValidationCheck, AnyKey
+value ISO20022.Fxtr034001.DateAndDateTime2Choice #36813  
+{
+    @XmlElement DtTm               : DateTime #1  ,
+    @XmlElement Dt                 : DateTime #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (validChoice (DtTm, Dt)) #36812  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:fxtr.034.001.02"), ValidationCheck, AnyKey
+value ISO20022.Fxtr034001.DateFormat45Choice #36815  
+{
+    @XmlElement NotSpcfdDt         : String #1  ,
+    @XmlElement Dt                 : ISO20022.Fxtr034001.DateAndDateTime2Choice #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Dt), 
+        validChoice (NotSpcfdDt, Dt)) #36814  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:fxtr.034.001.02")
+enum ISO20022.Fxtr034001.DateType8Code
+{
+    @XmlEnum ("ONGO") ONGO          ,
+    @XmlEnum ("UKWN") UKWN          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:fxtr.034.001.02"), ValidationCheck
+type ISO20022.Fxtr034001.Document
+{
+}
+[
+    @XmlElement FXTradConfReq      : ISO20022.Fxtr034001.ForeignExchangeTradeConfirmationRequestV02,
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(FXTradConfReq))
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:fxtr.034.001.02"), ValidationCheck
+entity ISO20022.Fxtr034001.ForeignExchangeTradeConfirmationRequestV02 #36817  
+(
+    @XmlElement SplmtryData        : List<ISO20022.Fxtr034001.SupplementaryData1> #1  ,
+    @XmlElement QryTradSts         : String #2  ,
+    @XmlElement QryStartNb         : String #3  ,
+    @XmlElement QryPrd             : ISO20022.Fxtr034001.Period12 #4  ,
+    @XmlElement ConfTp             : String #5  ,
+    @XmlElement TradDtl            : ISO20022.Fxtr034001.Trade9 #6  ,
+    @XmlElement ReqId              : ISO20022.Fxtr034001.MessageIdentification1 #7  ,
+    @XmlElement Hdr                : ISO20022.Fxtr034001.Header23 #8  ,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("SplmtryData", SplmtryData), 
+        validElement(SplmtryData), 
+        validPattern ("QryStartNb", QryStartNb, "[0-9]{1,35)"), 
+        validElement(QryPrd), 
+        validElement(TradDtl), 
+        validElement(ReqId), 
+        validElement(Hdr)) #36816  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:fxtr.034.001.02"), ValidationCheck
+value ISO20022.Fxtr034001.GenericIdentification32 #36819  
+{
+    @XmlElement ShrtNm             : String #1  ,
+    @XmlElement Issr               : String #2  ,
+    @XmlElement Tp                 : String #3  ,
+    @XmlElement Id                 : String #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #36818  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:fxtr.034.001.02"), ValidationCheck
+value ISO20022.Fxtr034001.Header23 #36821  
+{
+    @XmlElement CreDtTm            : DateTime #1  ,
+    @XmlElement MsgSeqNb           : Decimal #2  ,
+    @XmlElement RcptPty            : ISO20022.Fxtr034001.GenericIdentification32 #3  ,
+    @XmlElement InitgPty           : ISO20022.Fxtr034001.GenericIdentification32 #4  ,
+    @XmlElement XchgId             : String #5  ,
+    @XmlElement FrmtVrsn           : String #6  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(RcptPty), 
+        validElement(InitgPty), 
+        validPattern ("XchgId", XchgId, "[0-9]{1,3)")) #36820  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:fxtr.034.001.02"), ValidationCheck, AnyKey
+value ISO20022.Fxtr034001.IdentificationSource1Choice #36823  
+{
+    @XmlElement Prtry              : String #1  ,
+    @XmlElement Dmst               : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("Dmst", Dmst, "[A-Z]{2,2)"), 
+        validChoice (Prtry, Dmst)) #36822  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:fxtr.034.001.02")
+enum ISO20022.Fxtr034001.IdentificationType2Code
+{
+    @XmlEnum ("USDE") USDE          ,
+    @XmlEnum ("RICC") RICC          ,
+    @XmlEnum ("CFET") CFET          ,
+    @XmlEnum ("CDCO") CDCO          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:fxtr.034.001.02"), ValidationCheck
+value ISO20022.Fxtr034001.InstrumentLeg7 #36825  
+{
+    @XmlElement LegSctyId          : ISO20022.Fxtr034001.SecurityIdentification18 #1  ,
+    @XmlElement LegSymb            : String #2  ,
+    @XmlElement LegCcy             : String #3  ,
+    @XmlElement LegValDt           : DateTime #4  ,
+    @XmlElement LegValtnRate       : ISO20022.Fxtr034001.AgreedRate3 #5  ,
+    @XmlElement LegRskAmt          : ISO20022.Fxtr034001.ActiveCurrencyAndAmount #6  ,
+    @XmlElement LegClctdCtrPtyCcyLastQty : ISO20022.Fxtr034001.ActiveCurrencyAndAmount #7  ,
+    @XmlElement LegFwdPts          : Decimal #8  ,
+    @XmlElement LegOrdrQty         : ISO20022.Fxtr034001.ActiveCurrencyAndAmount #9  ,
+    @XmlElement LegSttlmCcy        : String #10  ,
+    @XmlElement LegLastPric        : ISO20022.Fxtr034001.ActiveCurrencyAnd13DecimalAmount #11  ,
+    @XmlElement LegSttlmDt         : DateTime #12  ,
+    @XmlElement LegSttlmTp         : String #13  ,
+    @XmlElement LegSd              : String #14  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(LegSctyId), 
+        validPattern ("LegCcy", LegCcy, "[A-Z]{3,3)"), 
+        validElement(LegValtnRate), 
+        validElement(LegRskAmt), 
+        validElement(LegClctdCtrPtyCcyLastQty), 
+        validElement(LegOrdrQty), 
+        validPattern ("LegSttlmCcy", LegSttlmCcy, "[A-Z]{3,3)"), 
+        validElement(LegLastPric)) #36824  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:fxtr.034.001.02"), ValidationCheck
+value ISO20022.Fxtr034001.MessageIdentification1 #36827  
+{
+    @XmlElement CreDtTm            : DateTime #1  ,
+    @XmlElement Id                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #36826  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:fxtr.034.001.02")
+enum ISO20022.Fxtr034001.PartyType3Code
+{
+    @XmlEnum ("DLIS") DLIS          ,
+    @XmlEnum ("CISS") CISS          ,
+    @XmlEnum ("ACQR") ACQR          ,
+    @XmlEnum ("ITAG") ITAG          ,
+    @XmlEnum ("ACCP") ACCP          ,
+    @XmlEnum ("MERC") MERC          ,
+    @XmlEnum ("OPOI") OPOI          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:fxtr.034.001.02")
+enum ISO20022.Fxtr034001.PartyType4Code
+{
+    @XmlEnum ("TAXH") TAXH          ,
+    @XmlEnum ("CISS") CISS          ,
+    @XmlEnum ("ACQR") ACQR          ,
+    @XmlEnum ("ITAG") ITAG          ,
+    @XmlEnum ("ACCP") ACCP          ,
+    @XmlEnum ("MERC") MERC          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:fxtr.034.001.02"), ValidationCheck
+value ISO20022.Fxtr034001.Period12 #36829  
+{
+    @XmlElement EndDt              : ISO20022.Fxtr034001.DateFormat45Choice #1  ,
+    @XmlElement StartDt            : ISO20022.Fxtr034001.DateFormat45Choice #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(EndDt), 
+        validElement(StartDt)) #36828  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:fxtr.034.001.02")
+enum ISO20022.Fxtr034001.QueryTradeStatus1Code
+{
+    @XmlEnum ("QRTR") QRTR          ,
+    @XmlEnum ("QNTR") QNTR          ,
+    @XmlEnum ("QETR") QETR          ,
+    @XmlEnum ("QCIR") QCIR          ,
+    @XmlEnum ("QCTR") QCTR          ,
+    @XmlEnum ("QAST") QAST          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:fxtr.034.001.02"), ValidationCheck
+value ISO20022.Fxtr034001.SecurityIdentification18 #36831  
+{
+    @XmlElement SctyId             : String #1  ,
+    @XmlElement SctyIdSrc          : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #36830  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:fxtr.034.001.02"), ValidationCheck, AnyKey
+value ISO20022.Fxtr034001.SecurityIdentification38Choice #36833  
+{
+    @XmlElement Cmon               : String #1  ,
+    @XmlElement CTA                : String #2  ,
+    @XmlElement Blmbrg             : String #3  ,
+    @XmlElement TckrSymb           : String #4  ,
+    @XmlElement RIC                : String #5  ,
+    @XmlElement AltrnId            : ISO20022.Fxtr034001.AlternateIdentification1 #6  ,
+    @XmlElement ISIN               : String #7  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("Blmbrg", Blmbrg, "(BBG)[BCDFGHJKLMNPQRSTVWXYZ\d]{8)\d"), 
+        validElement(AltrnId), 
+        validPattern ("ISIN", ISIN, "[A-Z]{2,2)[A-Z0-9]{9,9)[0-9]{1,1)"), 
+        validChoice (Cmon, CTA, Blmbrg, TckrSymb, RIC, AltrnId, ISIN)) #36832  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:fxtr.034.001.02")
+enum ISO20022.Fxtr034001.SettlementDate8Code
+{
+    @XmlEnum ("WHID") WHID          ,
+    @XmlEnum ("WISS") WISS          ,
+    @XmlEnum ("WDIS") WDIS          ,
+    @XmlEnum ("WHIF") WHIF          ,
+    @XmlEnum ("TTWO") TTWO          ,
+    @XmlEnum ("TTRE") TTRE          ,
+    @XmlEnum ("TONE") TONE          ,
+    @XmlEnum ("TFOR") TFOR          ,
+    @XmlEnum ("TFIV") TFIV          ,
+    @XmlEnum ("TBAT") TBAT          ,
+    @XmlEnum ("SELL") SELL          ,
+    @XmlEnum ("SAVE") SAVE          ,
+    @XmlEnum ("REGU") REGU          ,
+    @XmlEnum ("PRVD") PRVD          ,
+    @XmlEnum ("FUTU") FUTU          ,
+    @XmlEnum ("MONT") MONT          ,
+    @XmlEnum ("CLEA") CLEA          ,
+    @XmlEnum ("CASH") CASH          ,
+    @XmlEnum ("ENDC") ENDC          ,
+    @XmlEnum ("ASAP") ASAP          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:fxtr.034.001.02")
+enum ISO20022.Fxtr034001.Side1Code
+{
+    @XmlEnum ("UNDI") UNDI          ,
+    @XmlEnum ("OPPO") OPPO          ,
+    @XmlEnum ("DEFI") DEFI          ,
+    @XmlEnum ("CSHE") CSHE          ,
+    @XmlEnum ("CRSH") CRSH          ,
+    @XmlEnum ("CROS") CROS          ,
+    @XmlEnum ("SSEX") SSEX          ,
+    @XmlEnum ("SESH") SESH          ,
+    @XmlEnum ("SEPL") SEPL          ,
+    @XmlEnum ("BUMI") BUMI          ,
+    @XmlEnum ("TWOS") TWOS          ,
+    @XmlEnum ("SELL") SELL          ,
+    @XmlEnum ("BUYI") BUYI          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:fxtr.034.001.02"), ValidationCheck
+value ISO20022.Fxtr034001.SupplementaryData1 #36835  
+{
+    @XmlElement Envlp              : ISO20022.Fxtr034001.SupplementaryDataEnvelope1 #1  ,
+    @XmlElement PlcAndNm           : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Envlp)) #36834  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:fxtr.034.001.02"), ValidationCheck
+value ISO20022.Fxtr034001.SupplementaryDataEnvelope1 #36837  
+{
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #36836  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:fxtr.034.001.02"), ValidationCheck
+value ISO20022.Fxtr034001.Trade10 #36839  
+{
+    @XmlElement AssoctdTradRef     : List<String> #1  ,
+    @XmlElement DltaInd            : String #2  ,
+    @XmlElement OptnInd            : String #3  ,
+    @XmlElement FxgDt              : DateTime #4  ,
+    @XmlElement FxgCcy             : String #5  ,
+    @XmlElement SctyId             : ISO20022.Fxtr034001.SecurityIdentification18 #6  ,
+    @XmlElement RskAmt             : ISO20022.Fxtr034001.ActiveCurrencyAndAmount #7  ,
+    @XmlElement ValDt              : DateTime #8  ,
+    @XmlElement ClctdCtrPtyCcyLastQty : ISO20022.Fxtr034001.ActiveCurrencyAndAmount #9  ,
+    @XmlElement FwdPts             : Decimal #10  ,
+    @XmlElement ValtnRate          : ISO20022.Fxtr034001.AgreedRate3 #11  ,
+    @XmlElement SttlmDt            : DateTime #12  ,
+    @XmlElement SttlmTp            : String #13  ,
+    @XmlElement LastQty            : ISO20022.Fxtr034001.ActiveCurrencyAndAmount #14  ,
+    @XmlElement ExctnPric          : ISO20022.Fxtr034001.ActiveCurrencyAnd13DecimalAmount #15  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("FxgCcy", FxgCcy, "[A-Z]{3,3)"), 
+        validElement(SctyId), 
+        validElement(RskAmt), 
+        validElement(ClctdCtrPtyCcyLastQty), 
+        validElement(ValtnRate), 
+        validElement(LastQty), 
+        validElement(ExctnPric)) #36838  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:fxtr.034.001.02"), ValidationCheck
+value ISO20022.Fxtr034001.Trade9 #36841  
+{
+    @XmlElement AssoctdTradRef     : List<String> #1  ,
+    @XmlElement PdctId             : ISO20022.Fxtr034001.SecurityIdentification38Choice #2  ,
+    @XmlElement SwpLeg             : List<ISO20022.Fxtr034001.InstrumentLeg7> #3  ,
+    @XmlElement FXDtls             : ISO20022.Fxtr034001.Trade10 #4  ,
+    @XmlElement PlcOfConf          : String #5  ,
+    @XmlElement Symb               : String #6  ,
+    @XmlElement ClrMtd             : String #7  ,
+    @XmlElement TradgMd            : String #8  ,
+    @XmlElement TradgMtd           : String #9  ,
+    @XmlElement SttlmCcy           : String #10  ,
+    @XmlElement TradgCcy           : String #11  ,
+    @XmlElement FXTradPdct         : String #12  ,
+    @XmlElement TradDt             : DateTime #13  ,
+    @XmlElement TradId             : String #14  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(PdctId), 
+        validList ("SwpLeg", SwpLeg), 
+        validElement(SwpLeg), 
+        validElement(FXDtls), 
+        validPattern ("PlcOfConf", PlcOfConf, "[A-Z0-9]{4,4)[A-Z]{2,2)[A-Z0-9]{2,2)([A-Z0-9]{3,3)){0,1)"), 
+        validPattern ("SttlmCcy", SttlmCcy, "[A-Z]{3,3)"), 
+        validPattern ("TradgCcy", TradgCcy, "[A-Z]{3,3)")) #36840  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:fxtr.034.001.02")
+enum ISO20022.Fxtr034001.TradingMethodType1Code
+{
+    @XmlEnum ("ANCL") ANCL          ,
+    @XmlEnum ("TEAU") TEAU          ,
+    @XmlEnum ("QUAU") QUAU          ,
+    @XmlEnum ("ONCT") ONCT          ,
+    @XmlEnum ("NETR") NETR          ,
+    @XmlEnum ("LIOR") LIOR          ,
+    @XmlEnum ("CUMA") CUMA          ,
+    @XmlEnum ("CERB") CERB          ,
+    @XmlEnum ("BITR") BITR          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:fxtr.034.001.02")
+enum ISO20022.Fxtr034001.TradingModeType1Code
+{
+    @XmlEnum ("ANON") ANON          ,
+    @XmlEnum ("BILA") BILA          ,
+    @XmlEnum ("MARC") MARC          ,
+    @XmlEnum ("AUCT") AUCT          ,
+    @XmlEnum ("NETR") NETR          ,
+    @XmlEnum ("ORDR") ORDR          ,
+    @XmlEnum ("QUDR") QUDR          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:fxtr.034.001.02")
+enum ISO20022.Fxtr034001.UnderlyingProductIdentifier1Code
+{
+    @XmlEnum ("SWAP") SWAP          ,
+    @XmlEnum ("SPOT") SPOT          ,
+    @XmlEnum ("NDFO") NDFO          ,
+    @XmlEnum ("FORW") FORW          ,
+};

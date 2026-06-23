@@ -1,0 +1,62 @@
+/* ---------------------------------------------------------------------------------------
+                                   Hiperspace
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------*/
+ 
+@CubeFact(80697, 80701)
+view ISO20022.Cube.CreditTransferTransaction #80575   
+(
+    "Document.CstmrCdtTrfInitn.Dbtr"
+    Dbtr               : ISO20022.Static.Party_Dbtr,
+    UltmtDbtr          : ISO20022.Static.Party_UltmtDbtr,
+    Cdtr               : ISO20022.Static.Party_Cdtr,
+    ChrgsAcct          : ISO20022.Static.CashAccount_ChrgsAcct,
+    CdtrAcct           : ISO20022.Static.CashAccount_CdtrAcct,
+    DbtrAcct           : ISO20022.Static.CashAccount_DbtrAcct
+)
+{
+    "XchgRateInf.XchgRate"
+    XchgRate           : Decimal,
+
+    "Amt.EqvtAmt.CcyOfTrf"
+    EqvtAmt_Ccy        : String,
+    "Amt.EqvtAmt.Amt"
+    EqvtAmt            : Decimal,
+
+    "Amt.InstdAmt.Ccy"
+    InstdAmt_Ccy       : String,
+    "Amt.InstdAmt.Value"
+    InstdAmt           : Decimal
+}
+[
+    FX_Close           : ISO20022.Cube.FX_Close (Ccy = InstdAmt_Ccy),
+
+    @CubeMeasure(Aggregate.Sum) 
+    InstdAmt_Close     = InstdAmt * FX_Close.Rate,
+
+    @CubeMeasure(Aggregate.Sum) 
+    InstdAmt_Spot      = XchgRate = null ?
+                         InstdAmt * FX_Close.Rate : 
+                         InstdAmt * XchgRate, 
+
+    @CubeMeasure(Aggregate.Sum) 
+    EqvtAmt_Close      = EqvtAmt * FX_Close.Rate,
+
+    @CubeMeasure(Aggregate.Sum) 
+    EqvtAmt_Spot       = XchgRate = null ?
+                         EqvtAmt * FX_Close.Rate : 
+                         EqvtAmt * XchgRate 
+
+];
+
+"Closing prices used form Cube aggregation. NB should include home currency with a rate 1.0m"
+entity ISO20022.Cube.FX_Close #80576   
+(
+    Ccy                : String #1   
+)
+{
+    Rate               : Decimal #2   
+};

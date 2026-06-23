@@ -1,0 +1,72 @@
+# sese.019.001.08-physical
+```mermaid
+classDiagram
+    class ISO20022.Sese019001.AccountHoldingInformationRequestV08 {
+        # Xtnsn  : global::System.Collections.Generic.List~ISO20022.Sese019001.Extension1~
+        # MktPrctcVrsn  : ISO20022.Sese019001.MarketPracticeVersion1
+        # PdctTrf  : global::System.Collections.Generic.List~ISO20022.Sese019001.PortfolioTransfer12~
+        # Trfee  : ISO20022.Sese019001.PartyIdentification132
+        # NmneeAcct  : ISO20022.Sese019001.InvestmentAccount69
+        # TrfrAcct  : ISO20022.Sese019001.InvestmentAccount69
+        # OthrCorpInvstr  : global::System.Collections.Generic.List~ISO20022.Sese019001.Organisation36~
+        # ScndryCorpInvstr  : ISO20022.Sese019001.Organisation36
+        # PmryCorpInvstr  : ISO20022.Sese019001.Organisation36
+        # OthrIndvInvstr  : global::System.Collections.Generic.List~ISO20022.Sese019001.IndividualPerson8~
+        # ScndryIndvInvstr  : ISO20022.Sese019001.IndividualPerson8
+        # PmryIndvInvstr  : ISO20022.Sese019001.IndividualPerson8
+        # BizFlowDrctnTp  : String
+        # RltdRef  : ISO20022.Sese019001.AdditionalReference10
+        # PrvsRef  : ISO20022.Sese019001.AdditionalReference10
+        # PoolRef  : ISO20022.Sese019001.AdditionalReference11
+        # MsgRef  : ISO20022.Sese019001.MessageIdentification1
+    }
+    ISO20022.Sese019001.AccountHoldingInformationRequestV08 *-- ISO20022.Sese019001.Extension1
+    ISO20022.Sese019001.AccountHoldingInformationRequestV08 *-- ISO20022.Sese019001.MarketPracticeVersion1
+    ISO20022.Sese019001.AccountHoldingInformationRequestV08 *-- ISO20022.Sese019001.PortfolioTransfer12
+    ISO20022.Sese019001.AccountHoldingInformationRequestV08 *-- ISO20022.Sese019001.PartyIdentification132
+    ISO20022.Sese019001.AccountHoldingInformationRequestV08 *-- ISO20022.Sese019001.InvestmentAccount69
+    ISO20022.Sese019001.AccountHoldingInformationRequestV08 *-- ISO20022.Sese019001.InvestmentAccount69
+    ISO20022.Sese019001.AccountHoldingInformationRequestV08 *-- ISO20022.Sese019001.Organisation36
+    ISO20022.Sese019001.AccountHoldingInformationRequestV08 *-- ISO20022.Sese019001.Organisation36
+    ISO20022.Sese019001.AccountHoldingInformationRequestV08 *-- ISO20022.Sese019001.Organisation36
+    ISO20022.Sese019001.AccountHoldingInformationRequestV08 *-- ISO20022.Sese019001.IndividualPerson8
+    ISO20022.Sese019001.AccountHoldingInformationRequestV08 *-- ISO20022.Sese019001.IndividualPerson8
+    ISO20022.Sese019001.AccountHoldingInformationRequestV08 *-- ISO20022.Sese019001.IndividualPerson8
+    ISO20022.Sese019001.AccountHoldingInformationRequestV08 *-- ISO20022.Sese019001.AdditionalReference10
+    ISO20022.Sese019001.AccountHoldingInformationRequestV08 *-- ISO20022.Sese019001.AdditionalReference10
+    ISO20022.Sese019001.AccountHoldingInformationRequestV08 *-- ISO20022.Sese019001.AdditionalReference11
+    ISO20022.Sese019001.AccountHoldingInformationRequestV08 *-- ISO20022.Sese019001.MessageIdentification1
+```
+> The tables below contain descriptions of the members of each Element. 
+> The first column indicates the type of the member:
+> A ‘#’ indicates that the field is a key to the element, and a ‘+’ indicates that the field is a value.
+> The ‘*’ column contains a description for the element member.  
+> The ‘@’ column contains any properties for the member.
+> The ‘=’ column contains calculated values; or in the case of an enum, the serialized value.
+
+---
+
+## EntityImpl ISO20022.Sese019001.AccountHoldingInformationRequestV08
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|#|Xtnsn|global::System.Collections.Generic.List<ISO20022.Sese019001.Extension1>||XmlElement()||
+|#|MktPrctcVrsn|ISO20022.Sese019001.MarketPracticeVersion1||XmlElement()||
+|#|PdctTrf|global::System.Collections.Generic.List<ISO20022.Sese019001.PortfolioTransfer12>||XmlElement()||
+|#|Trfee|ISO20022.Sese019001.PartyIdentification132||XmlElement()||
+|#|NmneeAcct|ISO20022.Sese019001.InvestmentAccount69||XmlElement()||
+|#|TrfrAcct|ISO20022.Sese019001.InvestmentAccount69||XmlElement()||
+|#|OthrCorpInvstr|global::System.Collections.Generic.List<ISO20022.Sese019001.Organisation36>||XmlElement()||
+|#|ScndryCorpInvstr|ISO20022.Sese019001.Organisation36||XmlElement()||
+|#|PmryCorpInvstr|ISO20022.Sese019001.Organisation36||XmlElement()||
+|#|OthrIndvInvstr|global::System.Collections.Generic.List<ISO20022.Sese019001.IndividualPerson8>||XmlElement()||
+|#|ScndryIndvInvstr|ISO20022.Sese019001.IndividualPerson8||XmlElement()||
+|#|PmryIndvInvstr|ISO20022.Sese019001.IndividualPerson8||XmlElement()||
+|#|BizFlowDrctnTp|String||XmlElement()||
+|#|RltdRef|ISO20022.Sese019001.AdditionalReference10||XmlElement()||
+|#|PrvsRef|ISO20022.Sese019001.AdditionalReference10||XmlElement()||
+|#|PoolRef|ISO20022.Sese019001.AdditionalReference11||XmlElement()||
+|#|MsgRef|ISO20022.Sese019001.MessageIdentification1||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Xtnsn""",Xtnsn),validElement(Xtnsn),validElement(MktPrctcVrsn),validRequired("""PdctTrf""",PdctTrf),validList("""PdctTrf""",PdctTrf),validElement(PdctTrf),validElement(Trfee),validElement(NmneeAcct),validElement(TrfrAcct),validList("""OthrCorpInvstr""",OthrCorpInvstr),validElement(OthrCorpInvstr),validElement(ScndryCorpInvstr),validElement(PmryCorpInvstr),validList("""OthrIndvInvstr""",OthrIndvInvstr),validElement(OthrIndvInvstr),validElement(ScndryIndvInvstr),validElement(PmryIndvInvstr),validElement(RltdRef),validElement(PrvsRef),validElement(PoolRef),validElement(MsgRef))|
+

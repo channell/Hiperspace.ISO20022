@@ -1,0 +1,143 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+%json;
+%xml;
+%markdown;
+
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.058.001.01"), ValidationCheck
+value ISO20022.Auth058001.ActiveCurrencyAndAmount #73241  
+{
+    @XmlText Value              : Decimal #1  ,
+    @XmlAttribute Ccy              : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("Value", Value), 
+        validRequired ("Ccy", Ccy), 
+        validPattern ("Ccy", Ccy, "[A-Z]{3,3}")) #73240  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.058.001.01"), ValidationCheck
+value ISO20022.Auth058001.AmountAndDirection102 #73243  
+{
+    @XmlElement Sgn                : String #1  ,
+    @XmlElement Amt                : ISO20022.Auth058001.ActiveCurrencyAndAmount #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Amt)) #73242  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.058.001.01"), ValidationCheck
+entity ISO20022.Auth058001.CCPPortfolioStressTestingResultReportV01 #73245  
+(
+    @XmlElement SplmtryData        : List<ISO20022.Auth058001.SupplementaryData1> #1  ,
+    @XmlElement ScnroStrssTstRslt  : List<ISO20022.Auth058001.ScenarioStressTestResult1> #2  ,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("SplmtryData", SplmtryData), 
+        validElement(SplmtryData), 
+        validRequired ("ScnroStrssTstRslt", ScnroStrssTstRslt), 
+        validList ("ScnroStrssTstRslt", ScnroStrssTstRslt), 
+        validElement(ScnroStrssTstRslt)) #73244  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.058.001.01"), ValidationCheck
+type ISO20022.Auth058001.Document
+{
+}
+[
+    @XmlElement CCPPrtflStrssTstgRsltRpt : ISO20022.Auth058001.CCPPortfolioStressTestingResultReportV01,
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(CCPPrtflStrssTstgRsltRpt))
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.058.001.01"), ValidationCheck
+value ISO20022.Auth058001.GenericIdentification165 #73247  
+{
+    @XmlElement SchmeNm            : String #1  ,
+    @XmlElement Issr               : String #2  ,
+    @XmlElement Desc               : String #3  ,
+    @XmlElement Id                 : String #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #73246  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.058.001.01"), ValidationCheck
+value ISO20022.Auth058001.GenericIdentification168 #73249  
+{
+    @XmlElement SchmeNm            : String #1  ,
+    @XmlElement Issr               : String #2  ,
+    @XmlElement Desc               : String #3  ,
+    @XmlElement Id                 : String #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #73248  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.058.001.01"), ValidationCheck
+value ISO20022.Auth058001.PortfolioStressTestResult1 #73251  
+{
+    @XmlElement Cover2Flg          : String #1  ,
+    @XmlElement Cover1Flg          : String #2  ,
+    @XmlElement RawStrssLoss       : ISO20022.Auth058001.AmountAndDirection102 #3  ,
+    @XmlElement StrssLoss          : ISO20022.Auth058001.AmountAndDirection102 #4  ,
+    @XmlElement PrtflId            : ISO20022.Auth058001.GenericIdentification165 #5  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(RawStrssLoss), 
+        validElement(StrssLoss), 
+        validElement(PrtflId)) #73250  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.058.001.01"), ValidationCheck
+value ISO20022.Auth058001.ScenarioStressTestResult1 #73253  
+{
+    @XmlElement PrtflStrssTstRslt  : List<ISO20022.Auth058001.PortfolioStressTestResult1> #1  ,
+    @XmlElement Id                 : ISO20022.Auth058001.GenericIdentification168 #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("PrtflStrssTstRslt", PrtflStrssTstRslt), 
+        validList ("PrtflStrssTstRslt", PrtflStrssTstRslt), 
+        validElement(PrtflStrssTstRslt), 
+        validElement(Id)) #73252  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:auth.058.001.01")
+enum ISO20022.Auth058001.SchemeIdentificationType1Code
+{
+    @XmlEnum ("CLIM") CLIM          ,
+    @XmlEnum ("POSI") POSI          ,
+    @XmlEnum ("COLL") COLL          ,
+    @XmlEnum ("MARG") MARG          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.058.001.01"), ValidationCheck
+value ISO20022.Auth058001.SupplementaryData1 #73255  
+{
+    @XmlElement Envlp              : ISO20022.Auth058001.SupplementaryDataEnvelope1 #1  ,
+    @XmlElement PlcAndNm           : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Envlp)) #73254  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.058.001.01"), ValidationCheck
+value ISO20022.Auth058001.SupplementaryDataEnvelope1 #73257  
+{
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #73256  
+];

@@ -1,0 +1,211 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+%json;
+%xml;
+%markdown;
+
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.015.001.06"), ValidationCheck
+value ISO20022.Caaa015001.AcceptorRejection2 #66961  
+{
+    @XmlElement MsgInErr           : String #1  ,
+    @XmlElement AddtlInf           : String #2  ,
+    @XmlElement RjctRsn            : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #66960  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.015.001.06"), ValidationCheck
+entity ISO20022.Caaa015001.AcceptorRejectionV06 #66963  
+(
+    @XmlElement Rjct               : ISO20022.Caaa015001.AcceptorRejection2 #1  ,
+    @XmlElement Hdr                : ISO20022.Caaa015001.Header57 #2  ,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Rjct), 
+        validElement(Hdr)) #66962  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.015.001.06"), ValidationCheck
+type ISO20022.Caaa015001.Document
+{
+}
+[
+    @XmlElement AccptrRjctn        : ISO20022.Caaa015001.AcceptorRejectionV06,
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(AccptrRjctn))
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.015.001.06"), ValidationCheck
+value ISO20022.Caaa015001.GenericIdentification176 #66965  
+{
+    @XmlElement ShrtNm             : String #1  ,
+    @XmlElement Ctry               : String #2  ,
+    @XmlElement Issr               : String #3  ,
+    @XmlElement Tp                 : String #4  ,
+    @XmlElement Id                 : String #5  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("Ctry", Ctry, "[a-zA-Z]{2,3)")) #66964  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.015.001.06"), ValidationCheck
+value ISO20022.Caaa015001.GenericIdentification177 #66967  
+{
+    @XmlElement Glctn              : ISO20022.Caaa015001.Geolocation1 #1  ,
+    @XmlElement RmotAccs           : ISO20022.Caaa015001.NetworkParameters7 #2  ,
+    @XmlElement ShrtNm             : String #3  ,
+    @XmlElement Ctry               : String #4  ,
+    @XmlElement Issr               : String #5  ,
+    @XmlElement Tp                 : String #6  ,
+    @XmlElement Id                 : String #7  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Glctn), 
+        validElement(RmotAccs), 
+        validPattern ("Ctry", Ctry, "[a-zA-Z]{2,3)")) #66966  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.015.001.06"), ValidationCheck
+value ISO20022.Caaa015001.Geolocation1 #66969  
+{
+    @XmlElement UTMCordints        : ISO20022.Caaa015001.GeolocationUTMCoordinates1 #1  ,
+    @XmlElement GeogcCordints      : ISO20022.Caaa015001.GeolocationGeographicCoordinates1 #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(UTMCordints), 
+        validElement(GeogcCordints)) #66968  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.015.001.06"), ValidationCheck
+value ISO20022.Caaa015001.GeolocationGeographicCoordinates1 #66971  
+{
+    @XmlElement Long               : String #1  ,
+    @XmlElement Lat                : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #66970  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.015.001.06"), ValidationCheck
+value ISO20022.Caaa015001.GeolocationUTMCoordinates1 #66973  
+{
+    @XmlElement UTMNrthwrd         : String #1  ,
+    @XmlElement UTMEstwrd          : String #2  ,
+    @XmlElement UTMZone            : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #66972  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.015.001.06"), ValidationCheck
+value ISO20022.Caaa015001.Header57 #66975  
+{
+    @XmlElement Tracblt            : List<ISO20022.Caaa015001.Traceability8> #1  ,
+    @XmlElement RcptPty            : ISO20022.Caaa015001.GenericIdentification177 #2  ,
+    @XmlElement InitgPty           : ISO20022.Caaa015001.GenericIdentification176 #3  ,
+    @XmlElement CreDtTm            : DateTime #4  ,
+    @XmlElement XchgId             : Decimal #5  ,
+    @XmlElement PrtcolVrsn         : String #6  ,
+    @XmlElement MsgFctn            : String #7  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("Tracblt", Tracblt), 
+        validElement(Tracblt), 
+        validElement(RcptPty), 
+        validElement(InitgPty)) #66974  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.015.001.06")
+enum ISO20022.Caaa015001.MessageFunction9Code
+{
+    @XmlEnum ("RJCP") RJCP          ,
+    @XmlEnum ("RJCQ") RJCQ          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.015.001.06"), ValidationCheck
+value ISO20022.Caaa015001.NetworkParameters7 #66977  
+{
+    @XmlElement SctyPrfl           : String #1  ,
+    @XmlElement ClntCert           : List<String> #2  ,
+    @XmlElement SvrCertIdr         : List<String> #3  ,
+    @XmlElement SvrCert            : List<String> #4  ,
+    @XmlElement AccsCd             : String #5  ,
+    @XmlElement UsrNm              : String #6  ,
+    @XmlElement Adr                : List<ISO20022.Caaa015001.NetworkParameters9> #7  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("Adr", Adr), 
+        validList ("Adr", Adr), 
+        validElement(Adr)) #66976  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.015.001.06"), ValidationCheck
+value ISO20022.Caaa015001.NetworkParameters9 #66979  
+{
+    @XmlElement AdrVal             : String #1  ,
+    @XmlElement NtwkTp             : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #66978  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.015.001.06")
+enum ISO20022.Caaa015001.NetworkType1Code
+{
+    @XmlEnum ("PSTN") PSTN          ,
+    @XmlEnum ("IPNW") IPNW          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.015.001.06")
+enum ISO20022.Caaa015001.PartyType33Code
+{
+    @XmlEnum ("TMGT") TMGT          ,
+    @XmlEnum ("TAXH") TAXH          ,
+    @XmlEnum ("MTMG") MTMG          ,
+    @XmlEnum ("DLIS") DLIS          ,
+    @XmlEnum ("CISS") CISS          ,
+    @XmlEnum ("ACQR") ACQR          ,
+    @XmlEnum ("ITAG") ITAG          ,
+    @XmlEnum ("ACCP") ACCP          ,
+    @XmlEnum ("MERC") MERC          ,
+    @XmlEnum ("OPOI") OPOI          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.015.001.06")
+enum ISO20022.Caaa015001.RejectReason1Code
+{
+    @XmlEnum ("MSGT") MSGT          ,
+    @XmlEnum ("VERS") VERS          ,
+    @XmlEnum ("DPMG") DPMG          ,
+    @XmlEnum ("RCPP") RCPP          ,
+    @XmlEnum ("INTP") INTP          ,
+    @XmlEnum ("SECU") SECU          ,
+    @XmlEnum ("PARS") PARS          ,
+    @XmlEnum ("IMSG") IMSG          ,
+    @XmlEnum ("UNPR") UNPR          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.015.001.06"), ValidationCheck
+value ISO20022.Caaa015001.Traceability8 #66981  
+{
+    @XmlElement TracDtTmOut        : DateTime #1  ,
+    @XmlElement TracDtTmIn         : DateTime #2  ,
+    @XmlElement PrtcolVrsn         : String #3  ,
+    @XmlElement PrtcolNm           : String #4  ,
+    @XmlElement RlayId             : ISO20022.Caaa015001.GenericIdentification177 #5  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(RlayId)) #66980  
+];

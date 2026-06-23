@@ -1,0 +1,79 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+%json;
+%xml;
+%markdown;
+
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:fxtr.013.001.03"), ValidationCheck
+type ISO20022.Fxtr013001.Document
+{
+}
+[
+    @XmlElement FXTradWdrwlNtfctn  : ISO20022.Fxtr013001.ForeignExchangeTradeWithdrawalNotificationV03,
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(FXTradWdrwlNtfctn))
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:fxtr.013.001.03"), ValidationCheck
+entity ISO20022.Fxtr013001.ForeignExchangeTradeWithdrawalNotificationV03 #37365  
+(
+	@XmlElement MsgId : String #1  ,
+)
+{
+    @XmlElement SplmtryData        : List<ISO20022.Fxtr013001.SupplementaryData1> #2  ,
+    @XmlElement SttlmSsnIdr        : String #3  ,
+    @XmlElement WdrwlRsn           : ISO20022.Fxtr013001.WithdrawalReason1 #4  ,
+    @XmlElement MtchgSysUnqRef     : String #5  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("SplmtryData", SplmtryData), 
+        validElement(SplmtryData), 
+        validPattern ("SttlmSsnIdr", SttlmSsnIdr, "[a-zA-Z0-9]{4}"), 
+        validElement(WdrwlRsn)) #37364  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:fxtr.013.001.03"), ValidationCheck
+value ISO20022.Fxtr013001.SupplementaryData1 #37367  
+{
+    @XmlElement Envlp              : ISO20022.Fxtr013001.SupplementaryDataEnvelope1 #1  ,
+    @XmlElement PlcAndNm           : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Envlp)) #37366  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:fxtr.013.001.03"), ValidationCheck
+value ISO20022.Fxtr013001.SupplementaryDataEnvelope1 #37369  
+{
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #37368  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:fxtr.013.001.03"), ValidationCheck
+value ISO20022.Fxtr013001.WithdrawalReason1 #37371  
+{
+    @XmlElement WdrwlRsnSubCd      : String #1  ,
+    @XmlElement WdrwlRsnCd         : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #37370  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:fxtr.013.001.03")
+enum ISO20022.Fxtr013001.WithdrawalReason1Code
+{
+    @XmlEnum ("WTDN") WTDN          ,
+    @XmlEnum ("RSCD") RSCD          ,
+    @XmlEnum ("RJCT") RJCT          ,
+};

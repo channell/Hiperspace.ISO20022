@@ -1,0 +1,88 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+%json;
+%xml;
+%markdown;
+
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:fxtr.033.001.02"), ValidationCheck
+value ISO20022.Fxtr033001.AdditionalReferences2 #36843  
+{
+    @XmlElement RefIssr            : String #1  ,
+    @XmlElement MsgNm              : String #2  ,
+    @XmlElement Ref                : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #36842  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:fxtr.033.001.02"), ValidationCheck
+type ISO20022.Fxtr033001.Document
+{
+}
+[
+    @XmlElement FXTradCaptrRptAck  : ISO20022.Fxtr033001.ForeignExchangeTradeCaptureReportAcknowledgementV02,
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(FXTradCaptrRptAck))
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:fxtr.033.001.02"), ValidationCheck
+entity ISO20022.Fxtr033001.ForeignExchangeTradeCaptureReportAcknowledgementV02 #36845  
+(
+    @XmlElement SplmtryData        : List<ISO20022.Fxtr033001.SupplementaryData1> #1  ,
+    @XmlElement Ref                : ISO20022.Fxtr033001.AdditionalReferences2 #2  ,
+    @XmlElement Sts                : String #3  ,
+    @XmlElement DealTcktId         : String #4  ,
+    @XmlElement TradId             : String #5  ,
+    @XmlElement AckId              : ISO20022.Fxtr033001.MessageIdentification1 #6  ,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("SplmtryData", SplmtryData), 
+        validElement(SplmtryData), 
+        validElement(Ref), 
+        validElement(AckId)) #36844  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:fxtr.033.001.02"), ValidationCheck
+value ISO20022.Fxtr033001.MessageIdentification1 #36847  
+{
+    @XmlElement CreDtTm            : DateTime #1  ,
+    @XmlElement Id                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #36846  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:fxtr.033.001.02")
+enum ISO20022.Fxtr033001.Status5Code
+{
+    @XmlEnum ("PDNG") PDNG          ,
+    @XmlEnum ("PACK") PACK          ,
+    @XmlEnum ("REJT") REJT          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:fxtr.033.001.02"), ValidationCheck
+value ISO20022.Fxtr033001.SupplementaryData1 #36849  
+{
+    @XmlElement Envlp              : ISO20022.Fxtr033001.SupplementaryDataEnvelope1 #1  ,
+    @XmlElement PlcAndNm           : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Envlp)) #36848  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:fxtr.033.001.02"), ValidationCheck
+value ISO20022.Fxtr033001.SupplementaryDataEnvelope1 #36851  
+{
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #36850  
+];

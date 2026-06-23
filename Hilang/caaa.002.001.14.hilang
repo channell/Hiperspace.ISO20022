@@ -1,0 +1,2876 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+%json;
+%xml;
+%markdown;
+
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.AcceptorAuthorisationResponse14 #69615  
+{
+    @XmlElement SplmtryData        : List<ISO20022.Caaa002001.SupplementaryData1> #1  ,
+    @XmlElement TxRspn             : ISO20022.Caaa002001.CardPaymentTransaction144 #2  ,
+    @XmlElement Tx                 : ISO20022.Caaa002001.CardPaymentTransaction137 #3  ,
+    @XmlElement Envt               : ISO20022.Caaa002001.CardPaymentEnvironment81 #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("SplmtryData", SplmtryData), 
+        validElement(SplmtryData), 
+        validElement(TxRspn), 
+        validElement(Tx), 
+        validElement(Envt)) #69614  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+entity ISO20022.Caaa002001.AcceptorAuthorisationResponseV14 #69617  
+(
+    @XmlElement SctyTrlr           : ISO20022.Caaa002001.ContentInformationType37 #1  ,
+    @XmlElement AuthstnRspn        : ISO20022.Caaa002001.AcceptorAuthorisationResponse14 #2  ,
+    @XmlElement Hdr                : ISO20022.Caaa002001.Header70 #3  ,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(SctyTrlr), 
+        validElement(AuthstnRspn), 
+        validElement(Hdr)) #69616  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.Acquirer10 #69619  
+{
+    @XmlElement ParamsVrsn         : String #1  ,
+    @XmlElement Id                 : ISO20022.Caaa002001.GenericIdentification177 #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Id)) #69618  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.Action17 #69621  
+{
+    @XmlElement TmCond             : ISO20022.Caaa002001.ProcessTiming6 #1  ,
+    @XmlElement Rtry               : ISO20022.Caaa002001.ProcessRetry3 #2  ,
+    @XmlElement RmotAccs           : ISO20022.Caaa002001.NetworkParameters7 #3  ,
+    @XmlElement MsgToPres          : ISO20022.Caaa002001.ActionMessage11 #4  ,
+    @XmlElement ActnTp             : String #5  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(TmCond), 
+        validElement(Rtry), 
+        validElement(RmotAccs), 
+        validElement(MsgToPres)) #69620  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.ActionMessage11 #69623  
+{
+    @XmlElement MinDispTm          : Decimal #1  ,
+    @XmlElement RspnReqrdFlg       : String #2  ,
+    @XmlElement OutptBrcd          : ISO20022.Caaa002001.OutputBarcode2 #3  ,
+    @XmlElement MsgCnttSgntr       : ISO20022.Caaa002001.ContentInformationType38 #4  ,
+    @XmlElement MsgCntt            : String #5  ,
+    @XmlElement Frmt               : String #6  ,
+    @XmlElement InfQlfr            : String #7  ,
+    @XmlElement MsgDstn            : String #8  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(OutptBrcd), 
+        validElement(MsgCnttSgntr)) #69622  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.ActionType15Code
+{
+    @XmlEnum ("NCOF") NCOF          ,
+    @XmlEnum ("DNTA") DNTA          ,
+    @XmlEnum ("TALT") TALT          ,
+    @XmlEnum ("ACUP") ACUP          ,
+    @XmlEnum ("STOR") STOR          ,
+    @XmlEnum ("STAR") STAR          ,
+    @XmlEnum ("CHDA") CHDA          ,
+    @XmlEnum ("CDCV") CDCV          ,
+    @XmlEnum ("PINQ") PINQ          ,
+    @XmlEnum ("FLFW") FLFW          ,
+    @XmlEnum ("DCCQ") DCCQ          ,
+    @XmlEnum ("RQDT") RQDT          ,
+    @XmlEnum ("RFRL") RFRL          ,
+    @XmlEnum ("PRNT") PRNT          ,
+    @XmlEnum ("PINR") PINR          ,
+    @XmlEnum ("PINL") PINL          ,
+    @XmlEnum ("RQID") RQID          ,
+    @XmlEnum ("NOVR") NOVR          ,
+    @XmlEnum ("DISP") DISP          ,
+    @XmlEnum ("CPTR") CPTR          ,
+    @XmlEnum ("BUSY") BUSY          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.ActiveCurrencyAndAmount #69625  
+{
+    @XmlText Value              : Decimal #1  ,
+    @XmlAttribute Ccy              : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("Value", Value), 
+        validRequired ("Ccy", Ccy), 
+        validPattern ("Ccy", Ccy, "[A-Z]{3,3)")) #69624  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.AddressType2Code
+{
+    @XmlEnum ("DLVY") DLVY          ,
+    @XmlEnum ("MLTO") MLTO          ,
+    @XmlEnum ("BIZZ") BIZZ          ,
+    @XmlEnum ("HOME") HOME          ,
+    @XmlEnum ("PBOX") PBOX          ,
+    @XmlEnum ("ADDR") ADDR          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.AddressVerification1 #69627  
+{
+    @XmlElement PstlCdDgts         : String #1  ,
+    @XmlElement AdrDgts            : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("PstlCdDgts", PstlCdDgts, "[0-9]{1,5)"), 
+        validPattern ("AdrDgts", AdrDgts, "[0-9]{1,5)")) #69626  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.AggregationTransaction3 #69629  
+{
+    @XmlElement IndvPmt            : List<ISO20022.Caaa002001.DetailedAmount21> #1  ,
+    @XmlElement NbOfPmts           : Decimal #2  ,
+    @XmlElement LastPmtDtTm        : DateTime #3  ,
+    @XmlElement FrstPmtDtTm        : DateTime #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("IndvPmt", IndvPmt), 
+        validElement(IndvPmt)) #69628  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.Algorithm26Code
+{
+    @XmlEnum ("SMS3") SMS3          ,
+    @XmlEnum ("SHK2") SHK2          ,
+    @XmlEnum ("SHK1") SHK1          ,
+    @XmlEnum ("SH35") SH35          ,
+    @XmlEnum ("SH33") SH33          ,
+    @XmlEnum ("SH32") SH32          ,
+    @XmlEnum ("SH31") SH31          ,
+    @XmlEnum ("HS01") HS01          ,
+    @XmlEnum ("HS51") HS51          ,
+    @XmlEnum ("HS38") HS38          ,
+    @XmlEnum ("HS25") HS25          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.Algorithm27Code
+{
+    @XmlEnum ("S34R") S34R          ,
+    @XmlEnum ("S34C") S34C          ,
+    @XmlEnum ("CCA3") CCA3          ,
+    @XmlEnum ("CCA2") CCA2          ,
+    @XmlEnum ("CCA1") CCA1          ,
+    @XmlEnum ("MCS3") MCS3          ,
+    @XmlEnum ("CM33") CM33          ,
+    @XmlEnum ("CM32") CM32          ,
+    @XmlEnum ("CM31") CM31          ,
+    @XmlEnum ("CMA2") CMA2          ,
+    @XmlEnum ("CMA5") CMA5          ,
+    @XmlEnum ("CMA9") CMA9          ,
+    @XmlEnum ("MCC1") MCC1          ,
+    @XmlEnum ("CMA1") CMA1          ,
+    @XmlEnum ("MCCS") MCCS          ,
+    @XmlEnum ("MACC") MACC          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.Algorithm28Code
+{
+    @XmlEnum ("SM4R") SM4R          ,
+    @XmlEnum ("SM4C") SM4C          ,
+    @XmlEnum ("UKA3") UKA3          ,
+    @XmlEnum ("UKA1") UKA1          ,
+    @XmlEnum ("SD5C") SD5C          ,
+    @XmlEnum ("E36R") E36R          ,
+    @XmlEnum ("E36C") E36C          ,
+    @XmlEnum ("E3DR") E3DR          ,
+    @XmlEnum ("EA2R") EA2R          ,
+    @XmlEnum ("EA9R") EA9R          ,
+    @XmlEnum ("EA5R") EA5R          ,
+    @XmlEnum ("N108") N108          ,
+    @XmlEnum ("DA25") DA25          ,
+    @XmlEnum ("DA19") DA19          ,
+    @XmlEnum ("DA12") DA12          ,
+    @XmlEnum ("EA5C") EA5C          ,
+    @XmlEnum ("EA9C") EA9C          ,
+    @XmlEnum ("UKA2") UKA2          ,
+    @XmlEnum ("UKPT") UKPT          ,
+    @XmlEnum ("DKP9") DKP9          ,
+    @XmlEnum ("E3DC") E3DC          ,
+    @XmlEnum ("EA2C") EA2C          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.Algorithm29Code
+{
+    @XmlEnum ("S2S3") S2S3          ,
+    @XmlEnum ("SM25") SM25          ,
+    @XmlEnum ("SM23") SM23          ,
+    @XmlEnum ("SM35") SM35          ,
+    @XmlEnum ("SM32") SM32          ,
+    @XmlEnum ("SM33") SM33          ,
+    @XmlEnum ("SM22") SM22          ,
+    @XmlEnum ("DD25") DD25          ,
+    @XmlEnum ("DD23") DD23          ,
+    @XmlEnum ("DD35") DD35          ,
+    @XmlEnum ("DD33") DD33          ,
+    @XmlEnum ("DD32") DD32          ,
+    @XmlEnum ("DD22") DD22          ,
+    @XmlEnum ("EO25") EO25          ,
+    @XmlEnum ("EO23") EO23          ,
+    @XmlEnum ("EO35") EO35          ,
+    @XmlEnum ("EO22") EO22          ,
+    @XmlEnum ("EO32") EO32          ,
+    @XmlEnum ("EF25") EF25          ,
+    @XmlEnum ("EO33") EO33          ,
+    @XmlEnum ("EF23") EF23          ,
+    @XmlEnum ("EF35") EF35          ,
+    @XmlEnum ("EF33") EF33          ,
+    @XmlEnum ("EF22") EF22          ,
+    @XmlEnum ("EF32") EF32          ,
+    @XmlEnum ("ED22") ED22          ,
+    @XmlEnum ("ES25") ES25          ,
+    @XmlEnum ("ES23") ES23          ,
+    @XmlEnum ("ES35") ES35          ,
+    @XmlEnum ("ES33") ES33          ,
+    @XmlEnum ("ES32") ES32          ,
+    @XmlEnum ("ES22") ES22          ,
+    @XmlEnum ("ED25") ED25          ,
+    @XmlEnum ("ED23") ED23          ,
+    @XmlEnum ("ED35") ED35          ,
+    @XmlEnum ("ED33") ED33          ,
+    @XmlEnum ("ED32") ED32          ,
+    @XmlEnum ("ERS3") ERS3          ,
+    @XmlEnum ("RPSS") RPSS          ,
+    @XmlEnum ("ERS1") ERS1          ,
+    @XmlEnum ("ERS2") ERS2          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.Algorithm7Code
+{
+    @XmlEnum ("RSAO") RSAO          ,
+    @XmlEnum ("ERSA") ERSA          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.Algorithm8Code
+{
+    @XmlEnum ("MGF1") MGF1          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.AlgorithmIdentification31 #69631  
+{
+    @XmlElement Param              : ISO20022.Caaa002001.Parameter7 #1  ,
+    @XmlElement Algo               : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Param)) #69630  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.AlgorithmIdentification32 #69633  
+{
+    @XmlElement Param              : ISO20022.Caaa002001.Parameter12 #1  ,
+    @XmlElement Algo               : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Param)) #69632  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.AlgorithmIdentification33 #69635  
+{
+    @XmlElement Param              : ISO20022.Caaa002001.Parameter16 #1  ,
+    @XmlElement Algo               : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Param)) #69634  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.AlgorithmIdentification34 #69637  
+{
+    @XmlElement Param              : ISO20022.Caaa002001.Parameter18 #1  ,
+    @XmlElement Algo               : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Param)) #69636  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.AlgorithmIdentification35 #69639  
+{
+    @XmlElement Param              : ISO20022.Caaa002001.Parameter17 #1  ,
+    @XmlElement Algo               : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Param)) #69638  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.AlgorithmIdentification36 #69641  
+{
+    @XmlElement Algo               : String #1  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69640  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.Amount5 #69643  
+{
+    @XmlElement Sgn                : String #1  ,
+    @XmlElement Amt                : Decimal #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69642  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.AmountAndDirection93 #69645  
+{
+    @XmlElement Sgn                : String #1  ,
+    @XmlElement Ccy                : String #2  ,
+    @XmlElement Amt                : Decimal #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("Ccy", Ccy, "[A-Z]{3,3)")) #69644  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.AmountUnit1Code
+{
+    @XmlEnum ("POIN") POIN          ,
+    @XmlEnum ("MONE") MONE          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.AttendanceContext2Code
+{
+    @XmlEnum ("SELF") SELF          ,
+    @XmlEnum ("FULL") FULL          ,
+    @XmlEnum ("CUST") CUST          ,
+    @XmlEnum ("CARR") CARR          ,
+    @XmlEnum ("ATTL") ATTL          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.AttributeType1Code
+{
+    @XmlEnum ("CATT") CATT          ,
+    @XmlEnum ("OUAT") OUAT          ,
+    @XmlEnum ("OATT") OATT          ,
+    @XmlEnum ("LATT") LATT          ,
+    @XmlEnum ("CNAT") CNAT          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.AuthenticatedData10 #69647  
+{
+    @XmlElement MAC                : String #1  ,
+    @XmlElement NcpsltdCntt        : ISO20022.Caaa002001.EncapsulatedContent3 #2  ,
+    @XmlElement MACAlgo            : ISO20022.Caaa002001.AlgorithmIdentification31 #3  ,
+    @XmlElement Rcpt               : List<ISO20022.Caaa002001.Recipient15Choice> #4  ,
+    @XmlElement Vrsn               : Decimal #5  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(NcpsltdCntt), 
+        validElement(MACAlgo), 
+        validRequired ("Rcpt", Rcpt), 
+        validList ("Rcpt", Rcpt), 
+        validElement(Rcpt)) #69646  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.AuthenticationEntity2Code
+{
+    @XmlEnum ("TRML") TRML          ,
+    @XmlEnum ("ISSR") ISSR          ,
+    @XmlEnum ("ACQR") ACQR          ,
+    @XmlEnum ("MERC") MERC          ,
+    @XmlEnum ("AGNT") AGNT          ,
+    @XmlEnum ("ICCD") ICCD          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.AuthenticationMethod6Code
+{
+    @XmlEnum ("TOKP") TOKP          ,
+    @XmlEnum ("FPIN") FPIN          ,
+    @XmlEnum ("MANU") MANU          ,
+    @XmlEnum ("ADDS") ADDS          ,
+    @XmlEnum ("CSEC") CSEC          ,
+    @XmlEnum ("PSVE") PSVE          ,
+    @XmlEnum ("CSCV") CSCV          ,
+    @XmlEnum ("CRYP") CRYP          ,
+    @XmlEnum ("CDHI") CDHI          ,
+    @XmlEnum ("BIOM") BIOM          ,
+    @XmlEnum ("ADDB") ADDB          ,
+    @XmlEnum ("CPSG") CPSG          ,
+    @XmlEnum ("SNCT") SNCT          ,
+    @XmlEnum ("SCNL") SCNL          ,
+    @XmlEnum ("SCRT") SCRT          ,
+    @XmlEnum ("PSWD") PSWD          ,
+    @XmlEnum ("PPSG") PPSG          ,
+    @XmlEnum ("NPIN") NPIN          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.AuthenticationMethod8Code
+{
+    @XmlEnum ("UKNW") UKNW          ,
+    @XmlEnum ("TOKN") TOKN          ,
+    @XmlEnum ("CPSG") CPSG          ,
+    @XmlEnum ("ADDS") ADDS          ,
+    @XmlEnum ("SNCT") SNCT          ,
+    @XmlEnum ("CSEC") CSEC          ,
+    @XmlEnum ("SCNL") SCNL          ,
+    @XmlEnum ("SCRT") SCRT          ,
+    @XmlEnum ("TOKP") TOKP          ,
+    @XmlEnum ("PSWD") PSWD          ,
+    @XmlEnum ("PSVE") PSVE          ,
+    @XmlEnum ("PPSG") PPSG          ,
+    @XmlEnum ("OTHR") OTHR          ,
+    @XmlEnum ("NPIN") NPIN          ,
+    @XmlEnum ("FPIN") FPIN          ,
+    @XmlEnum ("MOBL") MOBL          ,
+    @XmlEnum ("MERC") MERC          ,
+    @XmlEnum ("MANU") MANU          ,
+    @XmlEnum ("CSCV") CSCV          ,
+    @XmlEnum ("CRYP") CRYP          ,
+    @XmlEnum ("CDHI") CDHI          ,
+    @XmlEnum ("BIOM") BIOM          ,
+    @XmlEnum ("BYPS") BYPS          ,
+    @XmlEnum ("ADDB") ADDB          ,
+    @XmlEnum ("TOKA") TOKA          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.AuthenticationResult1Code
+{
+    @XmlEnum ("UCRP") UCRP          ,
+    @XmlEnum ("CRPT") CRPT          ,
+    @XmlEnum ("AUTH") AUTH          ,
+    @XmlEnum ("CARD") CARD          ,
+    @XmlEnum ("MRCH") MRCH          ,
+    @XmlEnum ("DENY") DENY          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.AuthorisationResult17 #69649  
+{
+    @XmlElement TMSTrggr           : ISO20022.Caaa002001.TMSTrigger1 #1  ,
+    @XmlElement CmpltnReqrd        : String #2  ,
+    @XmlElement AuthstnCd          : String #3  ,
+    @XmlElement RspnToAuthstn      : ISO20022.Caaa002001.ResponseType10 #4  ,
+    @XmlElement AuthstnNtty        : ISO20022.Caaa002001.GenericIdentification90 #5  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(TMSTrggr), 
+        validElement(RspnToAuthstn), 
+        validElement(AuthstnNtty)) #69648  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.BarcodeType1Code
+{
+    @XmlEnum ("UPCA") UPCA          ,
+    @XmlEnum ("P417") P417          ,
+    @XmlEnum ("EAN8") EAN8          ,
+    @XmlEnum ("EA13") EA13          ,
+    @XmlEnum ("C039") C039          ,
+    @XmlEnum ("C025") C025          ,
+    @XmlEnum ("C128") C128          ,
+    @XmlEnum ("COQR") COQR          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.BinRange1 #69651  
+{
+    @XmlElement HghrBin            : String #1  ,
+    @XmlElement LwrBin             : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("HghrBin", HghrBin, "[0-9]{1,15)"), 
+        validPattern ("LwrBin", LwrBin, "[0-9]{1,15)")) #69650  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.BytePadding1Code
+{
+    @XmlEnum ("RAND") RAND          ,
+    @XmlEnum ("NULL") NULL          ,
+    @XmlEnum ("NULG") NULG          ,
+    @XmlEnum ("NUL8") NUL8          ,
+    @XmlEnum ("LNGT") LNGT          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.CardAccountType3Code
+{
+    @XmlEnum ("FLTC") FLTC          ,
+    @XmlEnum ("PRPD") PRPD          ,
+    @XmlEnum ("UVRL") UVRL          ,
+    @XmlEnum ("STBD") STBD          ,
+    @XmlEnum ("SVNG") SVNG          ,
+    @XmlEnum ("RVLV") RVLV          ,
+    @XmlEnum ("RTRM") RTRM          ,
+    @XmlEnum ("MTGL") MTGL          ,
+    @XmlEnum ("MNMC") MNMC          ,
+    @XmlEnum ("MNMK") MNMK          ,
+    @XmlEnum ("MBNW") MBNW          ,
+    @XmlEnum ("LCDT") LCDT          ,
+    @XmlEnum ("INVS") INVS          ,
+    @XmlEnum ("ISTL") ISTL          ,
+    @XmlEnum ("HEQL") HEQL          ,
+    @XmlEnum ("EPRS") EPRS          ,
+    @XmlEnum ("DFLT") DFLT          ,
+    @XmlEnum ("CDBT") CDBT          ,
+    @XmlEnum ("CURR") CURR          ,
+    @XmlEnum ("CRDT") CRDT          ,
+    @XmlEnum ("CHCK") CHCK          ,
+    @XmlEnum ("CTDP") CTDP          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.CardDataReading5Code
+{
+    @XmlEnum ("CDFL") CDFL          ,
+    @XmlEnum ("ECTL") ECTL          ,
+    @XmlEnum ("CTLS") CTLS          ,
+    @XmlEnum ("DFLE") DFLE          ,
+    @XmlEnum ("CICC") CICC          ,
+    @XmlEnum ("MGST") MGST          ,
+    @XmlEnum ("BRCD") BRCD          ,
+    @XmlEnum ("PHYS") PHYS          ,
+    @XmlEnum ("TAGC") TAGC          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.CardDataReading8Code
+{
+    @XmlEnum ("OPTC") OPTC          ,
+    @XmlEnum ("QRCD") QRCD          ,
+    @XmlEnum ("UNKW") UNKW          ,
+    @XmlEnum ("SICC") SICC          ,
+    @XmlEnum ("CDFL") CDFL          ,
+    @XmlEnum ("ECTL") ECTL          ,
+    @XmlEnum ("CTLS") CTLS          ,
+    @XmlEnum ("DFLE") DFLE          ,
+    @XmlEnum ("CICC") CICC          ,
+    @XmlEnum ("MGST") MGST          ,
+    @XmlEnum ("BRCD") BRCD          ,
+    @XmlEnum ("PHYS") PHYS          ,
+    @XmlEnum ("TAGC") TAGC          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.CardIdentificationType1Code
+{
+    @XmlEnum ("UUID") UUID          ,
+    @XmlEnum ("PRIV") PRIV          ,
+    @XmlEnum ("CPAN") CPAN          ,
+    @XmlEnum ("PHON") PHON          ,
+    @XmlEnum ("ISO2") ISO2          ,
+    @XmlEnum ("BARC") BARC          ,
+    @XmlEnum ("ACCT") ACCT          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.CardPaymentEnvironment81 #69653  
+{
+    @XmlElement SaleEnvt           : ISO20022.Caaa002001.RetailerSaleEnvironment2 #1  ,
+    @XmlElement PrtctdCrdhldrData  : ISO20022.Caaa002001.ContentInformationType40 #2  ,
+    @XmlElement Crdhldr            : ISO20022.Caaa002001.Cardholder21 #3  ,
+    @XmlElement MrchntTkn          : ISO20022.Caaa002001.MerchantToken2 #4  ,
+    @XmlElement PmtTkn             : ISO20022.Caaa002001.Token1 #5  ,
+    @XmlElement Wllt               : ISO20022.Caaa002001.CustomerDevice3 #6  ,
+    @XmlElement CstmrDvc           : ISO20022.Caaa002001.CustomerDevice3 #7  ,
+    @XmlElement LltyAcct           : List<ISO20022.Caaa002001.LoyaltyAccount3> #8  ,
+    @XmlElement StordValAcct       : List<ISO20022.Caaa002001.StoredValueAccount2> #9  ,
+    @XmlElement Chck               : ISO20022.Caaa002001.Check1 #10  ,
+    @XmlElement Card               : ISO20022.Caaa002001.PaymentCard35 #11  ,
+    @XmlElement POI                : ISO20022.Caaa002001.PointOfInteraction15 #12  ,
+    @XmlElement Mrchnt             : ISO20022.Caaa002001.Organisation41 #13  ,
+    @XmlElement SvcPrvdr           : ISO20022.Caaa002001.Acquirer10 #14  ,
+    @XmlElement Acqrr              : ISO20022.Caaa002001.Acquirer10 #15  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(SaleEnvt), 
+        validElement(PrtctdCrdhldrData), 
+        validElement(Crdhldr), 
+        validElement(MrchntTkn), 
+        validElement(PmtTkn), 
+        validElement(Wllt), 
+        validElement(CstmrDvc), 
+        validList ("LltyAcct", LltyAcct), 
+        validElement(LltyAcct), 
+        validList ("StordValAcct", StordValAcct), 
+        validElement(StordValAcct), 
+        validElement(Chck), 
+        validElement(Card), 
+        validElement(POI), 
+        validElement(Mrchnt), 
+        validElement(SvcPrvdr), 
+        validElement(Acqrr)) #69652  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.CardPaymentTransaction137 #69655  
+{
+    @XmlElement MrchntRefData      : String #1  ,
+    @XmlElement TxDtls             : ISO20022.Caaa002001.CardPaymentTransactionDetails53 #2  ,
+    @XmlElement IntrchngData       : String #3  ,
+    @XmlElement RcncltnId          : String #4  ,
+    @XmlElement RcptTxId           : String #5  ,
+    @XmlElement InitrTxId          : String #6  ,
+    @XmlElement TxId               : ISO20022.Caaa002001.TransactionIdentifier1 #7  ,
+    @XmlElement SaleRefId          : String #8  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(TxDtls), 
+        validElement(TxId)) #69654  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.CardPaymentTransaction144 #69657  
+{
+    @XmlElement CcyConvsElgblty    : ISO20022.Caaa002001.CurrencyConversion29 #1  ,
+    @XmlElement Actn               : List<ISO20022.Caaa002001.Action17> #2  ,
+    @XmlElement PrtctdBal          : ISO20022.Caaa002001.ContentInformationType40 #3  ,
+    @XmlElement Bal                : ISO20022.Caaa002001.AmountAndDirection93 #4  ,
+    @XmlElement AddtlAvlblPdct     : List<ISO20022.Caaa002001.Product5> #5  ,
+    @XmlElement NotAllwdPdctCd     : List<ISO20022.Caaa002001.Product4> #6  ,
+    @XmlElement AllwdPdctCd        : List<ISO20022.Caaa002001.Product4> #7  ,
+    @XmlElement AuthstnRslt        : ISO20022.Caaa002001.AuthorisationResult17 #8  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(CcyConvsElgblty), 
+        validList ("Actn", Actn), 
+        validElement(Actn), 
+        validElement(PrtctdBal), 
+        validElement(Bal), 
+        validList ("AddtlAvlblPdct", AddtlAvlblPdct), 
+        validElement(AddtlAvlblPdct), 
+        validList ("NotAllwdPdctCd", NotAllwdPdctCd), 
+        validElement(NotAllwdPdctCd), 
+        validList ("AllwdPdctCd", AllwdPdctCd), 
+        validElement(AllwdPdctCd), 
+        validElement(AuthstnRslt)) #69656  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.CardPaymentTransactionDetails53 #69659  
+{
+    @XmlElement ICCRltdData        : String #1  ,
+    @XmlElement AddtlInf           : List<ISO20022.Caaa002001.ExternallyDefinedData5> #2  ,
+    @XmlElement TtlAuthrsdAmt      : Decimal #3  ,
+    @XmlElement CmpltnSeqCntr      : Decimal #4  ,
+    @XmlElement CmpltnSeqNb        : Decimal #5  ,
+    @XmlElement ReSubmissnCntr     : Decimal #6  ,
+    @XmlElement DlvryLctn          : String #7  ,
+    @XmlElement SaleItm            : List<ISO20022.Caaa002001.Product6> #8  ,
+    @XmlElement PdctCdSetId        : String #9  ,
+    @XmlElement AggtnTx            : ISO20022.Caaa002001.AggregationTransaction3 #10  ,
+    @XmlElement Rcrng              : ISO20022.Caaa002001.RecurringTransaction6 #11  ,
+    @XmlElement Instlmt            : List<ISO20022.Caaa002001.Instalment5> #12  ,
+    @XmlElement CcyConvsRslt       : ISO20022.Caaa002001.CurrencyConversion30 #13  ,
+    @XmlElement AcctTp             : String #14  ,
+    @XmlElement UattnddLvlCtgy     : String #15  ,
+    @XmlElement OnLineRsn          : List<String> #16  ,
+    @XmlElement VldtyDt            : DateTime #17  ,
+    @XmlElement InvcAmt            : Decimal #18  ,
+    @XmlElement AuthrsdAmt         : Decimal #19  ,
+    @XmlElement ReqdAmt            : Decimal #20  ,
+    @XmlElement DtldAmt            : ISO20022.Caaa002001.DetailedAmount15 #21  ,
+    @XmlElement AmtQlfr            : String #22  ,
+    @XmlElement CmltvAmt           : Decimal #23  ,
+    @XmlElement TtlAmt             : Decimal #24  ,
+    @XmlElement Ccy                : String #25  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("AddtlInf", AddtlInf), 
+        validElement(AddtlInf), 
+        validList ("SaleItm", SaleItm), 
+        validElement(SaleItm), 
+        validElement(AggtnTx), 
+        validElement(Rcrng), 
+        validList ("Instlmt", Instlmt), 
+        validElement(Instlmt), 
+        validElement(CcyConvsRslt), 
+        validPattern ("UattnddLvlCtgy", UattnddLvlCtgy, "[0-9]{1,35)"), 
+        validElement(DtldAmt), 
+        validPattern ("Ccy", Ccy, "[A-Z]{3,3)")) #69658  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.CardProductType1Code
+{
+    @XmlEnum ("CONS") CONS          ,
+    @XmlEnum ("COMM") COMM          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.Cardholder21 #69661  
+{
+    @XmlElement MobData            : List<ISO20022.Caaa002001.MobileData6> #1  ,
+    @XmlElement PrsnlData          : String #2  ,
+    @XmlElement TxVrfctnRslt       : List<ISO20022.Caaa002001.TransactionVerificationResult4> #3  ,
+    @XmlElement Authntcn           : List<ISO20022.Caaa002001.CardholderAuthentication17> #4  ,
+    @XmlElement Vhcl               : ISO20022.Caaa002001.Vehicle1 #5  ,
+    @XmlElement TripNb             : String #6  ,
+    @XmlElement ShppgAdr           : ISO20022.Caaa002001.PostalAddress22 #7  ,
+    @XmlElement BllgAdr            : ISO20022.Caaa002001.PostalAddress22 #8  ,
+    @XmlElement Lang               : String #9  ,
+    @XmlElement Nm                 : String #10  ,
+    @XmlElement Id                 : ISO20022.Caaa002001.PersonIdentification15 #11  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("MobData", MobData), 
+        validElement(MobData), 
+        validList ("TxVrfctnRslt", TxVrfctnRslt), 
+        validElement(TxVrfctnRslt), 
+        validList ("Authntcn", Authntcn), 
+        validElement(Authntcn), 
+        validElement(Vhcl), 
+        validElement(ShppgAdr), 
+        validElement(BllgAdr), 
+        validElement(Id)) #69660  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.CardholderAuthentication17 #69663  
+{
+    @XmlElement AuthntcnAddtlInf   : ISO20022.Caaa002001.ExternallyDefinedData5 #1  ,
+    @XmlElement AuthntcnRslt       : String #2  ,
+    @XmlElement AuthntcnLvl        : String #3  ,
+    @XmlElement AuthntcnTp         : String #4  ,
+    @XmlElement AdrVrfctn          : ISO20022.Caaa002001.AddressVerification1 #5  ,
+    @XmlElement CrdhldrId          : ISO20022.Caaa002001.PersonIdentification15 #6  ,
+    @XmlElement CrdhldrOnLinePIN   : ISO20022.Caaa002001.OnLinePIN11 #7  ,
+    @XmlElement PrtctdAuthntcnVal  : ISO20022.Caaa002001.ContentInformationType40 #8  ,
+    @XmlElement AuthntcnVal        : String #9  ,
+    @XmlElement AuthntcnXmptn      : String #10  ,
+    @XmlElement AuthntcnMtd        : String #11  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(AuthntcnAddtlInf), 
+        validElement(AdrVrfctn), 
+        validElement(CrdhldrId), 
+        validElement(CrdhldrOnLinePIN), 
+        validElement(PrtctdAuthntcnVal)) #69662  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.CardholderVerificationCapability4Code
+{
+    @XmlEnum ("OTHR") OTHR          ,
+    @XmlEnum ("NOVF") NOVF          ,
+    @XmlEnum ("NBIO") NBIO          ,
+    @XmlEnum ("SCEC") SCEC          ,
+    @XmlEnum ("PKIS") PKIS          ,
+    @XmlEnum ("NPIN") NPIN          ,
+    @XmlEnum ("FEPN") FEPN          ,
+    @XmlEnum ("FCPN") FCPN          ,
+    @XmlEnum ("FDSG") FDSG          ,
+    @XmlEnum ("FBIO") FBIO          ,
+    @XmlEnum ("FBIG") FBIG          ,
+    @XmlEnum ("MNVR") MNVR          ,
+    @XmlEnum ("MNSG") MNSG          ,
+    @XmlEnum ("CHDT") CHDT          ,
+    @XmlEnum ("APKI") APKI          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.CertificateIssuer1 #69665  
+{
+    @XmlElement RltvDstngshdNm     : List<ISO20022.Caaa002001.RelativeDistinguishedName1> #1  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("RltvDstngshdNm", RltvDstngshdNm), 
+        validList ("RltvDstngshdNm", RltvDstngshdNm), 
+        validElement(RltvDstngshdNm)) #69664  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.Check1 #69667  
+{
+    @XmlElement Ctry               : String #1  ,
+    @XmlElement ChckTp             : String #2  ,
+    @XmlElement ChckTrckData2      : ISO20022.Caaa002001.TrackData2 #3  ,
+    @XmlElement ChckCardNb         : String #4  ,
+    @XmlElement ChckNb             : String #5  ,
+    @XmlElement AcctNb             : String #6  ,
+    @XmlElement BkId               : String #7  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(ChckTrckData2)) #69666  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.CheckType1Code
+{
+    @XmlEnum ("PERS") PERS          ,
+    @XmlEnum ("PAYR") PAYR          ,
+    @XmlEnum ("GOVC") GOVC          ,
+    @XmlEnum ("BUSI") BUSI          ,
+    @XmlEnum ("BANK") BANK          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.Commission18 #69669  
+{
+    @XmlElement AddtlInf           : String #1  ,
+    @XmlElement Rate               : Decimal #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69668  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.Commission19 #69671  
+{
+    @XmlElement AddtlInf           : String #1  ,
+    @XmlElement Amt                : Decimal #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69670  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.CommunicationAddress9 #69673  
+{
+    @XmlElement AddtlCtctInf       : String #1  ,
+    @XmlElement CstmrSvc           : String #2  ,
+    @XmlElement Phne               : String #3  ,
+    @XmlElement URLAdr             : String #4  ,
+    @XmlElement Email              : String #5  ,
+    @XmlElement PstlAdr            : ISO20022.Caaa002001.PostalAddress22 #6  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("CstmrSvc", CstmrSvc, "\+[0-9]{1,3)-[0-9()+\-]{1,30)"), 
+        validPattern ("Phne", Phne, "\+[0-9]{1,3)-[0-9()+\-]{1,30)"), 
+        validElement(PstlAdr)) #69672  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.CommunicationCharacteristics5 #69675  
+{
+    @XmlElement PhysIntrfc         : ISO20022.Caaa002001.PhysicalInterfaceParameter1 #1  ,
+    @XmlElement Params             : ISO20022.Caaa002001.NetworkParameters7 #2  ,
+    @XmlElement Actv               : String #3  ,
+    @XmlElement RmotPty            : List<String> #4  ,
+    @XmlElement ComTp              : String #5  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(PhysIntrfc), 
+        validElement(Params), 
+        validRequired ("RmotPty", RmotPty)) #69674  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.ContentInformationType37 #69677  
+{
+    @XmlElement AuthntcdData       : ISO20022.Caaa002001.AuthenticatedData10 #1  ,
+    @XmlElement CnttTp             : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(AuthntcdData)) #69676  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.ContentInformationType38 #69679  
+{
+    @XmlElement SgndData           : ISO20022.Caaa002001.SignedData9 #1  ,
+    @XmlElement AuthntcdData       : ISO20022.Caaa002001.AuthenticatedData10 #2  ,
+    @XmlElement CnttTp             : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(SgndData), 
+        validElement(AuthntcdData)) #69678  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.ContentInformationType39 #69681  
+{
+    @XmlElement DgstdData          : ISO20022.Caaa002001.DigestedData6 #1  ,
+    @XmlElement SgndData           : ISO20022.Caaa002001.SignedData9 #2  ,
+    @XmlElement AuthntcdData       : ISO20022.Caaa002001.AuthenticatedData10 #3  ,
+    @XmlElement EnvlpdData         : ISO20022.Caaa002001.EnvelopedData11 #4  ,
+    @XmlElement CnttTp             : String #5  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(DgstdData), 
+        validElement(SgndData), 
+        validElement(AuthntcdData), 
+        validElement(EnvlpdData)) #69680  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.ContentInformationType40 #69683  
+{
+    @XmlElement EnvlpdData         : ISO20022.Caaa002001.EnvelopedData11 #1  ,
+    @XmlElement CnttTp             : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(EnvlpdData)) #69682  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.ContentType2Code
+{
+    @XmlEnum ("AUTH") AUTH          ,
+    @XmlEnum ("DGST") DGST          ,
+    @XmlEnum ("EVLP") EVLP          ,
+    @XmlEnum ("SIGN") SIGN          ,
+    @XmlEnum ("DATA") DATA          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.CryptographicKey18 #69685  
+{
+    @XmlElement AddtlMgmtInf       : List<ISO20022.Caaa002001.GenericInformation1> #1  ,
+    @XmlElement KeyChckVal         : String #2  ,
+    @XmlElement PrtctdCmpntWthAuthrsdAccs : List<ISO20022.Caaa002001.ContentInformationType39> #3  ,
+    @XmlElement CmpntWthAuthrsdAccs : List<ISO20022.Caaa002001.GenericIdentification186> #4  ,
+    @XmlElement KeyVal             : ISO20022.Caaa002001.ContentInformationType39 #5  ,
+    @XmlElement DeactvtnDt         : DateTime #6  ,
+    @XmlElement ActvtnDt           : DateTime #7  ,
+    @XmlElement Fctn               : List<String> #8  ,
+    @XmlElement Tp                 : String #9  ,
+    @XmlElement Vrsn               : String #10  ,
+    @XmlElement ItmNb              : String #11  ,
+    @XmlElement SctyPrfl           : String #12  ,
+    @XmlElement Nm                 : String #13  ,
+    @XmlElement AddtlId            : String #14  ,
+    @XmlElement Id                 : String #15  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("AddtlMgmtInf", AddtlMgmtInf), 
+        validElement(AddtlMgmtInf), 
+        validList ("PrtctdCmpntWthAuthrsdAccs", PrtctdCmpntWthAuthrsdAccs), 
+        validElement(PrtctdCmpntWthAuthrsdAccs), 
+        validList ("CmpntWthAuthrsdAccs", CmpntWthAuthrsdAccs), 
+        validElement(CmpntWthAuthrsdAccs), 
+        validElement(KeyVal)) #69684  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.CryptographicKeyType3Code
+{
+    @XmlEnum ("EDE4") EDE4          ,
+    @XmlEnum ("AES5") AES5          ,
+    @XmlEnum ("AES9") AES9          ,
+    @XmlEnum ("DKP9") DKP9          ,
+    @XmlEnum ("EDE3") EDE3          ,
+    @XmlEnum ("AES2") AES2          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.CurrencyConversion29 #69687  
+{
+    @XmlElement DclrtnDtls         : List<ISO20022.Caaa002001.ActionMessage11> #1  ,
+    @XmlElement MrkUpDtls          : List<ISO20022.Caaa002001.Commission18> #2  ,
+    @XmlElement ComssnDtls         : List<ISO20022.Caaa002001.Commission19> #3  ,
+    @XmlElement OrgnlAmt           : ISO20022.Caaa002001.OriginalAmountDetails1 #4  ,
+    @XmlElement AplblBinRg         : List<ISO20022.Caaa002001.BinRange1> #5  ,
+    @XmlElement SrcCcy             : ISO20022.Caaa002001.CurrencyDetails2 #6  ,
+    @XmlElement VldUntil           : DateTime #7  ,
+    @XmlElement VldFr              : DateTime #8  ,
+    @XmlElement QtnDt              : DateTime #9  ,
+    @XmlElement NvrtdXchgRate      : Decimal #10  ,
+    @XmlElement XchgRate           : Decimal #11  ,
+    @XmlElement RsltgAmt           : Decimal #12  ,
+    @XmlElement TrgtCcy            : ISO20022.Caaa002001.CurrencyDetails3 #13  ,
+    @XmlElement CcyConvsId         : String #14  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("DclrtnDtls", DclrtnDtls), 
+        validElement(DclrtnDtls), 
+        validList ("MrkUpDtls", MrkUpDtls), 
+        validElement(MrkUpDtls), 
+        validList ("ComssnDtls", ComssnDtls), 
+        validElement(ComssnDtls), 
+        validElement(OrgnlAmt), 
+        validList ("AplblBinRg", AplblBinRg), 
+        validElement(AplblBinRg), 
+        validElement(SrcCcy), 
+        validElement(TrgtCcy)) #69686  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.CurrencyConversion30 #69689  
+{
+    @XmlElement Convs              : ISO20022.Caaa002001.CurrencyConversion29 #1  ,
+    @XmlElement AccptdByCrdhldr    : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Convs)) #69688  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.CurrencyDetails2 #69691  
+{
+    @XmlElement Nm                 : String #1  ,
+    @XmlElement Dcml               : Decimal #2  ,
+    @XmlElement NmrcCd             : String #3  ,
+    @XmlElement AlphaCd            : String #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("NmrcCd", NmrcCd, "[0-9]{3)"), 
+        validPattern ("AlphaCd", AlphaCd, "[A-Z]{3,3)")) #69690  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.CurrencyDetails3 #69693  
+{
+    @XmlElement Nm                 : String #1  ,
+    @XmlElement Dcml               : Decimal #2  ,
+    @XmlElement NmrcCd             : String #3  ,
+    @XmlElement AlphaCd            : String #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("NmrcCd", NmrcCd, "[0-9]{3)"), 
+        validPattern ("AlphaCd", AlphaCd, "[A-Z]{3,3)")) #69692  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.CustomerDevice3 #69695  
+{
+    @XmlElement Prvdr              : String #1  ,
+    @XmlElement Tp                 : String #2  ,
+    @XmlElement Id                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69694  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.DateAndPlaceOfBirth1 #69697  
+{
+    @XmlElement CtryOfBirth        : String #1  ,
+    @XmlElement CityOfBirth        : String #2  ,
+    @XmlElement PrvcOfBirth        : String #3  ,
+    @XmlElement BirthDt            : DateTime #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("CtryOfBirth", CtryOfBirth, "[A-Z]{2,2)")) #69696  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.DetailedAmount15 #69699  
+{
+    @XmlElement Srchrg             : List<ISO20022.Caaa002001.DetailedAmount4> #1  ,
+    @XmlElement ValAddedTax        : List<ISO20022.Caaa002001.DetailedAmount4> #2  ,
+    @XmlElement Rbt                : List<ISO20022.Caaa002001.DetailedAmount4> #3  ,
+    @XmlElement Fees               : List<ISO20022.Caaa002001.DetailedAmount4> #4  ,
+    @XmlElement Grtty              : Decimal #5  ,
+    @XmlElement CshBck             : Decimal #6  ,
+    @XmlElement AmtGoodsAndSvcs    : Decimal #7  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("Srchrg", Srchrg), 
+        validElement(Srchrg), 
+        validList ("ValAddedTax", ValAddedTax), 
+        validElement(ValAddedTax), 
+        validList ("Rbt", Rbt), 
+        validElement(Rbt), 
+        validList ("Fees", Fees), 
+        validElement(Fees)) #69698  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.DetailedAmount21 #69701  
+{
+    @XmlElement Labl               : String #1  ,
+    @XmlElement ICCRltdData        : String #2  ,
+    @XmlElement CardDataNtryMd     : String #3  ,
+    @XmlElement DtTm               : DateTime #4  ,
+    @XmlElement Amt                : Decimal #5  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69700  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.DetailedAmount4 #69703  
+{
+    @XmlElement Labl               : String #1  ,
+    @XmlElement Amt                : Decimal #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69702  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.DigestedData6 #69705  
+{
+    @XmlElement Dgst               : String #1  ,
+    @XmlElement NcpsltdCntt        : ISO20022.Caaa002001.EncapsulatedContent3 #2  ,
+    @XmlElement DgstAlgo           : ISO20022.Caaa002001.AlgorithmIdentification36 #3  ,
+    @XmlElement Vrsn               : Decimal #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(NcpsltdCntt), 
+        validElement(DgstAlgo)) #69704  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.DisplayCapabilities4 #69707  
+{
+    @XmlElement AvlblLang          : List<String> #1  ,
+    @XmlElement LineWidth          : Decimal #2  ,
+    @XmlElement NbOfLines          : Decimal #3  ,
+    @XmlElement AvlblFrmt          : List<String> #4  ,
+    @XmlElement Dstn               : List<String> #5  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("Dstn", Dstn)) #69706  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+type ISO20022.Caaa002001.Document
+{
+}
+[
+    @XmlElement AccptrAuthstnRspn  : ISO20022.Caaa002001.AcceptorAuthorisationResponseV14,
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(AccptrAuthstnRspn))
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.EncapsulatedContent3 #69709  
+{
+    @XmlElement Cntt               : String #1  ,
+    @XmlElement CnttTp             : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69708  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.EncryptedContent7 #69711  
+{
+    @XmlElement NcrptdData         : String #1  ,
+    @XmlElement CnttNcrptnAlgo     : ISO20022.Caaa002001.AlgorithmIdentification32 #2  ,
+    @XmlElement CnttTp             : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(CnttNcrptnAlgo)) #69710  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.EncryptionFormat2Code
+{
+    @XmlEnum ("I238") I238          ,
+    @XmlEnum ("TR34") TR34          ,
+    @XmlEnum ("TR31") TR31          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.EnvelopedData11 #69713  
+{
+    @XmlElement NcrptdCntt         : ISO20022.Caaa002001.EncryptedContent7 #1  ,
+    @XmlElement Rcpt               : List<ISO20022.Caaa002001.Recipient15Choice> #2  ,
+    @XmlElement OrgtrInf           : ISO20022.Caaa002001.OriginatorInformation1 #3  ,
+    @XmlElement Vrsn               : Decimal #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(NcrptdCntt), 
+        validRequired ("Rcpt", Rcpt), 
+        validList ("Rcpt", Rcpt), 
+        validElement(Rcpt), 
+        validElement(OrgtrInf)) #69712  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.Exemption1Code
+{
+    @XmlEnum ("TMBE") TMBE          ,
+    @XmlEnum ("PKGE") PKGE          ,
+    @XmlEnum ("TRAE") TRAE          ,
+    @XmlEnum ("SCAD") SCAD          ,
+    @XmlEnum ("SCPE") SCPE          ,
+    @XmlEnum ("RECP") RECP          ,
+    @XmlEnum ("MINT") MINT          ,
+    @XmlEnum ("LOWA") LOWA          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.ExternallyDefinedData5 #69715  
+{
+    @XmlElement Tp                 : String #1  ,
+    @XmlElement PrtctdVal          : ISO20022.Caaa002001.ContentInformationType39 #2  ,
+    @XmlElement Val                : String #3  ,
+    @XmlElement Id                 : String #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(PrtctdVal)) #69714  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.Frequency3Code
+{
+    @XmlEnum ("TEND") TEND          ,
+    @XmlEnum ("DAIL") DAIL          ,
+    @XmlEnum ("WEEK") WEEK          ,
+    @XmlEnum ("MIAN") MIAN          ,
+    @XmlEnum ("QURT") QURT          ,
+    @XmlEnum ("MNTH") MNTH          ,
+    @XmlEnum ("YEAR") YEAR          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.GenericIdentification176 #69717  
+{
+    @XmlElement ShrtNm             : String #1  ,
+    @XmlElement Ctry               : String #2  ,
+    @XmlElement Issr               : String #3  ,
+    @XmlElement Tp                 : String #4  ,
+    @XmlElement Id                 : String #5  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("Ctry", Ctry, "[a-zA-Z]{2,3)")) #69716  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.GenericIdentification177 #69719  
+{
+    @XmlElement Glctn              : ISO20022.Caaa002001.Geolocation1 #1  ,
+    @XmlElement RmotAccs           : ISO20022.Caaa002001.NetworkParameters7 #2  ,
+    @XmlElement ShrtNm             : String #3  ,
+    @XmlElement Ctry               : String #4  ,
+    @XmlElement Issr               : String #5  ,
+    @XmlElement Tp                 : String #6  ,
+    @XmlElement Id                 : String #7  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Glctn), 
+        validElement(RmotAccs), 
+        validPattern ("Ctry", Ctry, "[a-zA-Z]{2,3)")) #69718  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.GenericIdentification186 #69721  
+{
+    @XmlElement Tp                 : String #1  ,
+    @XmlElement Id                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69720  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.GenericIdentification32 #69723  
+{
+    @XmlElement ShrtNm             : String #1  ,
+    @XmlElement Issr               : String #2  ,
+    @XmlElement Tp                 : String #3  ,
+    @XmlElement Id                 : String #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69722  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.GenericIdentification4 #69725  
+{
+    @XmlElement IdTp               : String #1  ,
+    @XmlElement Id                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69724  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.GenericIdentification48 #69727  
+{
+    @XmlElement Issr               : String #1  ,
+    @XmlElement Vrsn               : String #2  ,
+    @XmlElement Id                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69726  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.GenericIdentification90 #69729  
+{
+    @XmlElement ShrtNm             : String #1  ,
+    @XmlElement Ctry               : String #2  ,
+    @XmlElement Issr               : String #3  ,
+    @XmlElement Tp                 : String #4  ,
+    @XmlElement Id                 : String #5  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("Ctry", Ctry, "[a-zA-Z]{2,3)")) #69728  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.GenericInformation1 #69731  
+{
+    @XmlElement Val                : String #1  ,
+    @XmlElement Nm                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69730  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.Geolocation1 #69733  
+{
+    @XmlElement UTMCordints        : ISO20022.Caaa002001.GeolocationUTMCoordinates1 #1  ,
+    @XmlElement GeogcCordints      : ISO20022.Caaa002001.GeolocationGeographicCoordinates1 #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(UTMCordints), 
+        validElement(GeogcCordints)) #69732  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.GeolocationGeographicCoordinates1 #69735  
+{
+    @XmlElement Long               : String #1  ,
+    @XmlElement Lat                : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69734  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.GeolocationUTMCoordinates1 #69737  
+{
+    @XmlElement UTMNrthwrd         : String #1  ,
+    @XmlElement UTMEstwrd          : String #2  ,
+    @XmlElement UTMZone            : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69736  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.GracePeriod1 #69739  
+{
+    @XmlElement OthrUnitTp         : String #1  ,
+    @XmlElement UnitTp             : String #2  ,
+    @XmlElement Tm                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("Tm", Tm, "[0-9]{1,3)")) #69738  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.GracePeriodUnitType1Code
+{
+    @XmlEnum ("DAYS") DAYS          ,
+    @XmlEnum ("MNTH") MNTH          ,
+    @XmlEnum ("OTHN") OTHN          ,
+    @XmlEnum ("OTHP") OTHP          ,
+    @XmlEnum ("PMTS") PMTS          ,
+    @XmlEnum ("WEKS") WEKS          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.Header70 #69741  
+{
+    @XmlElement Tracblt            : List<ISO20022.Caaa002001.Traceability8> #1  ,
+    @XmlElement RcptPty            : ISO20022.Caaa002001.GenericIdentification177 #2  ,
+    @XmlElement InitgPty           : ISO20022.Caaa002001.GenericIdentification176 #3  ,
+    @XmlElement CreDtTm            : DateTime #4  ,
+    @XmlElement ReTrnsmssnCntr     : String #5  ,
+    @XmlElement XchgId             : Decimal #6  ,
+    @XmlElement PrtcolVrsn         : String #7  ,
+    @XmlElement MsgFctn            : String #8  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("Tracblt", Tracblt), 
+        validElement(Tracblt), 
+        validElement(RcptPty), 
+        validElement(InitgPty), 
+        validPattern ("ReTrnsmssnCntr", ReTrnsmssnCntr, "[0-9]{1,3)")) #69740  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.InformationQualify1Code
+{
+    @XmlEnum ("VCHR") VCHR          ,
+    @XmlEnum ("STAT") STAT          ,
+    @XmlEnum ("SOND") SOND          ,
+    @XmlEnum ("RCPT") RCPT          ,
+    @XmlEnum ("POIR") POIR          ,
+    @XmlEnum ("INPT") INPT          ,
+    @XmlEnum ("ERRO") ERRO          ,
+    @XmlEnum ("DOCT") DOCT          ,
+    @XmlEnum ("DISP") DISP          ,
+    @XmlEnum ("CUSA") CUSA          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.Instalment5 #69743  
+{
+    @XmlElement PlanNtce           : List<ISO20022.Caaa002001.ActionMessage11> #1  ,
+    @XmlElement GracePrd           : List<ISO20022.Caaa002001.GracePeriod1> #2  ,
+    @XmlElement IntrstRate         : List<ISO20022.Caaa002001.InterestRateDetails1> #3  ,
+    @XmlElement DtldChrgs          : List<ISO20022.Caaa002001.InstalmentAmountDetails1> #4  ,
+    @XmlElement Chrgs              : Decimal #5  ,
+    @XmlElement LastAmt            : Decimal #6  ,
+    @XmlElement SbsqntAmt          : Decimal #7  ,
+    @XmlElement FrstAmt            : Decimal #8  ,
+    @XmlElement TtlAmt             : ISO20022.Caaa002001.ActiveCurrencyAndAmount #9  ,
+    @XmlElement FrstPmtDt          : DateTime #10  ,
+    @XmlElement TtlNbOfPmts        : Decimal #11  ,
+    @XmlElement InstlmtPrd         : Decimal #12  ,
+    @XmlElement PrdUnit            : String #13  ,
+    @XmlElement SeqNb              : Decimal #14  ,
+    @XmlElement PlanOwnr           : String #15  ,
+    @XmlElement PlanId             : String #16  ,
+    @XmlElement InstlmtPlan        : List<String> #17  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("PlanNtce", PlanNtce), 
+        validElement(PlanNtce), 
+        validList ("GracePrd", GracePrd), 
+        validElement(GracePrd), 
+        validList ("IntrstRate", IntrstRate), 
+        validElement(IntrstRate), 
+        validList ("DtldChrgs", DtldChrgs), 
+        validElement(DtldChrgs), 
+        validElement(TtlAmt)) #69742  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.InstalmentAmountDetails1 #69745  
+{
+    @XmlElement Pctg               : Decimal #1  ,
+    @XmlElement Amt                : ISO20022.Caaa002001.Amount5 #2  ,
+    @XmlElement SubTp              : String #3  ,
+    @XmlElement OthrTp             : String #4  ,
+    @XmlElement Tp                 : String #5  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Amt)) #69744  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.InstalmentAmountDetailsType1Code
+{
+    @XmlEnum ("AFCO") AFCO          ,
+    @XmlEnum ("EXPN") EXPN          ,
+    @XmlEnum ("FEES") FEES          ,
+    @XmlEnum ("FUNA") FUNA          ,
+    @XmlEnum ("INSU") INSU          ,
+    @XmlEnum ("OTHC") OTHC          ,
+    @XmlEnum ("OTHN") OTHN          ,
+    @XmlEnum ("OTHP") OTHP          ,
+    @XmlEnum ("RQST") RQST          ,
+    @XmlEnum ("TAXX") TAXX          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.InstalmentPeriod1Code
+{
+    @XmlEnum ("ANNU") ANNU          ,
+    @XmlEnum ("MNTH") MNTH          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.InstalmentPlan1Code
+{
+    @XmlEnum ("DFRI") DFRI          ,
+    @XmlEnum ("NQPM") NQPM          ,
+    @XmlEnum ("EQPM") EQPM          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.InterestRate1Code
+{
+    @XmlEnum ("OTHP") OTHP          ,
+    @XmlEnum ("OTHN") OTHN          ,
+    @XmlEnum ("NTRT") NTRT          ,
+    @XmlEnum ("GSRT") GSRT          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.InterestRateDetails1 #69747  
+{
+    @XmlElement Rate               : Decimal #1  ,
+    @XmlElement Prd                : String #2  ,
+    @XmlElement OthrTp             : String #3  ,
+    @XmlElement Tp                 : String #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69746  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.IssuerAndSerialNumber2 #69749  
+{
+    @XmlElement SrlNb              : String #1  ,
+    @XmlElement Issr               : ISO20022.Caaa002001.CertificateIssuer1 #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Issr)) #69748  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.KEK9 #69751  
+{
+    @XmlElement NcrptdKey          : String #1  ,
+    @XmlElement KeyNcrptnAlgo      : ISO20022.Caaa002001.AlgorithmIdentification32 #2  ,
+    @XmlElement KEKId              : ISO20022.Caaa002001.KEKIdentifier7 #3  ,
+    @XmlElement Vrsn               : Decimal #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(KeyNcrptnAlgo), 
+        validElement(KEKId)) #69750  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.KEKIdentifier7 #69753  
+{
+    @XmlElement DerivtnId          : String #1  ,
+    @XmlElement SeqNb              : Decimal #2  ,
+    @XmlElement KeyVrsn            : String #3  ,
+    @XmlElement KeyId              : String #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69752  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.KeyTransport10 #69755  
+{
+    @XmlElement NcrptdKey          : String #1  ,
+    @XmlElement KeyNcrptnAlgo      : ISO20022.Caaa002001.AlgorithmIdentification35 #2  ,
+    @XmlElement RcptId             : ISO20022.Caaa002001.Recipient13Choice #3  ,
+    @XmlElement Vrsn               : Decimal #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(KeyNcrptnAlgo), 
+        validElement(RcptId)) #69754  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.KeyUsage1Code
+{
+    @XmlEnum ("KEYD") KEYD          ,
+    @XmlEnum ("KEYX") KEYX          ,
+    @XmlEnum ("KEYI") KEYI          ,
+    @XmlEnum ("KEYG") KEYG          ,
+    @XmlEnum ("PINV") PINV          ,
+    @XmlEnum ("PIND") PIND          ,
+    @XmlEnum ("PINE") PINE          ,
+    @XmlEnum ("SUGV") SUGV          ,
+    @XmlEnum ("SIGG") SIGG          ,
+    @XmlEnum ("MACV") MACV          ,
+    @XmlEnum ("MACG") MACG          ,
+    @XmlEnum ("TRNX") TRNX          ,
+    @XmlEnum ("TRNI") TRNI          ,
+    @XmlEnum ("DDEC") DDEC          ,
+    @XmlEnum ("DENC") DENC          ,
+    @XmlEnum ("DCPT") DCPT          ,
+    @XmlEnum ("ENCR") ENCR          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.LocationCategory3Code
+{
+    @XmlEnum ("VNDG") VNDG          ,
+    @XmlEnum ("SSLE") SSLE          ,
+    @XmlEnum ("MSLE") MSLE          ,
+    @XmlEnum ("MPMP") MPMP          ,
+    @XmlEnum ("MPOI") MPOI          ,
+    @XmlEnum ("IPMP") IPMP          ,
+    @XmlEnum ("INDR") INDR          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.LocationCategory4Code
+{
+    @XmlEnum ("VIRT") VIRT          ,
+    @XmlEnum ("FIXD") FIXD          ,
+    @XmlEnum ("NMDC") NMDC          ,
+    @XmlEnum ("ABRD") ABRD          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.LoyaltyAccount3 #69757  
+{
+    @XmlElement Bal                : Decimal #1  ,
+    @XmlElement Ccy                : String #2  ,
+    @XmlElement Unit               : String #3  ,
+    @XmlElement OwnrNm             : String #4  ,
+    @XmlElement Prvdr              : String #5  ,
+    @XmlElement Brnd               : String #6  ,
+    @XmlElement IdTp               : String #7  ,
+    @XmlElement NtryMd             : String #8  ,
+    @XmlElement LltyId             : String #9  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("Ccy", Ccy, "[A-Z]{3,3)")) #69756  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.LoyaltyHandling1Code
+{
+    @XmlEnum ("REQU") REQU          ,
+    @XmlEnum ("PROP") PROP          ,
+    @XmlEnum ("PRCS") PRCS          ,
+    @XmlEnum ("DENY") DENY          ,
+    @XmlEnum ("ALLO") ALLO          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.MemoryCharacteristics1 #69759  
+{
+    @XmlElement Unit               : String #1  ,
+    @XmlElement FreeSz             : Decimal #2  ,
+    @XmlElement TtlSz              : Decimal #3  ,
+    @XmlElement Id                 : String #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69758  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.MemoryUnit1Code
+{
+    @XmlEnum ("TERA") TERA          ,
+    @XmlEnum ("PETA") PETA          ,
+    @XmlEnum ("MEGA") MEGA          ,
+    @XmlEnum ("KILO") KILO          ,
+    @XmlEnum ("GIGA") GIGA          ,
+    @XmlEnum ("EXAB") EXAB          ,
+    @XmlEnum ("BYTE") BYTE          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.MerchantToken2 #69761  
+{
+    @XmlElement TknInittdInd       : String #1  ,
+    @XmlElement TknAssrncMtd       : String #2  ,
+    @XmlElement TknAssrncData      : String #3  ,
+    @XmlElement TknAssrncLvl       : Decimal #4  ,
+    @XmlElement TknRqstr           : ISO20022.Caaa002001.PaymentTokenIdentifiers1 #5  ,
+    @XmlElement TknChrtc           : List<String> #6  ,
+    @XmlElement TknXpryDt          : String #7  ,
+    @XmlElement Tkn                : String #8  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("TknAssrncMtd", TknAssrncMtd, "[0-9]{1,2)"), 
+        validElement(TknRqstr)) #69760  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.MessageFunction46Code
+{
+    @XmlEnum ("DCRP") DCRP          ,
+    @XmlEnum ("DCRQ") DCRQ          ,
+    @XmlEnum ("TRPP") TRPP          ,
+    @XmlEnum ("TRPQ") TRPQ          ,
+    @XmlEnum ("NFRP") NFRP          ,
+    @XmlEnum ("NFRQ") NFRQ          ,
+    @XmlEnum ("TRNA") TRNA          ,
+    @XmlEnum ("TRNR") TRNR          ,
+    @XmlEnum ("CDDP") CDDP          ,
+    @XmlEnum ("CDDR") CDDR          ,
+    @XmlEnum ("CDDK") CDDK          ,
+    @XmlEnum ("CDDQ") CDDQ          ,
+    @XmlEnum ("RVRR") RVRR          ,
+    @XmlEnum ("RVRA") RVRA          ,
+    @XmlEnum ("RCLP") RCLP          ,
+    @XmlEnum ("RCLQ") RCLQ          ,
+    @XmlEnum ("FRVR") FRVR          ,
+    @XmlEnum ("FRVA") FRVA          ,
+    @XmlEnum ("FCMK") FCMK          ,
+    @XmlEnum ("FCMV") FCMV          ,
+    @XmlEnum ("FAUP") FAUP          ,
+    @XmlEnum ("FAUQ") FAUQ          ,
+    @XmlEnum ("DGNQ") DGNQ          ,
+    @XmlEnum ("DGNP") DGNP          ,
+    @XmlEnum ("DCCP") DCCP          ,
+    @XmlEnum ("DCCQ") DCCQ          ,
+    @XmlEnum ("DCRR") DCRR          ,
+    @XmlEnum ("DCAV") DCAV          ,
+    @XmlEnum ("CMPK") CMPK          ,
+    @XmlEnum ("CMPV") CMPV          ,
+    @XmlEnum ("CCAP") CCAP          ,
+    @XmlEnum ("CCAQ") CCAQ          ,
+    @XmlEnum ("CCAK") CCAK          ,
+    @XmlEnum ("CCAV") CCAV          ,
+    @XmlEnum ("AUTP") AUTP          ,
+    @XmlEnum ("AUTQ") AUTQ          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.MobileData6 #69763  
+{
+    @XmlElement PrtctdMobData      : ISO20022.Caaa002001.ContentInformationType40 #1  ,
+    @XmlElement SnstvMobData       : ISO20022.Caaa002001.SensitiveMobileData1 #2  ,
+    @XmlElement Glctn              : ISO20022.Caaa002001.Geolocation1 #3  ,
+    @XmlElement MobMskdMSISDN      : String #4  ,
+    @XmlElement MobNtwkCd          : String #5  ,
+    @XmlElement MobCtryCd          : String #6  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(PrtctdMobData), 
+        validElement(SnstvMobData), 
+        validElement(Glctn), 
+        validPattern ("MobNtwkCd", MobNtwkCd, "[0-9]{2,3)"), 
+        validPattern ("MobCtryCd", MobCtryCd, "[a-zA-Z]{2,3)")) #69762  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.NetworkParameters7 #69765  
+{
+    @XmlElement SctyPrfl           : String #1  ,
+    @XmlElement ClntCert           : List<String> #2  ,
+    @XmlElement SvrCertIdr         : List<String> #3  ,
+    @XmlElement SvrCert            : List<String> #4  ,
+    @XmlElement AccsCd             : String #5  ,
+    @XmlElement UsrNm              : String #6  ,
+    @XmlElement Adr                : List<ISO20022.Caaa002001.NetworkParameters9> #7  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("Adr", Adr), 
+        validList ("Adr", Adr), 
+        validElement(Adr)) #69764  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.NetworkParameters9 #69767  
+{
+    @XmlElement AdrVal             : String #1  ,
+    @XmlElement NtwkTp             : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69766  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.NetworkType1Code
+{
+    @XmlEnum ("PSTN") PSTN          ,
+    @XmlEnum ("IPNW") IPNW          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.OnLineCapability1Code
+{
+    @XmlEnum ("SMON") SMON          ,
+    @XmlEnum ("ONLN") ONLN          ,
+    @XmlEnum ("OFLN") OFLN          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.OnLinePIN11 #69769  
+{
+    @XmlElement AddtlInpt          : String #1  ,
+    @XmlElement PINFrmt            : String #2  ,
+    @XmlElement NcrptdPINBlck      : ISO20022.Caaa002001.ContentInformationType40 #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(NcrptdPINBlck)) #69768  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.OnLineReason2Code
+{
+    @XmlEnum ("IFPR") IFPR          ,
+    @XmlEnum ("CRCY") CRCY          ,
+    @XmlEnum ("FLOW") FLOW          ,
+    @XmlEnum ("CPAN") CPAN          ,
+    @XmlEnum ("UBIN") UBIN          ,
+    @XmlEnum ("CBIN") CBIN          ,
+    @XmlEnum ("TAMT") TAMT          ,
+    @XmlEnum ("EXFL") EXFL          ,
+    @XmlEnum ("FRLT") FRLT          ,
+    @XmlEnum ("ISSF") ISSF          ,
+    @XmlEnum ("TRMF") TRMF          ,
+    @XmlEnum ("MERF") MERF          ,
+    @XmlEnum ("ICCF") ICCF          ,
+    @XmlEnum ("RNDM") RNDM          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.Organisation41 #69771  
+{
+    @XmlElement SchmeData          : String #1  ,
+    @XmlElement LctnAndCtct        : ISO20022.Caaa002001.CommunicationAddress9 #2  ,
+    @XmlElement LctnCtgy           : String #3  ,
+    @XmlElement CmonNm             : String #4  ,
+    @XmlElement Id                 : ISO20022.Caaa002001.GenericIdentification32 #5  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(LctnAndCtct), 
+        validElement(Id)) #69770  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.OriginalAmountDetails1 #69773  
+{
+    @XmlElement MaxAmt             : Decimal #1  ,
+    @XmlElement MinAmt             : Decimal #2  ,
+    @XmlElement ActlAmt            : Decimal #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69772  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.OriginatorInformation1 #69775  
+{
+    @XmlElement Cert               : List<String> #1  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69774  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.OutputBarcode2 #69777  
+{
+    @XmlElement QRCdErrCrrctn      : String #1  ,
+    @XmlElement QRCdNcodgMd        : String #2  ,
+    @XmlElement QRCdVrsn           : String #3  ,
+    @XmlElement QRCdBinryVal       : String #4  ,
+    @XmlElement BrcdVal            : String #5  ,
+    @XmlElement BrcdTp             : String #6  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69776  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.OutputFormat1Code
+{
+    @XmlEnum ("HTML") HTML          ,
+    @XmlEnum ("TEXT") TEXT          ,
+    @XmlEnum ("MREF") MREF          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.OutputFormat3Code
+{
+    @XmlEnum ("HTML") HTML          ,
+    @XmlEnum ("TEXT") TEXT          ,
+    @XmlEnum ("SREF") SREF          ,
+    @XmlEnum ("MREF") MREF          ,
+    @XmlEnum ("MENT") MENT          ,
+    @XmlEnum ("BARC") BARC          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.PINFormat3Code
+{
+    @XmlEnum ("ISO5") ISO5          ,
+    @XmlEnum ("ISO4") ISO4          ,
+    @XmlEnum ("ISO3") ISO3          ,
+    @XmlEnum ("ISO2") ISO2          ,
+    @XmlEnum ("ISO1") ISO1          ,
+    @XmlEnum ("ISO0") ISO0          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.POICommunicationType2Code
+{
+    @XmlEnum ("WT5G") WT5G          ,
+    @XmlEnum ("WT4G") WT4G          ,
+    @XmlEnum ("WT3G") WT3G          ,
+    @XmlEnum ("WT2G") WT2G          ,
+    @XmlEnum ("WIFI") WIFI          ,
+    @XmlEnum ("USBH") USBH          ,
+    @XmlEnum ("USBD") USBD          ,
+    @XmlEnum ("RS23") RS23          ,
+    @XmlEnum ("PSTN") PSTN          ,
+    @XmlEnum ("GSMF") GSMF          ,
+    @XmlEnum ("GPRS") GPRS          ,
+    @XmlEnum ("ETHR") ETHR          ,
+    @XmlEnum ("BLTH") BLTH          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.POIComponentAssessment1Code
+{
+    @XmlEnum ("EVAL") EVAL          ,
+    @XmlEnum ("CERT") CERT          ,
+    @XmlEnum ("APPL") APPL          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.POIComponentStatus1Code
+{
+    @XmlEnum ("DACT") DACT          ,
+    @XmlEnum ("OPER") OPER          ,
+    @XmlEnum ("OUTD") OUTD          ,
+    @XmlEnum ("WAIT") WAIT          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.POIComponentType7Code
+{
+    @XmlEnum ("PROB") PROB          ,
+    @XmlEnum ("RPFL") RPFL          ,
+    @XmlEnum ("CONF") CONF          ,
+    @XmlEnum ("SOFT") SOFT          ,
+    @XmlEnum ("MDFL") MDFL          ,
+    @XmlEnum ("LOGF") LOGF          ,
+    @XmlEnum ("SAPR") SAPR          ,
+    @XmlEnum ("SACP") SACP          ,
+    @XmlEnum ("TMSP") TMSP          ,
+    @XmlEnum ("CRTF") CRTF          ,
+    @XmlEnum ("MRPR") MRPR          ,
+    @XmlEnum ("OPST") OPST          ,
+    @XmlEnum ("DRVR") DRVR          ,
+    @XmlEnum ("MDWR") MDWR          ,
+    @XmlEnum ("EMVO") EMVO          ,
+    @XmlEnum ("EMVK") EMVK          ,
+    @XmlEnum ("APLI") APLI          ,
+    @XmlEnum ("SECM") SECM          ,
+    @XmlEnum ("DVCE") DVCE          ,
+    @XmlEnum ("TERM") TERM          ,
+    @XmlEnum ("SERV") SERV          ,
+    @XmlEnum ("SCPR") SCPR          ,
+    @XmlEnum ("TLPR") TLPR          ,
+    @XmlEnum ("APPR") APPR          ,
+    @XmlEnum ("AQPP") AQPP          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.PackageType5 #69779  
+{
+    @XmlElement PackgBlck          : List<ISO20022.Caaa002001.ExternallyDefinedData5> #1  ,
+    @XmlElement OffsetEnd          : Decimal #2  ,
+    @XmlElement OffsetStart        : Decimal #3  ,
+    @XmlElement PackgLngth         : Decimal #4  ,
+    @XmlElement PackgId            : ISO20022.Caaa002001.GenericIdentification176 #5  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("PackgBlck", PackgBlck), 
+        validElement(PackgBlck), 
+        validElement(PackgId)) #69778  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.Parameter12 #69781  
+{
+    @XmlElement BPddg              : String #1  ,
+    @XmlElement InitlstnVctr       : String #2  ,
+    @XmlElement NcrptnFrmt         : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69780  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.Parameter16 #69783  
+{
+    @XmlElement OIDCrvNm           : String #1  ,
+    @XmlElement TrlrFld            : Decimal #2  ,
+    @XmlElement SaltLngth          : Decimal #3  ,
+    @XmlElement MskGnrtrAlgo       : ISO20022.Caaa002001.AlgorithmIdentification34 #4  ,
+    @XmlElement DgstAlgo           : String #5  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(MskGnrtrAlgo)) #69782  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.Parameter17 #69785  
+{
+    @XmlElement MskGnrtrAlgo       : ISO20022.Caaa002001.AlgorithmIdentification34 #1  ,
+    @XmlElement DgstAlgo           : String #2  ,
+    @XmlElement NcrptnFrmt         : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(MskGnrtrAlgo)) #69784  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.Parameter18 #69787  
+{
+    @XmlElement DgstAlgo           : String #1  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69786  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.Parameter7 #69789  
+{
+    @XmlElement BPddg              : String #1  ,
+    @XmlElement InitlstnVctr       : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69788  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.PartyType14Code
+{
+    @XmlEnum ("ICCA") ICCA          ,
+    @XmlEnum ("DLIS") DLIS          ,
+    @XmlEnum ("CISS") CISS          ,
+    @XmlEnum ("ACQR") ACQR          ,
+    @XmlEnum ("ITAG") ITAG          ,
+    @XmlEnum ("ACCP") ACCP          ,
+    @XmlEnum ("MERC") MERC          ,
+    @XmlEnum ("OPOI") OPOI          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.PartyType33Code
+{
+    @XmlEnum ("TMGT") TMGT          ,
+    @XmlEnum ("TAXH") TAXH          ,
+    @XmlEnum ("MTMG") MTMG          ,
+    @XmlEnum ("DLIS") DLIS          ,
+    @XmlEnum ("CISS") CISS          ,
+    @XmlEnum ("ACQR") ACQR          ,
+    @XmlEnum ("ITAG") ITAG          ,
+    @XmlEnum ("ACCP") ACCP          ,
+    @XmlEnum ("MERC") MERC          ,
+    @XmlEnum ("OPOI") OPOI          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.PartyType3Code
+{
+    @XmlEnum ("DLIS") DLIS          ,
+    @XmlEnum ("CISS") CISS          ,
+    @XmlEnum ("ACQR") ACQR          ,
+    @XmlEnum ("ITAG") ITAG          ,
+    @XmlEnum ("ACCP") ACCP          ,
+    @XmlEnum ("MERC") MERC          ,
+    @XmlEnum ("OPOI") OPOI          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.PartyType4Code
+{
+    @XmlEnum ("TAXH") TAXH          ,
+    @XmlEnum ("CISS") CISS          ,
+    @XmlEnum ("ACQR") ACQR          ,
+    @XmlEnum ("ITAG") ITAG          ,
+    @XmlEnum ("ACCP") ACCP          ,
+    @XmlEnum ("MERC") MERC          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.PartyType7Code
+{
+    @XmlEnum ("SALE") SALE          ,
+    @XmlEnum ("TMGT") TMGT          ,
+    @XmlEnum ("PCPT") PCPT          ,
+    @XmlEnum ("ITAG") ITAG          ,
+    @XmlEnum ("ACQR") ACQR          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.PaymentCard35 #69791  
+{
+    @XmlElement AddtlCardData      : String #1  ,
+    @XmlElement SvcOptn            : String #2  ,
+    @XmlElement AllwdPdct          : List<String> #3  ,
+    @XmlElement IntrnlCard         : String #4  ,
+    @XmlElement CardPdctSubTp      : String #5  ,
+    @XmlElement CardPdctTp         : String #6  ,
+    @XmlElement CardBrnd           : String #7  ,
+    @XmlElement CardPdctPrfl       : String #8  ,
+    @XmlElement CardCcyCd          : String #9  ,
+    @XmlElement CardCtryCd         : String #10  ,
+    @XmlElement IssrBIN            : String #11  ,
+    @XmlElement MskdPAN            : String #12  ,
+    @XmlElement PmtAcctRef         : String #13  ,
+    @XmlElement PlainCardData      : ISO20022.Caaa002001.PlainCardData22 #14  ,
+    @XmlElement PrvtCardData       : String #15  ,
+    @XmlElement PrtctdCardData     : ISO20022.Caaa002001.ContentInformationType40 #16  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("CardCcyCd", CardCcyCd, "[a-zA-Z0-9]{3)"), 
+        validPattern ("IssrBIN", IssrBIN, "[0-9]{1,15)"), 
+        validElement(PlainCardData), 
+        validElement(PrtctdCardData)) #69790  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.PaymentTokenIdentifiers1 #69793  
+{
+    @XmlElement RqstrId            : String #1  ,
+    @XmlElement PrvdrId            : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69792  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.PersonIdentification15 #69795  
+{
+    @XmlElement Othr               : List<ISO20022.Caaa002001.GenericIdentification4> #1  ,
+    @XmlElement DtAndPlcOfBirth    : ISO20022.Caaa002001.DateAndPlaceOfBirth1 #2  ,
+    @XmlElement EmailAdr           : String #3  ,
+    @XmlElement Dept               : String #4  ,
+    @XmlElement JobNb              : String #5  ,
+    @XmlElement MplyeeIdNb         : String #6  ,
+    @XmlElement MplyrIdNb          : String #7  ,
+    @XmlElement IdntyCardNb        : String #8  ,
+    @XmlElement TaxIdNb            : String #9  ,
+    @XmlElement PsptNb             : String #10  ,
+    @XmlElement AlnRegnNb          : String #11  ,
+    @XmlElement SclSctyNb          : String #12  ,
+    @XmlElement CstmrNb            : String #13  ,
+    @XmlElement DrvrId             : String #14  ,
+    @XmlElement DrvrLicNm          : String #15  ,
+    @XmlElement DrvrLicLctn        : String #16  ,
+    @XmlElement DrvrLicNb          : String #17  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("Othr", Othr), 
+        validElement(Othr), 
+        validElement(DtAndPlcOfBirth)) #69794  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.PhysicalInterfaceParameter1 #69797  
+{
+    @XmlElement AddtlParams        : String #1  ,
+    @XmlElement SctyPrfl           : String #2  ,
+    @XmlElement AccsCd             : String #3  ,
+    @XmlElement UsrNm              : String #4  ,
+    @XmlElement IntrfcTp           : String #5  ,
+    @XmlElement IntrfcNm           : String #6  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69796  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.PlainCardData17 #69799  
+{
+    @XmlElement NtryMd             : String #1  ,
+    @XmlElement AddtlCardData      : List<String> #2  ,
+    @XmlElement Trck3              : String #3  ,
+    @XmlElement Trck2              : String #4  ,
+    @XmlElement Trck1              : String #5  ,
+    @XmlElement PAN                : String #6  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("PAN", PAN, "[0-9]{8,28)")) #69798  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.PlainCardData22 #69801  
+{
+    @XmlElement CrdhldrNm          : String #1  ,
+    @XmlElement Trck3              : String #2  ,
+    @XmlElement Trck2              : String #3  ,
+    @XmlElement Trck1              : String #4  ,
+    @XmlElement SvcCd              : String #5  ,
+    @XmlElement XpryDt             : String #6  ,
+    @XmlElement FctvDt             : String #7  ,
+    @XmlElement CardSeqNb          : String #8  ,
+    @XmlElement PAN                : String #9  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("SvcCd", SvcCd, "[0-9]{3)"), 
+        validPattern ("CardSeqNb", CardSeqNb, "[0-9]{2,3)"), 
+        validPattern ("PAN", PAN, "[0-9]{8,28)")) #69800  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.PlanOwner1Code
+{
+    @XmlEnum ("OTHP") OTHP          ,
+    @XmlEnum ("OTHN") OTHN          ,
+    @XmlEnum ("ISSR") ISSR          ,
+    @XmlEnum ("ACQR") ACQR          ,
+    @XmlEnum ("ACCP") ACCP          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.PointOfInteraction15 #69803  
+{
+    @XmlElement Cmpnt              : List<ISO20022.Caaa002001.PointOfInteractionComponent17> #1  ,
+    @XmlElement TermnlIntgtn       : String #2  ,
+    @XmlElement TmZone             : String #3  ,
+    @XmlElement Cpblties           : ISO20022.Caaa002001.PointOfInteractionCapabilities9 #4  ,
+    @XmlElement GrpId              : String #5  ,
+    @XmlElement SysNm              : String #6  ,
+    @XmlElement Id                 : ISO20022.Caaa002001.GenericIdentification177 #7  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("Cmpnt", Cmpnt), 
+        validElement(Cmpnt), 
+        validElement(Cpblties), 
+        validElement(Id)) #69802  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.PointOfInteractionCapabilities9 #69805  
+{
+    @XmlElement MsgCpblties        : List<ISO20022.Caaa002001.DisplayCapabilities4> #1  ,
+    @XmlElement OnLineCpblties     : String #2  ,
+    @XmlElement CardCaptrCpbl      : String #3  ,
+    @XmlElement MxScrptLngth       : Decimal #4  ,
+    @XmlElement ApprvlCdLngth      : Decimal #5  ,
+    @XmlElement PINLngthCpblties   : Decimal #6  ,
+    @XmlElement CrdhldrVrfctnCpblties : List<String> #7  ,
+    @XmlElement CardRdngCpblties   : List<String> #8  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("MsgCpblties", MsgCpblties), 
+        validElement(MsgCpblties)) #69804  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.PointOfInteractionComponent17 #69807  
+{
+    @XmlElement PrbVal             : String #1  ,
+    @XmlElement Packg              : List<ISO20022.Caaa002001.PackageType5> #2  ,
+    @XmlElement Assmnt             : List<ISO20022.Caaa002001.PointOfInteractionComponentAssessment1> #3  ,
+    @XmlElement Chrtcs             : ISO20022.Caaa002001.PointOfInteractionComponentCharacteristics10 #4  ,
+    @XmlElement StdCmplc           : List<ISO20022.Caaa002001.GenericIdentification48> #5  ,
+    @XmlElement Sts                : ISO20022.Caaa002001.PointOfInteractionComponentStatus3 #6  ,
+    @XmlElement Id                 : ISO20022.Caaa002001.PointOfInteractionComponentIdentification2 #7  ,
+    @XmlElement SubTpInf           : String #8  ,
+    @XmlElement Tp                 : String #9  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("Packg", Packg), 
+        validElement(Packg), 
+        validList ("Assmnt", Assmnt), 
+        validElement(Assmnt), 
+        validElement(Chrtcs), 
+        validList ("StdCmplc", StdCmplc), 
+        validElement(StdCmplc), 
+        validElement(Sts), 
+        validElement(Id)) #69806  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.PointOfInteractionComponentAssessment1 #69809  
+{
+    @XmlElement Nb                 : String #1  ,
+    @XmlElement XprtnDt            : DateTime #2  ,
+    @XmlElement DlvryDt            : DateTime #3  ,
+    @XmlElement Assgnr             : List<String> #4  ,
+    @XmlElement Tp                 : String #5  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("Assgnr", Assgnr)) #69808  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.PointOfInteractionComponentCharacteristics10 #69811  
+{
+    @XmlElement SctyElmt           : List<ISO20022.Caaa002001.CryptographicKey18> #1  ,
+    @XmlElement SbcbrIdntyMdls     : Decimal #2  ,
+    @XmlElement SctyAccsMdls       : Decimal #3  ,
+    @XmlElement Com                : List<ISO20022.Caaa002001.CommunicationCharacteristics5> #4  ,
+    @XmlElement Mmry               : List<ISO20022.Caaa002001.MemoryCharacteristics1> #5  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("SctyElmt", SctyElmt), 
+        validElement(SctyElmt), 
+        validList ("Com", Com), 
+        validElement(Com), 
+        validList ("Mmry", Mmry), 
+        validElement(Mmry)) #69810  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.PointOfInteractionComponentIdentification2 #69813  
+{
+    @XmlElement SrlNb              : String #1  ,
+    @XmlElement Id                 : String #2  ,
+    @XmlElement PrvdrId            : String #3  ,
+    @XmlElement ItmNb              : String #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69812  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.PointOfInteractionComponentStatus3 #69815  
+{
+    @XmlElement XpryDt             : DateTime #1  ,
+    @XmlElement Sts                : String #2  ,
+    @XmlElement VrsnNb             : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69814  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.PostalAddress22 #69817  
+{
+    @XmlElement CtryCd             : String #1  ,
+    @XmlElement CtrySubDvsn        : List<String> #2  ,
+    @XmlElement TwnNm              : String #3  ,
+    @XmlElement PstCd              : String #4  ,
+    @XmlElement BldgNb             : String #5  ,
+    @XmlElement StrtNm             : String #6  ,
+    @XmlElement AdrLine            : List<String> #7  ,
+    @XmlElement SubDept            : String #8  ,
+    @XmlElement Dept               : String #9  ,
+    @XmlElement AdrTp              : String #10  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("CtryCd", CtryCd, "[a-zA-Z]{2,3)"), 
+        validListMax ("CtrySubDvsn", CtrySubDvsn, 2), 
+        validListMax ("AdrLine", AdrLine, 2)) #69816  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.ProcessRetry3 #69819  
+{
+    @XmlElement UnitOfTm           : String #1  ,
+    @XmlElement MaxNb              : Decimal #2  ,
+    @XmlElement Dely               : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("Dely", Dely, "[0-9]{1,9)")) #69818  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.ProcessTiming6 #69821  
+{
+    @XmlElement UnitOfTm           : String #1  ,
+    @XmlElement Prd                : String #2  ,
+    @XmlElement EndTm              : DateTime #3  ,
+    @XmlElement StartTm            : DateTime #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("Prd", Prd, "[0-9]{1,9)")) #69820  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.Product4 #69823  
+{
+    @XmlElement AddtlPdctCd        : String #1  ,
+    @XmlElement PdctCd             : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69822  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.Product5 #69825  
+{
+    @XmlElement UnitOfMeasr        : String #1  ,
+    @XmlElement QtyLmt             : Decimal #2  ,
+    @XmlElement AmtLmt             : Decimal #3  ,
+    @XmlElement AddtlPdctCd        : String #4  ,
+    @XmlElement PdctCd             : String #5  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69824  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.Product6 #69827  
+{
+    @XmlElement AddtlPdctDesc      : String #1  ,
+    @XmlElement SaleChanl          : String #2  ,
+    @XmlElement DlvrySvc           : String #3  ,
+    @XmlElement DlvryLctn          : String #4  ,
+    @XmlElement PdctDesc           : String #5  ,
+    @XmlElement TaxTp              : String #6  ,
+    @XmlElement ValAddedTax        : Decimal #7  ,
+    @XmlElement PdctAmtSgn         : String #8  ,
+    @XmlElement PdctAmt            : Decimal #9  ,
+    @XmlElement UnitPricSgn        : String #10  ,
+    @XmlElement UnitPric           : Decimal #11  ,
+    @XmlElement PdctQty            : Decimal #12  ,
+    @XmlElement UnitOfMeasr        : String #13  ,
+    @XmlElement AddtlPdctCd        : String #14  ,
+    @XmlElement PdctCd             : String #15  ,
+    @XmlElement ItmId              : String #16  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69826  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.QRCodeEncodingMode1Code
+{
+    @XmlEnum ("NUME") NUME          ,
+    @XmlEnum ("KANJ") KANJ          ,
+    @XmlEnum ("BINA") BINA          ,
+    @XmlEnum ("ALFA") ALFA          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.QRCodeErrorCorrection1Code
+{
+    @XmlEnum ("L007") L007          ,
+    @XmlEnum ("H030") H030          ,
+    @XmlEnum ("Q025") Q025          ,
+    @XmlEnum ("M015") M015          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck, AnyKey
+value ISO20022.Caaa002001.Recipient13Choice #69829  
+{
+    @XmlElement SbjtKeyIdr         : String #1  ,
+    @XmlElement IssrAndSrlNb       : ISO20022.Caaa002001.IssuerAndSerialNumber2 #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(IssrAndSrlNb), 
+        validChoice (SbjtKeyIdr, IssrAndSrlNb)) #69828  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck, AnyKey
+value ISO20022.Caaa002001.Recipient15Choice #69831  
+{
+    @XmlElement KeyIdr             : ISO20022.Caaa002001.KEKIdentifier7 #1  ,
+    @XmlElement KEK                : ISO20022.Caaa002001.KEK9 #2  ,
+    @XmlElement KeyTrnsprt         : ISO20022.Caaa002001.KeyTransport10 #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(KeyIdr), 
+        validElement(KEK), 
+        validElement(KeyTrnsprt), 
+        validChoice (KeyIdr, KEK, KeyTrnsprt)) #69830  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.RecurringTransaction6 #69833  
+{
+    @XmlElement PlanNtce           : List<ISO20022.Caaa002001.ActionMessage11> #1  ,
+    @XmlElement GracePrd           : List<ISO20022.Caaa002001.GracePeriod1> #2  ,
+    @XmlElement PrdUnit            : String #3  ,
+    @XmlElement SeqNb              : Decimal #4  ,
+    @XmlElement PlanId             : String #5  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("PlanNtce", PlanNtce), 
+        validElement(PlanNtce), 
+        validList ("GracePrd", GracePrd), 
+        validElement(GracePrd)) #69832  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.RelativeDistinguishedName1 #69835  
+{
+    @XmlElement AttrVal            : String #1  ,
+    @XmlElement AttrTp             : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69834  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.Response9Code
+{
+    @XmlEnum ("TECH") TECH          ,
+    @XmlEnum ("SUSP") SUSP          ,
+    @XmlEnum ("PART") PART          ,
+    @XmlEnum ("DECL") DECL          ,
+    @XmlEnum ("APPR") APPR          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.ResponseType10 #69837  
+{
+    @XmlElement AddtlRspnInf       : String #1  ,
+    @XmlElement RspnRsn            : String #2  ,
+    @XmlElement Rspn               : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69836  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.RetailerSaleEnvironment2 #69839  
+{
+    @XmlElement LltyHdlg           : String #1  ,
+    @XmlElement DbtPrefrdFlg       : String #2  ,
+    @XmlElement MinSpltAmt         : Decimal #3  ,
+    @XmlElement MaxCshBckAmt       : Decimal #4  ,
+    @XmlElement MinAmtToDlvr       : Decimal #5  ,
+    @XmlElement Ccy                : String #6  ,
+    @XmlElement SaleCpblties       : List<String> #7  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("Ccy", Ccy, "[A-Z]{3,3)")) #69838  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.SaleCapabilities1Code
+{
+    @XmlEnum ("PRVC") PRVC          ,
+    @XmlEnum ("PRRP") PRRP          ,
+    @XmlEnum ("PRDC") PRDC          ,
+    @XmlEnum ("POIR") POIR          ,
+    @XmlEnum ("CUIN") CUIN          ,
+    @XmlEnum ("CUER") CUER          ,
+    @XmlEnum ("CUAS") CUAS          ,
+    @XmlEnum ("CUDI") CUDI          ,
+    @XmlEnum ("CHST") CHST          ,
+    @XmlEnum ("CHIN") CHIN          ,
+    @XmlEnum ("CHER") CHER          ,
+    @XmlEnum ("CHDI") CHDI          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.SensitiveMobileData1 #69841  
+{
+    @XmlElement IMEI               : String #1  ,
+    @XmlElement IMSI               : String #2  ,
+    @XmlElement MSISDN             : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("IMEI", IMEI, "[0-9]{1,35)"), 
+        validPattern ("IMSI", IMSI, "[0-9]{1,35)"), 
+        validPattern ("MSISDN", MSISDN, "[0-9]{1,35)")) #69840  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.SignedData9 #69843  
+{
+    @XmlElement Sgnr               : List<ISO20022.Caaa002001.Signer8> #1  ,
+    @XmlElement Cert               : List<String> #2  ,
+    @XmlElement NcpsltdCntt        : ISO20022.Caaa002001.EncapsulatedContent3 #3  ,
+    @XmlElement DgstAlgo           : List<ISO20022.Caaa002001.AlgorithmIdentification36> #4  ,
+    @XmlElement Vrsn               : Decimal #5  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("Sgnr", Sgnr), 
+        validElement(Sgnr), 
+        validElement(NcpsltdCntt), 
+        validList ("DgstAlgo", DgstAlgo), 
+        validElement(DgstAlgo)) #69842  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.Signer8 #69845  
+{
+    @XmlElement Sgntr              : String #1  ,
+    @XmlElement SgntrAlgo          : ISO20022.Caaa002001.AlgorithmIdentification33 #2  ,
+    @XmlElement SgndAttrbts        : List<ISO20022.Caaa002001.GenericInformation1> #3  ,
+    @XmlElement DgstAlgo           : ISO20022.Caaa002001.AlgorithmIdentification36 #4  ,
+    @XmlElement SgnrId             : ISO20022.Caaa002001.Recipient13Choice #5  ,
+    @XmlElement Vrsn               : Decimal #6  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(SgntrAlgo), 
+        validList ("SgndAttrbts", SgndAttrbts), 
+        validElement(SgndAttrbts), 
+        validElement(DgstAlgo), 
+        validElement(SgnrId)) #69844  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.StoredValueAccount2 #69847  
+{
+    @XmlElement Bal                : Decimal #1  ,
+    @XmlElement Ccy                : String #2  ,
+    @XmlElement NtryMd             : String #3  ,
+    @XmlElement XpryDt             : String #4  ,
+    @XmlElement OwnrNm             : String #5  ,
+    @XmlElement Prvdr              : String #6  ,
+    @XmlElement Brnd               : String #7  ,
+    @XmlElement Id                 : String #8  ,
+    @XmlElement IdTp               : String #9  ,
+    @XmlElement AcctTp             : String #10  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("Ccy", Ccy, "[A-Z]{3,3)")) #69846  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.StoredValueAccountType1Code
+{
+    @XmlEnum ("TRVL") TRVL          ,
+    @XmlEnum ("CARD") CARD          ,
+    @XmlEnum ("PHON") PHON          ,
+    @XmlEnum ("OTHR") OTHR          ,
+    @XmlEnum ("MERC") MERC          ,
+    @XmlEnum ("OLVC") OLVC          ,
+    @XmlEnum ("MLVC") MLVC          ,
+    @XmlEnum ("GCER") GCER          ,
+    @XmlEnum ("GIFT") GIFT          ,
+    @XmlEnum ("ELMY") ELMY          ,
+    @XmlEnum ("CPYA") CPYA          ,
+    @XmlEnum ("CWVC") CWVC          ,
+    @XmlEnum ("BNKA") BNKA          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.SupplementaryData1 #69849  
+{
+    @XmlElement Envlp              : ISO20022.Caaa002001.SupplementaryDataEnvelope1 #1  ,
+    @XmlElement PlcAndNm           : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Envlp)) #69848  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.SupplementaryDataEnvelope1 #69851  
+{
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69850  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.TMSContactLevel1Code
+{
+    @XmlEnum ("DTIM") DTIM          ,
+    @XmlEnum ("ASAP") ASAP          ,
+    @XmlEnum ("CRIT") CRIT          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.TMSTrigger1 #69853  
+{
+    @XmlElement TMSCtctDtTm        : DateTime #1  ,
+    @XmlElement TMSId              : String #2  ,
+    @XmlElement TMSCtctLvl         : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69852  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.TimeUnit1Code
+{
+    @XmlEnum ("YEAR") YEAR          ,
+    @XmlEnum ("WEEK") WEEK          ,
+    @XmlEnum ("SECO") SECO          ,
+    @XmlEnum ("MNTH") MNTH          ,
+    @XmlEnum ("MINU") MINU          ,
+    @XmlEnum ("HOUR") HOUR          ,
+    @XmlEnum ("DAYC") DAYC          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.Token1 #69855  
+{
+    @XmlElement TknInittdInd       : String #1  ,
+    @XmlElement TknAssrncMtd       : String #2  ,
+    @XmlElement TknAssrncData      : String #3  ,
+    @XmlElement TknRqstrId         : String #4  ,
+    @XmlElement TknXpryDt          : String #5  ,
+    @XmlElement PmtTkn             : String #6  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("TknAssrncMtd", TknAssrncMtd, "[0-9]{1,2)"), 
+        validPattern ("TknRqstrId", TknRqstrId, "[0-9]{1,11)"), 
+        validPattern ("TknXpryDt", TknXpryDt, "[0-9]{4)"), 
+        validPattern ("PmtTkn", PmtTkn, "[0-9]{1,19)")) #69854  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.Traceability8 #69857  
+{
+    @XmlElement TracDtTmOut        : DateTime #1  ,
+    @XmlElement TracDtTmIn         : DateTime #2  ,
+    @XmlElement PrtcolVrsn         : String #3  ,
+    @XmlElement PrtcolNm           : String #4  ,
+    @XmlElement RlayId             : ISO20022.Caaa002001.GenericIdentification177 #5  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(RlayId)) #69856  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.TrackData2 #69859  
+{
+    @XmlElement TrckVal            : String #1  ,
+    @XmlElement TrckFrmt           : String #2  ,
+    @XmlElement TrckNb             : Decimal #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69858  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.TrackFormat1Code
+{
+    @XmlEnum ("JIS2") JIS2          ,
+    @XmlEnum ("JIS1") JIS1          ,
+    @XmlEnum ("ISOF") ISOF          ,
+    @XmlEnum ("E13B") E13B          ,
+    @XmlEnum ("CMC7") CMC7          ,
+    @XmlEnum ("AAMV") AAMV          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.TransactionIdentifier1 #69861  
+{
+    @XmlElement TxRef              : String #1  ,
+    @XmlElement TxDtTm             : DateTime #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69860  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.TransactionVerificationResult4 #69863  
+{
+    @XmlElement AddtlRslt          : String #1  ,
+    @XmlElement Rslt               : String #2  ,
+    @XmlElement VrfctnNtty         : String #3  ,
+    @XmlElement Mtd                : String #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69862  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.TypeOfAmount8Code
+{
+    @XmlEnum ("RESD") RESD          ,
+    @XmlEnum ("DECR") DECR          ,
+    @XmlEnum ("INCR") INCR          ,
+    @XmlEnum ("RPLT") RPLT          ,
+    @XmlEnum ("DFLT") DFLT          ,
+    @XmlEnum ("MAXI") MAXI          ,
+    @XmlEnum ("ESTM") ESTM          ,
+    @XmlEnum ("ACTL") ACTL          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.UnitOfMeasure6Code
+{
+    @XmlEnum ("GGEU") GGEU          ,
+    @XmlEnum ("DGEU") DGEU          ,
+    @XmlEnum ("KWHO") KWHO          ,
+    @XmlEnum ("ACRE") ACRE          ,
+    @XmlEnum ("SQIN") SQIN          ,
+    @XmlEnum ("SQFO") SQFO          ,
+    @XmlEnum ("SQYA") SQYA          ,
+    @XmlEnum ("SQMI") SQMI          ,
+    @XmlEnum ("SMIL") SMIL          ,
+    @XmlEnum ("SCMT") SCMT          ,
+    @XmlEnum ("SMET") SMET          ,
+    @XmlEnum ("ARES") ARES          ,
+    @XmlEnum ("HECT") HECT          ,
+    @XmlEnum ("SQKI") SQKI          ,
+    @XmlEnum ("YARD") YARD          ,
+    @XmlEnum ("KMET") KMET          ,
+    @XmlEnum ("MILE") MILE          ,
+    @XmlEnum ("USPI") USPI          ,
+    @XmlEnum ("GBPI") GBPI          ,
+    @XmlEnum ("USQA") USQA          ,
+    @XmlEnum ("GBQA") GBQA          ,
+    @XmlEnum ("USOU") USOU          ,
+    @XmlEnum ("GBOU") GBOU          ,
+    @XmlEnum ("MILI") MILI          ,
+    @XmlEnum ("CELI") CELI          ,
+    @XmlEnum ("LITR") LITR          ,
+    @XmlEnum ("MMET") MMET          ,
+    @XmlEnum ("CMET") CMET          ,
+    @XmlEnum ("METR") METR          ,
+    @XmlEnum ("PUND") PUND          ,
+    @XmlEnum ("KILO") KILO          ,
+    @XmlEnum ("INCH") INCH          ,
+    @XmlEnum ("GRAM") GRAM          ,
+    @XmlEnum ("USGA") USGA          ,
+    @XmlEnum ("GBGA") GBGA          ,
+    @XmlEnum ("FOOT") FOOT          ,
+    @XmlEnum ("TONS") TONS          ,
+    @XmlEnum ("PIEC") PIEC          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.UserInterface4Code
+{
+    @XmlEnum ("CRDO") CRDO          ,
+    @XmlEnum ("MRCP") MRCP          ,
+    @XmlEnum ("MDSP") MDSP          ,
+    @XmlEnum ("CRCP") CRCP          ,
+    @XmlEnum ("CDSP") CDSP          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.Vehicle1 #69865  
+{
+    @XmlElement AddtlVhclData      : List<ISO20022.Caaa002001.Vehicle2> #1  ,
+    @XmlElement DrvrOrVhclCard     : ISO20022.Caaa002001.PlainCardData17 #2  ,
+    @XmlElement MntncId            : String #3  ,
+    @XmlElement RefrHrs            : String #4  ,
+    @XmlElement TrlrHrs            : String #5  ,
+    @XmlElement Hbmtr              : Decimal #6  ,
+    @XmlElement Odmtr              : Decimal #7  ,
+    @XmlElement RplcmntCar         : String #8  ,
+    @XmlElement UnitNb             : String #9  ,
+    @XmlElement VhclTagNtryMd      : String #10  ,
+    @XmlElement VhclTag            : String #11  ,
+    @XmlElement TrlrNb             : String #12  ,
+    @XmlElement VhclNb             : String #13  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("AddtlVhclData", AddtlVhclData), 
+        validElement(AddtlVhclData), 
+        validElement(DrvrOrVhclCard), 
+        validPattern ("UnitNb", UnitNb, "[0-9]{1,35)"), 
+        validPattern ("TrlrNb", TrlrNb, "[0-9]{1,35)"), 
+        validPattern ("VhclNb", VhclNb, "[0-9]{1,35)")) #69864  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14"), ValidationCheck
+value ISO20022.Caaa002001.Vehicle2 #69867  
+{
+    @XmlElement Data               : String #1  ,
+    @XmlElement NtryMd             : String #2  ,
+    @XmlElement Tp                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #69866  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:caaa.002.001.14")
+enum ISO20022.Caaa002001.Verification1Code
+{
+    @XmlEnum ("ERRR") ERRR          ,
+    @XmlEnum ("SUCC") SUCC          ,
+    @XmlEnum ("PART") PART          ,
+    @XmlEnum ("NOVF") NOVF          ,
+    @XmlEnum ("MISS") MISS          ,
+    @XmlEnum ("FAIL") FAIL          ,
+};

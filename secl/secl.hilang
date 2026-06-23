@@ -1,0 +1,54 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+
+%json;
+%markdown;
+%xml;
+%domain(ISO20022secl);
+
+%import("../Hilang/secl.001.001.04.hilang");
+%import("../Hilang/secl.002.001.04.hilang");
+%import("../Hilang/secl.003.001.04.hilang");
+%import("../Hilang/secl.004.001.04.hilang");
+%import("../Hilang/secl.005.001.02.hilang");
+%import("../Hilang/secl.006.001.02.hilang");
+%import("../Hilang/secl.007.001.03.hilang");
+%import("../Hilang/secl.008.001.03.hilang");
+%import("../Hilang/secl.009.001.03.hilang");
+%import("../Hilang/secl.010.001.04.hilang");
+
+entity ISO20022.Document 
+(
+    @XmlElement TradLegNtfctn                            : ISO20022.Secl001001.TradeLegNotificationV04,
+    @XmlElement TradLegNtfctnCxl                         : ISO20022.Secl002001.TradeLegNotificationCancellationV04,
+    @XmlElement TradLegStmt                              : ISO20022.Secl003001.TradeLegStatementV04,
+    @XmlElement NetPos                                   : ISO20022.Secl004001.NetPositionV04,
+    @XmlElement MrgnRpt                                  : ISO20022.Secl005001.MarginReportV02,
+    @XmlElement DfltFndCntrbtnRpt                        : ISO20022.Secl006001.DefaultFundContributionReportV02,
+    @XmlElement BuyInNtfctn                              : ISO20022.Secl007001.BuyInNotificationV03,
+    @XmlElement BuyInRspn                                : ISO20022.Secl008001.BuyInResponseV03,
+    @XmlElement BuyInConf                                : ISO20022.Secl009001.BuyInConfirmationV03,
+    @XmlElement SttlmOblgtnRpt                           : ISO20022.Secl010001.SettlementObligationReportV04,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(TradLegNtfctn),
+        validElement(TradLegNtfctnCxl),
+        validElement(TradLegStmt),
+        validElement(NetPos),
+        validElement(MrgnRpt),
+        validElement(DfltFndCntrbtnRpt),
+        validElement(BuyInNtfctn),
+        validElement(BuyInRspn),
+        validElement(BuyInConf),
+        validElement(SttlmOblgtnRpt)
+        )
+];
+

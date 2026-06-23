@@ -1,0 +1,1023 @@
+# auth.027.001.04
+```mermaid
+classDiagram
+    class Edge {
+        # From  : Node
+        # To  : Node
+        # TypeName  : String
+        + Name  : String
+    }
+    class ISO20022.Auth027001.AddressType2Code {
+        DLVY = 
+        MLTO = 
+        BIZZ = 
+        HOME = 
+        PBOX = 
+        ADDR = 
+    }
+    class ISO20022.Auth027001.AddressType3Choice {
+        + Prtry  : ISO20022.Auth027001.GenericIdentification30
+        + Cd  : String
+    }
+    ISO20022.Auth027001.AddressType3Choice *-- ISO20022.Auth027001.GenericIdentification30
+    class ISO20022.Auth027001.BranchAndFinancialInstitutionIdentification8 {
+        + BrnchId  : ISO20022.Auth027001.BranchData5
+        + FinInstnId  : ISO20022.Auth027001.FinancialInstitutionIdentification23
+    }
+    ISO20022.Auth027001.BranchAndFinancialInstitutionIdentification8 *-- ISO20022.Auth027001.BranchData5
+    ISO20022.Auth027001.BranchAndFinancialInstitutionIdentification8 *-- ISO20022.Auth027001.FinancialInstitutionIdentification23
+    class ISO20022.Auth027001.BranchData5 {
+        + PstlAdr  : ISO20022.Auth027001.PostalAddress27
+        + Nm  : String
+        + LEI  : String
+        + Id  : String
+    }
+    ISO20022.Auth027001.BranchData5 *-- ISO20022.Auth027001.PostalAddress27
+    class ISO20022.Auth027001.ClearingSystemIdentification2Choice {
+        + Prtry  : String
+        + Cd  : String
+    }
+    class ISO20022.Auth027001.ClearingSystemMemberIdentification2 {
+        + MmbId  : String
+        + ClrSysId  : ISO20022.Auth027001.ClearingSystemIdentification2Choice
+    }
+    ISO20022.Auth027001.ClearingSystemMemberIdentification2 *-- ISO20022.Auth027001.ClearingSystemIdentification2Choice
+    class ISO20022.Auth027001.Contact13 {
+        + PrefrdMtd  : String
+        + Othr  : List~ISO20022.Auth027001.OtherContact1~
+        + Dept  : String
+        + Rspnsblty  : String
+        + JobTitl  : String
+        + EmailPurp  : String
+        + EmailAdr  : String
+        + URLAdr  : String
+        + FaxNb  : String
+        + MobNb  : String
+        + PhneNb  : String
+        + Nm  : String
+        + NmPrfx  : String
+    }
+    ISO20022.Auth027001.Contact13 *-- ISO20022.Auth027001.OtherContact1
+    class ISO20022.Auth027001.CurrencyControlGroupStatus3 {
+        + StsDtTm  : DateTime
+        + StsRsn  : List~ISO20022.Auth027001.ValidationStatusReason3~
+        + Sts  : String
+        + RptgPrd  : ISO20022.Auth027001.Period4Choice
+        + RegnAgt  : ISO20022.Auth027001.BranchAndFinancialInstitutionIdentification8
+        + RptgPty  : ISO20022.Auth027001.TradeParty6
+        + OrgnlRefs  : ISO20022.Auth027001.OriginalMessage7
+    }
+    ISO20022.Auth027001.CurrencyControlGroupStatus3 *-- ISO20022.Auth027001.ValidationStatusReason3
+    ISO20022.Auth027001.CurrencyControlGroupStatus3 *-- ISO20022.Auth027001.Period4Choice
+    ISO20022.Auth027001.CurrencyControlGroupStatus3 *-- ISO20022.Auth027001.BranchAndFinancialInstitutionIdentification8
+    ISO20022.Auth027001.CurrencyControlGroupStatus3 *-- ISO20022.Auth027001.TradeParty6
+    ISO20022.Auth027001.CurrencyControlGroupStatus3 *-- ISO20022.Auth027001.OriginalMessage7
+    class ISO20022.Auth027001.CurrencyControlHeader7 {
+        + RegnAgt  : ISO20022.Auth027001.BranchAndFinancialInstitutionIdentification8
+        + RcvgPty  : ISO20022.Auth027001.PartyIdentification272
+        + NbOfItms  : String
+        + CreDtTm  : DateTime
+        + MsgId  : String
+    }
+    ISO20022.Auth027001.CurrencyControlHeader7 *-- ISO20022.Auth027001.BranchAndFinancialInstitutionIdentification8
+    ISO20022.Auth027001.CurrencyControlHeader7 *-- ISO20022.Auth027001.PartyIdentification272
+    class ISO20022.Auth027001.CurrencyControlPackageStatus3 {
+        + RcrdSts  : List~ISO20022.Auth027001.CurrencyControlRecordStatus3~
+        + StsDtTm  : DateTime
+        + StsRsn  : List~ISO20022.Auth027001.ValidationStatusReason3~
+        + Sts  : String
+        + PackgId  : String
+    }
+    ISO20022.Auth027001.CurrencyControlPackageStatus3 *-- ISO20022.Auth027001.CurrencyControlRecordStatus3
+    ISO20022.Auth027001.CurrencyControlPackageStatus3 *-- ISO20022.Auth027001.ValidationStatusReason3
+    class ISO20022.Auth027001.CurrencyControlRecordStatus3 {
+        + DocId  : ISO20022.Auth027001.DocumentIdentification28
+        + StsDtTm  : DateTime
+        + StsRsn  : List~ISO20022.Auth027001.ValidationStatusReason3~
+        + Sts  : String
+        + RcrdId  : String
+    }
+    ISO20022.Auth027001.CurrencyControlRecordStatus3 *-- ISO20022.Auth027001.DocumentIdentification28
+    ISO20022.Auth027001.CurrencyControlRecordStatus3 *-- ISO20022.Auth027001.ValidationStatusReason3
+    class ISO20022.Auth027001.CurrencyControlStatusAdviceV04 {
+        # SplmtryData  : List~ISO20022.Auth027001.SupplementaryData1~
+        # PackgSts  : List~ISO20022.Auth027001.CurrencyControlPackageStatus3~
+        # GrpSts  : List~ISO20022.Auth027001.CurrencyControlGroupStatus3~
+        # GrpHdr  : ISO20022.Auth027001.CurrencyControlHeader7
+    }
+    ISO20022.Auth027001.CurrencyControlStatusAdviceV04 *-- ISO20022.Auth027001.SupplementaryData1
+    ISO20022.Auth027001.CurrencyControlStatusAdviceV04 *-- ISO20022.Auth027001.CurrencyControlPackageStatus3
+    ISO20022.Auth027001.CurrencyControlStatusAdviceV04 *-- ISO20022.Auth027001.CurrencyControlGroupStatus3
+    ISO20022.Auth027001.CurrencyControlStatusAdviceV04 *-- ISO20022.Auth027001.CurrencyControlHeader7
+    class ISO20022.Auth027001.DateAndPlaceOfBirth1 {
+        + CtryOfBirth  : String
+        + CityOfBirth  : String
+        + PrvcOfBirth  : String
+        + BirthDt  : DateTime
+    }
+    class ISO20022.Auth027001.DocumentIdentification28 {
+        + DtOfIsse  : DateTime
+        + Id  : String
+    }
+    class ISO20022.Auth027001.FinancialIdentificationSchemeName1Choice {
+        + Prtry  : String
+        + Cd  : String
+    }
+    class ISO20022.Auth027001.FinancialInstitutionIdentification23 {
+        + Othr  : ISO20022.Auth027001.GenericFinancialIdentification1
+        + PstlAdr  : ISO20022.Auth027001.PostalAddress27
+        + Nm  : String
+        + LEI  : String
+        + ClrSysMmbId  : ISO20022.Auth027001.ClearingSystemMemberIdentification2
+        + BICFI  : String
+    }
+    ISO20022.Auth027001.FinancialInstitutionIdentification23 *-- ISO20022.Auth027001.GenericFinancialIdentification1
+    ISO20022.Auth027001.FinancialInstitutionIdentification23 *-- ISO20022.Auth027001.PostalAddress27
+    ISO20022.Auth027001.FinancialInstitutionIdentification23 *-- ISO20022.Auth027001.ClearingSystemMemberIdentification2
+    class ISO20022.Auth027001.GenericFinancialIdentification1 {
+        + Issr  : String
+        + SchmeNm  : ISO20022.Auth027001.FinancialIdentificationSchemeName1Choice
+        + Id  : String
+    }
+    ISO20022.Auth027001.GenericFinancialIdentification1 *-- ISO20022.Auth027001.FinancialIdentificationSchemeName1Choice
+    class ISO20022.Auth027001.GenericIdentification30 {
+        + SchmeNm  : String
+        + Issr  : String
+        + Id  : String
+    }
+    class ISO20022.Auth027001.GenericOrganisationIdentification3 {
+        + Issr  : String
+        + SchmeNm  : ISO20022.Auth027001.OrganisationIdentificationSchemeName1Choice
+        + Id  : String
+    }
+    ISO20022.Auth027001.GenericOrganisationIdentification3 *-- ISO20022.Auth027001.OrganisationIdentificationSchemeName1Choice
+    class ISO20022.Auth027001.GenericPersonIdentification2 {
+        + Issr  : String
+        + SchmeNm  : ISO20022.Auth027001.PersonIdentificationSchemeName1Choice
+        + Id  : String
+    }
+    ISO20022.Auth027001.GenericPersonIdentification2 *-- ISO20022.Auth027001.PersonIdentificationSchemeName1Choice
+    class ISO20022.Auth027001.GenericValidationRuleIdentification1 {
+        + Issr  : String
+        + SchmeNm  : ISO20022.Auth027001.ValidationRuleSchemeName1Choice
+        + Desc  : String
+        + Id  : String
+    }
+    ISO20022.Auth027001.GenericValidationRuleIdentification1 *-- ISO20022.Auth027001.ValidationRuleSchemeName1Choice
+    class ISO20022.Auth027001.LegalOrganisation2 {
+        + RegnDt  : DateTime
+        + EstblishmtDt  : DateTime
+        + Nm  : String
+        + Id  : String
+    }
+    class ISO20022.Auth027001.NamePrefix2Code {
+        MIKS = 
+        MIST = 
+        MISS = 
+        MADM = 
+        DOCT = 
+    }
+    class ISO20022.Auth027001.OrganisationIdentification39 {
+        + Othr  : List~ISO20022.Auth027001.GenericOrganisationIdentification3~
+        + LEI  : String
+        + AnyBIC  : String
+    }
+    ISO20022.Auth027001.OrganisationIdentification39 *-- ISO20022.Auth027001.GenericOrganisationIdentification3
+    class ISO20022.Auth027001.OrganisationIdentificationSchemeName1Choice {
+        + Prtry  : String
+        + Cd  : String
+    }
+    class ISO20022.Auth027001.OriginalMessage7 {
+        + OrgnlCreDtTm  : DateTime
+        + OrgnlMsgNmId  : String
+        + OrgnlMsgId  : String
+        + OrgnlSndr  : ISO20022.Auth027001.Party50Choice
+    }
+    ISO20022.Auth027001.OriginalMessage7 *-- ISO20022.Auth027001.Party50Choice
+    class ISO20022.Auth027001.OtherContact1 {
+        + Id  : String
+        + ChanlTp  : String
+    }
+    class ISO20022.Auth027001.Party50Choice {
+        + Agt  : ISO20022.Auth027001.BranchAndFinancialInstitutionIdentification8
+        + Pty  : ISO20022.Auth027001.PartyIdentification272
+    }
+    ISO20022.Auth027001.Party50Choice *-- ISO20022.Auth027001.BranchAndFinancialInstitutionIdentification8
+    ISO20022.Auth027001.Party50Choice *-- ISO20022.Auth027001.PartyIdentification272
+    class ISO20022.Auth027001.Party52Choice {
+        + PrvtId  : ISO20022.Auth027001.PersonIdentification18
+        + OrgId  : ISO20022.Auth027001.OrganisationIdentification39
+    }
+    ISO20022.Auth027001.Party52Choice *-- ISO20022.Auth027001.PersonIdentification18
+    ISO20022.Auth027001.Party52Choice *-- ISO20022.Auth027001.OrganisationIdentification39
+    class ISO20022.Auth027001.PartyIdentification272 {
+        + CtctDtls  : ISO20022.Auth027001.Contact13
+        + CtryOfRes  : String
+        + Id  : ISO20022.Auth027001.Party52Choice
+        + PstlAdr  : ISO20022.Auth027001.PostalAddress27
+        + Nm  : String
+    }
+    ISO20022.Auth027001.PartyIdentification272 *-- ISO20022.Auth027001.Contact13
+    ISO20022.Auth027001.PartyIdentification272 *-- ISO20022.Auth027001.Party52Choice
+    ISO20022.Auth027001.PartyIdentification272 *-- ISO20022.Auth027001.PostalAddress27
+    class ISO20022.Auth027001.Period2 {
+        + ToDt  : DateTime
+        + FrDt  : DateTime
+    }
+    class ISO20022.Auth027001.Period4Choice {
+        + FrDtToDt  : ISO20022.Auth027001.Period2
+        + ToDt  : DateTime
+        + FrDt  : DateTime
+        + Dt  : DateTime
+    }
+    ISO20022.Auth027001.Period4Choice *-- ISO20022.Auth027001.Period2
+    class ISO20022.Auth027001.PersonIdentification18 {
+        + Othr  : List~ISO20022.Auth027001.GenericPersonIdentification2~
+        + DtAndPlcOfBirth  : ISO20022.Auth027001.DateAndPlaceOfBirth1
+    }
+    ISO20022.Auth027001.PersonIdentification18 *-- ISO20022.Auth027001.GenericPersonIdentification2
+    ISO20022.Auth027001.PersonIdentification18 *-- ISO20022.Auth027001.DateAndPlaceOfBirth1
+    class ISO20022.Auth027001.PersonIdentificationSchemeName1Choice {
+        + Prtry  : String
+        + Cd  : String
+    }
+    class ISO20022.Auth027001.PostalAddress27 {
+        + AdrLine  : List~String~
+        + Ctry  : String
+        + CtrySubDvsn  : String
+        + DstrctNm  : String
+        + TwnLctnNm  : String
+        + TwnNm  : String
+        + PstCd  : String
+        + Room  : String
+        + PstBx  : String
+        + UnitNb  : String
+        + Flr  : String
+        + BldgNm  : String
+        + BldgNb  : String
+        + StrtNm  : String
+        + SubDept  : String
+        + Dept  : String
+        + CareOf  : String
+        + AdrTp  : ISO20022.Auth027001.AddressType3Choice
+    }
+    ISO20022.Auth027001.PostalAddress27 *-- ISO20022.Auth027001.AddressType3Choice
+    class ISO20022.Auth027001.PreferredContactMethod2Code {
+        PHON = 
+        ONLI = 
+        CELL = 
+        LETT = 
+        FAXX = 
+        MAIL = 
+    }
+    class ISO20022.Auth027001.StatisticalReportingStatus1Code {
+        CRPT = 
+        INCF = 
+        RMDR = 
+        RJCT = 
+        RCVD = 
+        PDNG = 
+        PART = 
+        ACTC = 
+        ACPT = 
+    }
+    class ISO20022.Auth027001.StatusReason6Choice {
+        + Prtry  : String
+        + Cd  : String
+    }
+    class ISO20022.Auth027001.SupplementaryData1 {
+        + Envlp  : ISO20022.Auth027001.SupplementaryDataEnvelope1
+        + PlcAndNm  : String
+    }
+    ISO20022.Auth027001.SupplementaryData1 *-- ISO20022.Auth027001.SupplementaryDataEnvelope1
+    class ISO20022.Auth027001.SupplementaryDataEnvelope1 {
+    }
+    class ISO20022.Auth027001.TaxExemptReason1Code {
+        EIOP = 
+        EIFP = 
+        RCIP = 
+        RCRF = 
+        RIAN = 
+        RIRA = 
+        E457X = 
+        E403B = 
+        SIRA = 
+        E401K = 
+        PFSP = 
+        KEOG = 
+        IRAR = 
+        IRAC = 
+        DECP = 
+        NFQP = 
+        NFPI = 
+        ECYE = 
+        EPRY = 
+        EMCY = 
+        EMPY = 
+        ASTR = 
+        PRYP = 
+        CUYP = 
+        IISA = 
+        SISA = 
+        MISA = 
+        MASA = 
+        NONE = 
+    }
+    class ISO20022.Auth027001.TaxExemptionReasonFormat1Choice {
+        + Strd  : String
+        + Ustrd  : String
+    }
+    class ISO20022.Auth027001.TaxParty4 {
+        + TaxXmptnRsn  : List~ISO20022.Auth027001.TaxExemptionReasonFormat1Choice~
+        + RegnId  : String
+        + TaxTp  : String
+        + TaxId  : String
+    }
+    ISO20022.Auth027001.TaxParty4 *-- ISO20022.Auth027001.TaxExemptionReasonFormat1Choice
+    class ISO20022.Auth027001.TradeParty6 {
+        + TaxPty  : List~ISO20022.Auth027001.TaxParty4~
+        + LglOrg  : ISO20022.Auth027001.LegalOrganisation2
+        + PtyId  : ISO20022.Auth027001.PartyIdentification272
+    }
+    ISO20022.Auth027001.TradeParty6 *-- ISO20022.Auth027001.TaxParty4
+    ISO20022.Auth027001.TradeParty6 *-- ISO20022.Auth027001.LegalOrganisation2
+    ISO20022.Auth027001.TradeParty6 *-- ISO20022.Auth027001.PartyIdentification272
+    class ISO20022.Auth027001.ValidationRuleSchemeName1Choice {
+        + Prtry  : String
+        + Cd  : String
+    }
+    class ISO20022.Auth027001.ValidationStatusReason3 {
+        + AddtlInf  : List~String~
+        + VldtnRule  : List~ISO20022.Auth027001.GenericValidationRuleIdentification1~
+        + Rsn  : ISO20022.Auth027001.StatusReason6Choice
+        + Orgtr  : ISO20022.Auth027001.PartyIdentification272
+    }
+    ISO20022.Auth027001.ValidationStatusReason3 *-- ISO20022.Auth027001.GenericValidationRuleIdentification1
+    ISO20022.Auth027001.ValidationStatusReason3 *-- ISO20022.Auth027001.StatusReason6Choice
+    ISO20022.Auth027001.ValidationStatusReason3 *-- ISO20022.Auth027001.PartyIdentification272
+    class Node {
+        # SKey  : String
+        + TypeName  : String
+        + Name  : String
+        + Froms (From = this) : Edge
+        + Tos (To = this) : Edge
+    }
+```
+> The tables below contain descriptions of the members of each Element. 
+> The first column indicates the type of the member:
+> A ‘#’ indicates that the field is a key to the element, and a ‘+’ indicates that the field is a value.
+> The ‘*’ column contains a description for the element member.  
+> The ‘@’ column contains any properties for the member.
+> The ‘=’ column contains calculated values; or in the case of an enum, the serialized value.
+
+---
+
+## View Edge
+edge between nodes
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|#|From|Node||||
+|#|To|Node||||
+|#|TypeName|String||||
+|+|Name|String||||
+
+---
+
+## Enum ISO20022.Auth027001.AddressType2Code
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+||DLVY|Int32||XmlEnum("""DLVY""")||
+||MLTO|Int32||XmlEnum("""MLTO""")||
+||BIZZ|Int32||XmlEnum("""BIZZ""")||
+||HOME|Int32||XmlEnum("""HOME""")||
+||PBOX|Int32||XmlEnum("""PBOX""")||
+||ADDR|Int32||XmlEnum("""ADDR""")||
+
+---
+
+## Value ISO20022.Auth027001.AddressType3Choice
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Prtry|ISO20022.Auth027001.GenericIdentification30||XmlElement()||
+|+|Cd|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(Prtry),validChoice(Prtry,Cd))|
+
+---
+
+## Value ISO20022.Auth027001.BranchAndFinancialInstitutionIdentification8
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|BrnchId|ISO20022.Auth027001.BranchData5||XmlElement()||
+|+|FinInstnId|ISO20022.Auth027001.FinancialInstitutionIdentification23||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(BrnchId),validElement(FinInstnId))|
+
+---
+
+## Value ISO20022.Auth027001.BranchData5
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|PstlAdr|ISO20022.Auth027001.PostalAddress27||XmlElement()||
+|+|Nm|String||XmlElement()||
+|+|LEI|String||XmlElement()||
+|+|Id|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(PstlAdr),validPattern("""LEI""",LEI,"""[A-Z0-9]{18,18}[0-9]{2,2}"""))|
+
+---
+
+## Value ISO20022.Auth027001.ClearingSystemIdentification2Choice
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Prtry|String||XmlElement()||
+|+|Cd|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validChoice(Prtry,Cd))|
+
+---
+
+## Value ISO20022.Auth027001.ClearingSystemMemberIdentification2
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|MmbId|String||XmlElement()||
+|+|ClrSysId|ISO20022.Auth027001.ClearingSystemIdentification2Choice||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(ClrSysId))|
+
+---
+
+## Value ISO20022.Auth027001.Contact13
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|PrefrdMtd|String||XmlElement()||
+|+|Othr|List<ISO20022.Auth027001.OtherContact1>||XmlElement()||
+|+|Dept|String||XmlElement()||
+|+|Rspnsblty|String||XmlElement()||
+|+|JobTitl|String||XmlElement()||
+|+|EmailPurp|String||XmlElement()||
+|+|EmailAdr|String||XmlElement()||
+|+|URLAdr|String||XmlElement()||
+|+|FaxNb|String||XmlElement()||
+|+|MobNb|String||XmlElement()||
+|+|PhneNb|String||XmlElement()||
+|+|Nm|String||XmlElement()||
+|+|NmPrfx|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Othr""",Othr),validElement(Othr),validPattern("""FaxNb""",FaxNb,"""\+[0-9]{1,3}-[0-9()+\-]{1,30}"""),validPattern("""MobNb""",MobNb,"""\+[0-9]{1,3}-[0-9()+\-]{1,30}"""),validPattern("""PhneNb""",PhneNb,"""\+[0-9]{1,3}-[0-9()+\-]{1,30}"""))|
+
+---
+
+## Value ISO20022.Auth027001.CurrencyControlGroupStatus3
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|StsDtTm|DateTime||XmlElement()||
+|+|StsRsn|List<ISO20022.Auth027001.ValidationStatusReason3>||XmlElement()||
+|+|Sts|String||XmlElement()||
+|+|RptgPrd|ISO20022.Auth027001.Period4Choice||XmlElement()||
+|+|RegnAgt|ISO20022.Auth027001.BranchAndFinancialInstitutionIdentification8||XmlElement()||
+|+|RptgPty|ISO20022.Auth027001.TradeParty6||XmlElement()||
+|+|OrgnlRefs|ISO20022.Auth027001.OriginalMessage7||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""StsRsn""",StsRsn),validElement(StsRsn),validElement(RptgPrd),validElement(RegnAgt),validElement(RptgPty),validElement(OrgnlRefs))|
+
+---
+
+## Value ISO20022.Auth027001.CurrencyControlHeader7
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|RegnAgt|ISO20022.Auth027001.BranchAndFinancialInstitutionIdentification8||XmlElement()||
+|+|RcvgPty|ISO20022.Auth027001.PartyIdentification272||XmlElement()||
+|+|NbOfItms|String||XmlElement()||
+|+|CreDtTm|DateTime||XmlElement()||
+|+|MsgId|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(RegnAgt),validElement(RcvgPty),validPattern("""NbOfItms""",NbOfItms,"""[0-9]{1,15}"""))|
+
+---
+
+## Value ISO20022.Auth027001.CurrencyControlPackageStatus3
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|RcrdSts|List<ISO20022.Auth027001.CurrencyControlRecordStatus3>||XmlElement()||
+|+|StsDtTm|DateTime||XmlElement()||
+|+|StsRsn|List<ISO20022.Auth027001.ValidationStatusReason3>||XmlElement()||
+|+|Sts|String||XmlElement()||
+|+|PackgId|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""RcrdSts""",RcrdSts),validElement(RcrdSts),validList("""StsRsn""",StsRsn),validElement(StsRsn))|
+
+---
+
+## Value ISO20022.Auth027001.CurrencyControlRecordStatus3
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|DocId|ISO20022.Auth027001.DocumentIdentification28||XmlElement()||
+|+|StsDtTm|DateTime||XmlElement()||
+|+|StsRsn|List<ISO20022.Auth027001.ValidationStatusReason3>||XmlElement()||
+|+|Sts|String||XmlElement()||
+|+|RcrdId|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(DocId),validList("""StsRsn""",StsRsn),validElement(StsRsn))|
+
+---
+
+## Entity ISO20022.Auth027001.CurrencyControlStatusAdviceV04
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|#|SplmtryData|List<ISO20022.Auth027001.SupplementaryData1>||XmlElement()||
+|#|PackgSts|List<ISO20022.Auth027001.CurrencyControlPackageStatus3>||XmlElement()||
+|#|GrpSts|List<ISO20022.Auth027001.CurrencyControlGroupStatus3>||XmlElement()||
+|#|GrpHdr|ISO20022.Auth027001.CurrencyControlHeader7||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validList("""PackgSts""",PackgSts),validElement(PackgSts),validRequired("""GrpSts""",GrpSts),validList("""GrpSts""",GrpSts),validElement(GrpSts),validElement(GrpHdr))|
+
+---
+
+## Value ISO20022.Auth027001.DateAndPlaceOfBirth1
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|CtryOfBirth|String||XmlElement()||
+|+|CityOfBirth|String||XmlElement()||
+|+|PrvcOfBirth|String||XmlElement()||
+|+|BirthDt|DateTime||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validPattern("""CtryOfBirth""",CtryOfBirth,"""[A-Z]{2,2)"""))|
+
+---
+
+## Type ISO20022.Auth027001.Document
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|CcyCtrlStsAdvc|ISO20022.Auth027001.CurrencyControlStatusAdviceV04||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(CcyCtrlStsAdvc))|
+
+---
+
+## Value ISO20022.Auth027001.DocumentIdentification28
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|DtOfIsse|DateTime||XmlElement()||
+|+|Id|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|""|
+
+---
+
+## Value ISO20022.Auth027001.FinancialIdentificationSchemeName1Choice
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Prtry|String||XmlElement()||
+|+|Cd|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validChoice(Prtry,Cd))|
+
+---
+
+## Value ISO20022.Auth027001.FinancialInstitutionIdentification23
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Othr|ISO20022.Auth027001.GenericFinancialIdentification1||XmlElement()||
+|+|PstlAdr|ISO20022.Auth027001.PostalAddress27||XmlElement()||
+|+|Nm|String||XmlElement()||
+|+|LEI|String||XmlElement()||
+|+|ClrSysMmbId|ISO20022.Auth027001.ClearingSystemMemberIdentification2||XmlElement()||
+|+|BICFI|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(Othr),validElement(PstlAdr),validPattern("""LEI""",LEI,"""[A-Z0-9]{18,18)[0-9]{2,2)"""),validElement(ClrSysMmbId),validPattern("""BICFI""",BICFI,"""[A-Z0-9]{4,4)[A-Z]{2,2)[A-Z0-9]{2,2)([A-Z0-9]{3,3)){0,1)"""))|
+
+---
+
+## Value ISO20022.Auth027001.GenericFinancialIdentification1
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Issr|String||XmlElement()||
+|+|SchmeNm|ISO20022.Auth027001.FinancialIdentificationSchemeName1Choice||XmlElement()||
+|+|Id|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(SchmeNm))|
+
+---
+
+## Value ISO20022.Auth027001.GenericIdentification30
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|SchmeNm|String||XmlElement()||
+|+|Issr|String||XmlElement()||
+|+|Id|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validPattern("""Id""",Id,"""[a-zA-Z0-9]{4)"""))|
+
+---
+
+## Value ISO20022.Auth027001.GenericOrganisationIdentification3
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Issr|String||XmlElement()||
+|+|SchmeNm|ISO20022.Auth027001.OrganisationIdentificationSchemeName1Choice||XmlElement()||
+|+|Id|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(SchmeNm))|
+
+---
+
+## Value ISO20022.Auth027001.GenericPersonIdentification2
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Issr|String||XmlElement()||
+|+|SchmeNm|ISO20022.Auth027001.PersonIdentificationSchemeName1Choice||XmlElement()||
+|+|Id|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(SchmeNm))|
+
+---
+
+## Value ISO20022.Auth027001.GenericValidationRuleIdentification1
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Issr|String||XmlElement()||
+|+|SchmeNm|ISO20022.Auth027001.ValidationRuleSchemeName1Choice||XmlElement()||
+|+|Desc|String||XmlElement()||
+|+|Id|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(SchmeNm))|
+
+---
+
+## Value ISO20022.Auth027001.LegalOrganisation2
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|RegnDt|DateTime||XmlElement()||
+|+|EstblishmtDt|DateTime||XmlElement()||
+|+|Nm|String||XmlElement()||
+|+|Id|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|""|
+
+---
+
+## Enum ISO20022.Auth027001.NamePrefix2Code
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+||MIKS|Int32||XmlEnum("""MIKS""")||
+||MIST|Int32||XmlEnum("""MIST""")||
+||MISS|Int32||XmlEnum("""MISS""")||
+||MADM|Int32||XmlEnum("""MADM""")||
+||DOCT|Int32||XmlEnum("""DOCT""")||
+
+---
+
+## Value ISO20022.Auth027001.OrganisationIdentification39
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Othr|List<ISO20022.Auth027001.GenericOrganisationIdentification3>||XmlElement()||
+|+|LEI|String||XmlElement()||
+|+|AnyBIC|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Othr""",Othr),validElement(Othr),validPattern("""LEI""",LEI,"""[A-Z0-9]{18,18)[0-9]{2,2)"""),validPattern("""AnyBIC""",AnyBIC,"""[A-Z0-9]{4,4)[A-Z]{2,2)[A-Z0-9]{2,2)([A-Z0-9]{3,3)){0,1)"""))|
+
+---
+
+## Value ISO20022.Auth027001.OrganisationIdentificationSchemeName1Choice
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Prtry|String||XmlElement()||
+|+|Cd|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validChoice(Prtry,Cd))|
+
+---
+
+## Value ISO20022.Auth027001.OriginalMessage7
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|OrgnlCreDtTm|DateTime||XmlElement()||
+|+|OrgnlMsgNmId|String||XmlElement()||
+|+|OrgnlMsgId|String||XmlElement()||
+|+|OrgnlSndr|ISO20022.Auth027001.Party50Choice||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(OrgnlSndr))|
+
+---
+
+## Value ISO20022.Auth027001.OtherContact1
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Id|String||XmlElement()||
+|+|ChanlTp|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|""|
+
+---
+
+## Value ISO20022.Auth027001.Party50Choice
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Agt|ISO20022.Auth027001.BranchAndFinancialInstitutionIdentification8||XmlElement()||
+|+|Pty|ISO20022.Auth027001.PartyIdentification272||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(Agt),validElement(Pty),validChoice(Agt,Pty))|
+
+---
+
+## Value ISO20022.Auth027001.Party52Choice
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|PrvtId|ISO20022.Auth027001.PersonIdentification18||XmlElement()||
+|+|OrgId|ISO20022.Auth027001.OrganisationIdentification39||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(PrvtId),validElement(OrgId),validChoice(PrvtId,OrgId))|
+
+---
+
+## Value ISO20022.Auth027001.PartyIdentification272
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|CtctDtls|ISO20022.Auth027001.Contact13||XmlElement()||
+|+|CtryOfRes|String||XmlElement()||
+|+|Id|ISO20022.Auth027001.Party52Choice||XmlElement()||
+|+|PstlAdr|ISO20022.Auth027001.PostalAddress27||XmlElement()||
+|+|Nm|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(CtctDtls),validPattern("""CtryOfRes""",CtryOfRes,"""[A-Z]{2,2)"""),validElement(Id),validElement(PstlAdr))|
+
+---
+
+## Value ISO20022.Auth027001.Period2
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|ToDt|DateTime||XmlElement()||
+|+|FrDt|DateTime||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|""|
+
+---
+
+## Value ISO20022.Auth027001.Period4Choice
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|FrDtToDt|ISO20022.Auth027001.Period2||XmlElement()||
+|+|ToDt|DateTime||XmlElement()||
+|+|FrDt|DateTime||XmlElement()||
+|+|Dt|DateTime||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(FrDtToDt),validChoice(FrDtToDt,ToDt,FrDt,Dt))|
+
+---
+
+## Value ISO20022.Auth027001.PersonIdentification18
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Othr|List<ISO20022.Auth027001.GenericPersonIdentification2>||XmlElement()||
+|+|DtAndPlcOfBirth|ISO20022.Auth027001.DateAndPlaceOfBirth1||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Othr""",Othr),validElement(Othr),validElement(DtAndPlcOfBirth))|
+
+---
+
+## Value ISO20022.Auth027001.PersonIdentificationSchemeName1Choice
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Prtry|String||XmlElement()||
+|+|Cd|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validChoice(Prtry,Cd))|
+
+---
+
+## Value ISO20022.Auth027001.PostalAddress27
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|AdrLine|List<String>||XmlElement()||
+|+|Ctry|String||XmlElement()||
+|+|CtrySubDvsn|String||XmlElement()||
+|+|DstrctNm|String||XmlElement()||
+|+|TwnLctnNm|String||XmlElement()||
+|+|TwnNm|String||XmlElement()||
+|+|PstCd|String||XmlElement()||
+|+|Room|String||XmlElement()||
+|+|PstBx|String||XmlElement()||
+|+|UnitNb|String||XmlElement()||
+|+|Flr|String||XmlElement()||
+|+|BldgNm|String||XmlElement()||
+|+|BldgNb|String||XmlElement()||
+|+|StrtNm|String||XmlElement()||
+|+|SubDept|String||XmlElement()||
+|+|Dept|String||XmlElement()||
+|+|CareOf|String||XmlElement()||
+|+|AdrTp|ISO20022.Auth027001.AddressType3Choice||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validListMax("""AdrLine""",AdrLine,7),validPattern("""Ctry""",Ctry,"""[A-Z]{2,2)"""),validElement(AdrTp))|
+
+---
+
+## Enum ISO20022.Auth027001.PreferredContactMethod2Code
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+||PHON|Int32||XmlEnum("""PHON""")||
+||ONLI|Int32||XmlEnum("""ONLI""")||
+||CELL|Int32||XmlEnum("""CELL""")||
+||LETT|Int32||XmlEnum("""LETT""")||
+||FAXX|Int32||XmlEnum("""FAXX""")||
+||MAIL|Int32||XmlEnum("""MAIL""")||
+
+---
+
+## Enum ISO20022.Auth027001.StatisticalReportingStatus1Code
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+||CRPT|Int32||XmlEnum("""CRPT""")||
+||INCF|Int32||XmlEnum("""INCF""")||
+||RMDR|Int32||XmlEnum("""RMDR""")||
+||RJCT|Int32||XmlEnum("""RJCT""")||
+||RCVD|Int32||XmlEnum("""RCVD""")||
+||PDNG|Int32||XmlEnum("""PDNG""")||
+||PART|Int32||XmlEnum("""PART""")||
+||ACTC|Int32||XmlEnum("""ACTC""")||
+||ACPT|Int32||XmlEnum("""ACPT""")||
+
+---
+
+## Value ISO20022.Auth027001.StatusReason6Choice
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Prtry|String||XmlElement()||
+|+|Cd|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validChoice(Prtry,Cd))|
+
+---
+
+## Value ISO20022.Auth027001.SupplementaryData1
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Envlp|ISO20022.Auth027001.SupplementaryDataEnvelope1||XmlElement()||
+|+|PlcAndNm|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(Envlp))|
+
+---
+
+## Value ISO20022.Auth027001.SupplementaryDataEnvelope1
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|""|
+
+---
+
+## Enum ISO20022.Auth027001.TaxExemptReason1Code
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+||EIOP|Int32||XmlEnum("""EIOP""")||
+||EIFP|Int32||XmlEnum("""EIFP""")||
+||RCIP|Int32||XmlEnum("""RCIP""")||
+||RCRF|Int32||XmlEnum("""RCRF""")||
+||RIAN|Int32||XmlEnum("""RIAN""")||
+||RIRA|Int32||XmlEnum("""RIRA""")||
+||E457X|Int32||XmlEnum("""457X""")||
+||E403B|Int32||XmlEnum("""403B""")||
+||SIRA|Int32||XmlEnum("""SIRA""")||
+||E401K|Int32||XmlEnum("""401K""")||
+||PFSP|Int32||XmlEnum("""PFSP""")||
+||KEOG|Int32||XmlEnum("""KEOG""")||
+||IRAR|Int32||XmlEnum("""IRAR""")||
+||IRAC|Int32||XmlEnum("""IRAC""")||
+||DECP|Int32||XmlEnum("""DECP""")||
+||NFQP|Int32||XmlEnum("""NFQP""")||
+||NFPI|Int32||XmlEnum("""NFPI""")||
+||ECYE|Int32||XmlEnum("""ECYE""")||
+||EPRY|Int32||XmlEnum("""EPRY""")||
+||EMCY|Int32||XmlEnum("""EMCY""")||
+||EMPY|Int32||XmlEnum("""EMPY""")||
+||ASTR|Int32||XmlEnum("""ASTR""")||
+||PRYP|Int32||XmlEnum("""PRYP""")||
+||CUYP|Int32||XmlEnum("""CUYP""")||
+||IISA|Int32||XmlEnum("""IISA""")||
+||SISA|Int32||XmlEnum("""SISA""")||
+||MISA|Int32||XmlEnum("""MISA""")||
+||MASA|Int32||XmlEnum("""MASA""")||
+||NONE|Int32||XmlEnum("""NONE""")||
+
+---
+
+## Value ISO20022.Auth027001.TaxExemptionReasonFormat1Choice
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Strd|String||XmlElement()||
+|+|Ustrd|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validChoice(Strd,Ustrd))|
+
+---
+
+## Value ISO20022.Auth027001.TaxParty4
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|TaxXmptnRsn|List<ISO20022.Auth027001.TaxExemptionReasonFormat1Choice>||XmlElement()||
+|+|RegnId|String||XmlElement()||
+|+|TaxTp|String||XmlElement()||
+|+|TaxId|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""TaxXmptnRsn""",TaxXmptnRsn),validElement(TaxXmptnRsn))|
+
+---
+
+## Value ISO20022.Auth027001.TradeParty6
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|TaxPty|List<ISO20022.Auth027001.TaxParty4>||XmlElement()||
+|+|LglOrg|ISO20022.Auth027001.LegalOrganisation2||XmlElement()||
+|+|PtyId|ISO20022.Auth027001.PartyIdentification272||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""TaxPty""",TaxPty),validElement(TaxPty),validElement(LglOrg),validElement(PtyId))|
+
+---
+
+## Value ISO20022.Auth027001.ValidationRuleSchemeName1Choice
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Prtry|String||XmlElement()||
+|+|Cd|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validChoice(Prtry,Cd))|
+
+---
+
+## Value ISO20022.Auth027001.ValidationStatusReason3
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|AddtlInf|List<String>||XmlElement()||
+|+|VldtnRule|List<ISO20022.Auth027001.GenericValidationRuleIdentification1>||XmlElement()||
+|+|Rsn|ISO20022.Auth027001.StatusReason6Choice||XmlElement()||
+|+|Orgtr|ISO20022.Auth027001.PartyIdentification272||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""VldtnRule""",VldtnRule),validElement(VldtnRule),validElement(Rsn),validElement(Orgtr))|
+
+---
+
+## View Node
+node in a graph view of data
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|#|SKey|String||||
+|+|TypeName|String||||
+|+|Name|String||||
+||Froms|Edge|||From = this|
+||Tos|Edge|||To = this|
+

@@ -1,0 +1,179 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+%json;
+%xml;
+%markdown;
+
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.054.001.01"), ValidationCheck
+entity ISO20022.Auth054001.CCPClearingMemberReportV01   
+(
+    @XmlElement SplmtryData        : List<ISO20022.Auth054001.SupplementaryData1>,
+    @XmlElement ClrMmb             : List<ISO20022.Auth054001.ClearingMember1>,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("SplmtryData", SplmtryData), 
+        validElement(SplmtryData), 
+        validRequired ("ClrMmb", ClrMmb), 
+        validList ("ClrMmb", ClrMmb), 
+        validElement(ClrMmb))   
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.054.001.01"), ValidationCheck
+value ISO20022.Auth054001.ClearingAccount1   
+{
+    @XmlElement CollAcctOwnr       : List<ISO20022.Auth054001.CollateralAccount5>,
+    @XmlElement AcctTp             : String,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("CollAcctOwnr", CollAcctOwnr), 
+        validList ("CollAcctOwnr", CollAcctOwnr), 
+        validElement(CollAcctOwnr))   
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:auth.054.001.01")
+enum ISO20022.Auth054001.ClearingAccountType3Code
+{
+    @XmlEnum ("GOSA") GOSA,
+    @XmlEnum ("HOUS") HOUS,
+    @XmlEnum ("ISEG") ISEG,
+    @XmlEnum ("NOSA") NOSA,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.054.001.01"), ValidationCheck
+value ISO20022.Auth054001.ClearingMember1   
+{
+    @XmlElement ClrAcctOwnr        : List<ISO20022.Auth054001.ClearingAccount1>,
+    @XmlElement SpnsrgClrMmbId     : ISO20022.Auth054001.PartyIdentification118Choice,
+    @XmlElement MmbshVldTo         : DateTime,
+    @XmlElement MmbshVldFr         : DateTime,
+    @XmlElement FutrsComssnMrchntInd : String,
+    @XmlElement UltmtPrntId        : ISO20022.Auth054001.PartyIdentification118Choice,
+    @XmlElement CdtQlty            : String,
+    @XmlElement Id                 : ISO20022.Auth054001.PartyIdentification118Choice,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("ClrAcctOwnr", ClrAcctOwnr), 
+        validList ("ClrAcctOwnr", ClrAcctOwnr), 
+        validElement(ClrAcctOwnr), 
+        validElement(SpnsrgClrMmbId), 
+        validElement(UltmtPrntId), 
+        validElement(Id))   
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.054.001.01"), ValidationCheck
+value ISO20022.Auth054001.CollateralAccount5   
+{
+    @XmlElement CollSgrtnByVal     : String,
+    @XmlElement TitlTrfCollArrgmnt : String,
+    @XmlElement RltdMrgnAcct       : List<ISO20022.Auth054001.MarginAccount1>,
+    @XmlElement Id                 : ISO20022.Auth054001.PartyIdentification118Choice,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("RltdMrgnAcct", RltdMrgnAcct), 
+        validList ("RltdMrgnAcct", RltdMrgnAcct), 
+        validElement(RltdMrgnAcct), 
+        validElement(Id))   
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:auth.054.001.01")
+enum ISO20022.Auth054001.CreditQuality1Code
+{
+    @XmlEnum ("UMGR") UMGR,
+    @XmlEnum ("SURI") SURI,
+    @XmlEnum ("PRIM") PRIM,
+    @XmlEnum ("NIGS") NIGS,
+    @XmlEnum ("LMGR") LMGR,
+    @XmlEnum ("INDF") INDF,
+    @XmlEnum ("HISP") HISP,
+    @XmlEnum ("HIGR") HIGR,
+    @XmlEnum ("EXSP") EXSP,
+    @XmlEnum ("DFIM") DFIM,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.054.001.01"), ValidationCheck
+type ISO20022.Auth054001.Document
+{
+}
+[
+    @XmlElement CCPClrMmbRpt       : ISO20022.Auth054001.CCPClearingMemberReportV01,
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(CCPClrMmbRpt))
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.054.001.01"), ValidationCheck
+value ISO20022.Auth054001.GenericIdentification168   
+{
+    @XmlElement SchmeNm            : String,
+    @XmlElement Issr               : String,
+    @XmlElement Desc               : String,
+    @XmlElement Id                 : String,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = ""   
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.054.001.01"), ValidationCheck
+value ISO20022.Auth054001.MarginAccount1   
+{
+    @XmlElement PosAcct            : List<ISO20022.Auth054001.PositionAccount1>,
+    @XmlElement Id                 : ISO20022.Auth054001.PartyIdentification118Choice,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("PosAcct", PosAcct), 
+        validList ("PosAcct", PosAcct), 
+        validElement(PosAcct), 
+        validElement(Id))   
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.054.001.01"), ValidationCheck, AnyKey
+value ISO20022.Auth054001.PartyIdentification118Choice   
+{
+    @XmlElement Prtry              : ISO20022.Auth054001.GenericIdentification168,
+    @XmlElement LEI                : String,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Prtry), 
+        validPattern ("LEI", LEI, "[A-Z0-9]{18,18)[0-9]{2,2)"), 
+        validChoice (Prtry, LEI))   
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.054.001.01"), ValidationCheck
+value ISO20022.Auth054001.PositionAccount1   
+{
+    @XmlElement Id                 : ISO20022.Auth054001.PartyIdentification118Choice,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Id))   
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.054.001.01"), ValidationCheck
+value ISO20022.Auth054001.SupplementaryData1   
+{
+    @XmlElement Envlp              : ISO20022.Auth054001.SupplementaryDataEnvelope1,
+    @XmlElement PlcAndNm           : String,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Envlp))   
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.054.001.01"), ValidationCheck
+value ISO20022.Auth054001.SupplementaryDataEnvelope1   
+{
+}
+[
+    @XmlIgnore, JsonIgnore Validation = ""   
+];

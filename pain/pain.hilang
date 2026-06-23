@@ -1,0 +1,87 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+
+%json;
+%markdown;
+%xml;
+%domain(ISO20022pain);
+
+%function(unary, OwnerDbtr, ISO20022.Functions.OwnerDbtr, ISO20022.Static.Party_Dbtr);
+%function(unary, OwnerUltmtDbtr, ISO20022.Functions.OwnerUltmtDbtr, ISO20022.Static.Party_UltmtDbtr);
+%function(unary, OwnerChrgsAcct, ISO20022.Functions.OwnerChrgsAcct, ISO20022.Static.CashAccount_ChrgsAcct);
+%function(unary, OwnerDbtrAcct, ISO20022.Functions.OwnerDbtrAcct, ISO20022.Static.CashAccount_DbtrAcct);
+
+"An additional edge helper for ISO20022.Edges"
+view ISO20022.Edge_ : Edge = Edge() #23    ;
+
+"Bidirectional Edge, implemented with two ISO20022.Edges"
+view ISO20022.Edges
+    = Edge  (From = From, To = To, Name = Name, TypeName = FromTypeName), 
+      ISO20022.Edge_ (From = To, To = From, Name = Name, TypeName = ToTypeName) #24     
+(
+    From            : Node      ,
+    To              : Node      ,
+    FromTypeName    : String    ,
+    ToTypeName      : String    
+)
+{
+    Name            : String    ,
+};
+view ISO20022.Edges2 : ISO20022.Edges = ISO20022.Edges() #25     ;
+
+%import("../Static.hilang"); 
+%import("../Cube.hilang"); 
+
+%import("../Hilang/pain.001.001.12.hilang");
+%import("../Hilang/pain.002.001.14.hilang");
+%import("../Hilang/pain.007.001.12.hilang");
+%import("../Hilang/pain.008.001.11.hilang");
+%import("../Hilang/pain.009.001.08.hilang");
+%import("../Hilang/pain.010.001.08.hilang");
+%import("../Hilang/pain.011.001.08.hilang");
+%import("../Hilang/pain.012.001.08.hilang");
+%import("../Hilang/pain.013.001.11.hilang");
+%import("../Hilang/pain.014.001.11.hilang");
+%import("../Hilang/pain.017.001.04.hilang");
+%import("../Hilang/pain.018.001.04.hilang");
+
+@AnyKey
+entity ISO20022.Document #20
+(
+    @XmlElement CstmrCdtTrfInitn                         : ISO20022.Pain001001.CustomerCreditTransferInitiationV12 #35044     ,
+    @XmlElement CstmrPmtStsRpt                           : ISO20022.Pain002001.CustomerPaymentStatusReportV14 #34848     ,
+    @XmlElement CstmrPmtRvsl                             : ISO20022.Pain007001.CustomerPaymentReversalV12 #34660     ,
+    @XmlElement CstmrDrctDbtInitn                        : ISO20022.Pain008001.CustomerDirectDebitInitiationV11 #34484     ,
+    @XmlElement MndtInitnReq                             : ISO20022.Pain009001.MandateInitiationRequestV08 #34410     ,
+    @XmlElement MndtAmdmntReq                            : ISO20022.Pain010001.MandateAmendmentRequestV08 #34290     ,
+    @XmlElement MndtCxlReq                               : ISO20022.Pain011001.MandateCancellationRequestV08 #34168     ,
+    @XmlElement MndtAccptncRpt                           : ISO20022.Pain012001.MandateAcceptanceReportV08 #34042     ,
+    @XmlElement CdtrPmtActvtnReq                         : ISO20022.Pain013001.CreditorPaymentActivationRequestV11 #33808     ,
+    @XmlElement CdtrPmtActvtnReqStsRpt                   : ISO20022.Pain014001.CreditorPaymentActivationRequestStatusReportV11 #33608     ,
+    @XmlElement MndtCpyReq                               : ISO20022.Pain017001.MandateCopyRequestV04 #33530     ,
+    @XmlElement MndtSspnsnReq                            : ISO20022.Pain018001.MandateSuspensionRequestV04 #33416     ,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(CstmrCdtTrfInitn),
+        validElement(CstmrPmtStsRpt),
+        validElement(CstmrPmtRvsl),
+        validElement(CstmrDrctDbtInitn),
+        validElement(MndtInitnReq),
+        validElement(MndtAmdmntReq),
+        validElement(MndtCxlReq),
+        validElement(MndtAccptncRpt),
+        validElement(CdtrPmtActvtnReq),
+        validElement(CdtrPmtActvtnReqStsRpt),
+        validElement(MndtCpyReq),
+        validElement(MndtSspnsnReq)
+        )
+];
+

@@ -1,0 +1,48 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+
+%json;
+%markdown;
+%xml;
+%domain(ISO20022cain);
+
+%import("../Hilang/catm.001.001.14.hilang");
+%import("../Hilang/catm.002.001.13.hilang");
+%import("../Hilang/catm.003.001.14.hilang");
+%import("../Hilang/catm.004.001.05.hilang");
+%import("../Hilang/catm.005.001.11.hilang");
+%import("../Hilang/catm.006.001.08.hilang");
+%import("../Hilang/catm.007.001.07.hilang");
+%import("../Hilang/catm.008.001.07.hilang");
+
+entity ISO20022.Document 
+(
+    @XmlElement StsRpt                                   : ISO20022.Catm001001.StatusReportV14,
+    @XmlElement MgmtPlanRplcmnt                          : ISO20022.Catm002001.ManagementPlanReplacementV13,
+    @XmlElement AccptrCfgtnUpd                           : ISO20022.Catm003001.AcceptorConfigurationUpdateV14,
+    @XmlElement TermnlMgmtRjctn                          : ISO20022.Catm004001.TerminalManagementRejectionV05,
+    @XmlElement MntncDlgtnReq                            : ISO20022.Catm005001.MaintenanceDelegationRequestV11,
+    @XmlElement MntncDlgtnRspn                           : ISO20022.Catm006001.MaintenanceDelegationResponseV08,
+    @XmlElement CertMgmtReq                              : ISO20022.Catm007001.CertificateManagementRequestV07,
+    @XmlElement CertMgmtRspn                             : ISO20022.Catm008001.CertificateManagementResponseV07,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(StsRpt),
+        validElement(MgmtPlanRplcmnt),
+        validElement(AccptrCfgtnUpd),
+        validElement(TermnlMgmtRjctn),
+        validElement(MntncDlgtnReq),
+        validElement(MntncDlgtnRspn),
+        validElement(CertMgmtReq),
+        validElement(CertMgmtRspn)
+        )
+];
+

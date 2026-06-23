@@ -1,0 +1,178 @@
+# auth.065.001.01
+```mermaid
+classDiagram
+    class Edge {
+        # From  : Node
+        # To  : Node
+        # TypeName  : String
+        + Name  : String
+    }
+    class ISO20022.Auth065001.BackTestingMethodology1 {
+        + Desc  : String
+        + VartnMrgnCleanInd  : String
+        + MdlCnfdncLvl  : Decimal
+        + RskMdlTp  : ISO20022.Auth065001.ModelType1Choice
+    }
+    ISO20022.Auth065001.BackTestingMethodology1 *-- ISO20022.Auth065001.ModelType1Choice
+    class ISO20022.Auth065001.CCPBackTestingDefinitionReportV01 {
+        # SplmtryData  : List~ISO20022.Auth065001.SupplementaryData1~
+        # Mthdlgy  : List~ISO20022.Auth065001.BackTestingMethodology1~
+    }
+    ISO20022.Auth065001.CCPBackTestingDefinitionReportV01 *-- ISO20022.Auth065001.SupplementaryData1
+    ISO20022.Auth065001.CCPBackTestingDefinitionReportV01 *-- ISO20022.Auth065001.BackTestingMethodology1
+    class ISO20022.Auth065001.GenericIdentification36 {
+        + SchmeNm  : String
+        + Issr  : String
+        + Id  : String
+    }
+    class ISO20022.Auth065001.ModelType1Choice {
+        + Prtry  : ISO20022.Auth065001.GenericIdentification36
+        + Cd  : String
+    }
+    ISO20022.Auth065001.ModelType1Choice *-- ISO20022.Auth065001.GenericIdentification36
+    class ISO20022.Auth065001.ModelType1Code {
+        SAMO = 
+        VARI = 
+        SPAN = 
+        ORIA = 
+        OTHR = 
+        EXPS = 
+    }
+    class ISO20022.Auth065001.SupplementaryData1 {
+        + Envlp  : ISO20022.Auth065001.SupplementaryDataEnvelope1
+        + PlcAndNm  : String
+    }
+    ISO20022.Auth065001.SupplementaryData1 *-- ISO20022.Auth065001.SupplementaryDataEnvelope1
+    class ISO20022.Auth065001.SupplementaryDataEnvelope1 {
+    }
+    class Node {
+        # SKey  : String
+        + TypeName  : String
+        + Name  : String
+        + Froms (From = this) : Edge
+        + Tos (To = this) : Edge
+    }
+```
+> The tables below contain descriptions of the members of each Element. 
+> The first column indicates the type of the member:
+> A ‘#’ indicates that the field is a key to the element, and a ‘+’ indicates that the field is a value.
+> The ‘*’ column contains a description for the element member.  
+> The ‘@’ column contains any properties for the member.
+> The ‘=’ column contains calculated values; or in the case of an enum, the serialized value.
+
+---
+
+## View Edge
+edge between nodes
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|#|From|Node||||
+|#|To|Node||||
+|#|TypeName|String||||
+|+|Name|String||||
+
+---
+
+## Value ISO20022.Auth065001.BackTestingMethodology1
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Desc|String||XmlElement()||
+|+|VartnMrgnCleanInd|String||XmlElement()||
+|+|MdlCnfdncLvl|Decimal||XmlElement()||
+|+|RskMdlTp|ISO20022.Auth065001.ModelType1Choice||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(RskMdlTp))|
+
+---
+
+## Entity ISO20022.Auth065001.CCPBackTestingDefinitionReportV01
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|#|SplmtryData|List<ISO20022.Auth065001.SupplementaryData1>||XmlElement()||
+|#|Mthdlgy|List<ISO20022.Auth065001.BackTestingMethodology1>||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""Mthdlgy""",Mthdlgy),validList("""Mthdlgy""",Mthdlgy),validElement(Mthdlgy))|
+
+---
+
+## Type ISO20022.Auth065001.Document
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|CCPBckTstgDefRpt|ISO20022.Auth065001.CCPBackTestingDefinitionReportV01||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(CCPBckTstgDefRpt))|
+
+---
+
+## Value ISO20022.Auth065001.GenericIdentification36
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|SchmeNm|String||XmlElement()||
+|+|Issr|String||XmlElement()||
+|+|Id|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|""|
+
+---
+
+## Value ISO20022.Auth065001.ModelType1Choice
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Prtry|ISO20022.Auth065001.GenericIdentification36||XmlElement()||
+|+|Cd|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(Prtry),validChoice(Prtry,Cd))|
+
+---
+
+## Enum ISO20022.Auth065001.ModelType1Code
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+||SAMO|Int32||XmlEnum("""SAMO""")||
+||VARI|Int32||XmlEnum("""VARI""")||
+||SPAN|Int32||XmlEnum("""SPAN""")||
+||ORIA|Int32||XmlEnum("""ORIA""")||
+||OTHR|Int32||XmlEnum("""OTHR""")||
+||EXPS|Int32||XmlEnum("""EXPS""")||
+
+---
+
+## Value ISO20022.Auth065001.SupplementaryData1
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Envlp|ISO20022.Auth065001.SupplementaryDataEnvelope1||XmlElement()||
+|+|PlcAndNm|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(Envlp))|
+
+---
+
+## Value ISO20022.Auth065001.SupplementaryDataEnvelope1
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|""|
+
+---
+
+## View Node
+node in a graph view of data
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|#|SKey|String||||
+|+|TypeName|String||||
+|+|Name|String||||
+||Froms|Edge|||From = this|
+||Tos|Edge|||To = this|
+

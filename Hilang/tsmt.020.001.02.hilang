@@ -1,0 +1,58 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+%json;
+%xml;
+%markdown;
+
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:tsmt.020.001.02"), ValidationCheck
+type ISO20022.Tsmt020001.Document
+{
+}
+[
+    @XmlElement MisMtchAccptnc     : ISO20022.Tsmt020001.MisMatchAcceptanceV02,
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(MisMtchAccptnc))
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:tsmt.020.001.02"), ValidationCheck
+value ISO20022.Tsmt020001.MessageIdentification1 #2952  
+{
+    @XmlElement CreDtTm            : DateTime #1  ,
+    @XmlElement Id                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #2951  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:tsmt.020.001.02"), ValidationCheck
+entity ISO20022.Tsmt020001.MisMatchAcceptanceV02 #2954  
+(
+    @XmlElement DataSetMtchRptRef  : ISO20022.Tsmt020001.MessageIdentification1 #1  ,
+    @XmlElement SubmitrTxRef       : ISO20022.Tsmt020001.SimpleIdentificationInformation #2  ,
+    @XmlElement TxId               : ISO20022.Tsmt020001.SimpleIdentificationInformation #3  ,
+    @XmlElement AccptncId          : ISO20022.Tsmt020001.MessageIdentification1 #4  ,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(DataSetMtchRptRef), 
+        validElement(SubmitrTxRef), 
+        validElement(TxId), 
+        validElement(AccptncId)) #2953  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:tsmt.020.001.02"), ValidationCheck
+value ISO20022.Tsmt020001.SimpleIdentificationInformation #2956  
+{
+    @XmlElement Id                 : String #1  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #2955  
+];

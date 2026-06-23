@@ -1,0 +1,40 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+
+%json;
+%markdown;
+%xml;
+%domain(ISO20022);
+
+%import("../Hilang/admi.004.001.02.hilang");
+%import("../Hilang/admi.005.001.02.hilang");
+%import("../Hilang/admi.006.001.01.hilang");
+%import("../Hilang/admi.007.001.01.hilang");
+%import("../Hilang/admi.024.001.01.hilang");
+
+entity ISO20022.Document 
+(
+    @XmlElement SysEvtNtfctn                             : ISO20022.Admi004001.SystemEventNotificationV02,
+    @XmlElement RptQryReq                                : ISO20022.Admi005001.ReportQueryRequestV02,
+    @XmlElement RsndReq                                  : ISO20022.Admi006001.ResendRequestV01,
+    @XmlElement RctAck                                   : ISO20022.Admi007001.ReceiptAcknowledgementV01,
+    @XmlElement NtfctnOfCrspdc                           : ISO20022.Admi024001.NotificationOfCorrespondenceV01,
+
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(SysEvtNtfctn),
+        validElement(RptQryReq),
+        validElement(RsndReq),
+        validElement(RctAck),
+        validElement(NtfctnOfCrspdc)
+        )
+];
+

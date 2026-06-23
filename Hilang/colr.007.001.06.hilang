@@ -1,0 +1,1071 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+%json;
+%xml;
+%markdown;
+
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck, AnyKey
+value ISO20022.Colr007001.AccountIdentification4Choice #38621  
+{
+    @XmlElement Othr               : ISO20022.Colr007001.GenericAccountIdentification1 #1  ,
+    @XmlElement IBAN               : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Othr), 
+        validPattern ("IBAN", IBAN, "[A-Z]{2,2}[0-9]{2,2}[a-zA-Z0-9]{1,30}"), 
+        validChoice (Othr, IBAN)) #38620  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck, AnyKey
+value ISO20022.Colr007001.AccountSchemeName1Choice #38623  
+{
+    @XmlElement Prtry              : String #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (validChoice (Prtry, Cd)) #38622  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.ActiveCurrencyAndAmount #38625  
+{
+    @XmlText Value              : Decimal #1  ,
+    @XmlAttribute Ccy              : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("Value", Value), 
+        validRequired ("Ccy", Ccy), 
+        validPattern ("Ccy", Ccy, "[A-Z]{3,3}")) #38624  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.ActiveOrHistoricCurrencyAnd13DecimalAmount #38627  
+{
+    @XmlText Value              : Decimal #1  ,
+    @XmlAttribute Ccy              : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("Value", Value), 
+        validRequired ("Ccy", Ccy), 
+        validPattern ("Ccy", Ccy, "[A-Z]{3,3}")) #38626  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06")
+enum ISO20022.Colr007001.AddressType2Code
+{
+    @XmlEnum ("DLVY") DLVY          ,
+    @XmlEnum ("MLTO") MLTO          ,
+    @XmlEnum ("BIZZ") BIZZ          ,
+    @XmlEnum ("HOME") HOME          ,
+    @XmlEnum ("PBOX") PBOX          ,
+    @XmlEnum ("ADDR") ADDR          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.Agreement4 #38629  
+{
+    @XmlElement AgrmtFrmwk         : ISO20022.Colr007001.AgreementFramework1Choice #1  ,
+    @XmlElement BaseCcy            : String #2  ,
+    @XmlElement AgrmtDt            : DateTime #3  ,
+    @XmlElement AgrmtId            : String #4  ,
+    @XmlElement AgrmtDtls          : String #5  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(AgrmtFrmwk), 
+        validPattern ("BaseCcy", BaseCcy, "[A-Z]{3,3}")) #38628  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck, AnyKey
+value ISO20022.Colr007001.AgreementFramework1Choice #38631  
+{
+    @XmlElement PrtryId            : ISO20022.Colr007001.GenericIdentification30 #1  ,
+    @XmlElement AgrmtFrmwk         : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(PrtryId), 
+        validChoice (PrtryId, AgrmtFrmwk)) #38630  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06")
+enum ISO20022.Colr007001.AgreementFramework1Code
+{
+    @XmlEnum ("NONR") NONR          ,
+    @XmlEnum ("ISDA") ISDA          ,
+    @XmlEnum ("DERV") DERV          ,
+    @XmlEnum ("BBAA") BBAA          ,
+    @XmlEnum ("FBAA") FBAA          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.AlternatePartyIdentification8 #38633  
+{
+    @XmlElement AltrnId            : String #1  ,
+    @XmlElement Ctry               : String #2  ,
+    @XmlElement IdTp               : ISO20022.Colr007001.IdentificationType43Choice #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("Ctry", Ctry, "[A-Z]{2,2}"), 
+        validElement(IdTp)) #38632  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.BlockChainAddressWallet3 #38635  
+{
+    @XmlElement Nm                 : String #1  ,
+    @XmlElement Tp                 : ISO20022.Colr007001.GenericIdentification30 #2  ,
+    @XmlElement Id                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Tp)) #38634  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.BlockChainAddressWallet5 #38637  
+{
+    @XmlElement Nm                 : String #1  ,
+    @XmlElement Tp                 : ISO20022.Colr007001.CollateralAccountIdentificationType3Choice #2  ,
+    @XmlElement Id                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Tp)) #38636  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.CashCollateral2 #38639  
+{
+    @XmlElement Hrcut              : Decimal #1  ,
+    @XmlElement CollVal            : ISO20022.Colr007001.ActiveCurrencyAndAmount #2  ,
+    @XmlElement XchgRate           : Decimal #3  ,
+    @XmlElement ValDt              : DateTime #4  ,
+    @XmlElement MtrtyDt            : DateTime #5  ,
+    @XmlElement DpstTp             : String #6  ,
+    @XmlElement DpstAmt            : ISO20022.Colr007001.ActiveCurrencyAndAmount #7  ,
+    @XmlElement RtrXcss            : String #8  ,
+    @XmlElement CshAcctId          : ISO20022.Colr007001.AccountIdentification4Choice #9  ,
+    @XmlElement CollId             : String #10  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(CollVal), 
+        validElement(DpstAmt), 
+        validElement(CshAcctId)) #38638  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.CashCollateral3 #38641  
+{
+    @XmlElement Hrcut              : Decimal #1  ,
+    @XmlElement CollVal            : ISO20022.Colr007001.ActiveCurrencyAndAmount #2  ,
+    @XmlElement XchgRate           : Decimal #3  ,
+    @XmlElement ValDt              : DateTime #4  ,
+    @XmlElement MtrtyDt            : DateTime #5  ,
+    @XmlElement DpstTp             : String #6  ,
+    @XmlElement DpstAmt            : ISO20022.Colr007001.ActiveCurrencyAndAmount #7  ,
+    @XmlElement CshAcctId          : ISO20022.Colr007001.AccountIdentification4Choice #8  ,
+    @XmlElement CollId             : String #9  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(CollVal), 
+        validElement(DpstAmt), 
+        validElement(CshAcctId)) #38640  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.Collateral54 #38643  
+{
+    @XmlElement OthrColl           : List<ISO20022.Colr007001.OtherCollateral9> #1  ,
+    @XmlElement CshColl            : List<ISO20022.Colr007001.CashCollateral2> #2  ,
+    @XmlElement SctiesColl         : List<ISO20022.Colr007001.SecuritiesCollateral10> #3  ,
+    @XmlElement CollPrpslRspnId    : String #4  ,
+    @XmlElement StdSttlmInstrs     : String #5  ,
+    @XmlElement MrgnCallRspnId     : String #6  ,
+    @XmlElement MrgnCallReqId      : String #7  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("OthrColl", OthrColl), 
+        validElement(OthrColl), 
+        validList ("CshColl", CshColl), 
+        validElement(CshColl), 
+        validList ("SctiesColl", SctiesColl), 
+        validElement(SctiesColl)) #38642  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.Collateral55 #38645  
+{
+    @XmlElement OthrColl           : List<ISO20022.Colr007001.OtherCollateral9> #1  ,
+    @XmlElement CshColl            : List<ISO20022.Colr007001.CashCollateral3> #2  ,
+    @XmlElement SctiesColl         : List<ISO20022.Colr007001.SecuritiesCollateral10> #3  ,
+    @XmlElement CollPrpslRspnId    : String #4  ,
+    @XmlElement StdSttlmInstrs     : String #5  ,
+    @XmlElement MrgnCallRspnId     : String #6  ,
+    @XmlElement MrgnCallReqId      : String #7  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("OthrColl", OthrColl), 
+        validElement(OthrColl), 
+        validList ("CshColl", CshColl), 
+        validElement(CshColl), 
+        validList ("SctiesColl", SctiesColl), 
+        validElement(SctiesColl)) #38644  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.CollateralAccount3 #38647  
+{
+    @XmlElement Nm                 : String #1  ,
+    @XmlElement Tp                 : ISO20022.Colr007001.CollateralAccountIdentificationType3Choice #2  ,
+    @XmlElement Id                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Tp)) #38646  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck, AnyKey
+value ISO20022.Colr007001.CollateralAccountIdentificationType3Choice #38649  
+{
+    @XmlElement Prtry              : ISO20022.Colr007001.GenericIdentification36 #1  ,
+    @XmlElement Tp                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Prtry), 
+        validChoice (Prtry, Tp)) #38648  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06")
+enum ISO20022.Colr007001.CollateralAccountType1Code
+{
+    @XmlEnum ("DFLT") DFLT          ,
+    @XmlEnum ("MGIN") MGIN          ,
+    @XmlEnum ("LIPR") LIPR          ,
+    @XmlEnum ("CLIE") CLIE          ,
+    @XmlEnum ("HOUS") HOUS          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.CollateralMovement12 #38651  
+{
+    @XmlElement MvmntDrctn         : List<ISO20022.Colr007001.CollateralMovement6Choice> #1  ,
+    @XmlElement AgrdAmt            : ISO20022.Colr007001.ActiveCurrencyAndAmount #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("MvmntDrctn", MvmntDrctn), 
+        validElement(MvmntDrctn), 
+        validElement(AgrdAmt)) #38650  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.CollateralMovement13 #38653  
+{
+    @XmlElement Rtr                : ISO20022.Colr007001.Collateral54 #1  ,
+    @XmlElement Dlvr               : ISO20022.Colr007001.Collateral55 #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Rtr), 
+        validElement(Dlvr)) #38652  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck, AnyKey
+value ISO20022.Colr007001.CollateralMovement6Choice #38655  
+{
+    @XmlElement Rtr                : ISO20022.Colr007001.Collateral54 #1  ,
+    @XmlElement CollMvmntDrctn     : ISO20022.Colr007001.CollateralMovement13 #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Rtr), 
+        validElement(CollMvmntDrctn), 
+        validChoice (Rtr, CollMvmntDrctn)) #38654  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.CollateralOwnership4 #38657  
+{
+    @XmlElement ClntNm             : ISO20022.Colr007001.PartyIdentification178Choice #1  ,
+    @XmlElement Prtry              : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(ClntNm)) #38656  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck, AnyKey
+value ISO20022.Colr007001.CollateralProposal6Choice #38659  
+{
+    @XmlElement SgrtdIndpdntAmt    : ISO20022.Colr007001.CollateralMovement12 #1  ,
+    @XmlElement CollPrpslDtls      : ISO20022.Colr007001.CollateralProposal7 #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(SgrtdIndpdntAmt), 
+        validElement(CollPrpslDtls), 
+        validChoice (SgrtdIndpdntAmt, CollPrpslDtls)) #38658  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.CollateralProposal7 #38661  
+{
+    @XmlElement SgrtdIndpdntAmt    : ISO20022.Colr007001.CollateralMovement12 #1  ,
+    @XmlElement VartnMrgn          : ISO20022.Colr007001.CollateralMovement12 #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(SgrtdIndpdntAmt), 
+        validElement(VartnMrgn)) #38660  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+entity ISO20022.Colr007001.CollateralProposalV06 #38663  
+(
+    @XmlElement SplmtryData        : List<ISO20022.Colr007001.SupplementaryData1> #1  ,
+    @XmlElement TpAndDtls          : ISO20022.Colr007001.Proposal6 #2  ,
+    @XmlElement Agrmt              : ISO20022.Colr007001.Agreement4 #3  ,
+    @XmlElement Oblgtn             : ISO20022.Colr007001.Obligation9 #4  ,
+    @XmlElement TxId               : String #5  ,
+)
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("SplmtryData", SplmtryData), 
+        validElement(SplmtryData), 
+        validElement(TpAndDtls), 
+        validElement(Agrmt), 
+        validElement(Oblgtn)) #38662  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.ContactIdentification2 #38665  
+{
+    @XmlElement EmailAdr           : String #1  ,
+    @XmlElement FaxNb              : String #2  ,
+    @XmlElement MobNb              : String #3  ,
+    @XmlElement PhneNb             : String #4  ,
+    @XmlElement Nm                 : String #5  ,
+    @XmlElement GvnNm              : String #6  ,
+    @XmlElement NmPrfx             : String #7  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("FaxNb", FaxNb, "\+[0-9]{1,3)-[0-9()+\-]{1,30)"), 
+        validPattern ("MobNb", MobNb, "\+[0-9]{1,3)-[0-9()+\-]{1,30)"), 
+        validPattern ("PhneNb", PhneNb, "\+[0-9]{1,3)-[0-9()+\-]{1,30)")) #38664  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck, AnyKey
+value ISO20022.Colr007001.DateAndDateTime2Choice #38667  
+{
+    @XmlElement DtTm               : DateTime #1  ,
+    @XmlElement Dt                 : DateTime #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (validChoice (DtTm, Dt)) #38666  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck, AnyKey
+value ISO20022.Colr007001.DateCode9Choice #38669  
+{
+    @XmlElement Prtry              : ISO20022.Colr007001.GenericIdentification30 #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Prtry), 
+        validChoice (Prtry, Cd)) #38668  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck, AnyKey
+value ISO20022.Colr007001.DateFormat14Choice #38671  
+{
+    @XmlElement DtCd               : ISO20022.Colr007001.DateCode9Choice #1  ,
+    @XmlElement Dt                 : DateTime #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(DtCd), 
+        validChoice (DtCd, Dt)) #38670  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06")
+enum ISO20022.Colr007001.DateType2Code
+{
+    @XmlEnum ("OPEN") OPEN          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.DeliveringPartiesAndAccount19 #38673  
+{
+    @XmlElement Pty2               : ISO20022.Colr007001.PartyIdentificationAndAccount201 #1  ,
+    @XmlElement Pty1               : ISO20022.Colr007001.PartyIdentificationAndAccount200 #2  ,
+    @XmlElement Dpstry             : ISO20022.Colr007001.PartyIdentification239Choice #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Pty2), 
+        validElement(Pty1), 
+        validElement(Dpstry)) #38672  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06")
+enum ISO20022.Colr007001.DepositType1Code
+{
+    @XmlEnum ("CALL") CALL          ,
+    @XmlEnum ("FITE") FITE          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+type ISO20022.Colr007001.Document
+{
+}
+[
+    @XmlElement CollPrpsl          : ISO20022.Colr007001.CollateralProposalV06,
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(CollPrpsl))
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06")
+enum ISO20022.Colr007001.ExposureType11Code
+{
+    @XmlEnum ("SHSL") SHSL          ,
+    @XmlEnum ("REPO") REPO          ,
+    @XmlEnum ("TRBD") TRBD          ,
+    @XmlEnum ("EQUI") EQUI          ,
+    @XmlEnum ("CCPC") CCPC          ,
+    @XmlEnum ("UDMS") UDMS          ,
+    @XmlEnum ("TRCP") TRCP          ,
+    @XmlEnum ("TBAS") TBAS          ,
+    @XmlEnum ("SWPT") SWPT          ,
+    @XmlEnum ("SCIE") SCIE          ,
+    @XmlEnum ("SCIR") SCIR          ,
+    @XmlEnum ("SLEB") SLEB          ,
+    @XmlEnum ("SCRP") SCRP          ,
+    @XmlEnum ("SBSC") SBSC          ,
+    @XmlEnum ("SLOA") SLOA          ,
+    @XmlEnum ("RVPO") RVPO          ,
+    @XmlEnum ("OTCD") OTCD          ,
+    @XmlEnum ("LIQU") LIQU          ,
+    @XmlEnum ("OPTN") OPTN          ,
+    @XmlEnum ("FUTR") FUTR          ,
+    @XmlEnum ("FORW") FORW          ,
+    @XmlEnum ("FORX") FORX          ,
+    @XmlEnum ("FIXI") FIXI          ,
+    @XmlEnum ("EXPT") EXPT          ,
+    @XmlEnum ("EXTD") EXTD          ,
+    @XmlEnum ("EQUS") EQUS          ,
+    @XmlEnum ("EQPT") EQPT          ,
+    @XmlEnum ("CRPR") CRPR          ,
+    @XmlEnum ("CCIR") CCIR          ,
+    @XmlEnum ("CRSP") CRSP          ,
+    @XmlEnum ("CRTL") CRTL          ,
+    @XmlEnum ("CRDS") CRDS          ,
+    @XmlEnum ("COMM") COMM          ,
+    @XmlEnum ("CBCO") CBCO          ,
+    @XmlEnum ("PAYM") PAYM          ,
+    @XmlEnum ("BFWD") BFWD          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck, AnyKey
+value ISO20022.Colr007001.FinancialInstrumentQuantity33Choice #38675  
+{
+    @XmlElement DgtlTknUnit        : Decimal #1  ,
+    @XmlElement AmtsdVal           : Decimal #2  ,
+    @XmlElement FaceAmt            : Decimal #3  ,
+    @XmlElement Unit               : Decimal #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (validChoice (DgtlTknUnit, AmtsdVal, FaceAmt, Unit)) #38674  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.GenericAccountIdentification1 #38677  
+{
+    @XmlElement Issr               : String #1  ,
+    @XmlElement SchmeNm            : ISO20022.Colr007001.AccountSchemeName1Choice #2  ,
+    @XmlElement Id                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(SchmeNm)) #38676  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.GenericIdentification30 #38679  
+{
+    @XmlElement SchmeNm            : String #1  ,
+    @XmlElement Issr               : String #2  ,
+    @XmlElement Id                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("Id", Id, "[a-zA-Z0-9]{4)")) #38678  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.GenericIdentification36 #38681  
+{
+    @XmlElement SchmeNm            : String #1  ,
+    @XmlElement Issr               : String #2  ,
+    @XmlElement Id                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #38680  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.GenericIdentification78 #38683  
+{
+    @XmlElement Id                 : String #1  ,
+    @XmlElement Tp                 : ISO20022.Colr007001.GenericIdentification30 #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Tp)) #38682  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck, AnyKey
+value ISO20022.Colr007001.IdentificationSource3Choice #38685  
+{
+    @XmlElement Prtry              : String #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (validChoice (Prtry, Cd)) #38684  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck, AnyKey
+value ISO20022.Colr007001.IdentificationType43Choice #38687  
+{
+    @XmlElement Prtry              : ISO20022.Colr007001.GenericIdentification36 #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Prtry), 
+        validChoice (Prtry, Cd)) #38686  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.NameAndAddress13 #38689  
+{
+    @XmlElement Adr                : ISO20022.Colr007001.PostalAddress8 #1  ,
+    @XmlElement Nm                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Adr)) #38688  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.NameAndAddress5 #38691  
+{
+    @XmlElement Adr                : ISO20022.Colr007001.PostalAddress1 #1  ,
+    @XmlElement Nm                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Adr)) #38690  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.NameAndAddress6 #38693  
+{
+    @XmlElement Adr                : ISO20022.Colr007001.PostalAddress2 #1  ,
+    @XmlElement Nm                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Adr)) #38692  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06")
+enum ISO20022.Colr007001.NamePrefix1Code
+{
+    @XmlEnum ("MADM") MADM          ,
+    @XmlEnum ("MISS") MISS          ,
+    @XmlEnum ("MIST") MIST          ,
+    @XmlEnum ("DOCT") DOCT          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.Obligation9 #38695  
+{
+    @XmlElement ValtnDt            : ISO20022.Colr007001.DateAndDateTime2Choice #1  ,
+    @XmlElement XpsrTp             : String #2  ,
+    @XmlElement BlckChainAdrOrWllt : ISO20022.Colr007001.BlockChainAddressWallet5 #3  ,
+    @XmlElement CollAcctId         : ISO20022.Colr007001.CollateralAccount3 #4  ,
+    @XmlElement SvcgPtyB           : ISO20022.Colr007001.PartyIdentification178Choice #5  ,
+    @XmlElement PtyB               : ISO20022.Colr007001.PartyIdentification178Choice #6  ,
+    @XmlElement SvcgPtyA           : ISO20022.Colr007001.PartyIdentification178Choice #7  ,
+    @XmlElement PtyA               : ISO20022.Colr007001.PartyIdentification178Choice #8  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(ValtnDt), 
+        validElement(BlckChainAdrOrWllt), 
+        validElement(CollAcctId), 
+        validElement(SvcgPtyB), 
+        validElement(PtyB), 
+        validElement(SvcgPtyA), 
+        validElement(PtyA)) #38694  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.OtherCollateral9 #38697  
+{
+    @XmlElement BlckChainAdrOrWllt : ISO20022.Colr007001.BlockChainAddressWallet3 #1  ,
+    @XmlElement SfkpgAcct          : ISO20022.Colr007001.SecuritiesAccount19 #2  ,
+    @XmlElement SfkpgPlc           : ISO20022.Colr007001.SafekeepingPlaceFormat29Choice #3  ,
+    @XmlElement CollVal            : ISO20022.Colr007001.ActiveCurrencyAndAmount #4  ,
+    @XmlElement Hrcut              : Decimal #5  ,
+    @XmlElement MktVal             : ISO20022.Colr007001.ActiveCurrencyAndAmount #6  ,
+    @XmlElement XchgRate           : Decimal #7  ,
+    @XmlElement ValDt              : DateTime #8  ,
+    @XmlElement Issr               : ISO20022.Colr007001.PartyIdentification178Choice #9  ,
+    @XmlElement LtdCvrgInd         : String #10  ,
+    @XmlElement XpryDt             : ISO20022.Colr007001.DateFormat14Choice #11  ,
+    @XmlElement IsseDt             : ISO20022.Colr007001.DateFormat14Choice #12  ,
+    @XmlElement OthrTpOfColl       : ISO20022.Colr007001.OtherTypeOfCollateral3 #13  ,
+    @XmlElement GrntAmt            : ISO20022.Colr007001.ActiveCurrencyAndAmount #14  ,
+    @XmlElement LttrOfCdtAmt       : ISO20022.Colr007001.ActiveCurrencyAndAmount #15  ,
+    @XmlElement LttrOfCdtId        : String #16  ,
+    @XmlElement CollId             : String #17  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(BlckChainAdrOrWllt), 
+        validElement(SfkpgAcct), 
+        validElement(SfkpgPlc), 
+        validElement(CollVal), 
+        validElement(MktVal), 
+        validElement(Issr), 
+        validElement(XpryDt), 
+        validElement(IsseDt), 
+        validElement(OthrTpOfColl), 
+        validElement(GrntAmt), 
+        validElement(LttrOfCdtAmt)) #38696  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.OtherIdentification1 #38699  
+{
+    @XmlElement Tp                 : ISO20022.Colr007001.IdentificationSource3Choice #1  ,
+    @XmlElement Sfx                : String #2  ,
+    @XmlElement Id                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Tp)) #38698  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.OtherTypeOfCollateral3 #38701  
+{
+    @XmlElement Qty                : ISO20022.Colr007001.FinancialInstrumentQuantity33Choice #1  ,
+    @XmlElement Desc               : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Qty)) #38700  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck, AnyKey
+value ISO20022.Colr007001.PartyIdentification178Choice #38703  
+{
+    @XmlElement NmAndAdr           : ISO20022.Colr007001.NameAndAddress6 #1  ,
+    @XmlElement PrtryId            : ISO20022.Colr007001.GenericIdentification36 #2  ,
+    @XmlElement AnyBIC             : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(NmAndAdr), 
+        validElement(PrtryId), 
+        validPattern ("AnyBIC", AnyBIC, "[A-Z0-9]{4,4)[A-Z]{2,2)[A-Z0-9]{2,2)([A-Z0-9]{3,3)){0,1)"), 
+        validChoice (NmAndAdr, PrtryId, AnyBIC)) #38702  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck, AnyKey
+value ISO20022.Colr007001.PartyIdentification239Choice #38705  
+{
+    @XmlElement Ctry               : String #1  ,
+    @XmlElement NmAndAdr           : ISO20022.Colr007001.NameAndAddress5 #2  ,
+    @XmlElement AnyBIC             : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("Ctry", Ctry, "[A-Z]{2,2)"), 
+        validElement(NmAndAdr), 
+        validPattern ("AnyBIC", AnyBIC, "[A-Z0-9]{4,4)[A-Z]{2,2)[A-Z0-9]{2,2)([A-Z0-9]{3,3)){0,1)"), 
+        validChoice (Ctry, NmAndAdr, AnyBIC)) #38704  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck, AnyKey
+value ISO20022.Colr007001.PartyIdentification240Choice #38707  
+{
+    @XmlElement NmAndAdr           : ISO20022.Colr007001.NameAndAddress13 #1  ,
+    @XmlElement PrtryId            : ISO20022.Colr007001.GenericIdentification36 #2  ,
+    @XmlElement BIC                : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(NmAndAdr), 
+        validElement(PrtryId), 
+        validPattern ("BIC", BIC, "[A-Z0-9]{4,4)[A-Z]{2,2)[A-Z0-9]{2,2)([A-Z0-9]{3,3)){0,1)"), 
+        validChoice (NmAndAdr, PrtryId, BIC)) #38706  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.PartyIdentificationAndAccount200 #38709  
+{
+    @XmlElement CtctPrsn           : ISO20022.Colr007001.ContactIdentification2 #1  ,
+    @XmlElement SubAcct            : ISO20022.Colr007001.SubAccount5 #2  ,
+    @XmlElement PrcgDt             : ISO20022.Colr007001.DateAndDateTime2Choice #3  ,
+    @XmlElement PrcgId             : String #4  ,
+    @XmlElement BlckChainAdrOrWllt : String #5  ,
+    @XmlElement AcctId             : String #6  ,
+    @XmlElement PtyId              : ISO20022.Colr007001.PartyIdentification178Choice #7  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(CtctPrsn), 
+        validElement(SubAcct), 
+        validElement(PrcgDt), 
+        validElement(PtyId)) #38708  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.PartyIdentificationAndAccount201 #38711  
+{
+    @XmlElement AddtlInf           : ISO20022.Colr007001.PartyTextInformation1 #1  ,
+    @XmlElement PrcgId             : String #2  ,
+    @XmlElement BlckChainAdrOrWllt : String #3  ,
+    @XmlElement SfkpgAcct          : String #4  ,
+    @XmlElement AltrnId            : ISO20022.Colr007001.AlternatePartyIdentification8 #5  ,
+    @XmlElement Id                 : ISO20022.Colr007001.PartyIdentification240Choice #6  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(AddtlInf), 
+        validElement(AltrnId), 
+        validElement(Id)) #38710  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.PartyTextInformation1 #38713  
+{
+    @XmlElement RegnDtls           : String #1  ,
+    @XmlElement PtyCtctDtls        : String #2  ,
+    @XmlElement DclrtnDtls         : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #38712  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.PostalAddress1 #38715  
+{
+    @XmlElement Ctry               : String #1  ,
+    @XmlElement CtrySubDvsn        : String #2  ,
+    @XmlElement TwnNm              : String #3  ,
+    @XmlElement PstCd              : String #4  ,
+    @XmlElement BldgNb             : String #5  ,
+    @XmlElement StrtNm             : String #6  ,
+    @XmlElement AdrLine            : List<String> #7  ,
+    @XmlElement AdrTp              : String #8  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("Ctry", Ctry, "[A-Z]{2,2)"), 
+        validListMax ("AdrLine", AdrLine, 5)) #38714  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.PostalAddress2 #38717  
+{
+    @XmlElement Ctry               : String #1  ,
+    @XmlElement CtrySubDvsn        : String #2  ,
+    @XmlElement TwnNm              : String #3  ,
+    @XmlElement PstCdId            : String #4  ,
+    @XmlElement StrtNm             : String #5  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("Ctry", Ctry, "[A-Z]{2,2)")) #38716  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.PostalAddress8 #38719  
+{
+    @XmlElement Ctry               : String #1  ,
+    @XmlElement CtrySubDvsn        : String #2  ,
+    @XmlElement TwnNm              : String #3  ,
+    @XmlElement PstCd              : String #4  ,
+    @XmlElement BldgNb             : String #5  ,
+    @XmlElement StrtNm             : String #6  ,
+    @XmlElement AdrLine            : List<String> #7  ,
+    @XmlElement AdrTp              : String #8  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("Ctry", Ctry, "[A-Z]{2,2)"), 
+        validListMax ("AdrLine", AdrLine, 5)) #38718  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.Price7 #38721  
+{
+    @XmlElement Val                : ISO20022.Colr007001.PriceRateOrAmount3Choice #1  ,
+    @XmlElement Tp                 : ISO20022.Colr007001.YieldedOrValueType1Choice #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Val), 
+        validElement(Tp)) #38720  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck, AnyKey
+value ISO20022.Colr007001.PriceRateOrAmount3Choice #38723  
+{
+    @XmlElement Amt                : ISO20022.Colr007001.ActiveOrHistoricCurrencyAnd13DecimalAmount #1  ,
+    @XmlElement Rate               : Decimal #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Amt), 
+        validChoice (Amt, Rate)) #38722  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06")
+enum ISO20022.Colr007001.PriceValueType1Code
+{
+    @XmlEnum ("PARV") PARV          ,
+    @XmlEnum ("PREM") PREM          ,
+    @XmlEnum ("DISC") DISC          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.Proposal6 #38725  
+{
+    @XmlElement CollPrpsl          : ISO20022.Colr007001.CollateralProposal6Choice #1  ,
+    @XmlElement CollPrpslTp        : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(CollPrpsl)) #38724  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06")
+enum ISO20022.Colr007001.ProposalType1Code
+{
+    @XmlEnum ("COUN") COUN          ,
+    @XmlEnum ("INIT") INIT          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.ReceivingPartiesAndAccount19 #38727  
+{
+    @XmlElement Pty2               : ISO20022.Colr007001.PartyIdentificationAndAccount201 #1  ,
+    @XmlElement Pty1               : ISO20022.Colr007001.PartyIdentificationAndAccount200 #2  ,
+    @XmlElement Dpstry             : ISO20022.Colr007001.PartyIdentification239Choice #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Pty2), 
+        validElement(Pty1), 
+        validElement(Dpstry)) #38726  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06")
+enum ISO20022.Colr007001.SafekeepingPlace1Code
+{
+    @XmlEnum ("SHHE") SHHE          ,
+    @XmlEnum ("NCSD") NCSD          ,
+    @XmlEnum ("ICSD") ICSD          ,
+    @XmlEnum ("CUST") CUST          ,
+};
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06")
+enum ISO20022.Colr007001.SafekeepingPlace3Code
+{
+    @XmlEnum ("SHHE") SHHE          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck, AnyKey
+value ISO20022.Colr007001.SafekeepingPlaceFormat29Choice #38729  
+{
+    @XmlElement Prtry              : ISO20022.Colr007001.GenericIdentification78 #1  ,
+    @XmlElement TpAndId            : ISO20022.Colr007001.SafekeepingPlaceTypeAndIdentification1 #2  ,
+    @XmlElement Ctry               : String #3  ,
+    @XmlElement Id                 : ISO20022.Colr007001.SafekeepingPlaceTypeAndText8 #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Prtry), 
+        validElement(TpAndId), 
+        validPattern ("Ctry", Ctry, "[A-Z]{2,2)"), 
+        validElement(Id), 
+        validChoice (Prtry, TpAndId, Ctry, Id)) #38728  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.SafekeepingPlaceTypeAndIdentification1 #38731  
+{
+    @XmlElement Id                 : String #1  ,
+    @XmlElement SfkpgPlcTp         : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("Id", Id, "[A-Z0-9]{4,4)[A-Z]{2,2)[A-Z0-9]{2,2)([A-Z0-9]{3,3)){0,1)")) #38730  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.SafekeepingPlaceTypeAndText8 #38733  
+{
+    @XmlElement Id                 : String #1  ,
+    @XmlElement SfkpgPlcTp         : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #38732  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.SecuritiesAccount19 #38735  
+{
+    @XmlElement Nm                 : String #1  ,
+    @XmlElement Tp                 : ISO20022.Colr007001.GenericIdentification30 #2  ,
+    @XmlElement Id                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Tp)) #38734  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.SecuritiesCollateral10 #38737  
+{
+    @XmlElement SttlmParams        : ISO20022.Colr007001.SettlementDetails205 #1  ,
+    @XmlElement SfkpgPlc           : ISO20022.Colr007001.SafekeepingPlaceFormat29Choice #2  ,
+    @XmlElement BlckChainAdrOrWllt : ISO20022.Colr007001.BlockChainAddressWallet3 #3  ,
+    @XmlElement SfkpgAcct          : ISO20022.Colr007001.SecuritiesAccount19 #4  ,
+    @XmlElement ValDt              : DateTime #5  ,
+    @XmlElement CollVal            : ISO20022.Colr007001.ActiveCurrencyAndAmount #6  ,
+    @XmlElement Hrcut              : Decimal #7  ,
+    @XmlElement MktVal             : ISO20022.Colr007001.ActiveCurrencyAndAmount #8  ,
+    @XmlElement Pric               : ISO20022.Colr007001.Price7 #9  ,
+    @XmlElement Qty                : ISO20022.Colr007001.FinancialInstrumentQuantity33Choice #10  ,
+    @XmlElement LtdCvrgInd         : String #11  ,
+    @XmlElement MtrtyDt            : ISO20022.Colr007001.DateAndDateTime2Choice #12  ,
+    @XmlElement SctyId             : ISO20022.Colr007001.SecurityIdentification19 #13  ,
+    @XmlElement CollId             : String #14  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(SttlmParams), 
+        validElement(SfkpgPlc), 
+        validElement(BlckChainAdrOrWllt), 
+        validElement(SfkpgAcct), 
+        validElement(CollVal), 
+        validElement(MktVal), 
+        validElement(Pric), 
+        validElement(Qty), 
+        validElement(MtrtyDt), 
+        validElement(SctyId)) #38736  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.SecurityIdentification19 #38739  
+{
+    @XmlElement Desc               : String #1  ,
+    @XmlElement OthrId             : List<ISO20022.Colr007001.OtherIdentification1> #2  ,
+    @XmlElement ISIN               : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("OthrId", OthrId), 
+        validElement(OthrId), 
+        validPattern ("ISIN", ISIN, "[A-Z]{2,2)[A-Z0-9]{9,9)[0-9]{1,1)")) #38738  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.SettlementDetails205 #38741  
+{
+    @XmlElement CollOwnrsh         : ISO20022.Colr007001.CollateralOwnership4 #1  ,
+    @XmlElement SttlmPties         : ISO20022.Colr007001.SettlementParties35Choice #2  ,
+    @XmlElement TradDt             : DateTime #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(CollOwnrsh), 
+        validElement(SttlmPties)) #38740  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck, AnyKey
+value ISO20022.Colr007001.SettlementParties35Choice #38743  
+{
+    @XmlElement RcvgSttlmPties     : ISO20022.Colr007001.ReceivingPartiesAndAccount19 #1  ,
+    @XmlElement DlvrgSttlmPties    : ISO20022.Colr007001.DeliveringPartiesAndAccount19 #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(RcvgSttlmPties), 
+        validElement(DlvrgSttlmPties), 
+        validChoice (RcvgSttlmPties, DlvrgSttlmPties)) #38742  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.SubAccount5 #38745  
+{
+    @XmlElement Chrtc              : String #1  ,
+    @XmlElement Nm                 : String #2  ,
+    @XmlElement Id                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #38744  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.SupplementaryData1 #38747  
+{
+    @XmlElement Envlp              : ISO20022.Colr007001.SupplementaryDataEnvelope1 #1  ,
+    @XmlElement PlcAndNm           : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Envlp)) #38746  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck
+value ISO20022.Colr007001.SupplementaryDataEnvelope1 #38749  
+{
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #38748  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06")
+enum ISO20022.Colr007001.TypeOfIdentification2Code
+{
+    @XmlEnum ("TXID") TXID          ,
+    @XmlEnum ("FIIN") FIIN          ,
+    @XmlEnum ("CORP") CORP          ,
+    @XmlEnum ("CHTY") CHTY          ,
+    @XmlEnum ("ARNU") ARNU          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:colr.007.001.06"), ValidationCheck, AnyKey
+value ISO20022.Colr007001.YieldedOrValueType1Choice #38751  
+{
+    @XmlElement ValTp              : String #1  ,
+    @XmlElement Yldd               : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (validChoice (ValTp, Yldd)) #38750  
+];

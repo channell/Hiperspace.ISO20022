@@ -1,0 +1,737 @@
+/*
+ ---------------------------------------------------------------------------------------
+                                   Hiperspace.ISO20022
+                        Copyright (c) 2026 Cepheis Ltd
+                                    www.cepheis.com
+
+ This file is part of Hiperspace and is distributed under the GPL Open Source License. 
+ ---------------------------------------------------------------------------------------
+*/
+%json;
+%xml;
+%markdown;
+
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck, AnyKey
+value ISO20022.Acmt006001.AcceptedStatusReason1Choice #79477  
+{
+    @XmlElement Prtry              : ISO20022.Acmt006001.GenericIdentification36 #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Prtry), 
+        validChoice (Prtry, Cd)) #79476  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07")
+enum ISO20022.Acmt006001.AcceptedStatusReason1Code
+{
+    @XmlEnum ("SECT") SECT          ,
+    @XmlEnum ("PLAC") PLAC          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck
+value ISO20022.Acmt006001.Account23 #79479  
+{
+    @XmlElement RltdAcctDtls       : ISO20022.Acmt006001.GenericIdentification1 #1  ,
+    @XmlElement AcctId             : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(RltdAcctDtls)) #79478  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07")
+enum ISO20022.Acmt006001.AccountManagementStatus1Code
+{
+    @XmlEnum ("STNP") STNP          ,
+    @XmlEnum ("EXEC") EXEC          ,
+    @XmlEnum ("ACCP") ACCP          ,
+    @XmlEnum ("RECE") RECE          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck
+value ISO20022.Acmt006001.AccountManagementStatusAndReason5 #79481  
+{
+    @XmlElement CRSRptgDt          : DateTime #1  ,
+    @XmlElement FATCARptgDt        : DateTime #2  ,
+    @XmlElement BlckdSts           : ISO20022.Acmt006001.BlockedStatusReason2Choice #3  ,
+    @XmlElement AcctSts            : ISO20022.Acmt006001.AccountStatus2 #4  ,
+    @XmlElement AcctId             : String #5  ,
+    @XmlElement ExstgAcctId        : List<ISO20022.Acmt006001.Account23> #6  ,
+    @XmlElement AcctApplId         : String #7  ,
+    @XmlElement StsRsn             : List<ISO20022.Acmt006001.AcceptedStatusReason1Choice> #8  ,
+    @XmlElement Sts                : ISO20022.Acmt006001.Status25Choice #9  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(BlckdSts), 
+        validElement(AcctSts), 
+        validList ("ExstgAcctId", ExstgAcctId), 
+        validElement(ExstgAcctId), 
+        validList ("StsRsn", StsRsn), 
+        validElement(StsRsn), 
+        validElement(Sts)) #79480  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck
+entity ISO20022.Acmt006001.AccountManagementStatusReportV07 #79483  
+(
+	@XmlElement MsgId : ISO20022.Acmt006001.MessageIdentification1 #1  ,
+)
+{
+    @XmlElement Xtnsn              : List<ISO20022.Acmt006001.Extension1> #2  ,
+    @XmlElement MktPrctcVrsn       : ISO20022.Acmt006001.MarketPracticeVersion1 #3  ,
+    @XmlElement StsRpt             : ISO20022.Acmt006001.AccountManagementStatusAndReason5 #4  ,
+    @XmlElement RltdRef            : List<ISO20022.Acmt006001.AdditionalReference13> #5  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("Xtnsn", Xtnsn), 
+        validElement(Xtnsn), 
+        validElement(MktPrctcVrsn), 
+        validElement(StsRpt), 
+        validRequired ("RltdRef", RltdRef), 
+        validList ("RltdRef", RltdRef), 
+        validListMax ("RltdRef", RltdRef, 2), 
+        validElement(RltdRef), 
+        validElement(MsgId)) #79482  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck
+value ISO20022.Acmt006001.AccountStatus2 #79485  
+{
+    @XmlElement Othr               : List<ISO20022.Acmt006001.OtherAccountStatus1> #1  ,
+    @XmlElement ClsrPdg            : ISO20022.Acmt006001.ClosurePendingStatusReason1Choice #2  ,
+    @XmlElement Clsd               : ISO20022.Acmt006001.ClosedStatusReason1Choice #3  ,
+    @XmlElement Profrm             : ISO20022.Acmt006001.ProformaStatusReason1Choice #4  ,
+    @XmlElement PdgOpng            : ISO20022.Acmt006001.PendingOpeningStatusReason1Choice #5  ,
+    @XmlElement Pdg                : ISO20022.Acmt006001.PendingStatusReason1Choice #6  ,
+    @XmlElement Dsbld              : ISO20022.Acmt006001.DisabledStatusReason1Choice #7  ,
+    @XmlElement Nbld               : ISO20022.Acmt006001.EnabledStatusReason1Choice #8  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("Othr", Othr), 
+        validElement(Othr), 
+        validElement(ClsrPdg), 
+        validElement(Clsd), 
+        validElement(Profrm), 
+        validElement(PdgOpng), 
+        validElement(Pdg), 
+        validElement(Dsbld), 
+        validElement(Nbld)) #79484  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck
+value ISO20022.Acmt006001.AdditionalReference13 #79487  
+{
+    @XmlElement MsgNm              : String #1  ,
+    @XmlElement RefIssr            : ISO20022.Acmt006001.PartyIdentification125Choice #2  ,
+    @XmlElement Ref                : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(RefIssr)) #79486  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07")
+enum ISO20022.Acmt006001.AddressType2Code
+{
+    @XmlEnum ("DLVY") DLVY          ,
+    @XmlEnum ("MLTO") MLTO          ,
+    @XmlEnum ("BIZZ") BIZZ          ,
+    @XmlEnum ("HOME") HOME          ,
+    @XmlEnum ("PBOX") PBOX          ,
+    @XmlEnum ("ADDR") ADDR          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck, AnyKey
+value ISO20022.Acmt006001.BlockedReason2Choice #79489  
+{
+    @XmlElement Prtry              : ISO20022.Acmt006001.GenericIdentification47 #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Prtry), 
+        validChoice (Prtry, Cd)) #79488  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07")
+enum ISO20022.Acmt006001.BlockedReason2Code
+{
+    @XmlEnum ("TRAN") TRAN          ,
+    @XmlEnum ("SANC") SANC          ,
+    @XmlEnum ("TRPE") TRPE          ,
+    @XmlEnum ("PLDG") PLDG          ,
+    @XmlEnum ("PCOM") PCOM          ,
+    @XmlEnum ("MORT") MORT          ,
+    @XmlEnum ("CNFS") CNFS          ,
+    @XmlEnum ("CMMT") CMMT          ,
+    @XmlEnum ("BKRP") BKRP          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck
+value ISO20022.Acmt006001.BlockedStatusReason2 #79491  
+{
+    @XmlElement AddtlInf           : String #1  ,
+    @XmlElement Rsn                : List<ISO20022.Acmt006001.BlockedReason2Choice> #2  ,
+    @XmlElement Blckd              : String #3  ,
+    @XmlElement TxTp               : ISO20022.Acmt006001.TransactionType5Choice #4  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validList ("Rsn", Rsn), 
+        validElement(Rsn), 
+        validElement(TxTp)) #79490  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck, AnyKey
+value ISO20022.Acmt006001.BlockedStatusReason2Choice #79493  
+{
+    @XmlElement Rsn                : List<ISO20022.Acmt006001.BlockedStatusReason2> #1  ,
+    @XmlElement NoSpcfdRsn         : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("Rsn", Rsn), 
+        validList ("Rsn", Rsn), 
+        validElement(Rsn), 
+        validChoice (Rsn, NoSpcfdRsn)) #79492  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck
+value ISO20022.Acmt006001.ClosedStatusReason1 #79495  
+{
+    @XmlElement AddtlInf           : String #1  ,
+    @XmlElement Cd                 : ISO20022.Acmt006001.ClosedStatusReason2Choice #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Cd)) #79494  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck, AnyKey
+value ISO20022.Acmt006001.ClosedStatusReason1Choice #79497  
+{
+    @XmlElement Rsn                : List<ISO20022.Acmt006001.ClosedStatusReason1> #1  ,
+    @XmlElement NoSpcfdRsn         : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("Rsn", Rsn), 
+        validList ("Rsn", Rsn), 
+        validElement(Rsn), 
+        validChoice (Rsn, NoSpcfdRsn)) #79496  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07")
+enum ISO20022.Acmt006001.ClosedStatusReason1Code
+{
+    @XmlEnum ("CLIN") CLIN          ,
+    @XmlEnum ("ASIN") ASIN          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck, AnyKey
+value ISO20022.Acmt006001.ClosedStatusReason2Choice #79499  
+{
+    @XmlElement Prtry              : ISO20022.Acmt006001.GenericIdentification36 #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Prtry), 
+        validChoice (Prtry, Cd)) #79498  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck
+value ISO20022.Acmt006001.ClosurePendingStatusReason1 #79501  
+{
+    @XmlElement AddtlInf           : String #1  ,
+    @XmlElement Cd                 : ISO20022.Acmt006001.ClosurePendingStatusReason2Choice #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Cd)) #79500  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck, AnyKey
+value ISO20022.Acmt006001.ClosurePendingStatusReason1Choice #79503  
+{
+    @XmlElement Rsn                : List<ISO20022.Acmt006001.ClosurePendingStatusReason1> #1  ,
+    @XmlElement NoSpcfdRsn         : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("Rsn", Rsn), 
+        validList ("Rsn", Rsn), 
+        validElement(Rsn), 
+        validChoice (Rsn, NoSpcfdRsn)) #79502  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07")
+enum ISO20022.Acmt006001.ClosurePendingStatusReason1Code
+{
+    @XmlEnum ("PEND") PEND          ,
+    @XmlEnum ("CLOS") CLOS          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck, AnyKey
+value ISO20022.Acmt006001.ClosurePendingStatusReason2Choice #79505  
+{
+    @XmlElement Prtry              : ISO20022.Acmt006001.GenericIdentification36 #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Prtry), 
+        validChoice (Prtry, Cd)) #79504  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07")
+enum ISO20022.Acmt006001.DisabledReason2Code
+{
+    @XmlEnum ("REJT") REJT          ,
+    @XmlEnum ("TRAN") TRAN          ,
+    @XmlEnum ("SANC") SANC          ,
+    @XmlEnum ("TRPE") TRPE          ,
+    @XmlEnum ("PLDG") PLDG          ,
+    @XmlEnum ("PCOM") PCOM          ,
+    @XmlEnum ("MORT") MORT          ,
+    @XmlEnum ("CNFS") CNFS          ,
+    @XmlEnum ("CMMT") CMMT          ,
+    @XmlEnum ("BKRP") BKRP          ,
+    @XmlEnum ("CLOS") CLOS          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck
+value ISO20022.Acmt006001.DisabledStatusReason1 #79507  
+{
+    @XmlElement AddtlInf           : String #1  ,
+    @XmlElement Cd                 : ISO20022.Acmt006001.DisabledStatusReason2Choice #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Cd)) #79506  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck, AnyKey
+value ISO20022.Acmt006001.DisabledStatusReason1Choice #79509  
+{
+    @XmlElement Rsn                : List<ISO20022.Acmt006001.DisabledStatusReason1> #1  ,
+    @XmlElement NoSpcfdRsn         : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("Rsn", Rsn), 
+        validList ("Rsn", Rsn), 
+        validElement(Rsn), 
+        validChoice (Rsn, NoSpcfdRsn)) #79508  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck, AnyKey
+value ISO20022.Acmt006001.DisabledStatusReason2Choice #79511  
+{
+    @XmlElement Prtry              : ISO20022.Acmt006001.GenericIdentification36 #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Prtry), 
+        validChoice (Prtry, Cd)) #79510  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck
+type ISO20022.Acmt006001.Document
+{
+}
+[
+    @XmlElement AcctMgmtStsRpt     : ISO20022.Acmt006001.AccountManagementStatusReportV07,
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(AcctMgmtStsRpt))
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck
+value ISO20022.Acmt006001.EnabledStatusReason1 #79513  
+{
+    @XmlElement AddtlInf           : String #1  ,
+    @XmlElement Cd                 : ISO20022.Acmt006001.EnabledStatusReason2Choice #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Cd)) #79512  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck, AnyKey
+value ISO20022.Acmt006001.EnabledStatusReason1Choice #79515  
+{
+    @XmlElement Rsn                : List<ISO20022.Acmt006001.EnabledStatusReason1> #1  ,
+    @XmlElement NoSpcfdRsn         : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("Rsn", Rsn), 
+        validList ("Rsn", Rsn), 
+        validElement(Rsn), 
+        validChoice (Rsn, NoSpcfdRsn)) #79514  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07")
+enum ISO20022.Acmt006001.EnabledStatusReason1Code
+{
+    @XmlEnum ("MODI") MODI          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck, AnyKey
+value ISO20022.Acmt006001.EnabledStatusReason2Choice #79517  
+{
+    @XmlElement Prtry              : ISO20022.Acmt006001.GenericIdentification36 #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Prtry), 
+        validChoice (Prtry, Cd)) #79516  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck
+value ISO20022.Acmt006001.Extension1 #79519  
+{
+    @XmlElement Txt                : String #1  ,
+    @XmlElement PlcAndNm           : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #79518  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck
+value ISO20022.Acmt006001.GenericIdentification1 #79521  
+{
+    @XmlElement Issr               : String #1  ,
+    @XmlElement SchmeNm            : String #2  ,
+    @XmlElement Id                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #79520  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck
+value ISO20022.Acmt006001.GenericIdentification36 #79523  
+{
+    @XmlElement SchmeNm            : String #1  ,
+    @XmlElement Issr               : String #2  ,
+    @XmlElement Id                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #79522  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck
+value ISO20022.Acmt006001.GenericIdentification47 #79525  
+{
+    @XmlElement SchmeNm            : String #1  ,
+    @XmlElement Issr               : String #2  ,
+    @XmlElement Id                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("SchmeNm", SchmeNm, "[a-zA-Z0-9]{1,4}"), 
+        validPattern ("Issr", Issr, "[a-zA-Z0-9]{1,4}"), 
+        validPattern ("Id", Id, "[a-zA-Z0-9]{4}")) #79524  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07")
+enum ISO20022.Acmt006001.InvestmentFundTransactionType1Code
+{
+    @XmlEnum ("SUAA") SUAA          ,
+    @XmlEnum ("SSPL") SSPL          ,
+    @XmlEnum ("RDIV") RDIV          ,
+    @XmlEnum ("RWPL") RWPL          ,
+    @XmlEnum ("REAA") REAA          ,
+    @XmlEnum ("OTHR") OTHR          ,
+    @XmlEnum ("INSP") INSP          ,
+    @XmlEnum ("DIVI") DIVI          ,
+    @XmlEnum ("CROO") CROO          ,
+    @XmlEnum ("CROI") CROI          ,
+    @XmlEnum ("CAEV") CAEV          ,
+    @XmlEnum ("DIVP") DIVP          ,
+    @XmlEnum ("CWIT") CWIT          ,
+    @XmlEnum ("CDEP") CDEP          ,
+    @XmlEnum ("REDM") REDM          ,
+    @XmlEnum ("SUBS") SUBS          ,
+    @XmlEnum ("TOUT") TOUT          ,
+    @XmlEnum ("TRIN") TRIN          ,
+    @XmlEnum ("SWIO") SWIO          ,
+    @XmlEnum ("BUYI") BUYI          ,
+    @XmlEnum ("SELL") SELL          ,
+    @XmlEnum ("ALLL") ALLL          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck
+value ISO20022.Acmt006001.MarketPracticeVersion1 #79527  
+{
+    @XmlElement Nb                 : String #1  ,
+    @XmlElement Dt                 : String #2  ,
+    @XmlElement Nm                 : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #79526  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck
+value ISO20022.Acmt006001.MessageIdentification1 #79529  
+{
+    @XmlElement CreDtTm            : DateTime #1  ,
+    @XmlElement Id                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = "" #79528  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck
+value ISO20022.Acmt006001.NameAndAddress5 #79531  
+{
+    @XmlElement Adr                : ISO20022.Acmt006001.PostalAddress1 #1  ,
+    @XmlElement Nm                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Adr)) #79530  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07")
+enum ISO20022.Acmt006001.NoReasonCode
+{
+    @XmlEnum ("NORE") NORE          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck
+value ISO20022.Acmt006001.OtherAccountStatus1 #79533  
+{
+    @XmlElement Rsn                : ISO20022.Acmt006001.GenericIdentification36 #1  ,
+    @XmlElement Sts                : ISO20022.Acmt006001.GenericIdentification36 #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Rsn), 
+        validElement(Sts)) #79532  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck, AnyKey
+value ISO20022.Acmt006001.PartyIdentification125Choice #79535  
+{
+    @XmlElement NmAndAdr           : ISO20022.Acmt006001.NameAndAddress5 #1  ,
+    @XmlElement PrtryId            : ISO20022.Acmt006001.GenericIdentification1 #2  ,
+    @XmlElement AnyBIC             : String #3  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(NmAndAdr), 
+        validElement(PrtryId), 
+        validPattern ("AnyBIC", AnyBIC, "[A-Z0-9]{4,4}[A-Z]{2,2}[A-Z0-9]{2,2}([A-Z0-9]{3,3}){0,1}"), 
+        validChoice (NmAndAdr, PrtryId, AnyBIC)) #79534  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck
+value ISO20022.Acmt006001.PendingOpeningStatusReason1 #79537  
+{
+    @XmlElement AddtlInf           : String #1  ,
+    @XmlElement Cd                 : ISO20022.Acmt006001.PendingOpeningStatusReason2Choice #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Cd)) #79536  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck, AnyKey
+value ISO20022.Acmt006001.PendingOpeningStatusReason1Choice #79539  
+{
+    @XmlElement Rsn                : List<ISO20022.Acmt006001.PendingOpeningStatusReason1> #1  ,
+    @XmlElement NoSpcfdRsn         : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("Rsn", Rsn), 
+        validList ("Rsn", Rsn), 
+        validElement(Rsn), 
+        validChoice (Rsn, NoSpcfdRsn)) #79538  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07")
+enum ISO20022.Acmt006001.PendingOpeningStatusReason1Code
+{
+    @XmlEnum ("RIGH") RIGH          ,
+    @XmlEnum ("REST") REST          ,
+    @XmlEnum ("NOTO") NOTO          ,
+    @XmlEnum ("KYCM") KYCM          ,
+    @XmlEnum ("FRDM") FRDM          ,
+    @XmlEnum ("ATHP") ATHP          ,
+    @XmlEnum ("ATHR") ATHR          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck, AnyKey
+value ISO20022.Acmt006001.PendingOpeningStatusReason2Choice #79541  
+{
+    @XmlElement Prtry              : ISO20022.Acmt006001.GenericIdentification36 #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Prtry), 
+        validChoice (Prtry, Cd)) #79540  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck
+value ISO20022.Acmt006001.PendingStatusReason14 #79543  
+{
+    @XmlElement AddtlInf           : String #1  ,
+    @XmlElement Cd                 : ISO20022.Acmt006001.PendingStatusReason2Choice #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Cd)) #79542  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck, AnyKey
+value ISO20022.Acmt006001.PendingStatusReason1Choice #79545  
+{
+    @XmlElement Rsn                : List<ISO20022.Acmt006001.PendingStatusReason14> #1  ,
+    @XmlElement NoSpcfdRsn         : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("Rsn", Rsn), 
+        validList ("Rsn", Rsn), 
+        validElement(Rsn), 
+        validChoice (Rsn, NoSpcfdRsn)) #79544  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07")
+enum ISO20022.Acmt006001.PendingStatusReason1Code
+{
+    @XmlEnum ("MODI") MODI          ,
+    @XmlEnum ("ATHP") ATHP          ,
+    @XmlEnum ("ATHR") ATHR          ,
+    @XmlEnum ("RIGH") RIGH          ,
+    @XmlEnum ("FRDM") FRDM          ,
+    @XmlEnum ("KYCM") KYCM          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck, AnyKey
+value ISO20022.Acmt006001.PendingStatusReason2Choice #79547  
+{
+    @XmlElement Prtry              : ISO20022.Acmt006001.GenericIdentification36 #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Prtry), 
+        validChoice (Prtry, Cd)) #79546  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck
+value ISO20022.Acmt006001.PostalAddress1 #79549  
+{
+    @XmlElement Ctry               : String #1  ,
+    @XmlElement CtrySubDvsn        : String #2  ,
+    @XmlElement TwnNm              : String #3  ,
+    @XmlElement PstCd              : String #4  ,
+    @XmlElement BldgNb             : String #5  ,
+    @XmlElement StrtNm             : String #6  ,
+    @XmlElement AdrLine            : List<String> #7  ,
+    @XmlElement AdrTp              : String #8  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validPattern ("Ctry", Ctry, "[A-Z]{2,2}"), 
+        validListMax ("AdrLine", AdrLine, 5)) #79548  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck
+value ISO20022.Acmt006001.ProformaStatusReason1 #79551  
+{
+    @XmlElement AddtlInf           : String #1  ,
+    @XmlElement Cd                 : ISO20022.Acmt006001.ProformaStatusReason2Choice #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Cd)) #79550  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck, AnyKey
+value ISO20022.Acmt006001.ProformaStatusReason1Choice #79553  
+{
+    @XmlElement Rsn                : List<ISO20022.Acmt006001.ProformaStatusReason1> #1  ,
+    @XmlElement NoSpcfdRsn         : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("Rsn", Rsn), 
+        validList ("Rsn", Rsn), 
+        validElement(Rsn), 
+        validChoice (Rsn, NoSpcfdRsn)) #79552  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07")
+enum ISO20022.Acmt006001.ProformaStatusReason1Code
+{
+    @XmlEnum ("RIGH") RIGH          ,
+    @XmlEnum ("MODI") MODI          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck, AnyKey
+value ISO20022.Acmt006001.ProformaStatusReason2Choice #79555  
+{
+    @XmlElement Prtry              : ISO20022.Acmt006001.GenericIdentification36 #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Prtry), 
+        validChoice (Prtry, Cd)) #79554  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck, AnyKey
+value ISO20022.Acmt006001.RejectedReason16Choice #79557  
+{
+    @XmlElement Prtry              : ISO20022.Acmt006001.GenericIdentification36 #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Prtry), 
+        validChoice (Prtry, Cd)) #79556  
+];
+
+@XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07")
+enum ISO20022.Acmt006001.RejectedStatusReason6Code
+{
+    @XmlEnum ("NSLA") NSLA          ,
+    @XmlEnum ("SAFE") SAFE          ,
+};
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck
+value ISO20022.Acmt006001.RejectionReason31 #79559  
+{
+    @XmlElement AddtlRsnInf        : String #1  ,
+    @XmlElement Rsn                : ISO20022.Acmt006001.RejectedReason16Choice #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Rsn)) #79558  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck, AnyKey
+value ISO20022.Acmt006001.Status25Choice #79561  
+{
+    @XmlElement Rjctd              : List<ISO20022.Acmt006001.RejectionReason31> #1  ,
+    @XmlElement Sts                : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validRequired ("Rjctd", Rjctd), 
+        validList ("Rjctd", Rjctd), 
+        validListMax ("Rjctd", Rjctd, 10), 
+        validElement(Rjctd), 
+        validChoice (Rjctd, Sts)) #79560  
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:acmt.006.001.07"), ValidationCheck, AnyKey
+value ISO20022.Acmt006001.TransactionType5Choice #79563  
+{
+    @XmlElement Prtry              : ISO20022.Acmt006001.GenericIdentification47 #1  ,
+    @XmlElement Cd                 : String #2  ,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Prtry), 
+        validChoice (Prtry, Cd)) #79562  
+];
