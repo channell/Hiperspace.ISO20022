@@ -26,7 +26,7 @@ ISO20022 is a showcase for the architecture of Hiperspace:
 * **Indexes** are created automatically when an entity is referenced with an *extent* reference that is not a *key*
 * Additional indexes can be explicitly added with the `@AlternateIndex` property
 
-![Document](Document.svg")
+![Document](https://raw.githubusercontent.com/channell/Hiperspace.ISO20022/refs/heads/main/all/Document.svg)
 
 a sample XML document
 ```xml
@@ -138,6 +138,3 @@ var alter = from tran in read.CreditTransferTransaction61s
 Hiperspace LINQ and SQL automatically insert *null coalescing* logic so that
 * A query of a document containing a CustomerPaymentReversal will not fail if the document does not have a CstmrCdtTrfInitn.GrpHdr.MsgId
 * a query of `trans.Amt.Value.InstdAmt.Value.Ccy` will not fail if a different kind of payment is included
-
-**Hiperspace.ISO20022** is a domain specific database 
-

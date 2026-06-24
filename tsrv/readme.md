@@ -12,7 +12,7 @@ The main Hiperspace.ISO20022 package aggregates all document types within the IS
 
 ## Domain Specific Database
 This component provides a Domain specific database, as the structure can only be changed by amending the *.hilang* schemas and regenerating the model.
-Applications can maniplate the *elements* and query them using LINQ expressions (C#/F#/VB.net), using SQL (especially for Parquet export) or ODATA (BI), 
+Applications can manipulate  the *elements* and query them using LINQ expressions (C#/F#/VB.net), using SQL (especially for Parquet export) or ODATA (BI), 
 GPU Graph search, or Cube drilldown (using Hiperspace.DB)
 
 The [Types](https://github.com/channell/Hiperspace.ISO20022/blob/main/tsrv/Types.md) documentation can be found of GitHub.
@@ -33,7 +33,7 @@ ISO20022 is a showcase for the architecture of Hiperspace:
 * **Indexes** are created automatically when an entity is referenced with an *extent* reference that is not a *key*
 * Additional indexes can be explicitly added with the `@AlternateIndex` property
 
-![Document](Document.svg")
+![Document](https://raw.githubusercontent.com/channell/Hiperspace.ISO20022/refs/heads/main/all/Document.svg)
 
 a sample XML document
 ```xml
@@ -145,6 +145,3 @@ var alter = from tran in read.CreditTransferTransaction61s
 Hiperspace LINQ and SQL automatically insert *null coalescing* logic so that
 * A query of a document containing a CustomerPaymentReversal will not fail if the document does not have a CstmrCdtTrfInitn.GrpHdr.MsgId
 * a query of `trans.Amt.Value.InstdAmt.Value.Ccy` will not fail if a different kind of payment is included
-
-**Hiperspace.ISO20022** is a domain specific database 
-
