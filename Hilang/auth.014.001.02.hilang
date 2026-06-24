@@ -13,51 +13,51 @@
 
 
 @XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.014.001.02"), ValidationCheck
-value ISO20022.Auth014001.ActiveCurrencyAndAmount #76249  
+value ISO20022.Auth014001.ActiveCurrencyAndAmount #76249
 {
-    @XmlText Value              : Decimal #1  ,
-    @XmlAttribute Ccy              : String #2  ,
+    @XmlText Value              : Decimal #1,
+    @XmlAttribute Ccy              : String #2,
 }
 [
     @XmlIgnore, JsonIgnore Validation = validation (
         validRequired ("Value", Value), 
         validRequired ("Ccy", Ccy), 
-        validPattern ("Ccy", Ccy, "[A-Z]{3,3}")) #76248  
+        validPattern ("Ccy", Ccy, "[A-Z]{3,3}")) #76248
 ];
 
 @XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.014.001.02"), ValidationCheck, AnyKey
-value ISO20022.Auth014001.CounterpartyIdentification3Choice #76251  
+value ISO20022.Auth014001.CounterpartyIdentification3Choice #76251
 {
-    @XmlElement NmAndLctn          : ISO20022.Auth014001.NameAndLocation1 #1  ,
-    @XmlElement SctrAndLctn        : ISO20022.Auth014001.SectorAndLocation1 #2  ,
-    @XmlElement LEI                : String #3  ,
+    @XmlElement NmAndLctn          : ISO20022.Auth014001.NameAndLocation1 #1,
+    @XmlElement SctrAndLctn        : ISO20022.Auth014001.SectorAndLocation1 #2,
+    @XmlElement LEI                : String #3,
 }
 [
     @XmlIgnore, JsonIgnore Validation = validation (
         validElement(NmAndLctn), 
         validElement(SctrAndLctn), 
         validPattern ("LEI", LEI, "[A-Z0-9]{18,18}[0-9]{2,2}"), 
-        validChoice (NmAndLctn, SctrAndLctn, LEI)) #76250  
+        validChoice (NmAndLctn, SctrAndLctn, LEI)) #76250
 ];
 
 @XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.014.001.02"), ValidationCheck, AnyKey
-value ISO20022.Auth014001.DateAndDateTimeChoice #76253  
+value ISO20022.Auth014001.DateAndDateTimeChoice #76253
 {
-    @XmlElement DtTm               : DateTime #1  ,
-    @XmlElement Dt                 : DateTime #2  ,
+    @XmlElement DtTm               : DateTime #1,
+    @XmlElement Dt                 : DateTime #2,
 }
 [
-    @XmlIgnore, JsonIgnore Validation = validation (validChoice (DtTm, Dt)) #76252  
+    @XmlIgnore, JsonIgnore Validation = validation (validChoice (DtTm, Dt)) #76252
 ];
 
 @XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.014.001.02"), ValidationCheck
-value ISO20022.Auth014001.DateTimePeriod1 #76255  
+value ISO20022.Auth014001.DateTimePeriod1 #76255
 {
-    @XmlElement ToDtTm             : DateTime #1  ,
-    @XmlElement FrDtTm             : DateTime #2  ,
+    @XmlElement ToDtTm             : DateTime #1,
+    @XmlElement FrDtTm             : DateTime #2,
 }
 [
-    @XmlIgnore, JsonIgnore Validation = "" #76254  
+    @XmlIgnore, JsonIgnore Validation = "" #76254
 ];
 
 @XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.014.001.02"), ValidationCheck
@@ -71,49 +71,49 @@ type ISO20022.Auth014001.Document
 ];
 
 @XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.014.001.02"), ValidationCheck
-value ISO20022.Auth014001.ForeignExchange1 #76257  
+value ISO20022.Auth014001.ForeignExchange1 #76257
 {
-    @XmlElement XchgFwdPt          : Decimal #1  ,
-    @XmlElement XchgSpotRate       : Decimal #2  ,
-    @XmlElement FrgnCcy            : String #3  ,
+    @XmlElement XchgFwdPt          : Decimal #1,
+    @XmlElement XchgSpotRate       : Decimal #2,
+    @XmlElement FrgnCcy            : String #3,
 }
 [
     @XmlIgnore, JsonIgnore Validation = validation (
-        validPattern ("FrgnCcy", FrgnCcy, "[A-Z]{3,3}")) #76256  
+        validPattern ("FrgnCcy", FrgnCcy, "[A-Z]{3,3}")) #76256
 ];
 
 @XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.014.001.02"), ValidationCheck, AnyKey
-value ISO20022.Auth014001.ForeignExchangeSwap3Choice #76259  
+value ISO20022.Auth014001.ForeignExchangeSwap3Choice #76259
 {
-    @XmlElement Tx                 : List<ISO20022.Auth014001.ForeignExchangeSwapTransaction3> #1  ,
-    @XmlElement DataSetActn        : String #2  ,
+    @XmlElement Tx                 : List<ISO20022.Auth014001.ForeignExchangeSwapTransaction3> #1,
+    @XmlElement DataSetActn        : String #2,
 }
 [
     @XmlIgnore, JsonIgnore Validation = validation (
         validRequired ("Tx", Tx), 
         validList ("Tx", Tx), 
         validElement(Tx), 
-        validChoice (Tx, DataSetActn)) #76258  
+        validChoice (Tx, DataSetActn)) #76258
 ];
 
 @XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.014.001.02"), ValidationCheck
-value ISO20022.Auth014001.ForeignExchangeSwapTransaction3 #76261  
+value ISO20022.Auth014001.ForeignExchangeSwapTransaction3 #76261
 {
-    @XmlElement SplmtryData        : List<ISO20022.Auth014001.SupplementaryData1> #1  ,
-    @XmlElement FX                 : ISO20022.Auth014001.ForeignExchange1 #2  ,
-    @XmlElement TxNmnlAmt          : ISO20022.Auth014001.ActiveCurrencyAndAmount #3  ,
-    @XmlElement TxTp               : String #4  ,
-    @XmlElement MtrtyDt            : DateTime #5  ,
-    @XmlElement SpotValDt          : DateTime #6  ,
-    @XmlElement TradDt             : ISO20022.Auth014001.DateAndDateTimeChoice #7  ,
-    @XmlElement CtrPtyId           : ISO20022.Auth014001.CounterpartyIdentification3Choice #8  ,
-    @XmlElement CtrPtyPrtryTxId    : String #9  ,
-    @XmlElement RltdPrtryTxId      : String #10  ,
-    @XmlElement PrtryTxId          : String #11  ,
-    @XmlElement UnqTxIdr           : String #12  ,
-    @XmlElement BrnchId            : String #13  ,
-    @XmlElement NvtnSts            : String #14  ,
-    @XmlElement RptdTxSts          : String #15  ,
+    @XmlElement SplmtryData        : List<ISO20022.Auth014001.SupplementaryData1> #1,
+    @XmlElement FX                 : ISO20022.Auth014001.ForeignExchange1 #2,
+    @XmlElement TxNmnlAmt          : ISO20022.Auth014001.ActiveCurrencyAndAmount #3,
+    @XmlElement TxTp               : String #4,
+    @XmlElement MtrtyDt            : DateTime #5,
+    @XmlElement SpotValDt          : DateTime #6,
+    @XmlElement TradDt             : ISO20022.Auth014001.DateAndDateTimeChoice #7,
+    @XmlElement CtrPtyId           : ISO20022.Auth014001.CounterpartyIdentification3Choice #8,
+    @XmlElement CtrPtyPrtryTxId    : String #9,
+    @XmlElement RltdPrtryTxId      : String #10,
+    @XmlElement PrtryTxId          : String #11,
+    @XmlElement UnqTxIdr           : String #12,
+    @XmlElement BrnchId            : String #13,
+    @XmlElement NvtnSts            : String #14,
+    @XmlElement RptdTxSts          : String #15,
 }
 [
     @XmlIgnore, JsonIgnore Validation = validation (
@@ -123,45 +123,45 @@ value ISO20022.Auth014001.ForeignExchangeSwapTransaction3 #76261
         validElement(TxNmnlAmt), 
         validElement(TradDt), 
         validElement(CtrPtyId), 
-        validPattern ("BrnchId", BrnchId, "[A-Z0-9]{18,18}[0-9]{2,2}")) #76260  
+        validPattern ("BrnchId", BrnchId, "[A-Z0-9]{18,18}[0-9]{2,2}")) #76260
 ];
 
 @XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.014.001.02"), ValidationCheck
-entity ISO20022.Auth014001.MoneyMarketForeignExchangeSwapsStatisticalReportV02 #76263  
+entity ISO20022.Auth014001.MoneyMarketForeignExchangeSwapsStatisticalReportV02 #76263
 (
-    @XmlElement SplmtryData        : List<ISO20022.Auth014001.SupplementaryData1> #1  ,
-    @XmlElement FXSwpsRpt          : ISO20022.Auth014001.ForeignExchangeSwap3Choice #2  ,
-    @XmlElement RptHdr             : ISO20022.Auth014001.MoneyMarketReportHeader1 #3  ,
+    @XmlElement SplmtryData        : List<ISO20022.Auth014001.SupplementaryData1> #1,
+    @XmlElement FXSwpsRpt          : ISO20022.Auth014001.ForeignExchangeSwap3Choice #2,
+    @XmlElement RptHdr             : ISO20022.Auth014001.MoneyMarketReportHeader1 #3,
 )
 [
     @XmlIgnore, JsonIgnore Validation = validation (
         validList ("SplmtryData", SplmtryData), 
         validElement(SplmtryData), 
         validElement(FXSwpsRpt), 
-        validElement(RptHdr)) #76262  
+        validElement(RptHdr)) #76262
 ];
 
 @XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.014.001.02"), ValidationCheck
-value ISO20022.Auth014001.MoneyMarketReportHeader1 #76265  
+value ISO20022.Auth014001.MoneyMarketReportHeader1 #76265
 {
-    @XmlElement RefPrd             : ISO20022.Auth014001.DateTimePeriod1 #1  ,
-    @XmlElement RptgAgt            : String #2  ,
+    @XmlElement RefPrd             : ISO20022.Auth014001.DateTimePeriod1 #1,
+    @XmlElement RptgAgt            : String #2,
 }
 [
     @XmlIgnore, JsonIgnore Validation = validation (
         validElement(RefPrd), 
-        validPattern ("RptgAgt", RptgAgt, "[A-Z0-9]{18,18)[0-9]{2,2)")) #76264  
+        validPattern ("RptgAgt", RptgAgt, "[A-Z0-9]{18,18)[0-9]{2,2)")) #76264
 ];
 
 @XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.014.001.02"), ValidationCheck
-value ISO20022.Auth014001.NameAndLocation1 #76267  
+value ISO20022.Auth014001.NameAndLocation1 #76267
 {
-    @XmlElement Lctn               : String #1  ,
-    @XmlElement Nm                 : String #2  ,
+    @XmlElement Lctn               : String #1,
+    @XmlElement Nm                 : String #2,
 }
 [
     @XmlIgnore, JsonIgnore Validation = validation (
-        validPattern ("Lctn", Lctn, "[A-Z]{2,2)")) #76266  
+        validPattern ("Lctn", Lctn, "[A-Z]{2,2)")) #76266
 ];
 
 @XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:auth.014.001.02")
@@ -177,14 +177,14 @@ enum ISO20022.Auth014001.ReportPeriodActivity3Code
     @XmlEnum ("NOTX") NOTX          ,
 };
 @XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.014.001.02"), ValidationCheck
-value ISO20022.Auth014001.SectorAndLocation1 #76269  
+value ISO20022.Auth014001.SectorAndLocation1 #76269
 {
-    @XmlElement Lctn               : String #1  ,
-    @XmlElement Sctr               : String #2  ,
+    @XmlElement Lctn               : String #1,
+    @XmlElement Sctr               : String #2,
 }
 [
     @XmlIgnore, JsonIgnore Validation = validation (
-        validPattern ("Lctn", Lctn, "[A-Z]{2,2)")) #76268  
+        validPattern ("Lctn", Lctn, "[A-Z]{2,2)")) #76268
 ];
 
 @XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:auth.014.001.02")
@@ -194,22 +194,22 @@ enum ISO20022.Auth014001.SecuritiesTransactionType15Code
     @XmlEnum ("BUYI") BUYI          ,
 };
 @XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.014.001.02"), ValidationCheck
-value ISO20022.Auth014001.SupplementaryData1 #76271  
+value ISO20022.Auth014001.SupplementaryData1 #76271
 {
-    @XmlElement Envlp              : ISO20022.Auth014001.SupplementaryDataEnvelope1 #1  ,
-    @XmlElement PlcAndNm           : String #2  ,
+    @XmlElement Envlp              : ISO20022.Auth014001.SupplementaryDataEnvelope1 #1,
+    @XmlElement PlcAndNm           : String #2,
 }
 [
     @XmlIgnore, JsonIgnore Validation = validation (
-        validElement(Envlp)) #76270  
+        validElement(Envlp)) #76270
 ];
 
 @XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:auth.014.001.02"), ValidationCheck
-value ISO20022.Auth014001.SupplementaryDataEnvelope1 #76273  
+value ISO20022.Auth014001.SupplementaryDataEnvelope1 #76273
 {
 }
 [
-    @XmlIgnore, JsonIgnore Validation = "" #76272  
+    @XmlIgnore, JsonIgnore Validation = "" #76272
 ];
 
 @XmlNameSpace("urn:iso:std:iso:20022:tech:xsd:auth.014.001.02")

@@ -1,9 +1,9 @@
 # admi.024.001.01
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -44,7 +44,7 @@ classDiagram
     ISO20022.Admi024001.ClearingSystemMemberIdentification2 *-- ISO20022.Admi024001.ClearingSystemIdentification2Choice
     class ISO20022.Admi024001.Contact13 {
         + PrefrdMtd  : String
-        + Othr  : List~ISO20022.Admi024001.OtherContact1~
+        + Othr  : global::System.Collections.Generic.List~ISO20022.Admi024001.OtherContact1~
         + Dept  : String
         + Rspnsblty  : String
         + JobTitl  : String
@@ -59,9 +59,9 @@ classDiagram
     }
     ISO20022.Admi024001.Contact13 *-- ISO20022.Admi024001.OtherContact1
     class ISO20022.Admi024001.CorrespondenceNotification1 {
-        + RltdNtfctnData  : List~ISO20022.Admi024001.RelatedNotificationData1~
-        + NclsdFile  : List~ISO20022.Admi024001.Document15~
-        + NtfctnNrrtv  : List~String~
+        + RltdNtfctnData  : global::System.Collections.Generic.List~ISO20022.Admi024001.RelatedNotificationData1~
+        + NclsdFile  : global::System.Collections.Generic.List~ISO20022.Admi024001.Document15~
+        + NtfctnNrrtv  : global::System.Collections.Generic.List~String~
         + NtfctnSubTp  : ISO20022.Admi024001.NotificationSubType1Choice
         + NtfctnTp  : ISO20022.Admi024001.NotificationType1Choice
         + SndrNtfctnId  : String
@@ -183,8 +183,8 @@ classDiagram
     }
     ISO20022.Admi024001.NotificationLocationData1 *-- ISO20022.Admi024001.NameAndAddress18
     class ISO20022.Admi024001.NotificationOfCorrespondenceV01 {
-        # SplmtryData  : List~ISO20022.Admi024001.SupplementaryData1~
-        # NtfctnData  : List~ISO20022.Admi024001.CorrespondenceNotification1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Admi024001.SupplementaryData1~
+        # NtfctnData  : global::System.Collections.Generic.List~ISO20022.Admi024001.CorrespondenceNotification1~
         # GrpHdr  : ISO20022.Admi024001.GroupHeader129
     }
     ISO20022.Admi024001.NotificationOfCorrespondenceV01 *-- ISO20022.Admi024001.SupplementaryData1
@@ -199,7 +199,7 @@ classDiagram
         + Cd  : String
     }
     class ISO20022.Admi024001.OrganisationIdentification39 {
-        + Othr  : List~ISO20022.Admi024001.GenericOrganisationIdentification3~
+        + Othr  : global::System.Collections.Generic.List~ISO20022.Admi024001.GenericOrganisationIdentification3~
         + LEI  : String
         + AnyBIC  : String
     }
@@ -241,7 +241,7 @@ classDiagram
     ISO20022.Admi024001.PartyIdentification272 *-- ISO20022.Admi024001.Party52Choice
     ISO20022.Admi024001.PartyIdentification272 *-- ISO20022.Admi024001.PostalAddress27
     class ISO20022.Admi024001.PersonIdentification18 {
-        + Othr  : List~ISO20022.Admi024001.GenericPersonIdentification2~
+        + Othr  : global::System.Collections.Generic.List~ISO20022.Admi024001.GenericPersonIdentification2~
         + DtAndPlcOfBirth  : ISO20022.Admi024001.DateAndPlaceOfBirth1
     }
     ISO20022.Admi024001.PersonIdentification18 *-- ISO20022.Admi024001.GenericPersonIdentification2
@@ -251,7 +251,7 @@ classDiagram
         + Cd  : String
     }
     class ISO20022.Admi024001.PostalAddress27 {
-        + AdrLine  : List~String~
+        + AdrLine  : global::System.Collections.Generic.List~String~
         + Ctry  : String
         + CtrySubDvsn  : String
         + DstrctNm  : String
@@ -280,7 +280,7 @@ classDiagram
         MAIL = 
     }
     class ISO20022.Admi024001.RelatedNotificationData1 {
-        + Lctn  : List~ISO20022.Admi024001.NotificationLocationData1~
+        + Lctn  : global::System.Collections.Generic.List~ISO20022.Admi024001.NotificationLocationData1~
         + NtfctnId  : String
     }
     ISO20022.Admi024001.RelatedNotificationData1 *-- ISO20022.Admi024001.NotificationLocationData1
@@ -293,12 +293,12 @@ classDiagram
     ISO20022.Admi024001.SupplementaryData1 *-- ISO20022.Admi024001.SupplementaryDataEnvelope1
     class ISO20022.Admi024001.SupplementaryDataEnvelope1 {
     }
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -310,13 +310,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -399,7 +399,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|PrefrdMtd|String||XmlElement()||
-|+|Othr|List<ISO20022.Admi024001.OtherContact1>||XmlElement()||
+|+|Othr|global::System.Collections.Generic.List<ISO20022.Admi024001.OtherContact1>||XmlElement()||
 |+|Dept|String||XmlElement()||
 |+|Rspnsblty|String||XmlElement()||
 |+|JobTitl|String||XmlElement()||
@@ -420,9 +420,9 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|RltdNtfctnData|List<ISO20022.Admi024001.RelatedNotificationData1>||XmlElement()||
-|+|NclsdFile|List<ISO20022.Admi024001.Document15>||XmlElement()||
-|+|NtfctnNrrtv|List<String>||XmlElement()||
+|+|RltdNtfctnData|global::System.Collections.Generic.List<ISO20022.Admi024001.RelatedNotificationData1>||XmlElement()||
+|+|NclsdFile|global::System.Collections.Generic.List<ISO20022.Admi024001.Document15>||XmlElement()||
+|+|NtfctnNrrtv|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|NtfctnSubTp|ISO20022.Admi024001.NotificationSubType1Choice||XmlElement()||
 |+|NtfctnTp|ISO20022.Admi024001.NotificationType1Choice||XmlElement()||
 |+|SndrNtfctnId|String||XmlElement()||
@@ -658,8 +658,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Admi024001.SupplementaryData1>||XmlElement()||
-|#|NtfctnData|List<ISO20022.Admi024001.CorrespondenceNotification1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Admi024001.SupplementaryData1>||XmlElement()||
+|#|NtfctnData|global::System.Collections.Generic.List<ISO20022.Admi024001.CorrespondenceNotification1>||XmlElement()||
 |#|GrpHdr|ISO20022.Admi024001.GroupHeader129||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""NtfctnData""",NtfctnData),validList("""NtfctnData""",NtfctnData),validElement(NtfctnData),validElement(GrpHdr))|
 
@@ -692,7 +692,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Othr|List<ISO20022.Admi024001.GenericOrganisationIdentification3>||XmlElement()||
+|+|Othr|global::System.Collections.Generic.List<ISO20022.Admi024001.GenericOrganisationIdentification3>||XmlElement()||
 |+|LEI|String||XmlElement()||
 |+|AnyBIC|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Othr""",Othr),validElement(Othr),validPattern("""LEI""",LEI,"""[A-Z0-9]{18,18)[0-9]{2,2)"""),validPattern("""AnyBIC""",AnyBIC,"""[A-Z0-9]{4,4)[A-Z]{2,2)[A-Z0-9]{2,2)([A-Z0-9]{3,3)){0,1)"""))|
@@ -773,7 +773,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Othr|List<ISO20022.Admi024001.GenericPersonIdentification2>||XmlElement()||
+|+|Othr|global::System.Collections.Generic.List<ISO20022.Admi024001.GenericPersonIdentification2>||XmlElement()||
 |+|DtAndPlcOfBirth|ISO20022.Admi024001.DateAndPlaceOfBirth1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Othr""",Othr),validElement(Othr),validElement(DtAndPlcOfBirth))|
 
@@ -795,7 +795,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AdrLine|List<String>||XmlElement()||
+|+|AdrLine|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|Ctry|String||XmlElement()||
 |+|CtrySubDvsn|String||XmlElement()||
 |+|DstrctNm|String||XmlElement()||
@@ -836,7 +836,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Lctn|List<ISO20022.Admi024001.NotificationLocationData1>||XmlElement()||
+|+|Lctn|global::System.Collections.Generic.List<ISO20022.Admi024001.NotificationLocationData1>||XmlElement()||
 |+|NtfctnId|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Lctn""",Lctn),validElement(Lctn))|
 
@@ -871,7 +871,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -879,6 +879,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

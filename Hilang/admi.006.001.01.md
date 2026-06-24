@@ -1,9 +1,9 @@
 # admi.006.001.01
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -63,7 +63,7 @@ classDiagram
         + PstCd  : String
         + BldgNb  : String
         + StrtNm  : String
-        + AdrLine  : List~String~
+        + AdrLine  : global::System.Collections.Generic.List~String~
         + AdrTp  : String
     }
     class ISO20022.Admi006001.RequestType4Choice {
@@ -73,8 +73,8 @@ classDiagram
     }
     ISO20022.Admi006001.RequestType4Choice *-- ISO20022.Admi006001.GenericIdentification1
     class ISO20022.Admi006001.ResendRequestV01 {
-        # SplmtryData  : List~ISO20022.Admi006001.SupplementaryData1~
-        # RsndSchCrit  : List~ISO20022.Admi006001.ResendSearchCriteria2~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Admi006001.SupplementaryData1~
+        # RsndSchCrit  : global::System.Collections.Generic.List~ISO20022.Admi006001.ResendSearchCriteria2~
         # MsgHdr  : ISO20022.Admi006001.MessageHeader7
     }
     ISO20022.Admi006001.ResendRequestV01 *-- ISO20022.Admi006001.SupplementaryData1
@@ -95,9 +95,9 @@ classDiagram
         + FrSeq  : String
     }
     class ISO20022.Admi006001.SequenceRange1Choice {
-        + NEQSeq  : List~String~
-        + EQSeq  : List~String~
-        + FrToSeq  : List~ISO20022.Admi006001.SequenceRange1~
+        + NEQSeq  : global::System.Collections.Generic.List~String~
+        + EQSeq  : global::System.Collections.Generic.List~String~
+        + FrToSeq  : global::System.Collections.Generic.List~ISO20022.Admi006001.SequenceRange1~
         + ToSeq  : String
         + FrSeq  : String
     }
@@ -109,12 +109,12 @@ classDiagram
     ISO20022.Admi006001.SupplementaryData1 *-- ISO20022.Admi006001.SupplementaryDataEnvelope1
     class ISO20022.Admi006001.SupplementaryDataEnvelope1 {
     }
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -126,13 +126,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -257,7 +257,7 @@ edge between nodes
 |+|PstCd|String||XmlElement()||
 |+|BldgNb|String||XmlElement()||
 |+|StrtNm|String||XmlElement()||
-|+|AdrLine|List<String>||XmlElement()||
+|+|AdrLine|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|AdrTp|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validPattern("""Ctry""",Ctry,"""[A-Z]{2,2}"""),validListMax("""AdrLine""",AdrLine,5))|
 
@@ -280,8 +280,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Admi006001.SupplementaryData1>||XmlElement()||
-|#|RsndSchCrit|List<ISO20022.Admi006001.ResendSearchCriteria2>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Admi006001.SupplementaryData1>||XmlElement()||
+|#|RsndSchCrit|global::System.Collections.Generic.List<ISO20022.Admi006001.ResendSearchCriteria2>||XmlElement()||
 |#|MsgHdr|ISO20022.Admi006001.MessageHeader7||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""RsndSchCrit""",RsndSchCrit),validList("""RsndSchCrit""",RsndSchCrit),validElement(RsndSchCrit),validElement(MsgHdr))|
 
@@ -318,9 +318,9 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|NEQSeq|List<String>||XmlElement()||
-|+|EQSeq|List<String>||XmlElement()||
-|+|FrToSeq|List<ISO20022.Admi006001.SequenceRange1>||XmlElement()||
+|+|NEQSeq|global::System.Collections.Generic.List<String>||XmlElement()||
+|+|EQSeq|global::System.Collections.Generic.List<String>||XmlElement()||
+|+|FrToSeq|global::System.Collections.Generic.List<ISO20022.Admi006001.SequenceRange1>||XmlElement()||
 |+|ToSeq|String||XmlElement()||
 |+|FrSeq|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""NEQSeq""",NEQSeq),validRequired("""EQSeq""",EQSeq),validRequired("""FrToSeq""",FrToSeq),validList("""FrToSeq""",FrToSeq),validElement(FrToSeq),validChoice(NEQSeq,EQSeq,FrToSeq,ToSeq,FrSeq))|
@@ -347,7 +347,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -355,6 +355,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

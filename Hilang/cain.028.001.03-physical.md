@@ -3,14 +3,14 @@
 classDiagram
     class ISO20022.Cain028001.ChargeBackResponseV03 {
         # SctyTrlr  : ISO20022.Cain028001.ContentInformationType41
-        # SplmtryData  : List~ISO20022.Cain028001.SupplementaryData1~
-        # PrtctdData  : List~ISO20022.Cain028001.ProtectedData2~
-        # AddtlData  : List~ISO20022.Cain028001.AdditionalData2~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Cain028001.SupplementaryData1~
+        # PrtctdData  : global::System.Collections.Generic.List~ISO20022.Cain028001.ProtectedData2~
+        # AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain028001.AdditionalData2~
         # PrcgRslt  : ISO20022.Cain028001.ProcessingResult23
-        # Dcmnttn  : List~ISO20022.Cain028001.DisputeDocumentation1~
-        # DsptData  : List~ISO20022.Cain028001.DisputeData4~
+        # Dcmnttn  : global::System.Collections.Generic.List~ISO20022.Cain028001.DisputeDocumentation1~
+        # DsptData  : global::System.Collections.Generic.List~ISO20022.Cain028001.DisputeData4~
         # Rcncltn  : ISO20022.Cain028001.Reconciliation4
-        # AddtlFee  : List~ISO20022.Cain028001.AdditionalFee3~
+        # AddtlFee  : global::System.Collections.Generic.List~ISO20022.Cain028001.AdditionalFee3~
         # SttlmSvc  : ISO20022.Cain028001.SettlementService6
         # Jursdctn  : ISO20022.Cain028001.Jurisdiction2
         # Tkn  : ISO20022.Cain028001.Token2
@@ -21,7 +21,7 @@ classDiagram
         # TxAmts  : ISO20022.Cain028001.TransactionAmounts3
         # ConvsDtTm  : ISO20022.Cain028001.DateTime2
         # TxId  : ISO20022.Cain028001.TransactionIdentification55
-        # Prgrmm  : List~ISO20022.Cain028001.ProgrammeMode5~
+        # Prgrmm  : global::System.Collections.Generic.List~ISO20022.Cain028001.ProgrammeMode5~
         # Dstn  : ISO20022.Cain028001.PartyIdentification286
         # Issr  : ISO20022.Cain028001.PartyIdentification286
         # Rcvr  : ISO20022.Cain028001.PartyIdentification286
@@ -77,14 +77,14 @@ classDiagram
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |#|SctyTrlr|ISO20022.Cain028001.ContentInformationType41||XmlElement()||
-|#|SplmtryData|List<ISO20022.Cain028001.SupplementaryData1>||XmlElement()||
-|#|PrtctdData|List<ISO20022.Cain028001.ProtectedData2>||XmlElement()||
-|#|AddtlData|List<ISO20022.Cain028001.AdditionalData2>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Cain028001.SupplementaryData1>||XmlElement()||
+|#|PrtctdData|global::System.Collections.Generic.List<ISO20022.Cain028001.ProtectedData2>||XmlElement()||
+|#|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain028001.AdditionalData2>||XmlElement()||
 |#|PrcgRslt|ISO20022.Cain028001.ProcessingResult23||XmlElement()||
-|#|Dcmnttn|List<ISO20022.Cain028001.DisputeDocumentation1>||XmlElement()||
-|#|DsptData|List<ISO20022.Cain028001.DisputeData4>||XmlElement()||
+|#|Dcmnttn|global::System.Collections.Generic.List<ISO20022.Cain028001.DisputeDocumentation1>||XmlElement()||
+|#|DsptData|global::System.Collections.Generic.List<ISO20022.Cain028001.DisputeData4>||XmlElement()||
 |#|Rcncltn|ISO20022.Cain028001.Reconciliation4||XmlElement()||
-|#|AddtlFee|List<ISO20022.Cain028001.AdditionalFee3>||XmlElement()||
+|#|AddtlFee|global::System.Collections.Generic.List<ISO20022.Cain028001.AdditionalFee3>||XmlElement()||
 |#|SttlmSvc|ISO20022.Cain028001.SettlementService6||XmlElement()||
 |#|Jursdctn|ISO20022.Cain028001.Jurisdiction2||XmlElement()||
 |#|Tkn|ISO20022.Cain028001.Token2||XmlElement()||
@@ -95,7 +95,7 @@ classDiagram
 |#|TxAmts|ISO20022.Cain028001.TransactionAmounts3||XmlElement()||
 |#|ConvsDtTm|ISO20022.Cain028001.DateTime2||XmlElement()||
 |#|TxId|ISO20022.Cain028001.TransactionIdentification55||XmlElement()||
-|#|Prgrmm|List<ISO20022.Cain028001.ProgrammeMode5>||XmlElement()||
+|#|Prgrmm|global::System.Collections.Generic.List<ISO20022.Cain028001.ProgrammeMode5>||XmlElement()||
 |#|Dstn|ISO20022.Cain028001.PartyIdentification286||XmlElement()||
 |#|Issr|ISO20022.Cain028001.PartyIdentification286||XmlElement()||
 |#|Rcvr|ISO20022.Cain028001.PartyIdentification286||XmlElement()||

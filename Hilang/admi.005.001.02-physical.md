@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Admi005001.ReportQueryRequestV02 {
-        # SplmtryData  : List~ISO20022.Admi005001.SupplementaryData1~
-        # RptQryCrit  : List~ISO20022.Admi005001.ReportQueryCriteria3~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Admi005001.SupplementaryData1~
+        # RptQryCrit  : global::System.Collections.Generic.List~ISO20022.Admi005001.ReportQueryCriteria3~
         # MsgHdr  : ISO20022.Admi005001.MessageHeader7
     }
     ISO20022.Admi005001.ReportQueryRequestV02 *-- ISO20022.Admi005001.SupplementaryData1
@@ -24,8 +24,8 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Admi005001.SupplementaryData1>||XmlElement()||
-|#|RptQryCrit|List<ISO20022.Admi005001.ReportQueryCriteria3>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Admi005001.SupplementaryData1>||XmlElement()||
+|#|RptQryCrit|global::System.Collections.Generic.List<ISO20022.Admi005001.ReportQueryCriteria3>||XmlElement()||
 |#|MsgHdr|ISO20022.Admi005001.MessageHeader7||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validList("""RptQryCrit""",RptQryCrit),validElement(RptQryCrit),validElement(MsgHdr))|
 

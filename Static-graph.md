@@ -126,7 +126,6 @@ CashAccount in the role of ChrgsAcct, providing a distinct dimension
 |#|Ccy|String||XmlElement()||
 |#|Tp|ISO20022.Static.CashAccountType||XmlElement()||
 |#|Id|ISO20022.Static.AccountIdentification||XmlElement()||
-||CreditTransferTransaction_Cube|ISO20022.Cube.CreditTransferTransaction_Cube|Reference to the dimension|CubeFactReference()|CubeSlice = """80681""", CashAccount_CdtrAcct = this, ContextLabel = contextlabel()|
 ||Account|ISO20022.Static.Account||XmlIgnore(), JsonIgnore()|IBAN = Id?.IBAN|
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(Prxy),validPattern("""Ccy""",Ccy,"""[A-Z]{3,3}"""),validElement(Tp),validElement(Id))|
 
@@ -142,7 +141,6 @@ CashAccount in the role of ChrgsAcct, providing a distinct dimension
 |#|Ccy|String||XmlElement()||
 |#|Tp|ISO20022.Static.CashAccountType||XmlElement()||
 |#|Id|ISO20022.Static.AccountIdentification||XmlElement()||
-||CreditTransferTransaction_Cube|ISO20022.Cube.CreditTransferTransaction_Cube|Reference to the dimension|CubeFactReference()|CubeSlice = """80678""", CashAccount_ChrgsAcct = this, ContextLabel = contextlabel()|
 ||Account|ISO20022.Static.Account||XmlIgnore(), JsonIgnore()|IBAN = Id?.IBAN|
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(Prxy),validPattern("""Ccy""",Ccy,"""[A-Z]{3,3}"""),validElement(Tp),validElement(Id))|
 
@@ -158,7 +156,6 @@ CashAccount in the role of ChrgsAcct, providing a distinct dimension
 |#|Ccy|String||XmlElement()||
 |#|Tp|ISO20022.Static.CashAccountType||XmlElement()||
 |#|Id|ISO20022.Static.AccountIdentification||XmlElement()||
-||CreditTransferTransaction_Cube|ISO20022.Cube.CreditTransferTransaction_Cube|Reference to the dimension|CubeFactReference()|CubeSlice = """80684""", CashAccount_DbtrAcct = this, ContextLabel = contextlabel()|
 ||Account|ISO20022.Static.Account||XmlIgnore(), JsonIgnore()|IBAN = Id?.IBAN|
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(Prxy),validPattern("""Ccy""",Ccy,"""[A-Z]{3,3}"""),validElement(Tp),validElement(Id))|
 
@@ -203,7 +200,6 @@ Party in the role of Cbtr, providing a distinct dimension
 |-|-|-|-|-|-|
 |#|PrvtId|ISO20022.Static.PersonIdentification||XmlElement()||
 |#|OrgId|ISO20022.Static.OrganisationIdentification||XmlElement()||
-||CreditTransferTransaction_Cube|ISO20022.Cube.CreditTransferTransaction_Cube|Reference to the dimension|CubeFactReference()|CubeSlice = """80659""", Party_Cdtr = this, ContextLabel = contextlabel()|
 ||LEI|Some(String)||XmlIgnore(), JsonIgnore()|OrgId?.LEI|
 ||LegalEntity|ISO20022.Static.LegalEntity||XmlIgnore(), JsonIgnore()|LEI = LEI|
 ||LegalEntityName|Some(String)||XmlIgnore(), JsonIgnore()|LegalEntity?.Name|
@@ -221,7 +217,6 @@ Party in the role of Dbtr, providing a distinct dimension
 |-|-|-|-|-|-|
 |#|PrvtId|ISO20022.Static.PersonIdentification||XmlElement()||
 |#|OrgId|ISO20022.Static.OrganisationIdentification||XmlElement()||
-||CreditTransferTransaction_Cube|ISO20022.Cube.CreditTransferTransaction_Cube|Reference to the dimension|CubeFactReference()|CubeSlice = """80643""", Party_Dbtr = this, ContextLabel = contextlabel()|
 ||LEI|Some(String)||XmlIgnore(), JsonIgnore()|OrgId?.LEI|
 ||LegalEntity|ISO20022.Static.LegalEntity||XmlIgnore(), JsonIgnore()|LEI = LEI|
 ||LegalEntityName|Some(String)||XmlIgnore(), JsonIgnore()|LegalEntity?.Name|
@@ -256,7 +251,6 @@ Party in the role of UltmtDbtr, providing a distinct dimension
 |-|-|-|-|-|-|
 |#|PrvtId|ISO20022.Static.PersonIdentification||XmlElement()||
 |#|OrgId|ISO20022.Static.OrganisationIdentification||XmlElement()||
-||CreditTransferTransaction_Cube|ISO20022.Cube.CreditTransferTransaction_Cube|Reference to the dimension|CubeFactReference()|CubeSlice = """80651""", Party_UltmtDbtr = this, ContextLabel = contextlabel()|
 ||LEI|Some(String)||XmlIgnore(), JsonIgnore()|OrgId?.LEI|
 ||LegalEntity|ISO20022.Static.LegalEntity||XmlIgnore(), JsonIgnore()|LEI = LEI|
 ||LegalEntityName|Some(String)||XmlIgnore(), JsonIgnore()|LegalEntity?.Name|

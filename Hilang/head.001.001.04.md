@@ -1,9 +1,9 @@
 # head.001.001.04
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -53,7 +53,7 @@ classDiagram
     ISO20022.Head001001.BusinessApplicationHeader8 *-- ISO20022.Head001001.Party51Choice
     ISO20022.Head001001.BusinessApplicationHeader8 *-- ISO20022.Head001001.Party51Choice
     class ISO20022.Head001001.BusinessApplicationHeaderV04 {
-        + Rltd  : List~ISO20022.Head001001.BusinessApplicationHeader8~
+        + Rltd  : global::System.Collections.Generic.List~ISO20022.Head001001.BusinessApplicationHeader8~
         + Sgntr  : ISO20022.Head001001.SignatureEnvelope
         + Prty  : String
         + PssblDplct  : String
@@ -84,7 +84,7 @@ classDiagram
     ISO20022.Head001001.ClearingSystemMemberIdentification2 *-- ISO20022.Head001001.ClearingSystemIdentification2Choice
     class ISO20022.Head001001.Contact13 {
         + PrefrdMtd  : String
-        + Othr  : List~ISO20022.Head001001.OtherContact1~
+        + Othr  : global::System.Collections.Generic.List~ISO20022.Head001001.OtherContact1~
         + Dept  : String
         + Rspnsblty  : String
         + JobTitl  : String
@@ -159,7 +159,7 @@ classDiagram
         DOCT = 
     }
     class ISO20022.Head001001.OrganisationIdentification39 {
-        + Othr  : List~ISO20022.Head001001.GenericOrganisationIdentification3~
+        + Othr  : global::System.Collections.Generic.List~ISO20022.Head001001.GenericOrganisationIdentification3~
         + LEI  : String
         + AnyBIC  : String
     }
@@ -195,7 +195,7 @@ classDiagram
     ISO20022.Head001001.PartyIdentification272 *-- ISO20022.Head001001.Party52Choice
     ISO20022.Head001001.PartyIdentification272 *-- ISO20022.Head001001.PostalAddress27
     class ISO20022.Head001001.PersonIdentification18 {
-        + Othr  : List~ISO20022.Head001001.GenericPersonIdentification2~
+        + Othr  : global::System.Collections.Generic.List~ISO20022.Head001001.GenericPersonIdentification2~
         + DtAndPlcOfBirth  : ISO20022.Head001001.DateAndPlaceOfBirth1
     }
     ISO20022.Head001001.PersonIdentification18 *-- ISO20022.Head001001.GenericPersonIdentification2
@@ -205,7 +205,7 @@ classDiagram
         + Cd  : String
     }
     class ISO20022.Head001001.PostalAddress27 {
-        + AdrLine  : List~String~
+        + AdrLine  : global::System.Collections.Generic.List~String~
         + Ctry  : String
         + CtrySubDvsn  : String
         + DstrctNm  : String
@@ -235,12 +235,12 @@ classDiagram
     }
     class ISO20022.Head001001.SignatureEnvelope {
     }
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -252,13 +252,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -340,7 +340,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Rltd|List<ISO20022.Head001001.BusinessApplicationHeader8>||XmlElement()||
+|+|Rltd|global::System.Collections.Generic.List<ISO20022.Head001001.BusinessApplicationHeader8>||XmlElement()||
 |+|Sgntr|ISO20022.Head001001.SignatureEnvelope||XmlElement()||
 |+|Prty|String||XmlElement()||
 |+|PssblDplct|String||XmlElement()||
@@ -386,7 +386,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|PrefrdMtd|String||XmlElement()||
-|+|Othr|List<ISO20022.Head001001.OtherContact1>||XmlElement()||
+|+|Othr|global::System.Collections.Generic.List<ISO20022.Head001001.OtherContact1>||XmlElement()||
 |+|Dept|String||XmlElement()||
 |+|Rspnsblty|String||XmlElement()||
 |+|JobTitl|String||XmlElement()||
@@ -529,7 +529,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Othr|List<ISO20022.Head001001.GenericOrganisationIdentification3>||XmlElement()||
+|+|Othr|global::System.Collections.Generic.List<ISO20022.Head001001.GenericOrganisationIdentification3>||XmlElement()||
 |+|LEI|String||XmlElement()||
 |+|AnyBIC|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Othr""",Othr),validElement(Othr),validPattern("""LEI""",LEI,"""[A-Z0-9]{18,18}[0-9]{2,2}"""),validPattern("""AnyBIC""",AnyBIC,"""[A-Z0-9]{4,4}[A-Z]{2,2}[A-Z0-9]{2,2}([A-Z0-9]{3,3}){0,1}"""))|
@@ -599,7 +599,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Othr|List<ISO20022.Head001001.GenericPersonIdentification2>||XmlElement()||
+|+|Othr|global::System.Collections.Generic.List<ISO20022.Head001001.GenericPersonIdentification2>||XmlElement()||
 |+|DtAndPlcOfBirth|ISO20022.Head001001.DateAndPlaceOfBirth1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Othr""",Othr),validElement(Othr),validElement(DtAndPlcOfBirth))|
 
@@ -621,7 +621,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AdrLine|List<String>||XmlElement()||
+|+|AdrLine|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|Ctry|String||XmlElement()||
 |+|CtrySubDvsn|String||XmlElement()||
 |+|DstrctNm|String||XmlElement()||
@@ -666,7 +666,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -674,6 +674,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

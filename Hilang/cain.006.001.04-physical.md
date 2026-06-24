@@ -3,27 +3,27 @@
 classDiagram
     class ISO20022.Cain006001.ReversalResponseV04 {
         # SctyTrlr  : ISO20022.Cain006001.ContentInformationType41
-        # SplmtryData  : List~ISO20022.Cain006001.SupplementaryData1~
-        # PrtctdData  : List~ISO20022.Cain006001.ProtectedData2~
-        # AddtlData  : List~ISO20022.Cain006001.AdditionalData2~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Cain006001.SupplementaryData1~
+        # PrtctdData  : global::System.Collections.Generic.List~ISO20022.Cain006001.ProtectedData2~
+        # AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain006001.AdditionalData2~
         # PrcgRslt  : ISO20022.Cain006001.ProcessingResult22
         # Rcncltn  : ISO20022.Cain006001.Reconciliation4
-        # AddtlFee  : List~ISO20022.Cain006001.AdditionalFee3~
+        # AddtlFee  : global::System.Collections.Generic.List~ISO20022.Cain006001.AdditionalFee3~
         # SttlmSvc  : ISO20022.Cain006001.SettlementService6
         # Jursdctn  : ISO20022.Cain006001.Jurisdiction2
-        # AddtlSvc  : List~ISO20022.Cain006001.AdditionalService2~
-        # SpclPrgrmmQlfctn  : List~ISO20022.Cain006001.SpecialProgrammeQualification2~
+        # AddtlSvc  : global::System.Collections.Generic.List~ISO20022.Cain006001.AdditionalService2~
+        # SpclPrgrmmQlfctn  : global::System.Collections.Generic.List~ISO20022.Cain006001.SpecialProgrammeQualification2~
         # Tkn  : ISO20022.Cain006001.Token2
         # ICCRltdData  : String
         # Cntxt  : ISO20022.Cain006001.Context22
         # Termnl  : ISO20022.Cain006001.Terminal8
         # Accptr  : ISO20022.Cain006001.PartyIdentification285
         # OrgnlDataElmts  : ISO20022.Cain006001.OriginalDataElements3
-        # AddtlAmt  : List~ISO20022.Cain006001.AdditionalAmounts4~
+        # AddtlAmt  : global::System.Collections.Generic.List~ISO20022.Cain006001.AdditionalAmounts4~
         # TxAmts  : ISO20022.Cain006001.TransactionAmounts3
         # ConvsDtTm  : ISO20022.Cain006001.DateTime2
         # TxId  : ISO20022.Cain006001.TransactionIdentification57
-        # Prgrmm  : List~ISO20022.Cain006001.ProgrammeMode5~
+        # Prgrmm  : global::System.Collections.Generic.List~ISO20022.Cain006001.ProgrammeMode5~
         # Dstn  : ISO20022.Cain006001.PartyIdentification286
         # Issr  : ISO20022.Cain006001.PartyIdentification286
         # Rcvr  : ISO20022.Cain006001.PartyIdentification286
@@ -84,27 +84,27 @@ classDiagram
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |#|SctyTrlr|ISO20022.Cain006001.ContentInformationType41||XmlElement()||
-|#|SplmtryData|List<ISO20022.Cain006001.SupplementaryData1>||XmlElement()||
-|#|PrtctdData|List<ISO20022.Cain006001.ProtectedData2>||XmlElement()||
-|#|AddtlData|List<ISO20022.Cain006001.AdditionalData2>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Cain006001.SupplementaryData1>||XmlElement()||
+|#|PrtctdData|global::System.Collections.Generic.List<ISO20022.Cain006001.ProtectedData2>||XmlElement()||
+|#|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain006001.AdditionalData2>||XmlElement()||
 |#|PrcgRslt|ISO20022.Cain006001.ProcessingResult22||XmlElement()||
 |#|Rcncltn|ISO20022.Cain006001.Reconciliation4||XmlElement()||
-|#|AddtlFee|List<ISO20022.Cain006001.AdditionalFee3>||XmlElement()||
+|#|AddtlFee|global::System.Collections.Generic.List<ISO20022.Cain006001.AdditionalFee3>||XmlElement()||
 |#|SttlmSvc|ISO20022.Cain006001.SettlementService6||XmlElement()||
 |#|Jursdctn|ISO20022.Cain006001.Jurisdiction2||XmlElement()||
-|#|AddtlSvc|List<ISO20022.Cain006001.AdditionalService2>||XmlElement()||
-|#|SpclPrgrmmQlfctn|List<ISO20022.Cain006001.SpecialProgrammeQualification2>||XmlElement()||
+|#|AddtlSvc|global::System.Collections.Generic.List<ISO20022.Cain006001.AdditionalService2>||XmlElement()||
+|#|SpclPrgrmmQlfctn|global::System.Collections.Generic.List<ISO20022.Cain006001.SpecialProgrammeQualification2>||XmlElement()||
 |#|Tkn|ISO20022.Cain006001.Token2||XmlElement()||
 |#|ICCRltdData|String||XmlElement()||
 |#|Cntxt|ISO20022.Cain006001.Context22||XmlElement()||
 |#|Termnl|ISO20022.Cain006001.Terminal8||XmlElement()||
 |#|Accptr|ISO20022.Cain006001.PartyIdentification285||XmlElement()||
 |#|OrgnlDataElmts|ISO20022.Cain006001.OriginalDataElements3||XmlElement()||
-|#|AddtlAmt|List<ISO20022.Cain006001.AdditionalAmounts4>||XmlElement()||
+|#|AddtlAmt|global::System.Collections.Generic.List<ISO20022.Cain006001.AdditionalAmounts4>||XmlElement()||
 |#|TxAmts|ISO20022.Cain006001.TransactionAmounts3||XmlElement()||
 |#|ConvsDtTm|ISO20022.Cain006001.DateTime2||XmlElement()||
 |#|TxId|ISO20022.Cain006001.TransactionIdentification57||XmlElement()||
-|#|Prgrmm|List<ISO20022.Cain006001.ProgrammeMode5>||XmlElement()||
+|#|Prgrmm|global::System.Collections.Generic.List<ISO20022.Cain006001.ProgrammeMode5>||XmlElement()||
 |#|Dstn|ISO20022.Cain006001.PartyIdentification286||XmlElement()||
 |#|Issr|ISO20022.Cain006001.PartyIdentification286||XmlElement()||
 |#|Rcvr|ISO20022.Cain006001.PartyIdentification286||XmlElement()||

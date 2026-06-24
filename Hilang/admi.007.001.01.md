@@ -1,9 +1,9 @@
 # admi.007.001.01
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -55,7 +55,7 @@ classDiagram
         + PstCd  : String
         + BldgNb  : String
         + StrtNm  : String
-        + AdrLine  : List~String~
+        + AdrLine  : global::System.Collections.Generic.List~String~
         + AdrTp  : String
     }
     class ISO20022.Admi007001.ReceiptAcknowledgementReport2 {
@@ -66,8 +66,8 @@ classDiagram
     ISO20022.Admi007001.ReceiptAcknowledgementReport2 *-- ISO20022.Admi007001.MessageReference1
     class ISO20022.Admi007001.ReceiptAcknowledgementV01 {
         # MsgId  : ISO20022.Admi007001.MessageHeader10
-        + SplmtryData  : List~ISO20022.Admi007001.SupplementaryData1~
-        + Rpt  : List~ISO20022.Admi007001.ReceiptAcknowledgementReport2~
+        + SplmtryData  : global::System.Collections.Generic.List~ISO20022.Admi007001.SupplementaryData1~
+        + Rpt  : global::System.Collections.Generic.List~ISO20022.Admi007001.ReceiptAcknowledgementReport2~
     }
     ISO20022.Admi007001.ReceiptAcknowledgementV01 *-- ISO20022.Admi007001.MessageHeader10
     ISO20022.Admi007001.ReceiptAcknowledgementV01 *-- ISO20022.Admi007001.SupplementaryData1
@@ -84,12 +84,12 @@ classDiagram
     ISO20022.Admi007001.SupplementaryData1 *-- ISO20022.Admi007001.SupplementaryDataEnvelope1
     class ISO20022.Admi007001.SupplementaryDataEnvelope1 {
     }
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -101,13 +101,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -218,7 +218,7 @@ edge between nodes
 |+|PstCd|String||XmlElement()||
 |+|BldgNb|String||XmlElement()||
 |+|StrtNm|String||XmlElement()||
-|+|AdrLine|List<String>||XmlElement()||
+|+|AdrLine|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|AdrTp|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validPattern("""Ctry""",Ctry,"""[A-Z]{2,2}"""),validListMax("""AdrLine""",AdrLine,5))|
 
@@ -241,8 +241,8 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |#|MsgId|ISO20022.Admi007001.MessageHeader10||XmlElement()||
-|+|SplmtryData|List<ISO20022.Admi007001.SupplementaryData1>||XmlElement()||
-|+|Rpt|List<ISO20022.Admi007001.ReceiptAcknowledgementReport2>||XmlElement()||
+|+|SplmtryData|global::System.Collections.Generic.List<ISO20022.Admi007001.SupplementaryData1>||XmlElement()||
+|+|Rpt|global::System.Collections.Generic.List<ISO20022.Admi007001.ReceiptAcknowledgementReport2>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""Rpt""",Rpt),validList("""Rpt""",Rpt),validElement(Rpt),validElement(MsgId))|
 
 ---
@@ -279,7 +279,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -287,6 +287,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

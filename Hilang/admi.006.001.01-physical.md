@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Admi006001.ResendRequestV01 {
-        # SplmtryData  : List~ISO20022.Admi006001.SupplementaryData1~
-        # RsndSchCrit  : List~ISO20022.Admi006001.ResendSearchCriteria2~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Admi006001.SupplementaryData1~
+        # RsndSchCrit  : global::System.Collections.Generic.List~ISO20022.Admi006001.ResendSearchCriteria2~
         # MsgHdr  : ISO20022.Admi006001.MessageHeader7
     }
     ISO20022.Admi006001.ResendRequestV01 *-- ISO20022.Admi006001.SupplementaryData1
@@ -24,8 +24,8 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Admi006001.SupplementaryData1>||XmlElement()||
-|#|RsndSchCrit|List<ISO20022.Admi006001.ResendSearchCriteria2>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Admi006001.SupplementaryData1>||XmlElement()||
+|#|RsndSchCrit|global::System.Collections.Generic.List<ISO20022.Admi006001.ResendSearchCriteria2>||XmlElement()||
 |#|MsgHdr|ISO20022.Admi006001.MessageHeader7||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""RsndSchCrit""",RsndSchCrit),validList("""RsndSchCrit""",RsndSchCrit),validElement(RsndSchCrit),validElement(MsgHdr))|
 

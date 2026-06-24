@@ -1,28 +1,28 @@
 # admi.004.001.02
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
     class ISO20022.Admi004001.Event2 {
         + EvtTm  : DateTime
         + EvtDesc  : String
-        + EvtParam  : List~String~
+        + EvtParam  : global::System.Collections.Generic.List~String~
         + EvtCd  : String
     }
     class ISO20022.Admi004001.SystemEventNotificationV02 {
         # EvtInf  : ISO20022.Admi004001.Event2
     }
     ISO20022.Admi004001.SystemEventNotificationV02 *-- ISO20022.Admi004001.Event2
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -34,13 +34,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -63,7 +63,7 @@ edge between nodes
 |-|-|-|-|-|-|
 |+|EvtTm|DateTime||XmlElement()||
 |+|EvtDesc|String||XmlElement()||
-|+|EvtParam|List<String>||XmlElement()||
+|+|EvtParam|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|EvtCd|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validPattern("""EvtCd""",EvtCd,"""[a-zA-Z0-9]{1,4}"""))|
 
@@ -79,7 +79,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -87,6 +87,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

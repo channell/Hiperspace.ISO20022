@@ -3,17 +3,17 @@
 classDiagram
     class ISO20022.Cain020001.AmendmentV03 {
         # SctyTrlr  : ISO20022.Cain020001.ContentInformationType41
-        # SplmtryData  : List~ISO20022.Cain020001.SupplementaryData1~
-        # PrtctdData  : List~ISO20022.Cain020001.ProtectedData2~
-        # AddtlData  : List~ISO20022.Cain020001.AdditionalData2~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Cain020001.SupplementaryData1~
+        # PrtctdData  : global::System.Collections.Generic.List~ISO20022.Cain020001.ProtectedData2~
+        # AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain020001.AdditionalData2~
         # MsgAmdd  : String
         # OrgnlMsg  : String
         # TxId  : ISO20022.Cain020001.TransactionIdentification55
-        # AmddData  : List~ISO20022.Cain020001.DetailedError1~
+        # AmddData  : global::System.Collections.Generic.List~ISO20022.Cain020001.DetailedError1~
         # Rcncltn  : ISO20022.Cain020001.Reconciliation4
         # SttlmSvc  : ISO20022.Cain020001.SettlementService6
         # Jursdctn  : ISO20022.Cain020001.Jurisdiction2
-        # Prgrmm  : List~ISO20022.Cain020001.ProgrammeMode5~
+        # Prgrmm  : global::System.Collections.Generic.List~ISO20022.Cain020001.ProgrammeMode5~
         # Dstn  : ISO20022.Cain020001.PartyIdentification286
         # Rcvr  : ISO20022.Cain020001.PartyIdentification286
         # Sndr  : ISO20022.Cain020001.PartyIdentification286
@@ -51,17 +51,17 @@ classDiagram
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |#|SctyTrlr|ISO20022.Cain020001.ContentInformationType41||XmlElement()||
-|#|SplmtryData|List<ISO20022.Cain020001.SupplementaryData1>||XmlElement()||
-|#|PrtctdData|List<ISO20022.Cain020001.ProtectedData2>||XmlElement()||
-|#|AddtlData|List<ISO20022.Cain020001.AdditionalData2>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Cain020001.SupplementaryData1>||XmlElement()||
+|#|PrtctdData|global::System.Collections.Generic.List<ISO20022.Cain020001.ProtectedData2>||XmlElement()||
+|#|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain020001.AdditionalData2>||XmlElement()||
 |#|MsgAmdd|String||XmlElement()||
 |#|OrgnlMsg|String||XmlElement()||
 |#|TxId|ISO20022.Cain020001.TransactionIdentification55||XmlElement()||
-|#|AmddData|List<ISO20022.Cain020001.DetailedError1>||XmlElement()||
+|#|AmddData|global::System.Collections.Generic.List<ISO20022.Cain020001.DetailedError1>||XmlElement()||
 |#|Rcncltn|ISO20022.Cain020001.Reconciliation4||XmlElement()||
 |#|SttlmSvc|ISO20022.Cain020001.SettlementService6||XmlElement()||
 |#|Jursdctn|ISO20022.Cain020001.Jurisdiction2||XmlElement()||
-|#|Prgrmm|List<ISO20022.Cain020001.ProgrammeMode5>||XmlElement()||
+|#|Prgrmm|global::System.Collections.Generic.List<ISO20022.Cain020001.ProgrammeMode5>||XmlElement()||
 |#|Dstn|ISO20022.Cain020001.PartyIdentification286||XmlElement()||
 |#|Rcvr|ISO20022.Cain020001.PartyIdentification286||XmlElement()||
 |#|Sndr|ISO20022.Cain020001.PartyIdentification286||XmlElement()||

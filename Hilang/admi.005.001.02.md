@@ -1,9 +1,9 @@
 # admi.005.001.02
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -58,10 +58,10 @@ classDiagram
     ISO20022.Admi005001.BranchData5 *-- ISO20022.Admi005001.PostalAddress27
     class ISO20022.Admi005001.CashBalance14 {
         + PrcgDt  : ISO20022.Admi005001.DateAndDateTimeSearch4Choice
-        + ValDt  : List~ISO20022.Admi005001.DateAndDateTimeSearch4Choice~
-        + CtrPtyId  : List~ISO20022.Admi005001.BranchAndFinancialInstitutionIdentification8~
+        + ValDt  : global::System.Collections.Generic.List~ISO20022.Admi005001.DateAndDateTimeSearch4Choice~
+        + CtrPtyId  : global::System.Collections.Generic.List~ISO20022.Admi005001.BranchAndFinancialInstitutionIdentification8~
         + CtrPtyTp  : String
-        + Tp  : List~ISO20022.Admi005001.BalanceType11Choice~
+        + Tp  : global::System.Collections.Generic.List~ISO20022.Admi005001.BalanceType11Choice~
     }
     ISO20022.Admi005001.CashBalance14 *-- ISO20022.Admi005001.DateAndDateTimeSearch4Choice
     ISO20022.Admi005001.CashBalance14 *-- ISO20022.Admi005001.DateAndDateTimeSearch4Choice
@@ -196,11 +196,11 @@ classDiagram
         + PstCd  : String
         + BldgNb  : String
         + StrtNm  : String
-        + AdrLine  : List~String~
+        + AdrLine  : global::System.Collections.Generic.List~String~
         + AdrTp  : String
     }
     class ISO20022.Admi005001.PostalAddress27 {
-        + AdrLine  : List~String~
+        + AdrLine  : global::System.Collections.Generic.List~String~
         + Ctry  : String
         + CtrySubDvsn  : String
         + DstrctNm  : String
@@ -226,8 +226,8 @@ classDiagram
     }
     ISO20022.Admi005001.ReportQueryCriteria3 *-- ISO20022.Admi005001.ReportQuerySearchCriteria3
     class ISO20022.Admi005001.ReportQueryRequestV02 {
-        # SplmtryData  : List~ISO20022.Admi005001.SupplementaryData1~
-        # RptQryCrit  : List~ISO20022.Admi005001.ReportQueryCriteria3~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Admi005001.SupplementaryData1~
+        # RptQryCrit  : global::System.Collections.Generic.List~ISO20022.Admi005001.ReportQueryCriteria3~
         # MsgHdr  : ISO20022.Admi005001.MessageHeader7
     }
     ISO20022.Admi005001.ReportQueryRequestV02 *-- ISO20022.Admi005001.SupplementaryData1
@@ -241,8 +241,8 @@ classDiagram
         + PtyId  : ISO20022.Admi005001.PartyIdentification136
         + MsgNmId  : String
         + RptNm  : String
-        + Bal  : List~ISO20022.Admi005001.CashBalance14~
-        + AcctId  : List~ISO20022.Admi005001.AccountIdentificationSearchCriteria2Choice~
+        + Bal  : global::System.Collections.Generic.List~ISO20022.Admi005001.CashBalance14~
+        + AcctId  : global::System.Collections.Generic.List~ISO20022.Admi005001.AccountIdentificationSearchCriteria2Choice~
     }
     ISO20022.Admi005001.ReportQuerySearchCriteria3 *-- ISO20022.Admi005001.EventType1Choice
     ISO20022.Admi005001.ReportQuerySearchCriteria3 *-- ISO20022.Admi005001.DateTimePeriod1Choice
@@ -264,12 +264,12 @@ classDiagram
     ISO20022.Admi005001.SupplementaryData1 *-- ISO20022.Admi005001.SupplementaryDataEnvelope1
     class ISO20022.Admi005001.SupplementaryDataEnvelope1 {
     }
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -281,13 +281,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -403,10 +403,10 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|PrcgDt|ISO20022.Admi005001.DateAndDateTimeSearch4Choice||XmlElement()||
-|+|ValDt|List<ISO20022.Admi005001.DateAndDateTimeSearch4Choice>||XmlElement()||
-|+|CtrPtyId|List<ISO20022.Admi005001.BranchAndFinancialInstitutionIdentification8>||XmlElement()||
+|+|ValDt|global::System.Collections.Generic.List<ISO20022.Admi005001.DateAndDateTimeSearch4Choice>||XmlElement()||
+|+|CtrPtyId|global::System.Collections.Generic.List<ISO20022.Admi005001.BranchAndFinancialInstitutionIdentification8>||XmlElement()||
 |+|CtrPtyTp|String||XmlElement()||
-|+|Tp|List<ISO20022.Admi005001.BalanceType11Choice>||XmlElement()||
+|+|Tp|global::System.Collections.Generic.List<ISO20022.Admi005001.BalanceType11Choice>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(PrcgDt),validList("""ValDt""",ValDt),validElement(ValDt),validList("""CtrPtyId""",CtrPtyId),validElement(CtrPtyId),validList("""Tp""",Tp),validElement(Tp))|
 
 ---
@@ -684,7 +684,7 @@ edge between nodes
 |+|PstCd|String||XmlElement()||
 |+|BldgNb|String||XmlElement()||
 |+|StrtNm|String||XmlElement()||
-|+|AdrLine|List<String>||XmlElement()||
+|+|AdrLine|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|AdrTp|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validPattern("""Ctry""",Ctry,"""[A-Z]{2,2}"""),validListMax("""AdrLine""",AdrLine,5))|
 
@@ -695,7 +695,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AdrLine|List<String>||XmlElement()||
+|+|AdrLine|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|Ctry|String||XmlElement()||
 |+|CtrySubDvsn|String||XmlElement()||
 |+|DstrctNm|String||XmlElement()||
@@ -733,8 +733,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Admi005001.SupplementaryData1>||XmlElement()||
-|#|RptQryCrit|List<ISO20022.Admi005001.ReportQueryCriteria3>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Admi005001.SupplementaryData1>||XmlElement()||
+|#|RptQryCrit|global::System.Collections.Generic.List<ISO20022.Admi005001.ReportQueryCriteria3>||XmlElement()||
 |#|MsgHdr|ISO20022.Admi005001.MessageHeader7||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validList("""RptQryCrit""",RptQryCrit),validElement(RptQryCrit),validElement(MsgHdr))|
 
@@ -752,8 +752,8 @@ edge between nodes
 |+|PtyId|ISO20022.Admi005001.PartyIdentification136||XmlElement()||
 |+|MsgNmId|String||XmlElement()||
 |+|RptNm|String||XmlElement()||
-|+|Bal|List<ISO20022.Admi005001.CashBalance14>||XmlElement()||
-|+|AcctId|List<ISO20022.Admi005001.AccountIdentificationSearchCriteria2Choice>||XmlElement()||
+|+|Bal|global::System.Collections.Generic.List<ISO20022.Admi005001.CashBalance14>||XmlElement()||
+|+|AcctId|global::System.Collections.Generic.List<ISO20022.Admi005001.AccountIdentificationSearchCriteria2Choice>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(Evt),validElement(SchdldTm),validElement(DtSch),validElement(RspnsblPtyId),validElement(PtyId),validPattern("""RptNm""",RptNm,"""[a-zA-Z0-9]{1,4)"""),validList("""Bal""",Bal),validElement(Bal),validList("""AcctId""",AcctId),validElement(AcctId))|
 
 ---
@@ -790,7 +790,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -798,6 +798,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

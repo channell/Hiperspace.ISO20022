@@ -3,22 +3,22 @@
 classDiagram
     class ISO20022.Cain002001.AuthorisationResponseV04 {
         # SctyTrlr  : ISO20022.Cain002001.ContentInformationType41
-        # SplmtryData  : List~ISO20022.Cain002001.SupplementaryData1~
-        # PrtctdData  : List~ISO20022.Cain002001.ProtectedData2~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Cain002001.SupplementaryData1~
+        # PrtctdData  : global::System.Collections.Generic.List~ISO20022.Cain002001.ProtectedData2~
         # StrngCstmrAuthntcn  : ISO20022.Cain002001.StrongCustomerAuthentication2
-        # AddtlData  : List~ISO20022.Cain002001.AdditionalData2~
+        # AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain002001.AdditionalData2~
         # AdddmData  : ISO20022.Cain002001.AddendumData7
         # PrcgRslt  : ISO20022.Cain002001.ProcessingResult22
         # Rcncltn  : ISO20022.Cain002001.Reconciliation4
-        # AddtlFee  : List~ISO20022.Cain002001.AdditionalFee3~
+        # AddtlFee  : global::System.Collections.Generic.List~ISO20022.Cain002001.AdditionalFee3~
         # SttlmSvc  : ISO20022.Cain002001.SettlementService6
         # Jursdctn  : ISO20022.Cain002001.Jurisdiction2
-        # AcctBal  : List~ISO20022.Cain002001.AccountBalance3~
-        # AddtlSvc  : List~ISO20022.Cain002001.AdditionalService2~
+        # AcctBal  : global::System.Collections.Generic.List~ISO20022.Cain002001.AccountBalance3~
+        # AddtlSvc  : global::System.Collections.Generic.List~ISO20022.Cain002001.AdditionalService2~
         # Instlmt  : ISO20022.Cain002001.Instalment6
-        # SpclPrgrmmQlfctn  : List~ISO20022.Cain002001.SpecialProgrammeQualification2~
-        # Rsk  : List~ISO20022.Cain002001.RiskContext3~
-        # Vrfctn  : List~ISO20022.Cain002001.Verification7~
+        # SpclPrgrmmQlfctn  : global::System.Collections.Generic.List~ISO20022.Cain002001.SpecialProgrammeQualification2~
+        # Rsk  : global::System.Collections.Generic.List~ISO20022.Cain002001.RiskContext3~
+        # Vrfctn  : global::System.Collections.Generic.List~ISO20022.Cain002001.Verification7~
         # Crdhldr  : ISO20022.Cain002001.Cardholder22
         # Wllt  : ISO20022.Cain002001.Wallet3
         # Tkn  : ISO20022.Cain002001.Token2
@@ -27,7 +27,7 @@ classDiagram
         # Termnl  : ISO20022.Cain002001.Terminal8
         # Accptr  : ISO20022.Cain002001.PartyIdentification285
         # OrgnlDataElmts  : ISO20022.Cain002001.OriginalDataElements3
-        # AddtlAmt  : List~ISO20022.Cain002001.AdditionalAmounts4~
+        # AddtlAmt  : global::System.Collections.Generic.List~ISO20022.Cain002001.AdditionalAmounts4~
         # TxAmts  : ISO20022.Cain002001.TransactionAmounts3
         # ConvsDtTm  : ISO20022.Cain002001.DateTime2
         # TxId  : ISO20022.Cain002001.TransactionIdentification57
@@ -100,22 +100,22 @@ classDiagram
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |#|SctyTrlr|ISO20022.Cain002001.ContentInformationType41||XmlElement()||
-|#|SplmtryData|List<ISO20022.Cain002001.SupplementaryData1>||XmlElement()||
-|#|PrtctdData|List<ISO20022.Cain002001.ProtectedData2>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Cain002001.SupplementaryData1>||XmlElement()||
+|#|PrtctdData|global::System.Collections.Generic.List<ISO20022.Cain002001.ProtectedData2>||XmlElement()||
 |#|StrngCstmrAuthntcn|ISO20022.Cain002001.StrongCustomerAuthentication2||XmlElement()||
-|#|AddtlData|List<ISO20022.Cain002001.AdditionalData2>||XmlElement()||
+|#|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain002001.AdditionalData2>||XmlElement()||
 |#|AdddmData|ISO20022.Cain002001.AddendumData7||XmlElement()||
 |#|PrcgRslt|ISO20022.Cain002001.ProcessingResult22||XmlElement()||
 |#|Rcncltn|ISO20022.Cain002001.Reconciliation4||XmlElement()||
-|#|AddtlFee|List<ISO20022.Cain002001.AdditionalFee3>||XmlElement()||
+|#|AddtlFee|global::System.Collections.Generic.List<ISO20022.Cain002001.AdditionalFee3>||XmlElement()||
 |#|SttlmSvc|ISO20022.Cain002001.SettlementService6||XmlElement()||
 |#|Jursdctn|ISO20022.Cain002001.Jurisdiction2||XmlElement()||
-|#|AcctBal|List<ISO20022.Cain002001.AccountBalance3>||XmlElement()||
-|#|AddtlSvc|List<ISO20022.Cain002001.AdditionalService2>||XmlElement()||
+|#|AcctBal|global::System.Collections.Generic.List<ISO20022.Cain002001.AccountBalance3>||XmlElement()||
+|#|AddtlSvc|global::System.Collections.Generic.List<ISO20022.Cain002001.AdditionalService2>||XmlElement()||
 |#|Instlmt|ISO20022.Cain002001.Instalment6||XmlElement()||
-|#|SpclPrgrmmQlfctn|List<ISO20022.Cain002001.SpecialProgrammeQualification2>||XmlElement()||
-|#|Rsk|List<ISO20022.Cain002001.RiskContext3>||XmlElement()||
-|#|Vrfctn|List<ISO20022.Cain002001.Verification7>||XmlElement()||
+|#|SpclPrgrmmQlfctn|global::System.Collections.Generic.List<ISO20022.Cain002001.SpecialProgrammeQualification2>||XmlElement()||
+|#|Rsk|global::System.Collections.Generic.List<ISO20022.Cain002001.RiskContext3>||XmlElement()||
+|#|Vrfctn|global::System.Collections.Generic.List<ISO20022.Cain002001.Verification7>||XmlElement()||
 |#|Crdhldr|ISO20022.Cain002001.Cardholder22||XmlElement()||
 |#|Wllt|ISO20022.Cain002001.Wallet3||XmlElement()||
 |#|Tkn|ISO20022.Cain002001.Token2||XmlElement()||
@@ -124,7 +124,7 @@ classDiagram
 |#|Termnl|ISO20022.Cain002001.Terminal8||XmlElement()||
 |#|Accptr|ISO20022.Cain002001.PartyIdentification285||XmlElement()||
 |#|OrgnlDataElmts|ISO20022.Cain002001.OriginalDataElements3||XmlElement()||
-|#|AddtlAmt|List<ISO20022.Cain002001.AdditionalAmounts4>||XmlElement()||
+|#|AddtlAmt|global::System.Collections.Generic.List<ISO20022.Cain002001.AdditionalAmounts4>||XmlElement()||
 |#|TxAmts|ISO20022.Cain002001.TransactionAmounts3||XmlElement()||
 |#|ConvsDtTm|ISO20022.Cain002001.DateTime2||XmlElement()||
 |#|TxId|ISO20022.Cain002001.TransactionIdentification57||XmlElement()||

@@ -3,8 +3,8 @@
 classDiagram
     class ISO20022.Admi007001.ReceiptAcknowledgementV01 {
         # MsgId  : ISO20022.Admi007001.MessageHeader10
-        + SplmtryData  : List~ISO20022.Admi007001.SupplementaryData1~
-        + Rpt  : List~ISO20022.Admi007001.ReceiptAcknowledgementReport2~
+        + SplmtryData  : global::System.Collections.Generic.List~ISO20022.Admi007001.SupplementaryData1~
+        + Rpt  : global::System.Collections.Generic.List~ISO20022.Admi007001.ReceiptAcknowledgementReport2~
     }
     ISO20022.Admi007001.ReceiptAcknowledgementV01 *-- ISO20022.Admi007001.MessageHeader10
 ```
@@ -23,7 +23,7 @@ classDiagram
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |#|MsgId|ISO20022.Admi007001.MessageHeader10||XmlElement()||
-|+|SplmtryData|List<ISO20022.Admi007001.SupplementaryData1>||XmlElement()||
-|+|Rpt|List<ISO20022.Admi007001.ReceiptAcknowledgementReport2>||XmlElement()||
+|+|SplmtryData|global::System.Collections.Generic.List<ISO20022.Admi007001.SupplementaryData1>||XmlElement()||
+|+|Rpt|global::System.Collections.Generic.List<ISO20022.Admi007001.ReceiptAcknowledgementReport2>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""Rpt""",Rpt),validList("""Rpt""",Rpt),validElement(Rpt),validElement(MsgId))|
 

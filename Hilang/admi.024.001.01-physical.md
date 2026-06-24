@@ -8,8 +8,8 @@ classDiagram
         + CreDtTm  : DateTime
     }
     class ISO20022.Admi024001.NotificationOfCorrespondenceV01 {
-        # SplmtryData  : List~ISO20022.Admi024001.SupplementaryData1~
-        # NtfctnData  : List~ISO20022.Admi024001.CorrespondenceNotification1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Admi024001.SupplementaryData1~
+        # NtfctnData  : global::System.Collections.Generic.List~ISO20022.Admi024001.CorrespondenceNotification1~
         # GrpHdr  : ISO20022.Admi024001.GroupHeader129
     }
     ISO20022.Admi024001.NotificationOfCorrespondenceV01 *-- ISO20022.Admi024001.SupplementaryData1
@@ -43,8 +43,8 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Admi024001.SupplementaryData1>||XmlElement()||
-|#|NtfctnData|List<ISO20022.Admi024001.CorrespondenceNotification1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Admi024001.SupplementaryData1>||XmlElement()||
+|#|NtfctnData|global::System.Collections.Generic.List<ISO20022.Admi024001.CorrespondenceNotification1>||XmlElement()||
 |#|GrpHdr|ISO20022.Admi024001.GroupHeader129||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""NtfctnData""",NtfctnData),validList("""NtfctnData""",NtfctnData),validElement(NtfctnData),validElement(GrpHdr))|
 

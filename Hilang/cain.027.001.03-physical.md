@@ -3,15 +3,15 @@
 classDiagram
     class ISO20022.Cain027001.ChargeBackInitiationV03 {
         # SctyTrlr  : ISO20022.Cain027001.ContentInformationType41
-        # SplmtryData  : List~ISO20022.Cain027001.SupplementaryData1~
-        # PrtctdData  : List~ISO20022.Cain027001.ProtectedData2~
-        # AddtlData  : List~ISO20022.Cain027001.AdditionalData2~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Cain027001.SupplementaryData1~
+        # PrtctdData  : global::System.Collections.Generic.List~ISO20022.Cain027001.ProtectedData2~
+        # AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain027001.AdditionalData2~
         # PrcgRslt  : ISO20022.Cain027001.ProcessingResult25
         # OrgnlTx  : ISO20022.Cain027001.OriginalTransaction3
-        # Dcmnttn  : List~ISO20022.Cain027001.DisputeDocumentation1~
-        # DsptData  : List~ISO20022.Cain027001.DisputeData4~
+        # Dcmnttn  : global::System.Collections.Generic.List~ISO20022.Cain027001.DisputeDocumentation1~
+        # DsptData  : global::System.Collections.Generic.List~ISO20022.Cain027001.DisputeData4~
         # Rcncltn  : ISO20022.Cain027001.Reconciliation4
-        # AddtlFee  : List~ISO20022.Cain027001.AdditionalFee3~
+        # AddtlFee  : global::System.Collections.Generic.List~ISO20022.Cain027001.AdditionalFee3~
         # SttlmSvc  : ISO20022.Cain027001.SettlementService5
         # Jursdctn  : ISO20022.Cain027001.Jurisdiction2
         # Wllt  : ISO20022.Cain027001.Wallet3
@@ -85,15 +85,15 @@ classDiagram
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |#|SctyTrlr|ISO20022.Cain027001.ContentInformationType41||XmlElement()||
-|#|SplmtryData|List<ISO20022.Cain027001.SupplementaryData1>||XmlElement()||
-|#|PrtctdData|List<ISO20022.Cain027001.ProtectedData2>||XmlElement()||
-|#|AddtlData|List<ISO20022.Cain027001.AdditionalData2>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Cain027001.SupplementaryData1>||XmlElement()||
+|#|PrtctdData|global::System.Collections.Generic.List<ISO20022.Cain027001.ProtectedData2>||XmlElement()||
+|#|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain027001.AdditionalData2>||XmlElement()||
 |#|PrcgRslt|ISO20022.Cain027001.ProcessingResult25||XmlElement()||
 |#|OrgnlTx|ISO20022.Cain027001.OriginalTransaction3||XmlElement()||
-|#|Dcmnttn|List<ISO20022.Cain027001.DisputeDocumentation1>||XmlElement()||
-|#|DsptData|List<ISO20022.Cain027001.DisputeData4>||XmlElement()||
+|#|Dcmnttn|global::System.Collections.Generic.List<ISO20022.Cain027001.DisputeDocumentation1>||XmlElement()||
+|#|DsptData|global::System.Collections.Generic.List<ISO20022.Cain027001.DisputeData4>||XmlElement()||
 |#|Rcncltn|ISO20022.Cain027001.Reconciliation4||XmlElement()||
-|#|AddtlFee|List<ISO20022.Cain027001.AdditionalFee3>||XmlElement()||
+|#|AddtlFee|global::System.Collections.Generic.List<ISO20022.Cain027001.AdditionalFee3>||XmlElement()||
 |#|SttlmSvc|ISO20022.Cain027001.SettlementService5||XmlElement()||
 |#|Jursdctn|ISO20022.Cain027001.Jurisdiction2||XmlElement()||
 |#|Wllt|ISO20022.Cain027001.Wallet3||XmlElement()||

@@ -1,14 +1,14 @@
 # cain.003.001.04
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
     class ISO20022.Cain003001.AccountBalance3 {
-        + Bal  : List~ISO20022.Cain003001.Balance29~
+        + Bal  : global::System.Collections.Generic.List~ISO20022.Cain003001.Balance29~
         + AcctTp  : String
     }
     ISO20022.Cain003001.AccountBalance3 *-- ISO20022.Cain003001.Balance29
@@ -21,7 +21,7 @@ classDiagram
         + CertId  : String
         + Sgntr  : String
         + Lang  : String
-        + Cntt  : List~ISO20022.Cain003001.AdditionalData1~
+        + Cntt  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + OthrFrmt  : String
         + Frmt  : String
         + Ctct  : ISO20022.Cain003001.ContactPersonal1
@@ -76,14 +76,14 @@ classDiagram
         APPV = 
     }
     class ISO20022.Cain003001.AddendumData6 {
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData2~
-        + TempSvcs  : List~ISO20022.Cain003001.TemporaryServices3~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData2~
+        + TempSvcs  : global::System.Collections.Generic.List~ISO20022.Cain003001.TemporaryServices3~
         + TelecomSvcs  : ISO20022.Cain003001.TelecomServices3
         + ShppgData  : ISO20022.Cain003001.ShippingData3
-        + Ldgg  : List~ISO20022.Cain003001.Lodging4~
-        + VhclRntl  : List~ISO20022.Cain003001.VehicleRentalService3~
+        + Ldgg  : global::System.Collections.Generic.List~ISO20022.Cain003001.Lodging4~
+        + VhclRntl  : global::System.Collections.Generic.List~ISO20022.Cain003001.VehicleRentalService3~
         + PssngrTrnsprt  : ISO20022.Cain003001.PassengerTransport3
-        + TrvlAgcy  : List~ISO20022.Cain003001.TravelAgency4~
+        + TrvlAgcy  : global::System.Collections.Generic.List~ISO20022.Cain003001.TravelAgency4~
         + Invc  : ISO20022.Cain003001.Invoice3
         + Fleet  : ISO20022.Cain003001.FleetData6
         + Sale  : ISO20022.Cain003001.Sale3
@@ -232,7 +232,7 @@ classDiagram
         + Tp  : String
     }
     class ISO20022.Cain003001.AdditionalData2 {
-        + Dtls  : List~ISO20022.Cain003001.AdditionalData1~
+        + Dtls  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + Tp  : String
     }
     ISO20022.Cain003001.AdditionalData2 *-- ISO20022.Cain003001.AdditionalData1
@@ -261,7 +261,7 @@ classDiagram
         + Tp  : String
     }
     class ISO20022.Cain003001.AdditionalService2 {
-        + SvcDtl  : List~ISO20022.Cain003001.AdditionalData1~
+        + SvcDtl  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + OthrRslt  : String
         + Rslt  : String
         + OthrTp  : String
@@ -401,7 +401,7 @@ classDiagram
         + Tp  : String
     }
     class ISO20022.Cain003001.Amount22 {
-        + Tax  : List~ISO20022.Cain003001.Tax41~
+        + Tax  : global::System.Collections.Generic.List~ISO20022.Cain003001.Tax41~
         + CdtDbt  : String
         + Amt  : Decimal
         + Desc  : String
@@ -414,7 +414,7 @@ classDiagram
         + Tp  : String
     }
     class ISO20022.Cain003001.AmountDetails3 {
-        + Tax  : List~ISO20022.Cain003001.Tax41~
+        + Tax  : global::System.Collections.Generic.List~ISO20022.Cain003001.Tax41~
         + CdtDbt  : String
         + Amt  : Decimal
         + OthrTp  : String
@@ -422,8 +422,8 @@ classDiagram
     }
     ISO20022.Cain003001.AmountDetails3 *-- ISO20022.Cain003001.Tax41
     class ISO20022.Cain003001.AncillaryPurchase3 {
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
-        + Tax  : List~ISO20022.Cain003001.Tax41~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
+        + Tax  : global::System.Collections.Generic.List~ISO20022.Cain003001.Tax41~
         + Fee  : Decimal
         + CdtDbt  : String
         + Amt  : Decimal
@@ -544,7 +544,7 @@ classDiagram
         ADJM = 
     }
     class ISO20022.Cain003001.CardData11 {
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + PrtflIdr  : String
         + PdctSubTp  : String
         + PdctTp  : String
@@ -564,7 +564,7 @@ classDiagram
     ISO20022.Cain003001.CardData11 *-- ISO20022.Cain003001.AdditionalData1
     ISO20022.Cain003001.CardData11 *-- ISO20022.Cain003001.Track2Data1Choice
     class ISO20022.Cain003001.CardData13 {
-        + AddtlCardData  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlCardData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + PrtflIdr  : String
         + PdctSubTp  : String
         + PdctTp  : String
@@ -646,12 +646,12 @@ classDiagram
     }
     class ISO20022.Cain003001.Cardholder22 {
         + LclData  : ISO20022.Cain003001.LocalData13
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + HghVal  : String
         + DtOfBirth  : DateTime
         + CtctInf  : ISO20022.Cain003001.ContactPersonal1
         + Adr  : ISO20022.Cain003001.Address2
-        + Id  : List~ISO20022.Cain003001.Credentials3~
+        + Id  : global::System.Collections.Generic.List~ISO20022.Cain003001.Credentials3~
         + Nm  : ISO20022.Cain003001.CardholderName3
     }
     ISO20022.Cain003001.Cardholder22 *-- ISO20022.Cain003001.LocalData13
@@ -696,7 +696,7 @@ classDiagram
         APKI = 
     }
     class ISO20022.Cain003001.CertificateIssuer1 {
-        + RltvDstngshdNm  : List~ISO20022.Cain003001.RelativeDistinguishedName1~
+        + RltvDstngshdNm  : global::System.Collections.Generic.List~ISO20022.Cain003001.RelativeDistinguishedName1~
     }
     ISO20022.Cain003001.CertificateIssuer1 *-- ISO20022.Cain003001.RelativeDistinguishedName1
     class ISO20022.Cain003001.CompanyAssigner2Code {
@@ -755,9 +755,9 @@ classDiagram
         EVLP = 
     }
     class ISO20022.Cain003001.Context19 {
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + RctDstn  : String
-        + RctTp  : List~String~
+        + RctTp  : global::System.Collections.Generic.List~String~
         + RctReq  : String
         + OthrGoodAndSvcDlvrySchdl  : String
         + GoodAndSvcDlvrySchdl  : String
@@ -781,7 +781,7 @@ classDiagram
         + StorgLctn  : String
         + TempScrCardDataReusd  : String
         + OthrSctyChrtcs  : String
-        + SctyChrtcs  : List~String~
+        + SctyChrtcs  : global::System.Collections.Generic.List~String~
         + PrtlApprvlSpprtd  : String
         + SpltPmt  : String
         + PrtlShipmnt  : String
@@ -796,7 +796,7 @@ classDiagram
         + CstmrCnsnt  : String
         + FnlAuthstn  : String
         + MOTOCd  : String
-        + EComrcData  : List~ISO20022.Cain003001.ECommerceData1~
+        + EComrcData  : global::System.Collections.Generic.List~ISO20022.Cain003001.ECommerceData1~
         + EComrcIndApld  : String
         + EComrcIndPropsd  : String
         + EComrc  : String
@@ -841,7 +841,7 @@ classDiagram
         + AuthrsdCtctPhneNb  : String
         + AuthrsdCtctNm  : String
         + AuthrsdCtctCpny  : String
-        + TaxRegnId  : List~String~
+        + TaxRegnId  : global::System.Collections.Generic.List~String~
         + RefNb  : String
         + Tp  : String
     }
@@ -865,14 +865,14 @@ classDiagram
         AUTH = 
     }
     class ISO20022.Cain003001.CustomerDevice5 {
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + Prvdr  : String
         + OprgSysBld  : String
         + OprgSysVrsn  : String
         + OthrOprgSysTp  : String
         + OprgSysTp  : String
         + OprgSysId  : String
-        + DvcId  : List~ISO20022.Cain003001.DeviceIdentification1~
+        + DvcId  : global::System.Collections.Generic.List~ISO20022.Cain003001.DeviceIdentification1~
         + DvcNmNrmlzd  : String
         + DvcNm  : String
         + Email  : String
@@ -963,18 +963,18 @@ classDiagram
         + Tp  : String
     }
     class ISO20022.Cain003001.DisplayCapabilities6 {
-        + AvlblLang  : List~String~
+        + AvlblLang  : global::System.Collections.Generic.List~String~
         + LineWidth  : Decimal
         + NbOfLines  : Decimal
-        + AvlblFrmt  : List~String~
+        + AvlblFrmt  : global::System.Collections.Generic.List~String~
         + Dstn  : String
     }
     class ISO20022.Cain003001.DisputeData4 {
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + ChrgbckElgblty  : String
-        + RjctRsn  : List~String~
+        + RjctRsn  : global::System.Collections.Generic.List~String~
         + DcmnttnSts  : String
-        + Ref  : List~ISO20022.Cain003001.DisputeReference1~
+        + Ref  : global::System.Collections.Generic.List~ISO20022.Cain003001.DisputeReference1~
         + Prtl  : String
         + Sts  : String
         + Cond  : String
@@ -993,7 +993,7 @@ classDiagram
         + Tp  : String
     }
     class ISO20022.Cain003001.DisputeReference1 {
-        + DsptId  : List~ISO20022.Cain003001.DisputeIdentification1~
+        + DsptId  : global::System.Collections.Generic.List~ISO20022.Cain003001.DisputeIdentification1~
         + OthrAssgnrNtty  : String
         + AssgnrNtty  : String
     }
@@ -1013,7 +1013,7 @@ classDiagram
     class ISO20022.Cain003001.Driver3 {
         + AddtlData  : ISO20022.Cain003001.AdditionalData1
         + DtOfBirth  : DateTime
-        + AddtlId  : List~ISO20022.Cain003001.TravelDocument2~
+        + AddtlId  : global::System.Collections.Generic.List~ISO20022.Cain003001.TravelDocument2~
         + DeptNb  : String
         + MplyeeId  : String
         + Mplyr  : String
@@ -1043,7 +1043,7 @@ classDiagram
         + LicId  : String
         + LicForm  : String
         + LicTp  : String
-        + DrvrCrdntl  : List~ISO20022.Cain003001.TravelDocument2~
+        + DrvrCrdntl  : global::System.Collections.Generic.List~ISO20022.Cain003001.TravelDocument2~
         + Age  : String
         + DtOfBirth  : DateTime
         + Ctct  : ISO20022.Cain003001.ContactPersonal1
@@ -1058,14 +1058,14 @@ classDiagram
         + Tp  : String
     }
     class ISO20022.Cain003001.EncryptedContent8 {
-        + NcrptdDataElmt  : List~ISO20022.Cain003001.EncryptedDataElement2~
+        + NcrptdDataElmt  : global::System.Collections.Generic.List~ISO20022.Cain003001.EncryptedDataElement2~
         + CnttNcrptnAlgo  : ISO20022.Cain003001.AlgorithmIdentification25
         + CnttTp  : String
     }
     ISO20022.Cain003001.EncryptedContent8 *-- ISO20022.Cain003001.EncryptedDataElement2
     ISO20022.Cain003001.EncryptedContent8 *-- ISO20022.Cain003001.AlgorithmIdentification25
     class ISO20022.Cain003001.EncryptedData2 {
-        + NcrptdElmt  : List~ISO20022.Cain003001.EncryptedDataElement2~
+        + NcrptdElmt  : global::System.Collections.Generic.List~ISO20022.Cain003001.EncryptedDataElement2~
         + NcrptdFrmt  : String
         + PddgMtd  : String
         + KeyIndx  : String
@@ -1110,13 +1110,13 @@ classDiagram
     }
     class ISO20022.Cain003001.EnvelopedData12 {
         + NcrptdCntt  : ISO20022.Cain003001.EncryptedContent8
-        + Rcpt  : List~ISO20022.Cain003001.Recipient7Choice~
+        + Rcpt  : global::System.Collections.Generic.List~ISO20022.Cain003001.Recipient7Choice~
         + Vrsn  : Decimal
     }
     ISO20022.Cain003001.EnvelopedData12 *-- ISO20022.Cain003001.EncryptedContent8
     ISO20022.Cain003001.EnvelopedData12 *-- ISO20022.Cain003001.Recipient7Choice
     class ISO20022.Cain003001.ErrorDetails3 {
-        + DataElmtInErr  : List~String~
+        + DataElmtInErr  : global::System.Collections.Generic.List~String~
         + Desc  : String
         + Cd  : String
         + OthrTp  : String
@@ -1156,7 +1156,7 @@ classDiagram
         SELL = 
     }
     class ISO20022.Cain003001.Exemption2 {
-        + RsnNotHnrd  : List~String~
+        + RsnNotHnrd  : global::System.Collections.Generic.List~String~
         + Val  : String
         + Tp  : String
     }
@@ -1173,27 +1173,27 @@ classDiagram
     }
     class ISO20022.Cain003001.FinancialInitiationV04 {
         # SctyTrlr  : ISO20022.Cain003001.ContentInformationType41
-        # SplmtryData  : List~ISO20022.Cain003001.SupplementaryData1~
-        # PrtctdData  : List~ISO20022.Cain003001.ProtectedData2~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Cain003001.SupplementaryData1~
+        # PrtctdData  : global::System.Collections.Generic.List~ISO20022.Cain003001.ProtectedData2~
         # StrngCstmrAuthntcn  : ISO20022.Cain003001.StrongCustomerAuthentication2
-        # AddtlData  : List~ISO20022.Cain003001.AdditionalData2~
+        # AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData2~
         # AdddmData  : ISO20022.Cain003001.AddendumData6
         # OrgnlTx  : ISO20022.Cain003001.OriginalTransaction3
         # PrcgRslt  : ISO20022.Cain003001.ProcessingResult27
-        # Dcmnttn  : List~ISO20022.Cain003001.DisputeDocumentation1~
-        # DsptData  : List~ISO20022.Cain003001.DisputeData4~
+        # Dcmnttn  : global::System.Collections.Generic.List~ISO20022.Cain003001.DisputeDocumentation1~
+        # DsptData  : global::System.Collections.Generic.List~ISO20022.Cain003001.DisputeData4~
         # Rcncltn  : ISO20022.Cain003001.Reconciliation4
-        # AddtlFee  : List~ISO20022.Cain003001.AdditionalFee3~
+        # AddtlFee  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalFee3~
         # SttlmSvc  : ISO20022.Cain003001.SettlementService5
         # Jursdctn  : ISO20022.Cain003001.Jurisdiction2
-        # DpstDtls  : List~ISO20022.Cain003001.DepositDetails3~
+        # DpstDtls  : global::System.Collections.Generic.List~ISO20022.Cain003001.DepositDetails3~
         # FndsSvcs  : ISO20022.Cain003001.FundingService3
-        # AddtlSvc  : List~ISO20022.Cain003001.AdditionalService2~
-        # AcctBal  : List~ISO20022.Cain003001.AccountBalance3~
+        # AddtlSvc  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalService2~
+        # AcctBal  : global::System.Collections.Generic.List~ISO20022.Cain003001.AccountBalance3~
         # Instlmt  : ISO20022.Cain003001.Instalment6
-        # SpclPrgrmmQlfctn  : List~ISO20022.Cain003001.SpecialProgrammeQualification2~
-        # Rsk  : List~ISO20022.Cain003001.RiskContext3~
-        # Vrfctn  : List~ISO20022.Cain003001.Verification6~
+        # SpclPrgrmmQlfctn  : global::System.Collections.Generic.List~ISO20022.Cain003001.SpecialProgrammeQualification2~
+        # Rsk  : global::System.Collections.Generic.List~ISO20022.Cain003001.RiskContext3~
+        # Vrfctn  : global::System.Collections.Generic.List~ISO20022.Cain003001.Verification6~
         # Cstmr  : ISO20022.Cain003001.Customer4
         # Crdhldr  : ISO20022.Cain003001.Cardholder22
         # Wllt  : ISO20022.Cain003001.Wallet3
@@ -1203,13 +1203,13 @@ classDiagram
         # Pyer  : ISO20022.Cain003001.PartyIdentification287
         # ICCRltdData  : String
         # Cntxt  : ISO20022.Cain003001.Context19
-        # POICmpnt  : List~ISO20022.Cain003001.PointOfInteractionComponent16~
+        # POICmpnt  : global::System.Collections.Generic.List~ISO20022.Cain003001.PointOfInteractionComponent16~
         # Termnl  : ISO20022.Cain003001.Terminal7
         # Accptr  : ISO20022.Cain003001.PartyIdentification288
         # OrgnlDataElmts  : ISO20022.Cain003001.OriginalDataElements3
-        # AddtlAmt  : List~ISO20022.Cain003001.AdditionalAmounts4~
+        # AddtlAmt  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalAmounts4~
         # TxAmts  : ISO20022.Cain003001.TransactionAmounts3
-        # XchgRate  : List~ISO20022.Cain003001.ExchangeRateInformation5~
+        # XchgRate  : global::System.Collections.Generic.List~ISO20022.Cain003001.ExchangeRateInformation5~
         # ConvsDtTm  : ISO20022.Cain003001.DateTime2
         # TxId  : ISO20022.Cain003001.TransactionIdentification55
         # Prgrmm  : ISO20022.Cain003001.ProgrammeMode4
@@ -1290,10 +1290,10 @@ classDiagram
     ISO20022.Cain003001.FinancialInstitution8 *-- ISO20022.Cain003001.LocalData10
     ISO20022.Cain003001.FinancialInstitution8 *-- ISO20022.Cain003001.Address2
     class ISO20022.Cain003001.FleetData6 {
-        + LineItm  : List~ISO20022.Cain003001.FleetLineItem5~
+        + LineItm  : global::System.Collections.Generic.List~ISO20022.Cain003001.FleetLineItem5~
         + AddtlNtrdData  : ISO20022.Cain003001.AdditionalInformation31
-        + TxRltdData  : List~ISO20022.Cain003001.FleetTransactionDetail1~
-        + LclAmnty  : List~ISO20022.Cain003001.LocalAmenity1~
+        + TxRltdData  : global::System.Collections.Generic.List~ISO20022.Cain003001.FleetTransactionDetail1~
+        + LclAmnty  : global::System.Collections.Generic.List~ISO20022.Cain003001.LocalAmenity1~
         + TripDlvryTcktNb  : String
         + TripCtrlNb  : String
         + TripBllgId  : String
@@ -1317,7 +1317,7 @@ classDiagram
     class ISO20022.Cain003001.FleetLineItem5 {
         + TtlAmtInclgTax  : Decimal
         + TtlAmtExclgTax  : Decimal
-        + Tax  : List~ISO20022.Cain003001.Tax41~
+        + Tax  : global::System.Collections.Generic.List~ISO20022.Cain003001.Tax41~
         + NonTaxbl  : String
         + DscntAmt  : Decimal
         + PdctQty  : Decimal
@@ -1345,7 +1345,7 @@ classDiagram
         SLSV = 
     }
     class ISO20022.Cain003001.FleetTransactionDetail1 {
-        + TaxTtl  : List~ISO20022.Cain003001.Tax41~
+        + TaxTtl  : global::System.Collections.Generic.List~ISO20022.Cain003001.Tax41~
         + TtlAmt  : Decimal
         + DscntTtlNonFuelAmt  : Decimal
         + DscntTtlFuelAmt  : Decimal
@@ -1378,7 +1378,7 @@ classDiagram
     class ISO20022.Cain003001.FundingService3 {
         + ClmAssgnr  : String
         + ClmCrdntls  : String
-        + FndgSrc  : List~ISO20022.Cain003001.FundingSource4~
+        + FndgSrc  : global::System.Collections.Generic.List~ISO20022.Cain003001.FundingSource4~
         + Desc  : String
         + BizPurp  : String
         + Ref  : String
@@ -1452,8 +1452,8 @@ classDiagram
         WEKS = 
     }
     class ISO20022.Cain003001.Header71 {
-        + Tracblt  : List~ISO20022.Cain003001.Traceability10~
-        + TracData  : List~ISO20022.Cain003001.AdditionalData1~
+        + Tracblt  : global::System.Collections.Generic.List~ISO20022.Cain003001.Traceability10~
+        + TracData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + RcptPty  : ISO20022.Cain003001.GenericIdentification183
         + InitgPty  : ISO20022.Cain003001.GenericIdentification183
         + BtchMgmtInf  : ISO20022.Cain003001.BatchManagementInformation1
@@ -1487,7 +1487,7 @@ classDiagram
         CIIA = 
     }
     class ISO20022.Cain003001.Instalment6 {
-        + Plan  : List~ISO20022.Cain003001.Plan3~
+        + Plan  : global::System.Collections.Generic.List~ISO20022.Cain003001.Plan3~
         + PmtSeqNb  : Decimal
     }
     ISO20022.Cain003001.Instalment6 *-- ISO20022.Cain003001.Plan3
@@ -1531,10 +1531,10 @@ classDiagram
         + Tp  : String
     }
     class ISO20022.Cain003001.Invoice3 {
-        + LineItm  : List~ISO20022.Cain003001.InvoiceLineItem3~
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
+        + LineItm  : global::System.Collections.Generic.List~ISO20022.Cain003001.InvoiceLineItem3~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + TaxRclmMtd  : String
-        + TaxTtl  : List~ISO20022.Cain003001.Tax41~
+        + TaxTtl  : global::System.Collections.Generic.List~ISO20022.Cain003001.Tax41~
         + FrghtAmt  : Decimal
         + BuyrAddtlInf  : String
         + BuyrTaxRegnId  : String
@@ -1563,12 +1563,12 @@ classDiagram
     ISO20022.Cain003001.Invoice3 *-- ISO20022.Cain003001.Address2
     ISO20022.Cain003001.Invoice3 *-- ISO20022.Cain003001.PartyIdentification285
     class ISO20022.Cain003001.InvoiceLineItem3 {
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + ZeroCostToCstmr  : String
         + CdtDbt  : String
         + TtlAmt  : Decimal
         + VATInvcRef  : String
-        + Tax  : List~ISO20022.Cain003001.Tax41~
+        + Tax  : global::System.Collections.Generic.List~ISO20022.Cain003001.Tax41~
         + InsrncAmt  : Decimal
         + Insrnc  : String
         + AdjstmntRsn  : String
@@ -1666,7 +1666,7 @@ classDiagram
         + Tp  : String
     }
     class ISO20022.Cain003001.LocalData10 {
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + AddtlCtct  : String
         + Adr  : ISO20022.Cain003001.LocalAddress1
         + Nm  : String
@@ -1676,7 +1676,7 @@ classDiagram
     ISO20022.Cain003001.LocalData10 *-- ISO20022.Cain003001.AdditionalData1
     ISO20022.Cain003001.LocalData10 *-- ISO20022.Cain003001.LocalAddress1
     class ISO20022.Cain003001.LocalData11 {
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + AddtlCtct  : String
         + AddtlAdr  : String
         + Adr  : ISO20022.Cain003001.LocalAddress1
@@ -1689,7 +1689,7 @@ classDiagram
     ISO20022.Cain003001.LocalData11 *-- ISO20022.Cain003001.AdditionalData1
     ISO20022.Cain003001.LocalData11 *-- ISO20022.Cain003001.LocalAddress1
     class ISO20022.Cain003001.LocalData12 {
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + AddtlAdr  : String
         + Adr  : ISO20022.Cain003001.LocalAddress1
         + LglCorpNm  : String
@@ -1701,7 +1701,7 @@ classDiagram
     ISO20022.Cain003001.LocalData12 *-- ISO20022.Cain003001.AdditionalData1
     ISO20022.Cain003001.LocalData12 *-- ISO20022.Cain003001.LocalAddress1
     class ISO20022.Cain003001.LocalData13 {
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + Adr  : ISO20022.Cain003001.LocalAddress1
         + Nm  : ISO20022.Cain003001.CardholderName2
         + NcodgFrmt  : String
@@ -1711,7 +1711,7 @@ classDiagram
     ISO20022.Cain003001.LocalData13 *-- ISO20022.Cain003001.LocalAddress1
     ISO20022.Cain003001.LocalData13 *-- ISO20022.Cain003001.CardholderName2
     class ISO20022.Cain003001.LocalData14 {
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + LglCorpNm  : String
         + ShrtNm  : String
         + NcodgFrmt  : String
@@ -1719,7 +1719,7 @@ classDiagram
     }
     ISO20022.Cain003001.LocalData14 *-- ISO20022.Cain003001.AdditionalData1
     class ISO20022.Cain003001.LocalData15 {
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + Adr  : ISO20022.Cain003001.LocalAddress1
         + Nm  : ISO20022.Cain003001.CardholderName2
         + NcodgFrmt  : String
@@ -1758,20 +1758,20 @@ classDiagram
         AADA = 
     }
     class ISO20022.Cain003001.Lodging4 {
-        + LineItm  : List~ISO20022.Cain003001.LodgingLineItem3~
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
-        + LltyPrgrmm  : List~ISO20022.Cain003001.LoyaltyProgramme4~
+        + LineItm  : global::System.Collections.Generic.List~ISO20022.Cain003001.LodgingLineItem3~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
+        + LltyPrgrmm  : global::System.Collections.Generic.List~ISO20022.Cain003001.LoyaltyProgramme4~
         + SummryCmmdtyId  : String
-        + AuthrsdAmt  : List~ISO20022.Cain003001.AuthorisedAmount2~
+        + AuthrsdAmt  : global::System.Collections.Generic.List~ISO20022.Cain003001.AuthorisedAmount2~
         + TtlAmt  : Decimal
-        + TtlTax  : List~ISO20022.Cain003001.Tax41~
+        + TtlTax  : global::System.Collections.Generic.List~ISO20022.Cain003001.Tax41~
         + InsrncAmt  : Decimal
         + Insrnc  : String
         + NoShow  : String
         + Dprture  : ISO20022.Cain003001.DepartureOrArrival1
         + Arrvl  : ISO20022.Cain003001.DepartureOrArrival2
         + Drtn  : String
-        + Room  : List~ISO20022.Cain003001.LodgingRoom2~
+        + Room  : global::System.Collections.Generic.List~ISO20022.Cain003001.LodgingRoom2~
         + NbOfRooms  : String
         + CstmrCtct  : ISO20022.Cain003001.ContactPersonal1
         + CstmrAdr  : ISO20022.Cain003001.Address2
@@ -1822,8 +1822,8 @@ classDiagram
         APTM = 
     }
     class ISO20022.Cain003001.LodgingLineItem3 {
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
-        + Tax  : List~ISO20022.Cain003001.Tax41~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
+        + Tax  : global::System.Collections.Generic.List~ISO20022.Cain003001.Tax41~
         + SubTtlAmt  : Decimal
         + Drtn  : String
         + UnitAmt  : Decimal
@@ -1893,7 +1893,7 @@ classDiagram
         + MmbAdr  : ISO20022.Cain003001.Address2
         + MmbNm  : ISO20022.Cain003001.CardholderName3
         + Issr  : String
-        + Elgblty  : List~String~
+        + Elgblty  : global::System.Collections.Generic.List~String~
     }
     ISO20022.Cain003001.LoyaltyProgramme5 *-- ISO20022.Cain003001.Address2
     ISO20022.Cain003001.LoyaltyProgramme5 *-- ISO20022.Cain003001.CardholderName3
@@ -2004,7 +2004,7 @@ classDiagram
     class ISO20022.Cain003001.OriginalDataElements3 {
         + ApprvlCd  : String
         + RspnCd  : String
-        + AddtlFee  : List~ISO20022.Cain003001.AdditionalFee3~
+        + AddtlFee  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalFee3~
         + TxAmts  : ISO20022.Cain003001.OriginalTransactionAmounts3
         + ConvsDtTm  : ISO20022.Cain003001.DateTime2
         + TxId  : ISO20022.Cain003001.OriginalTransactionIdentification1
@@ -2020,18 +2020,18 @@ classDiagram
     ISO20022.Cain003001.OriginalDataElements3 *-- ISO20022.Cain003001.OriginalTransactionIdentification1
     class ISO20022.Cain003001.OriginalTransaction3 {
         + PrcgRslt  : ISO20022.Cain003001.ProcessingResult22
-        + Dcmnttn  : List~ISO20022.Cain003001.DisputeDocumentation1~
-        + DsptData  : List~ISO20022.Cain003001.DisputeData4~
+        + Dcmnttn  : global::System.Collections.Generic.List~ISO20022.Cain003001.DisputeDocumentation1~
+        + DsptData  : global::System.Collections.Generic.List~ISO20022.Cain003001.DisputeData4~
         + Rcncltn  : ISO20022.Cain003001.Reconciliation4
-        + AddtlFee  : List~ISO20022.Cain003001.AdditionalFee3~
+        + AddtlFee  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalFee3~
         + SttlmSvc  : ISO20022.Cain003001.SettlementService6
         + Jursdctn  : ISO20022.Cain003001.Jurisdiction2
-        + DpstDtls  : List~ISO20022.Cain003001.DepositDetails3~
+        + DpstDtls  : global::System.Collections.Generic.List~ISO20022.Cain003001.DepositDetails3~
         + FndsSvcs  : ISO20022.Cain003001.FundingService3
-        + AddtlSvc  : List~ISO20022.Cain003001.AdditionalService2~
-        + SpclPrgrmmQlfctn  : List~ISO20022.Cain003001.SpecialProgrammeQualification2~
-        + Rsk  : List~ISO20022.Cain003001.RiskContext3~
-        + Vrfctn  : List~ISO20022.Cain003001.Verification7~
+        + AddtlSvc  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalService2~
+        + SpclPrgrmmQlfctn  : global::System.Collections.Generic.List~ISO20022.Cain003001.SpecialProgrammeQualification2~
+        + Rsk  : global::System.Collections.Generic.List~ISO20022.Cain003001.RiskContext3~
+        + Vrfctn  : global::System.Collections.Generic.List~ISO20022.Cain003001.Verification7~
         + Crdhldr  : ISO20022.Cain003001.Cardholder22
         + Wllt  : ISO20022.Cain003001.Wallet3
         + CstmrDvc  : ISO20022.Cain003001.CustomerDevice5
@@ -2039,12 +2039,12 @@ classDiagram
         + Pyee  : ISO20022.Cain003001.PartyIdentification287
         + Pyer  : ISO20022.Cain003001.PartyIdentification287
         + Cntxt  : ISO20022.Cain003001.Context19
-        + POICmpnt  : List~ISO20022.Cain003001.PointOfInteractionComponent16~
+        + POICmpnt  : global::System.Collections.Generic.List~ISO20022.Cain003001.PointOfInteractionComponent16~
         + Termnl  : ISO20022.Cain003001.Terminal9
         + Accptr  : ISO20022.Cain003001.PartyIdentification284
-        + AddtlAmt  : List~ISO20022.Cain003001.AdditionalAmounts4~
+        + AddtlAmt  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalAmounts4~
         + TxAmts  : ISO20022.Cain003001.TransactionAmounts3
-        + XchgRate  : List~ISO20022.Cain003001.ExchangeRateInformation5~
+        + XchgRate  : global::System.Collections.Generic.List~ISO20022.Cain003001.ExchangeRateInformation5~
         + ConvsDtTm  : ISO20022.Cain003001.DateTime2
         + TxId  : ISO20022.Cain003001.TransactionIdentification54
         + Prgrmm  : ISO20022.Cain003001.ProgrammeMode4
@@ -2110,13 +2110,13 @@ classDiagram
         + AmtQlfr  : String
     }
     class ISO20022.Cain003001.OriginalTransactionCharacteristics1 {
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + TxDesc  : String
         + PreAuthstnTmLmt  : String
-        + AltrnMsgRsn  : List~String~
-        + MsgRsn  : List~String~
+        + AltrnMsgRsn  : global::System.Collections.Generic.List~String~
+        + MsgRsn  : global::System.Collections.Generic.List~String~
         + OthrTxAttr  : String
-        + TxAttr  : List~String~
+        + TxAttr  : global::System.Collections.Generic.List~String~
         + TxSubTp  : String
         + TxTp  : String
     }
@@ -2210,7 +2210,7 @@ classDiagram
         + InitlstnVctr  : String
     }
     class ISO20022.Cain003001.PartyIdentification284 {
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + OwnrEthnctyTpPrvddBy  : String
         + OwnrEthnctyTp  : String
         + CertfctnTpPrvddBy  : String
@@ -2244,8 +2244,8 @@ classDiagram
     ISO20022.Cain003001.PartyIdentification284 *-- ISO20022.Cain003001.Address2
     ISO20022.Cain003001.PartyIdentification284 *-- ISO20022.Cain003001.AdditionalData1
     class ISO20022.Cain003001.PartyIdentification285 {
-        + LclData  : List~ISO20022.Cain003001.LocalData14~
-        + AddtlId  : List~ISO20022.Cain003001.AdditionalData1~
+        + LclData  : global::System.Collections.Generic.List~ISO20022.Cain003001.LocalData14~
+        + AddtlId  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + LglCorpNm  : String
         + ShrtNm  : String
         + Ctry  : String
@@ -2256,7 +2256,7 @@ classDiagram
     ISO20022.Cain003001.PartyIdentification285 *-- ISO20022.Cain003001.AdditionalData1
     class ISO20022.Cain003001.PartyIdentification286 {
         + LclData  : ISO20022.Cain003001.LocalData14
-        + AddtlId  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlId  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + LglCorpNm  : String
         + ShrtNm  : String
         + Ctry  : String
@@ -2267,14 +2267,14 @@ classDiagram
     ISO20022.Cain003001.PartyIdentification286 *-- ISO20022.Cain003001.AdditionalData1
     class ISO20022.Cain003001.PartyIdentification287 {
         + LclData  : ISO20022.Cain003001.LocalData15
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + DtOfBirth  : DateTime
         + CtryOfBirth  : String
         + Ntlty  : String
         + Ctct  : ISO20022.Cain003001.ContactPersonal1
         + Adr  : ISO20022.Cain003001.Address2
         + Nm  : ISO20022.Cain003001.CardholderName3
-        + Crdntls  : List~ISO20022.Cain003001.Credentials3~
+        + Crdntls  : global::System.Collections.Generic.List~ISO20022.Cain003001.Credentials3~
         + Dsgnt  : String
         + Id  : String
         + FI  : ISO20022.Cain003001.FinancialInstitution8
@@ -2287,7 +2287,7 @@ classDiagram
     ISO20022.Cain003001.PartyIdentification287 *-- ISO20022.Cain003001.Credentials3
     ISO20022.Cain003001.PartyIdentification287 *-- ISO20022.Cain003001.FinancialInstitution8
     class ISO20022.Cain003001.PartyIdentification288 {
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + OwnrEthnctyTpPrvddBy  : String
         + OwnrEthnctyTp  : String
         + CertfctnTpPrvddBy  : String
@@ -2299,8 +2299,8 @@ classDiagram
         + CorpTaxIdTp  : String
         + CorpTaxId  : String
         + AddtlTxRefNb  : String
-        + SpnsrdMrchnt  : List~ISO20022.Cain003001.SponsoredMerchant3~
-        + LclData  : List~ISO20022.Cain003001.LocalData11~
+        + SpnsrdMrchnt  : global::System.Collections.Generic.List~ISO20022.Cain003001.SponsoredMerchant3~
+        + LclData  : global::System.Collections.Generic.List~ISO20022.Cain003001.LocalData11~
         + TaxRegnId  : String
         + AddtlCtct  : String
         + CstmrSvc  : String
@@ -2311,7 +2311,7 @@ classDiagram
         + AddtlAdr  : String
         + Adr  : ISO20022.Cain003001.Address2
         + NmAndLctn  : String
-        + AddtlId  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlId  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + LglCorpNm  : String
         + ShrtNm  : String
         + Assgnr  : String
@@ -2388,18 +2388,18 @@ classDiagram
         ACQR = 
     }
     class ISO20022.Cain003001.PassengerTransport3 {
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
-        + HirdVhclDtls  : List~ISO20022.Cain003001.HiredVehicle3~
-        + AncllryPurchs  : List~ISO20022.Cain003001.AncillaryPurchase3~
-        + TripLeg  : List~ISO20022.Cain003001.TripLeg3~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
+        + HirdVhclDtls  : global::System.Collections.Generic.List~ISO20022.Cain003001.HiredVehicle3~
+        + AncllryPurchs  : global::System.Collections.Generic.List~ISO20022.Cain003001.AncillaryPurchase3~
+        + TripLeg  : global::System.Collections.Generic.List~ISO20022.Cain003001.TripLeg3~
         + LltyPrgrmm  : ISO20022.Cain003001.LoyaltyProgramme4
         + SummryCmmdtyId  : String
-        + TtlAmt  : List~ISO20022.Cain003001.AmountDetails3~
+        + TtlAmt  : global::System.Collections.Generic.List~ISO20022.Cain003001.AmountDetails3~
         + Insrnc  : String
         + Drtn  : String
         + Dprture  : ISO20022.Cain003001.DepartureOrArrival1
-        + Pssngr  : List~ISO20022.Cain003001.Customer9~
-        + CstmrRef  : List~ISO20022.Cain003001.CustomerReference1~
+        + Pssngr  : global::System.Collections.Generic.List~ISO20022.Cain003001.Customer9~
+        + CstmrRef  : global::System.Collections.Generic.List~ISO20022.Cain003001.CustomerReference1~
         + OpnTckt  : String
         + TcktIssr  : String
         + TrvlAuthstnCd  : String
@@ -2451,14 +2451,14 @@ classDiagram
         OTHP = 
     }
     class ISO20022.Cain003001.PlainCardData23 {
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + Id  : String
     }
     ISO20022.Cain003001.PlainCardData23 *-- ISO20022.Cain003001.AdditionalData1
     class ISO20022.Cain003001.Plan3 {
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + GrdTtlAmt  : Decimal
-        + AmtDtls  : List~ISO20022.Cain003001.InstalmentAmountDetails3~
+        + AmtDtls  : global::System.Collections.Generic.List~ISO20022.Cain003001.InstalmentAmountDetails3~
         + CstmrSelctdGracePrd  : String
         + NbOfGracePrdUnits  : String
         + OthrGracePrdUnitTp  : String
@@ -2468,7 +2468,7 @@ classDiagram
         + NrmlPmtAmt  : Decimal
         + FrstAmt  : Decimal
         + FrstPmtDt  : DateTime
-        + IntrstRate  : List~ISO20022.Cain003001.InterestRateDetails2~
+        + IntrstRate  : global::System.Collections.Generic.List~ISO20022.Cain003001.InterestRateDetails2~
         + DfrrdPrds  : Decimal
         + NbOfPrds  : Decimal
         + PrdUnit  : String
@@ -2504,9 +2504,9 @@ classDiagram
         BIOM = 
     }
     class ISO20022.Cain003001.ProcessingResult22 {
-        + AddtlInf  : List~ISO20022.Cain003001.AdditionalData1~
-        + ErrDtl  : List~ISO20022.Cain003001.ErrorDetails3~
-        + Actn  : List~ISO20022.Cain003001.Action16~
+        + AddtlInf  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
+        + ErrDtl  : global::System.Collections.Generic.List~ISO20022.Cain003001.ErrorDetails3~
+        + Actn  : global::System.Collections.Generic.List~ISO20022.Cain003001.Action16~
         + ActnReqrd  : String
         + TempScrCardDataReusePrtd  : String
         + ApprvlCd  : String
@@ -2522,8 +2522,8 @@ classDiagram
     ISO20022.Cain003001.ProcessingResult22 *-- ISO20022.Cain003001.ErrorDetails3
     ISO20022.Cain003001.ProcessingResult22 *-- ISO20022.Cain003001.Action16
     class ISO20022.Cain003001.ProcessingResult27 {
-        + AddtlInf  : List~ISO20022.Cain003001.AdditionalData1~
-        + Actn  : List~ISO20022.Cain003001.Action16~
+        + AddtlInf  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
+        + Actn  : global::System.Collections.Generic.List~ISO20022.Cain003001.Action16~
         + ActnReqrd  : String
         + TempScrCardDataReusePrtd  : String
         + ApprvlCd  : String
@@ -2553,9 +2553,9 @@ classDiagram
     }
     class ISO20022.Cain003001.ProgrammeMode4 {
         + IdSelctdBy  : String
-        + AddtlId  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlId  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + ApldId  : String
-        + PropsdId  : List~String~
+        + PropsdId  : global::System.Collections.Generic.List~String~
     }
     ISO20022.Cain003001.ProgrammeMode4 *-- ISO20022.Cain003001.AdditionalData1
     class ISO20022.Cain003001.ProtectedData2 {
@@ -2622,7 +2622,7 @@ classDiagram
     ISO20022.Cain003001.Recipient7Choice *-- ISO20022.Cain003001.KEK6
     ISO20022.Cain003001.Recipient7Choice *-- ISO20022.Cain003001.KeyTransport6
     class ISO20022.Cain003001.RecommendationAction1 {
-        + Dtls  : List~String~
+        + Dtls  : global::System.Collections.Generic.List~String~
         + OthrActn  : String
         + Actn  : String
     }
@@ -2639,7 +2639,7 @@ classDiagram
         + Ccy  : String
         + TmPrdRate  : Decimal
         + TmPrdUnit  : String
-        + TmPrd  : List~String~
+        + TmPrd  : global::System.Collections.Generic.List~String~
         + Rtr  : ISO20022.Cain003001.ServiceStartEnd3
         + Start  : ISO20022.Cain003001.ServiceStartEnd3
         + DtTm  : DateTime
@@ -2666,11 +2666,11 @@ classDiagram
         APPC = 
     }
     class ISO20022.Cain003001.RiskAssessment3 {
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalRiskData1~
-        + Rcmmndtn  : List~ISO20022.Cain003001.RecommendationAction1~
-        + Cond  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalRiskData1~
+        + Rcmmndtn  : global::System.Collections.Generic.List~ISO20022.Cain003001.RecommendationAction1~
+        + Cond  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + Rslt  : String
-        + Rsn  : List~String~
+        + Rsn  : global::System.Collections.Generic.List~String~
         + HghRskTx  : String
         + Tp  : String
         + NttyShrtNm  : String
@@ -2684,8 +2684,8 @@ classDiagram
     ISO20022.Cain003001.RiskAssessment3 *-- ISO20022.Cain003001.RecommendationAction1
     ISO20022.Cain003001.RiskAssessment3 *-- ISO20022.Cain003001.AdditionalData1
     class ISO20022.Cain003001.RiskContext3 {
-        + Assmnt  : List~ISO20022.Cain003001.RiskAssessment3~
-        + InptData  : List~ISO20022.Cain003001.RiskInputData2~
+        + Assmnt  : global::System.Collections.Generic.List~ISO20022.Cain003001.RiskAssessment3~
+        + InptData  : global::System.Collections.Generic.List~ISO20022.Cain003001.RiskInputData2~
     }
     ISO20022.Cain003001.RiskContext3 *-- ISO20022.Cain003001.RiskAssessment3
     ISO20022.Cain003001.RiskContext3 *-- ISO20022.Cain003001.RiskInputData2
@@ -2696,8 +2696,8 @@ classDiagram
         + NttyTp  : String
     }
     class ISO20022.Cain003001.Sale3 {
-        + LineItm  : List~ISO20022.Cain003001.SaleItem4~
-        + Adjstmnt  : List~ISO20022.Cain003001.Adjustment13~
+        + LineItm  : global::System.Collections.Generic.List~ISO20022.Cain003001.SaleItem4~
+        + Adjstmnt  : global::System.Collections.Generic.List~ISO20022.Cain003001.Adjustment13~
         + LltyPrgrmm  : ISO20022.Cain003001.LoyaltyProgramme4
         + SummryCmmdtyId  : String
     }
@@ -2706,11 +2706,11 @@ classDiagram
     ISO20022.Cain003001.Sale3 *-- ISO20022.Cain003001.LoyaltyProgramme4
     class ISO20022.Cain003001.SaleItem4 {
         + TtlAmt  : Decimal
-        + Tax  : List~ISO20022.Cain003001.Tax41~
+        + Tax  : global::System.Collections.Generic.List~ISO20022.Cain003001.Tax41~
         + InsrncAmt  : Decimal
         + InsrncInd  : String
         + AdjstdAmt  : Decimal
-        + Adjstmnt  : List~ISO20022.Cain003001.Adjustment14~
+        + Adjstmnt  : global::System.Collections.Generic.List~ISO20022.Cain003001.Adjustment14~
         + NonAdjstdTtlAmt  : Decimal
         + NonAdjstdUnitPric  : Decimal
         + PdctQty  : Decimal
@@ -2760,7 +2760,7 @@ classDiagram
     ISO20022.Cain003001.ServiceStartEnd3 *-- ISO20022.Cain003001.ContactBusiness1
     ISO20022.Cain003001.ServiceStartEnd3 *-- ISO20022.Cain003001.Address2
     class ISO20022.Cain003001.SettlementService5 {
-        + AddtlInf  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlInf  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + RptgNttyId  : String
         + RptgNttyTp  : String
         + CutOffTm  : DateTime
@@ -2776,7 +2776,7 @@ classDiagram
     }
     ISO20022.Cain003001.SettlementService5 *-- ISO20022.Cain003001.AdditionalData1
     class ISO20022.Cain003001.SettlementService6 {
-        + AddtlInf  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlInf  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + RptgNttyId  : String
         + RptgNttyTp  : String
         + CutOffTm  : DateTime
@@ -2790,11 +2790,11 @@ classDiagram
     }
     ISO20022.Cain003001.SettlementService6 *-- ISO20022.Cain003001.AdditionalData1
     class ISO20022.Cain003001.ShippingData3 {
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
-        + Packg  : List~ISO20022.Cain003001.ShippingPackage3~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
+        + Packg  : global::System.Collections.Generic.List~ISO20022.Cain003001.ShippingPackage3~
         + NbOfPackgs  : String
         + SummryCmmdtyId  : String
-        + Tax  : List~ISO20022.Cain003001.Tax41~
+        + Tax  : global::System.Collections.Generic.List~ISO20022.Cain003001.Tax41~
         + NetAmt  : Decimal
         + InsrncAmt  : Decimal
         + Insrnc  : String
@@ -2810,7 +2810,7 @@ classDiagram
     class ISO20022.Cain003001.ShippingPackage3 {
         + InsrncAmt  : Decimal
         + Insrnc  : String
-        + Pdct  : List~ISO20022.Cain003001.Product8~
+        + Pdct  : global::System.Collections.Generic.List~ISO20022.Cain003001.Product8~
         + NbOfUnits  : Decimal
         + OthrWghtUnit  : String
         + WghtUnit  : String
@@ -2853,20 +2853,20 @@ classDiagram
         + Nm  : String
     }
     class ISO20022.Cain003001.SpecialProgrammeQualification2 {
-        + Dtl  : List~ISO20022.Cain003001.SpecialProgrammeDetails2~
+        + Dtl  : global::System.Collections.Generic.List~ISO20022.Cain003001.SpecialProgrammeDetails2~
         + Prgrmm  : String
     }
     ISO20022.Cain003001.SpecialProgrammeQualification2 *-- ISO20022.Cain003001.SpecialProgrammeDetails2
     class ISO20022.Cain003001.SponsoredMerchant3 {
-        + LclData  : List~ISO20022.Cain003001.LocalData12~
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
+        + LclData  : global::System.Collections.Generic.List~ISO20022.Cain003001.LocalData12~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + GeogcLctn  : String
         + AddtlAdr  : String
         + Adr  : ISO20022.Cain003001.Address2
         + LglCorpNm  : String
         + CmonNm  : String
         + Frgn  : String
-        + AddtlId  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlId  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + ShrtNm  : String
         + Ctry  : String
         + Assgnr  : String
@@ -2889,7 +2889,7 @@ classDiagram
         + RsnAuthntcnNotPrfrmd  : String
         + Wvr  : String
         + DlgtdAuthrty  : String
-        + Xmptn  : List~ISO20022.Cain003001.Exemption2~
+        + Xmptn  : global::System.Collections.Generic.List~ISO20022.Cain003001.Exemption2~
         + SbjtToSCA  : String
     }
     ISO20022.Cain003001.StrongCustomerAuthentication2 *-- ISO20022.Cain003001.Exemption2
@@ -2918,10 +2918,10 @@ classDiagram
         INPP = 
     }
     class ISO20022.Cain003001.TelecomServices3 {
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
-        + LineItm  : List~ISO20022.Cain003001.TelecomServicesLineItem3~
-        + TtlTax  : List~ISO20022.Cain003001.Tax41~
-        + BllgEvt  : List~ISO20022.Cain003001.Amount22~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
+        + LineItm  : global::System.Collections.Generic.List~ISO20022.Cain003001.TelecomServicesLineItem3~
+        + TtlTax  : global::System.Collections.Generic.List~ISO20022.Cain003001.Tax41~
+        + BllgEvt  : global::System.Collections.Generic.List~ISO20022.Cain003001.Amount22~
         + BllgEnd  : DateTime
         + BllgStart  : DateTime
         + CstmrPhne  : String
@@ -2933,11 +2933,11 @@ classDiagram
     ISO20022.Cain003001.TelecomServices3 *-- ISO20022.Cain003001.Tax41
     ISO20022.Cain003001.TelecomServices3 *-- ISO20022.Cain003001.Amount22
     class ISO20022.Cain003001.TelecomServicesLineItem3 {
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + Desc  : String
         + TtlAmt  : Decimal
-        + Tax  : List~ISO20022.Cain003001.Tax41~
-        + Chrg  : List~ISO20022.Cain003001.Amount23~
+        + Tax  : global::System.Collections.Generic.List~ISO20022.Cain003001.Tax41~
+        + Chrg  : global::System.Collections.Generic.List~ISO20022.Cain003001.Amount23~
         + CallToCtry  : String
         + CallToCtrySubDvsnMnr  : String
         + CallToCtrySubDvsnMjr  : String
@@ -2970,11 +2970,11 @@ classDiagram
         VCML = 
     }
     class ISO20022.Cain003001.TemporaryServices3 {
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
-        + Tax  : List~ISO20022.Cain003001.Tax41~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
+        + Tax  : global::System.Collections.Generic.List~ISO20022.Cain003001.Tax41~
         + SbttlAmt  : Decimal
-        + MiscExpnss  : List~ISO20022.Cain003001.Amount13~
-        + Chrg  : List~ISO20022.Cain003001.Amount12~
+        + MiscExpnss  : global::System.Collections.Generic.List~ISO20022.Cain003001.Amount13~
+        + Chrg  : global::System.Collections.Generic.List~ISO20022.Cain003001.Amount12~
         + WkEndg  : DateTime
         + TmSheet  : String
         + SummryCmmdtyId  : String
@@ -3012,7 +3012,7 @@ classDiagram
     }
     class ISO20022.Cain003001.Terminal7 {
         + CertfctnId  : String
-        + Sftwr  : List~ISO20022.Cain003001.Software1~
+        + Sftwr  : global::System.Collections.Generic.List~ISO20022.Cain003001.Software1~
         + SrlNb  : String
         + OnBrd  : String
         + OffPrmiss  : String
@@ -3020,8 +3020,8 @@ classDiagram
         + GeogcLctn  : String
         + IntgtnTp  : String
         + TempScrStorg  : String
-        + CrdhldrVrfctnCpblty  : List~ISO20022.Cain003001.CardholderVerificationCapabilities1~
-        + MsgCpblty  : List~ISO20022.Cain003001.DisplayCapabilities6~
+        + CrdhldrVrfctnCpblty  : global::System.Collections.Generic.List~ISO20022.Cain003001.CardholderVerificationCapabilities1~
+        + MsgCpblty  : global::System.Collections.Generic.List~ISO20022.Cain003001.DisplayCapabilities6~
         + OnLineCpblty  : String
         + CardCaptrCpbl  : String
         + MxScrptLngth  : Decimal
@@ -3029,11 +3029,11 @@ classDiagram
         + OthrPINNtrySctyChrtc  : String
         + PINNtrySctyChrtc  : String
         + PINLngthCpblty  : Decimal
-        + WrtgCpblty  : List~ISO20022.Cain003001.CardWritingCapabilities1~
-        + RdngCpblty  : List~ISO20022.Cain003001.CardReadingCapabilities1~
+        + WrtgCpblty  : global::System.Collections.Generic.List~ISO20022.Cain003001.CardWritingCapabilities1~
+        + RdngCpblty  : global::System.Collections.Generic.List~ISO20022.Cain003001.CardReadingCapabilities1~
         + OthrTp  : String
         + Tp  : String
-        + AddtlId  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlId  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + Id  : String
     }
     ISO20022.Cain003001.Terminal7 *-- ISO20022.Cain003001.Software1
@@ -3044,7 +3044,7 @@ classDiagram
     ISO20022.Cain003001.Terminal7 *-- ISO20022.Cain003001.AdditionalData1
     class ISO20022.Cain003001.Terminal9 {
         + CertfctnId  : String
-        + Sftwr  : List~ISO20022.Cain003001.Software1~
+        + Sftwr  : global::System.Collections.Generic.List~ISO20022.Cain003001.Software1~
         + SrlNb  : String
         + OnBrd  : String
         + OffPrmiss  : String
@@ -3052,8 +3052,8 @@ classDiagram
         + GeogcLctn  : String
         + IntgtnTp  : String
         + TempScrStorg  : String
-        + CrdhldrVrfctnCpblty  : List~ISO20022.Cain003001.CardholderVerificationCapabilities1~
-        + MsgCpblty  : List~ISO20022.Cain003001.DisplayCapabilities6~
+        + CrdhldrVrfctnCpblty  : global::System.Collections.Generic.List~ISO20022.Cain003001.CardholderVerificationCapabilities1~
+        + MsgCpblty  : global::System.Collections.Generic.List~ISO20022.Cain003001.DisplayCapabilities6~
         + OnLineCpblty  : String
         + CardCaptrCpbl  : String
         + MxScrptLngth  : Decimal
@@ -3061,11 +3061,11 @@ classDiagram
         + OthrPINNtrySctyChrtc  : String
         + PINNtrySctyChrtc  : String
         + PINLngthCpblty  : Decimal
-        + WrtgCpblty  : List~ISO20022.Cain003001.CardWritingCapabilities1~
-        + RdngCpblty  : List~ISO20022.Cain003001.CardReadingCapabilities1~
+        + WrtgCpblty  : global::System.Collections.Generic.List~ISO20022.Cain003001.CardWritingCapabilities1~
+        + RdngCpblty  : global::System.Collections.Generic.List~ISO20022.Cain003001.CardReadingCapabilities1~
         + OthrTp  : String
         + Tp  : String
-        + AddtlId  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlId  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + Id  : String
     }
     ISO20022.Cain003001.Terminal9 *-- ISO20022.Cain003001.Software1
@@ -3091,7 +3091,7 @@ classDiagram
         AMBN = 
     }
     class ISO20022.Cain003001.Token2 {
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + OthrPrtcnMtd  : String
         + PrtcnMtd  : String
         + OthrStorgLctn  : String
@@ -3119,7 +3119,7 @@ classDiagram
         + TxtVal  : String
     }
     class ISO20022.Cain003001.TransactionAmounts3 {
-        + DtldAmt  : List~ISO20022.Cain003001.DetailedAmount22~
+        + DtldAmt  : global::System.Collections.Generic.List~ISO20022.Cain003001.DetailedAmount22~
         + RcncltnFctvXchgRate  : Decimal
         + RcncltnCcy  : String
         + RcncltnAmt  : Decimal
@@ -3152,14 +3152,14 @@ classDiagram
         AGGR = 
     }
     class ISO20022.Cain003001.TransactionCharacteristics1 {
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + TxDesc  : String
         + PreAuthstnTmLmt  : String
-        + AltrnMsgRsn  : List~String~
-        + MsgRsn  : List~String~
+        + AltrnMsgRsn  : global::System.Collections.Generic.List~String~
+        + MsgRsn  : global::System.Collections.Generic.List~String~
         + Cxl  : String
-        + OthrTxAttr  : List~String~
-        + TxAttr  : List~String~
+        + OthrTxAttr  : global::System.Collections.Generic.List~String~
+        + TxAttr  : global::System.Collections.Generic.List~String~
         + TxSubTp  : String
         + TxTp  : String
     }
@@ -3222,8 +3222,8 @@ classDiagram
         AIRR = 
     }
     class ISO20022.Cain003001.TravelAgency4 {
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
-        + TrvlPackg  : List~ISO20022.Cain003001.TravelAgencyPackage2~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
+        + TrvlPackg  : global::System.Collections.Generic.List~ISO20022.Cain003001.TravelAgencyPackage2~
         + Ctct  : ISO20022.Cain003001.ContactBusiness1
         + Adr  : ISO20022.Cain003001.Address2
         + ShrtNm  : String
@@ -3243,7 +3243,7 @@ classDiagram
         + CdtCardSlipNb  : String
         + DlvryOrdrNb  : String
         + DataSrc  : String
-        + CstmrRef  : List~ISO20022.Cain003001.CustomerReference1~
+        + CstmrRef  : global::System.Collections.Generic.List~ISO20022.Cain003001.CustomerReference1~
         + NbInPty  : String
         + Tp  : String
         + RsvatnNb  : String
@@ -3259,11 +3259,11 @@ classDiagram
         + Tp  : String
     }
     class ISO20022.Cain003001.TripLeg3 {
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + LltyPrgrmm  : ISO20022.Cain003001.LoyaltyProgramme4
         + PrcdrId  : String
         + CdtRsnCd  : String
-        + Amt  : List~ISO20022.Cain003001.AmountDetails3~
+        + Amt  : global::System.Collections.Generic.List~ISO20022.Cain003001.AmountDetails3~
         + Insrnc  : String
         + FairBsisCd  : String
         + NonDrctRouteCd  : String
@@ -3279,7 +3279,7 @@ classDiagram
         + CmmdtyCd  : String
         + OthrTrnsprtTp  : String
         + TrnsprtTp  : String
-        + Doc  : List~ISO20022.Cain003001.DocumentReference1~
+        + Doc  : global::System.Collections.Generic.List~ISO20022.Cain003001.DocumentReference1~
         + OrgnlRsvatnNb  : String
         + OrgnlRsvatnSys  : String
         + RsvatnNb  : String
@@ -3409,7 +3409,7 @@ classDiagram
         + Tp  : String
     }
     class ISO20022.Cain003001.Vehicle6 {
-        + AddtlData  : List~ISO20022.Cain003001.Vehicle2~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.Vehicle2~
         + OnBrdDgnstcs  : ISO20022.Cain003001.OnBoardDiagnostics1
         + MntncId  : String
         + Hbmtr  : Decimal
@@ -3427,13 +3427,13 @@ classDiagram
     ISO20022.Cain003001.Vehicle6 *-- ISO20022.Cain003001.Vehicle2
     ISO20022.Cain003001.Vehicle6 *-- ISO20022.Cain003001.OnBoardDiagnostics1
     class ISO20022.Cain003001.VehicleRentalAgreement3 {
-        + LltyPrgrmm  : List~ISO20022.Cain003001.LoyaltyProgramme5~
-        + DscntPrgrmm  : List~ISO20022.Cain003001.Discount3~
-        + EstmtdTax  : List~ISO20022.Cain003001.Tax41~
-        + AddtlAmt  : List~ISO20022.Cain003001.Amount21~
+        + LltyPrgrmm  : global::System.Collections.Generic.List~ISO20022.Cain003001.LoyaltyProgramme5~
+        + DscntPrgrmm  : global::System.Collections.Generic.List~ISO20022.Cain003001.Discount3~
+        + EstmtdTax  : global::System.Collections.Generic.List~ISO20022.Cain003001.Tax41~
+        + AddtlAmt  : global::System.Collections.Generic.List~ISO20022.Cain003001.Amount21~
         + Insrnc  : String
         + RntlDtls  : ISO20022.Cain003001.RentalDetails3
-        + RntlRate  : List~ISO20022.Cain003001.RentalRate2~
+        + RntlRate  : global::System.Collections.Generic.List~ISO20022.Cain003001.RentalRate2~
         + TrvlDstnc  : ISO20022.Cain003001.Distance1
         + RegnNb  : String
         + Mdl  : String
@@ -3445,7 +3445,7 @@ classDiagram
         + RtrLctn  : ISO20022.Cain003001.Address2
         + ChckOutTm  : DateTime
         + ChckOutDt  : DateTime
-        + PckpLctn  : List~ISO20022.Cain003001.Address2~
+        + PckpLctn  : global::System.Collections.Generic.List~ISO20022.Cain003001.Address2~
         + RntlLctn  : ISO20022.Cain003001.Address2
         + Adjstd  : String
         + Nb  : String
@@ -3461,11 +3461,11 @@ classDiagram
     ISO20022.Cain003001.VehicleRentalAgreement3 *-- ISO20022.Cain003001.Address2
     ISO20022.Cain003001.VehicleRentalAgreement3 *-- ISO20022.Cain003001.Address2
     class ISO20022.Cain003001.VehicleRentalInvoice3 {
-        + Tax  : List~ISO20022.Cain003001.Tax41~
-        + AddtlAmt  : List~ISO20022.Cain003001.Amount21~
+        + Tax  : global::System.Collections.Generic.List~ISO20022.Cain003001.Tax41~
+        + AddtlAmt  : global::System.Collections.Generic.List~ISO20022.Cain003001.Amount21~
         + Insrnc  : String
         + SummryCmmdtyId  : String
-        + Chrg  : List~ISO20022.Cain003001.RentalRate1~
+        + Chrg  : global::System.Collections.Generic.List~ISO20022.Cain003001.RentalRate1~
         + DstncRate  : Decimal
         + FreeDstnc  : String
         + TtlDstnc  : String
@@ -3494,12 +3494,12 @@ classDiagram
     ISO20022.Cain003001.VehicleRentalInvoice3 *-- ISO20022.Cain003001.RentalRate1
     ISO20022.Cain003001.VehicleRentalInvoice3 *-- ISO20022.Cain003001.Address2
     class ISO20022.Cain003001.VehicleRentalService3 {
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + RntlInvc  : ISO20022.Cain003001.VehicleRentalInvoice3
         + RntlAgrmt  : ISO20022.Cain003001.VehicleRentalAgreement3
         + SummryCmmdtyId  : String
         + LltyPrgrmm  : ISO20022.Cain003001.LoyaltyProgramme4
-        + AddtlDrvr  : List~ISO20022.Cain003001.DriverInParty3~
+        + AddtlDrvr  : global::System.Collections.Generic.List~ISO20022.Cain003001.DriverInParty3~
         + PmryDrvr  : ISO20022.Cain003001.DriverInParty3
         + RntrCorpIdrAssgnr  : String
         + RntrCorpIdr  : String
@@ -3534,13 +3534,13 @@ classDiagram
         FAIL = 
     }
     class ISO20022.Cain003001.Verification6 {
-        + RsltDtls  : List~ISO20022.Cain003001.AdditionalData1~
+        + RsltDtls  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + OthrRslt  : String
         + Rslt  : String
         + OthrNtty  : String
         + Ntty  : String
         + PINData  : ISO20022.Cain003001.PINData1
-        + Data  : List~ISO20022.Cain003001.VerificationValue1~
+        + Data  : global::System.Collections.Generic.List~ISO20022.Cain003001.VerificationValue1~
         + SubTp  : String
         + OthrTp  : String
         + Tp  : String
@@ -3550,7 +3550,7 @@ classDiagram
     ISO20022.Cain003001.Verification6 *-- ISO20022.Cain003001.VerificationValue1
     class ISO20022.Cain003001.Verification7 {
         + AddtlInf  : String
-        + RsltDtls  : List~ISO20022.Cain003001.AdditionalData1~
+        + RsltDtls  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + OthrRslt  : String
         + Rslt  : String
         + OthrNtty  : String
@@ -3580,7 +3580,7 @@ classDiagram
         + Nm  : String
     }
     class ISO20022.Cain003001.Wallet3 {
-        + AddtlData  : List~ISO20022.Cain003001.AdditionalData1~
+        + AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain003001.AdditionalData1~
         + PrvdrAcctScore  : Decimal
         + PrvdrDvcScore  : Decimal
         + PrvdrPhneScore  : Decimal
@@ -3602,12 +3602,12 @@ classDiagram
     }
     ISO20022.Cain003001.Wallet3 *-- ISO20022.Cain003001.AdditionalData1
     ISO20022.Cain003001.Wallet3 *-- ISO20022.Cain003001.PartyIdentification285
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -3619,13 +3619,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -3636,7 +3636,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Bal|List<ISO20022.Cain003001.Balance29>||XmlElement()||
+|+|Bal|global::System.Collections.Generic.List<ISO20022.Cain003001.Balance29>||XmlElement()||
 |+|AcctTp|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""Bal""",Bal),validList("""Bal""",Bal),validElement(Bal),validPattern("""AcctTp""",AcctTp,"""[0-9A-Z]{2,2}"""))|
 
@@ -3662,7 +3662,7 @@ edge between nodes
 |+|CertId|String||XmlElement()||
 |+|Sgntr|String||XmlElement()||
 |+|Lang|String||XmlElement()||
-|+|Cntt|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|Cntt|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|OthrFrmt|String||XmlElement()||
 |+|Frmt|String||XmlElement()||
 |+|Ctct|ISO20022.Cain003001.ContactPersonal1||XmlElement()||
@@ -3740,14 +3740,14 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData2>||XmlElement()||
-|+|TempSvcs|List<ISO20022.Cain003001.TemporaryServices3>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData2>||XmlElement()||
+|+|TempSvcs|global::System.Collections.Generic.List<ISO20022.Cain003001.TemporaryServices3>||XmlElement()||
 |+|TelecomSvcs|ISO20022.Cain003001.TelecomServices3||XmlElement()||
 |+|ShppgData|ISO20022.Cain003001.ShippingData3||XmlElement()||
-|+|Ldgg|List<ISO20022.Cain003001.Lodging4>||XmlElement()||
-|+|VhclRntl|List<ISO20022.Cain003001.VehicleRentalService3>||XmlElement()||
+|+|Ldgg|global::System.Collections.Generic.List<ISO20022.Cain003001.Lodging4>||XmlElement()||
+|+|VhclRntl|global::System.Collections.Generic.List<ISO20022.Cain003001.VehicleRentalService3>||XmlElement()||
 |+|PssngrTrnsprt|ISO20022.Cain003001.PassengerTransport3||XmlElement()||
-|+|TrvlAgcy|List<ISO20022.Cain003001.TravelAgency4>||XmlElement()||
+|+|TrvlAgcy|global::System.Collections.Generic.List<ISO20022.Cain003001.TravelAgency4>||XmlElement()||
 |+|Invc|ISO20022.Cain003001.Invoice3||XmlElement()||
 |+|Fleet|ISO20022.Cain003001.FleetData6||XmlElement()||
 |+|Sale|ISO20022.Cain003001.Sale3||XmlElement()||
@@ -3912,7 +3912,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Dtls|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|Dtls|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|Tp|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Dtls""",Dtls),validElement(Dtls))|
 
@@ -3968,7 +3968,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|SvcDtl|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|SvcDtl|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|OthrRslt|String||XmlElement()||
 |+|Rslt|String||XmlElement()||
 |+|OthrTp|String||XmlElement()||
@@ -4229,7 +4229,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Tax|List<ISO20022.Cain003001.Tax41>||XmlElement()||
+|+|Tax|global::System.Collections.Generic.List<ISO20022.Cain003001.Tax41>||XmlElement()||
 |+|CdtDbt|String||XmlElement()||
 |+|Amt|Decimal||XmlElement()||
 |+|Desc|String||XmlElement()||
@@ -4255,7 +4255,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Tax|List<ISO20022.Cain003001.Tax41>||XmlElement()||
+|+|Tax|global::System.Collections.Generic.List<ISO20022.Cain003001.Tax41>||XmlElement()||
 |+|CdtDbt|String||XmlElement()||
 |+|Amt|Decimal||XmlElement()||
 |+|OthrTp|String||XmlElement()||
@@ -4269,8 +4269,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
-|+|Tax|List<ISO20022.Cain003001.Tax41>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|Tax|global::System.Collections.Generic.List<ISO20022.Cain003001.Tax41>||XmlElement()||
 |+|Fee|Decimal||XmlElement()||
 |+|CdtDbt|String||XmlElement()||
 |+|Amt|Decimal||XmlElement()||
@@ -4460,7 +4460,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|PrtflIdr|String||XmlElement()||
 |+|PdctSubTp|String||XmlElement()||
 |+|PdctTp|String||XmlElement()||
@@ -4485,7 +4485,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlCardData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlCardData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|PrtflIdr|String||XmlElement()||
 |+|PdctSubTp|String||XmlElement()||
 |+|PdctTp|String||XmlElement()||
@@ -4616,12 +4616,12 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|LclData|ISO20022.Cain003001.LocalData13||XmlElement()||
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|HghVal|String||XmlElement()||
 |+|DtOfBirth|DateTime||XmlElement()||
 |+|CtctInf|ISO20022.Cain003001.ContactPersonal1||XmlElement()||
 |+|Adr|ISO20022.Cain003001.Address2||XmlElement()||
-|+|Id|List<ISO20022.Cain003001.Credentials3>||XmlElement()||
+|+|Id|global::System.Collections.Generic.List<ISO20022.Cain003001.Credentials3>||XmlElement()||
 |+|Nm|ISO20022.Cain003001.CardholderName3||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(LclData),validList("""AddtlData""",AddtlData),validElement(AddtlData),validElement(CtctInf),validElement(Adr),validList("""Id""",Id),validElement(Id),validElement(Nm))|
 
@@ -4694,7 +4694,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|RltvDstngshdNm|List<ISO20022.Cain003001.RelativeDistinguishedName1>||XmlElement()||
+|+|RltvDstngshdNm|global::System.Collections.Generic.List<ISO20022.Cain003001.RelativeDistinguishedName1>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""RltvDstngshdNm""",RltvDstngshdNm),validList("""RltvDstngshdNm""",RltvDstngshdNm),validElement(RltvDstngshdNm))|
 
 ---
@@ -4797,9 +4797,9 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|RctDstn|String||XmlElement()||
-|+|RctTp|List<String>||XmlElement()||
+|+|RctTp|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|RctReq|String||XmlElement()||
 |+|OthrGoodAndSvcDlvrySchdl|String||XmlElement()||
 |+|GoodAndSvcDlvrySchdl|String||XmlElement()||
@@ -4823,7 +4823,7 @@ edge between nodes
 |+|StorgLctn|String||XmlElement()||
 |+|TempScrCardDataReusd|String||XmlElement()||
 |+|OthrSctyChrtcs|String||XmlElement()||
-|+|SctyChrtcs|List<String>||XmlElement()||
+|+|SctyChrtcs|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|PrtlApprvlSpprtd|String||XmlElement()||
 |+|SpltPmt|String||XmlElement()||
 |+|PrtlShipmnt|String||XmlElement()||
@@ -4838,7 +4838,7 @@ edge between nodes
 |+|CstmrCnsnt|String||XmlElement()||
 |+|FnlAuthstn|String||XmlElement()||
 |+|MOTOCd|String||XmlElement()||
-|+|EComrcData|List<ISO20022.Cain003001.ECommerceData1>||XmlElement()||
+|+|EComrcData|global::System.Collections.Generic.List<ISO20022.Cain003001.ECommerceData1>||XmlElement()||
 |+|EComrcIndApld|String||XmlElement()||
 |+|EComrcIndPropsd|String||XmlElement()||
 |+|EComrc|String||XmlElement()||
@@ -4906,7 +4906,7 @@ edge between nodes
 |+|AuthrsdCtctPhneNb|String||XmlElement()||
 |+|AuthrsdCtctNm|String||XmlElement()||
 |+|AuthrsdCtctCpny|String||XmlElement()||
-|+|TaxRegnId|List<String>||XmlElement()||
+|+|TaxRegnId|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|RefNb|String||XmlElement()||
 |+|Tp|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validPattern("""AuthrsdCtctPhneNb""",AuthrsdCtctPhneNb,"""\+[0-9]{1,3}-[0-9()+\-]{1,30}"""))|
@@ -4947,14 +4947,14 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|Prvdr|String||XmlElement()||
 |+|OprgSysBld|String||XmlElement()||
 |+|OprgSysVrsn|String||XmlElement()||
 |+|OthrOprgSysTp|String||XmlElement()||
 |+|OprgSysTp|String||XmlElement()||
 |+|OprgSysId|String||XmlElement()||
-|+|DvcId|List<ISO20022.Cain003001.DeviceIdentification1>||XmlElement()||
+|+|DvcId|global::System.Collections.Generic.List<ISO20022.Cain003001.DeviceIdentification1>||XmlElement()||
 |+|DvcNmNrmlzd|String||XmlElement()||
 |+|DvcNm|String||XmlElement()||
 |+|Email|String||XmlElement()||
@@ -5124,10 +5124,10 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AvlblLang|List<String>||XmlElement()||
+|+|AvlblLang|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|LineWidth|Decimal||XmlElement()||
 |+|NbOfLines|Decimal||XmlElement()||
-|+|AvlblFrmt|List<String>||XmlElement()||
+|+|AvlblFrmt|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|Dstn|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|""|
 
@@ -5138,11 +5138,11 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|ChrgbckElgblty|String||XmlElement()||
-|+|RjctRsn|List<String>||XmlElement()||
+|+|RjctRsn|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|DcmnttnSts|String||XmlElement()||
-|+|Ref|List<ISO20022.Cain003001.DisputeReference1>||XmlElement()||
+|+|Ref|global::System.Collections.Generic.List<ISO20022.Cain003001.DisputeReference1>||XmlElement()||
 |+|Prtl|String||XmlElement()||
 |+|Sts|String||XmlElement()||
 |+|Cond|String||XmlElement()||
@@ -5180,7 +5180,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|DsptId|List<ISO20022.Cain003001.DisputeIdentification1>||XmlElement()||
+|+|DsptId|global::System.Collections.Generic.List<ISO20022.Cain003001.DisputeIdentification1>||XmlElement()||
 |+|OthrAssgnrNtty|String||XmlElement()||
 |+|AssgnrNtty|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""DsptId""",DsptId),validList("""DsptId""",DsptId),validElement(DsptId))|
@@ -5230,7 +5230,7 @@ edge between nodes
 |-|-|-|-|-|-|
 |+|AddtlData|ISO20022.Cain003001.AdditionalData1||XmlElement()||
 |+|DtOfBirth|DateTime||XmlElement()||
-|+|AddtlId|List<ISO20022.Cain003001.TravelDocument2>||XmlElement()||
+|+|AddtlId|global::System.Collections.Generic.List<ISO20022.Cain003001.TravelDocument2>||XmlElement()||
 |+|DeptNb|String||XmlElement()||
 |+|MplyeeId|String||XmlElement()||
 |+|Mplyr|String||XmlElement()||
@@ -5265,7 +5265,7 @@ edge between nodes
 |+|LicId|String||XmlElement()||
 |+|LicForm|String||XmlElement()||
 |+|LicTp|String||XmlElement()||
-|+|DrvrCrdntl|List<ISO20022.Cain003001.TravelDocument2>||XmlElement()||
+|+|DrvrCrdntl|global::System.Collections.Generic.List<ISO20022.Cain003001.TravelDocument2>||XmlElement()||
 |+|Age|String||XmlElement()||
 |+|DtOfBirth|DateTime||XmlElement()||
 |+|Ctct|ISO20022.Cain003001.ContactPersonal1||XmlElement()||
@@ -5291,7 +5291,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|NcrptdDataElmt|List<ISO20022.Cain003001.EncryptedDataElement2>||XmlElement()||
+|+|NcrptdDataElmt|global::System.Collections.Generic.List<ISO20022.Cain003001.EncryptedDataElement2>||XmlElement()||
 |+|CnttNcrptnAlgo|ISO20022.Cain003001.AlgorithmIdentification25||XmlElement()||
 |+|CnttTp|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""NcrptdDataElmt""",NcrptdDataElmt),validList("""NcrptdDataElmt""",NcrptdDataElmt),validElement(NcrptdDataElmt),validElement(CnttNcrptnAlgo))|
@@ -5303,7 +5303,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|NcrptdElmt|List<ISO20022.Cain003001.EncryptedDataElement2>||XmlElement()||
+|+|NcrptdElmt|global::System.Collections.Generic.List<ISO20022.Cain003001.EncryptedDataElement2>||XmlElement()||
 |+|NcrptdFrmt|String||XmlElement()||
 |+|PddgMtd|String||XmlElement()||
 |+|KeyIndx|String||XmlElement()||
@@ -5385,7 +5385,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|NcrptdCntt|ISO20022.Cain003001.EncryptedContent8||XmlElement()||
-|+|Rcpt|List<ISO20022.Cain003001.Recipient7Choice>||XmlElement()||
+|+|Rcpt|global::System.Collections.Generic.List<ISO20022.Cain003001.Recipient7Choice>||XmlElement()||
 |+|Vrsn|Decimal||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(NcrptdCntt),validRequired("""Rcpt""",Rcpt),validList("""Rcpt""",Rcpt),validElement(Rcpt))|
 
@@ -5396,7 +5396,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|DataElmtInErr|List<String>||XmlElement()||
+|+|DataElmtInErr|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|Desc|String||XmlElement()||
 |+|Cd|String||XmlElement()||
 |+|OthrTp|String||XmlElement()||
@@ -5462,7 +5462,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|RsnNotHnrd|List<String>||XmlElement()||
+|+|RsnNotHnrd|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|Val|String||XmlElement()||
 |+|Tp|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|""|
@@ -5492,27 +5492,27 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |#|SctyTrlr|ISO20022.Cain003001.ContentInformationType41||XmlElement()||
-|#|SplmtryData|List<ISO20022.Cain003001.SupplementaryData1>||XmlElement()||
-|#|PrtctdData|List<ISO20022.Cain003001.ProtectedData2>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Cain003001.SupplementaryData1>||XmlElement()||
+|#|PrtctdData|global::System.Collections.Generic.List<ISO20022.Cain003001.ProtectedData2>||XmlElement()||
 |#|StrngCstmrAuthntcn|ISO20022.Cain003001.StrongCustomerAuthentication2||XmlElement()||
-|#|AddtlData|List<ISO20022.Cain003001.AdditionalData2>||XmlElement()||
+|#|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData2>||XmlElement()||
 |#|AdddmData|ISO20022.Cain003001.AddendumData6||XmlElement()||
 |#|OrgnlTx|ISO20022.Cain003001.OriginalTransaction3||XmlElement()||
 |#|PrcgRslt|ISO20022.Cain003001.ProcessingResult27||XmlElement()||
-|#|Dcmnttn|List<ISO20022.Cain003001.DisputeDocumentation1>||XmlElement()||
-|#|DsptData|List<ISO20022.Cain003001.DisputeData4>||XmlElement()||
+|#|Dcmnttn|global::System.Collections.Generic.List<ISO20022.Cain003001.DisputeDocumentation1>||XmlElement()||
+|#|DsptData|global::System.Collections.Generic.List<ISO20022.Cain003001.DisputeData4>||XmlElement()||
 |#|Rcncltn|ISO20022.Cain003001.Reconciliation4||XmlElement()||
-|#|AddtlFee|List<ISO20022.Cain003001.AdditionalFee3>||XmlElement()||
+|#|AddtlFee|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalFee3>||XmlElement()||
 |#|SttlmSvc|ISO20022.Cain003001.SettlementService5||XmlElement()||
 |#|Jursdctn|ISO20022.Cain003001.Jurisdiction2||XmlElement()||
-|#|DpstDtls|List<ISO20022.Cain003001.DepositDetails3>||XmlElement()||
+|#|DpstDtls|global::System.Collections.Generic.List<ISO20022.Cain003001.DepositDetails3>||XmlElement()||
 |#|FndsSvcs|ISO20022.Cain003001.FundingService3||XmlElement()||
-|#|AddtlSvc|List<ISO20022.Cain003001.AdditionalService2>||XmlElement()||
-|#|AcctBal|List<ISO20022.Cain003001.AccountBalance3>||XmlElement()||
+|#|AddtlSvc|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalService2>||XmlElement()||
+|#|AcctBal|global::System.Collections.Generic.List<ISO20022.Cain003001.AccountBalance3>||XmlElement()||
 |#|Instlmt|ISO20022.Cain003001.Instalment6||XmlElement()||
-|#|SpclPrgrmmQlfctn|List<ISO20022.Cain003001.SpecialProgrammeQualification2>||XmlElement()||
-|#|Rsk|List<ISO20022.Cain003001.RiskContext3>||XmlElement()||
-|#|Vrfctn|List<ISO20022.Cain003001.Verification6>||XmlElement()||
+|#|SpclPrgrmmQlfctn|global::System.Collections.Generic.List<ISO20022.Cain003001.SpecialProgrammeQualification2>||XmlElement()||
+|#|Rsk|global::System.Collections.Generic.List<ISO20022.Cain003001.RiskContext3>||XmlElement()||
+|#|Vrfctn|global::System.Collections.Generic.List<ISO20022.Cain003001.Verification6>||XmlElement()||
 |#|Cstmr|ISO20022.Cain003001.Customer4||XmlElement()||
 |#|Crdhldr|ISO20022.Cain003001.Cardholder22||XmlElement()||
 |#|Wllt|ISO20022.Cain003001.Wallet3||XmlElement()||
@@ -5522,13 +5522,13 @@ edge between nodes
 |#|Pyer|ISO20022.Cain003001.PartyIdentification287||XmlElement()||
 |#|ICCRltdData|String||XmlElement()||
 |#|Cntxt|ISO20022.Cain003001.Context19||XmlElement()||
-|#|POICmpnt|List<ISO20022.Cain003001.PointOfInteractionComponent16>||XmlElement()||
+|#|POICmpnt|global::System.Collections.Generic.List<ISO20022.Cain003001.PointOfInteractionComponent16>||XmlElement()||
 |#|Termnl|ISO20022.Cain003001.Terminal7||XmlElement()||
 |#|Accptr|ISO20022.Cain003001.PartyIdentification288||XmlElement()||
 |#|OrgnlDataElmts|ISO20022.Cain003001.OriginalDataElements3||XmlElement()||
-|#|AddtlAmt|List<ISO20022.Cain003001.AdditionalAmounts4>||XmlElement()||
+|#|AddtlAmt|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalAmounts4>||XmlElement()||
 |#|TxAmts|ISO20022.Cain003001.TransactionAmounts3||XmlElement()||
-|#|XchgRate|List<ISO20022.Cain003001.ExchangeRateInformation5>||XmlElement()||
+|#|XchgRate|global::System.Collections.Generic.List<ISO20022.Cain003001.ExchangeRateInformation5>||XmlElement()||
 |#|ConvsDtTm|ISO20022.Cain003001.DateTime2||XmlElement()||
 |#|TxId|ISO20022.Cain003001.TransactionIdentification55||XmlElement()||
 |#|Prgrmm|ISO20022.Cain003001.ProgrammeMode4||XmlElement()||
@@ -5570,10 +5570,10 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|LineItm|List<ISO20022.Cain003001.FleetLineItem5>||XmlElement()||
+|+|LineItm|global::System.Collections.Generic.List<ISO20022.Cain003001.FleetLineItem5>||XmlElement()||
 |+|AddtlNtrdData|ISO20022.Cain003001.AdditionalInformation31||XmlElement()||
-|+|TxRltdData|List<ISO20022.Cain003001.FleetTransactionDetail1>||XmlElement()||
-|+|LclAmnty|List<ISO20022.Cain003001.LocalAmenity1>||XmlElement()||
+|+|TxRltdData|global::System.Collections.Generic.List<ISO20022.Cain003001.FleetTransactionDetail1>||XmlElement()||
+|+|LclAmnty|global::System.Collections.Generic.List<ISO20022.Cain003001.LocalAmenity1>||XmlElement()||
 |+|TripDlvryTcktNb|String||XmlElement()||
 |+|TripCtrlNb|String||XmlElement()||
 |+|TripBllgId|String||XmlElement()||
@@ -5597,7 +5597,7 @@ edge between nodes
 |-|-|-|-|-|-|
 |+|TtlAmtInclgTax|Decimal||XmlElement()||
 |+|TtlAmtExclgTax|Decimal||XmlElement()||
-|+|Tax|List<ISO20022.Cain003001.Tax41>||XmlElement()||
+|+|Tax|global::System.Collections.Generic.List<ISO20022.Cain003001.Tax41>||XmlElement()||
 |+|NonTaxbl|String||XmlElement()||
 |+|DscntAmt|Decimal||XmlElement()||
 |+|PdctQty|Decimal||XmlElement()||
@@ -5643,7 +5643,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|TaxTtl|List<ISO20022.Cain003001.Tax41>||XmlElement()||
+|+|TaxTtl|global::System.Collections.Generic.List<ISO20022.Cain003001.Tax41>||XmlElement()||
 |+|TtlAmt|Decimal||XmlElement()||
 |+|DscntTtlNonFuelAmt|Decimal||XmlElement()||
 |+|DscntTtlFuelAmt|Decimal||XmlElement()||
@@ -5694,7 +5694,7 @@ edge between nodes
 |-|-|-|-|-|-|
 |+|ClmAssgnr|String||XmlElement()||
 |+|ClmCrdntls|String||XmlElement()||
-|+|FndgSrc|List<ISO20022.Cain003001.FundingSource4>||XmlElement()||
+|+|FndgSrc|global::System.Collections.Generic.List<ISO20022.Cain003001.FundingSource4>||XmlElement()||
 |+|Desc|String||XmlElement()||
 |+|BizPurp|String||XmlElement()||
 |+|Ref|String||XmlElement()||
@@ -5824,8 +5824,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Tracblt|List<ISO20022.Cain003001.Traceability10>||XmlElement()||
-|+|TracData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|Tracblt|global::System.Collections.Generic.List<ISO20022.Cain003001.Traceability10>||XmlElement()||
+|+|TracData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|RcptPty|ISO20022.Cain003001.GenericIdentification183||XmlElement()||
 |+|InitgPty|ISO20022.Cain003001.GenericIdentification183||XmlElement()||
 |+|BtchMgmtInf|ISO20022.Cain003001.BatchManagementInformation1||XmlElement()||
@@ -5873,7 +5873,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Plan|List<ISO20022.Cain003001.Plan3>||XmlElement()||
+|+|Plan|global::System.Collections.Generic.List<ISO20022.Cain003001.Plan3>||XmlElement()||
 |+|PmtSeqNb|Decimal||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Plan""",Plan),validElement(Plan))|
 
@@ -5955,10 +5955,10 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|LineItm|List<ISO20022.Cain003001.InvoiceLineItem3>||XmlElement()||
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|LineItm|global::System.Collections.Generic.List<ISO20022.Cain003001.InvoiceLineItem3>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|TaxRclmMtd|String||XmlElement()||
-|+|TaxTtl|List<ISO20022.Cain003001.Tax41>||XmlElement()||
+|+|TaxTtl|global::System.Collections.Generic.List<ISO20022.Cain003001.Tax41>||XmlElement()||
 |+|FrghtAmt|Decimal||XmlElement()||
 |+|BuyrAddtlInf|String||XmlElement()||
 |+|BuyrTaxRegnId|String||XmlElement()||
@@ -5985,12 +5985,12 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|ZeroCostToCstmr|String||XmlElement()||
 |+|CdtDbt|String||XmlElement()||
 |+|TtlAmt|Decimal||XmlElement()||
 |+|VATInvcRef|String||XmlElement()||
-|+|Tax|List<ISO20022.Cain003001.Tax41>||XmlElement()||
+|+|Tax|global::System.Collections.Generic.List<ISO20022.Cain003001.Tax41>||XmlElement()||
 |+|InsrncAmt|Decimal||XmlElement()||
 |+|Insrnc|String||XmlElement()||
 |+|AdjstmntRsn|String||XmlElement()||
@@ -6162,7 +6162,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|AddtlCtct|String||XmlElement()||
 |+|Adr|ISO20022.Cain003001.LocalAddress1||XmlElement()||
 |+|Nm|String||XmlElement()||
@@ -6177,7 +6177,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|AddtlCtct|String||XmlElement()||
 |+|AddtlAdr|String||XmlElement()||
 |+|Adr|ISO20022.Cain003001.LocalAddress1||XmlElement()||
@@ -6195,7 +6195,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|AddtlAdr|String||XmlElement()||
 |+|Adr|ISO20022.Cain003001.LocalAddress1||XmlElement()||
 |+|LglCorpNm|String||XmlElement()||
@@ -6212,7 +6212,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|Adr|ISO20022.Cain003001.LocalAddress1||XmlElement()||
 |+|Nm|ISO20022.Cain003001.CardholderName2||XmlElement()||
 |+|NcodgFrmt|String||XmlElement()||
@@ -6226,7 +6226,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|LglCorpNm|String||XmlElement()||
 |+|ShrtNm|String||XmlElement()||
 |+|NcodgFrmt|String||XmlElement()||
@@ -6240,7 +6240,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|Adr|ISO20022.Cain003001.LocalAddress1||XmlElement()||
 |+|Nm|ISO20022.Cain003001.CardholderName2||XmlElement()||
 |+|NcodgFrmt|String||XmlElement()||
@@ -6295,20 +6295,20 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|LineItm|List<ISO20022.Cain003001.LodgingLineItem3>||XmlElement()||
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
-|+|LltyPrgrmm|List<ISO20022.Cain003001.LoyaltyProgramme4>||XmlElement()||
+|+|LineItm|global::System.Collections.Generic.List<ISO20022.Cain003001.LodgingLineItem3>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|LltyPrgrmm|global::System.Collections.Generic.List<ISO20022.Cain003001.LoyaltyProgramme4>||XmlElement()||
 |+|SummryCmmdtyId|String||XmlElement()||
-|+|AuthrsdAmt|List<ISO20022.Cain003001.AuthorisedAmount2>||XmlElement()||
+|+|AuthrsdAmt|global::System.Collections.Generic.List<ISO20022.Cain003001.AuthorisedAmount2>||XmlElement()||
 |+|TtlAmt|Decimal||XmlElement()||
-|+|TtlTax|List<ISO20022.Cain003001.Tax41>||XmlElement()||
+|+|TtlTax|global::System.Collections.Generic.List<ISO20022.Cain003001.Tax41>||XmlElement()||
 |+|InsrncAmt|Decimal||XmlElement()||
 |+|Insrnc|String||XmlElement()||
 |+|NoShow|String||XmlElement()||
 |+|Dprture|ISO20022.Cain003001.DepartureOrArrival1||XmlElement()||
 |+|Arrvl|ISO20022.Cain003001.DepartureOrArrival2||XmlElement()||
 |+|Drtn|String||XmlElement()||
-|+|Room|List<ISO20022.Cain003001.LodgingRoom2>||XmlElement()||
+|+|Room|global::System.Collections.Generic.List<ISO20022.Cain003001.LodgingRoom2>||XmlElement()||
 |+|NbOfRooms|String||XmlElement()||
 |+|CstmrCtct|ISO20022.Cain003001.ContactPersonal1||XmlElement()||
 |+|CstmrAdr|ISO20022.Cain003001.Address2||XmlElement()||
@@ -6358,8 +6358,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
-|+|Tax|List<ISO20022.Cain003001.Tax41>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|Tax|global::System.Collections.Generic.List<ISO20022.Cain003001.Tax41>||XmlElement()||
 |+|SubTtlAmt|Decimal||XmlElement()||
 |+|Drtn|String||XmlElement()||
 |+|UnitAmt|Decimal||XmlElement()||
@@ -6454,7 +6454,7 @@ edge between nodes
 |+|MmbAdr|ISO20022.Cain003001.Address2||XmlElement()||
 |+|MmbNm|ISO20022.Cain003001.CardholderName3||XmlElement()||
 |+|Issr|String||XmlElement()||
-|+|Elgblty|List<String>||XmlElement()||
+|+|Elgblty|global::System.Collections.Generic.List<String>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validPattern("""Bal""",Bal,"""[0-9]{1,10)"""),validPattern("""ValToDbt""",ValToDbt,"""[0-9]{1,10)"""),validPattern("""ValToCdt""",ValToCdt,"""[0-9]{1,10)"""),validPattern("""Val""",Val,"""[0-9]{1,10)"""),validElement(MmbAdr),validElement(MmbNm))|
 
 ---
@@ -6626,7 +6626,7 @@ edge between nodes
 |-|-|-|-|-|-|
 |+|ApprvlCd|String||XmlElement()||
 |+|RspnCd|String||XmlElement()||
-|+|AddtlFee|List<ISO20022.Cain003001.AdditionalFee3>||XmlElement()||
+|+|AddtlFee|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalFee3>||XmlElement()||
 |+|TxAmts|ISO20022.Cain003001.OriginalTransactionAmounts3||XmlElement()||
 |+|ConvsDtTm|ISO20022.Cain003001.DateTime2||XmlElement()||
 |+|TxId|ISO20022.Cain003001.OriginalTransactionIdentification1||XmlElement()||
@@ -6645,18 +6645,18 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|PrcgRslt|ISO20022.Cain003001.ProcessingResult22||XmlElement()||
-|+|Dcmnttn|List<ISO20022.Cain003001.DisputeDocumentation1>||XmlElement()||
-|+|DsptData|List<ISO20022.Cain003001.DisputeData4>||XmlElement()||
+|+|Dcmnttn|global::System.Collections.Generic.List<ISO20022.Cain003001.DisputeDocumentation1>||XmlElement()||
+|+|DsptData|global::System.Collections.Generic.List<ISO20022.Cain003001.DisputeData4>||XmlElement()||
 |+|Rcncltn|ISO20022.Cain003001.Reconciliation4||XmlElement()||
-|+|AddtlFee|List<ISO20022.Cain003001.AdditionalFee3>||XmlElement()||
+|+|AddtlFee|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalFee3>||XmlElement()||
 |+|SttlmSvc|ISO20022.Cain003001.SettlementService6||XmlElement()||
 |+|Jursdctn|ISO20022.Cain003001.Jurisdiction2||XmlElement()||
-|+|DpstDtls|List<ISO20022.Cain003001.DepositDetails3>||XmlElement()||
+|+|DpstDtls|global::System.Collections.Generic.List<ISO20022.Cain003001.DepositDetails3>||XmlElement()||
 |+|FndsSvcs|ISO20022.Cain003001.FundingService3||XmlElement()||
-|+|AddtlSvc|List<ISO20022.Cain003001.AdditionalService2>||XmlElement()||
-|+|SpclPrgrmmQlfctn|List<ISO20022.Cain003001.SpecialProgrammeQualification2>||XmlElement()||
-|+|Rsk|List<ISO20022.Cain003001.RiskContext3>||XmlElement()||
-|+|Vrfctn|List<ISO20022.Cain003001.Verification7>||XmlElement()||
+|+|AddtlSvc|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalService2>||XmlElement()||
+|+|SpclPrgrmmQlfctn|global::System.Collections.Generic.List<ISO20022.Cain003001.SpecialProgrammeQualification2>||XmlElement()||
+|+|Rsk|global::System.Collections.Generic.List<ISO20022.Cain003001.RiskContext3>||XmlElement()||
+|+|Vrfctn|global::System.Collections.Generic.List<ISO20022.Cain003001.Verification7>||XmlElement()||
 |+|Crdhldr|ISO20022.Cain003001.Cardholder22||XmlElement()||
 |+|Wllt|ISO20022.Cain003001.Wallet3||XmlElement()||
 |+|CstmrDvc|ISO20022.Cain003001.CustomerDevice5||XmlElement()||
@@ -6664,12 +6664,12 @@ edge between nodes
 |+|Pyee|ISO20022.Cain003001.PartyIdentification287||XmlElement()||
 |+|Pyer|ISO20022.Cain003001.PartyIdentification287||XmlElement()||
 |+|Cntxt|ISO20022.Cain003001.Context19||XmlElement()||
-|+|POICmpnt|List<ISO20022.Cain003001.PointOfInteractionComponent16>||XmlElement()||
+|+|POICmpnt|global::System.Collections.Generic.List<ISO20022.Cain003001.PointOfInteractionComponent16>||XmlElement()||
 |+|Termnl|ISO20022.Cain003001.Terminal9||XmlElement()||
 |+|Accptr|ISO20022.Cain003001.PartyIdentification284||XmlElement()||
-|+|AddtlAmt|List<ISO20022.Cain003001.AdditionalAmounts4>||XmlElement()||
+|+|AddtlAmt|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalAmounts4>||XmlElement()||
 |+|TxAmts|ISO20022.Cain003001.TransactionAmounts3||XmlElement()||
-|+|XchgRate|List<ISO20022.Cain003001.ExchangeRateInformation5>||XmlElement()||
+|+|XchgRate|global::System.Collections.Generic.List<ISO20022.Cain003001.ExchangeRateInformation5>||XmlElement()||
 |+|ConvsDtTm|ISO20022.Cain003001.DateTime2||XmlElement()||
 |+|TxId|ISO20022.Cain003001.TransactionIdentification54||XmlElement()||
 |+|Prgrmm|ISO20022.Cain003001.ProgrammeMode4||XmlElement()||
@@ -6710,13 +6710,13 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|TxDesc|String||XmlElement()||
 |+|PreAuthstnTmLmt|String||XmlElement()||
-|+|AltrnMsgRsn|List<String>||XmlElement()||
-|+|MsgRsn|List<String>||XmlElement()||
+|+|AltrnMsgRsn|global::System.Collections.Generic.List<String>||XmlElement()||
+|+|MsgRsn|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|OthrTxAttr|String||XmlElement()||
-|+|TxAttr|List<String>||XmlElement()||
+|+|TxAttr|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|TxSubTp|String||XmlElement()||
 |+|TxTp|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""AddtlData""",AddtlData),validElement(AddtlData),validPattern("""PreAuthstnTmLmt""",PreAuthstnTmLmt,"""[0-9]{1,6)"""),validPattern("""MsgRsn""",MsgRsn,"""[0-9]{4,4)"""),validPattern("""TxTp""",TxTp,"""[0-9A-Z]{2,2)"""))|
@@ -6874,7 +6874,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|OwnrEthnctyTpPrvddBy|String||XmlElement()||
 |+|OwnrEthnctyTp|String||XmlElement()||
 |+|CertfctnTpPrvddBy|String||XmlElement()||
@@ -6911,8 +6911,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|LclData|List<ISO20022.Cain003001.LocalData14>||XmlElement()||
-|+|AddtlId|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|LclData|global::System.Collections.Generic.List<ISO20022.Cain003001.LocalData14>||XmlElement()||
+|+|AddtlId|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|LglCorpNm|String||XmlElement()||
 |+|ShrtNm|String||XmlElement()||
 |+|Ctry|String||XmlElement()||
@@ -6928,7 +6928,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|LclData|ISO20022.Cain003001.LocalData14||XmlElement()||
-|+|AddtlId|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlId|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|LglCorpNm|String||XmlElement()||
 |+|ShrtNm|String||XmlElement()||
 |+|Ctry|String||XmlElement()||
@@ -6944,14 +6944,14 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|LclData|ISO20022.Cain003001.LocalData15||XmlElement()||
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|DtOfBirth|DateTime||XmlElement()||
 |+|CtryOfBirth|String||XmlElement()||
 |+|Ntlty|String||XmlElement()||
 |+|Ctct|ISO20022.Cain003001.ContactPersonal1||XmlElement()||
 |+|Adr|ISO20022.Cain003001.Address2||XmlElement()||
 |+|Nm|ISO20022.Cain003001.CardholderName3||XmlElement()||
-|+|Crdntls|List<ISO20022.Cain003001.Credentials3>||XmlElement()||
+|+|Crdntls|global::System.Collections.Generic.List<ISO20022.Cain003001.Credentials3>||XmlElement()||
 |+|Dsgnt|String||XmlElement()||
 |+|Id|String||XmlElement()||
 |+|FI|ISO20022.Cain003001.FinancialInstitution8||XmlElement()||
@@ -6964,7 +6964,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|OwnrEthnctyTpPrvddBy|String||XmlElement()||
 |+|OwnrEthnctyTp|String||XmlElement()||
 |+|CertfctnTpPrvddBy|String||XmlElement()||
@@ -6976,8 +6976,8 @@ edge between nodes
 |+|CorpTaxIdTp|String||XmlElement()||
 |+|CorpTaxId|String||XmlElement()||
 |+|AddtlTxRefNb|String||XmlElement()||
-|+|SpnsrdMrchnt|List<ISO20022.Cain003001.SponsoredMerchant3>||XmlElement()||
-|+|LclData|List<ISO20022.Cain003001.LocalData11>||XmlElement()||
+|+|SpnsrdMrchnt|global::System.Collections.Generic.List<ISO20022.Cain003001.SponsoredMerchant3>||XmlElement()||
+|+|LclData|global::System.Collections.Generic.List<ISO20022.Cain003001.LocalData11>||XmlElement()||
 |+|TaxRegnId|String||XmlElement()||
 |+|AddtlCtct|String||XmlElement()||
 |+|CstmrSvc|String||XmlElement()||
@@ -6988,7 +6988,7 @@ edge between nodes
 |+|AddtlAdr|String||XmlElement()||
 |+|Adr|ISO20022.Cain003001.Address2||XmlElement()||
 |+|NmAndLctn|String||XmlElement()||
-|+|AddtlId|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlId|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|LglCorpNm|String||XmlElement()||
 |+|ShrtNm|String||XmlElement()||
 |+|Assgnr|String||XmlElement()||
@@ -7115,18 +7115,18 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
-|+|HirdVhclDtls|List<ISO20022.Cain003001.HiredVehicle3>||XmlElement()||
-|+|AncllryPurchs|List<ISO20022.Cain003001.AncillaryPurchase3>||XmlElement()||
-|+|TripLeg|List<ISO20022.Cain003001.TripLeg3>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|HirdVhclDtls|global::System.Collections.Generic.List<ISO20022.Cain003001.HiredVehicle3>||XmlElement()||
+|+|AncllryPurchs|global::System.Collections.Generic.List<ISO20022.Cain003001.AncillaryPurchase3>||XmlElement()||
+|+|TripLeg|global::System.Collections.Generic.List<ISO20022.Cain003001.TripLeg3>||XmlElement()||
 |+|LltyPrgrmm|ISO20022.Cain003001.LoyaltyProgramme4||XmlElement()||
 |+|SummryCmmdtyId|String||XmlElement()||
-|+|TtlAmt|List<ISO20022.Cain003001.AmountDetails3>||XmlElement()||
+|+|TtlAmt|global::System.Collections.Generic.List<ISO20022.Cain003001.AmountDetails3>||XmlElement()||
 |+|Insrnc|String||XmlElement()||
 |+|Drtn|String||XmlElement()||
 |+|Dprture|ISO20022.Cain003001.DepartureOrArrival1||XmlElement()||
-|+|Pssngr|List<ISO20022.Cain003001.Customer9>||XmlElement()||
-|+|CstmrRef|List<ISO20022.Cain003001.CustomerReference1>||XmlElement()||
+|+|Pssngr|global::System.Collections.Generic.List<ISO20022.Cain003001.Customer9>||XmlElement()||
+|+|CstmrRef|global::System.Collections.Generic.List<ISO20022.Cain003001.CustomerReference1>||XmlElement()||
 |+|OpnTckt|String||XmlElement()||
 |+|TcktIssr|String||XmlElement()||
 |+|TrvlAuthstnCd|String||XmlElement()||
@@ -7194,7 +7194,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|Id|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""AddtlData""",AddtlData),validElement(AddtlData))|
 
@@ -7205,9 +7205,9 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|GrdTtlAmt|Decimal||XmlElement()||
-|+|AmtDtls|List<ISO20022.Cain003001.InstalmentAmountDetails3>||XmlElement()||
+|+|AmtDtls|global::System.Collections.Generic.List<ISO20022.Cain003001.InstalmentAmountDetails3>||XmlElement()||
 |+|CstmrSelctdGracePrd|String||XmlElement()||
 |+|NbOfGracePrdUnits|String||XmlElement()||
 |+|OthrGracePrdUnitTp|String||XmlElement()||
@@ -7217,7 +7217,7 @@ edge between nodes
 |+|NrmlPmtAmt|Decimal||XmlElement()||
 |+|FrstAmt|Decimal||XmlElement()||
 |+|FrstPmtDt|DateTime||XmlElement()||
-|+|IntrstRate|List<ISO20022.Cain003001.InterestRateDetails2>||XmlElement()||
+|+|IntrstRate|global::System.Collections.Generic.List<ISO20022.Cain003001.InterestRateDetails2>||XmlElement()||
 |+|DfrrdPrds|Decimal||XmlElement()||
 |+|NbOfPrds|Decimal||XmlElement()||
 |+|PrdUnit|String||XmlElement()||
@@ -7276,9 +7276,9 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlInf|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
-|+|ErrDtl|List<ISO20022.Cain003001.ErrorDetails3>||XmlElement()||
-|+|Actn|List<ISO20022.Cain003001.Action16>||XmlElement()||
+|+|AddtlInf|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|ErrDtl|global::System.Collections.Generic.List<ISO20022.Cain003001.ErrorDetails3>||XmlElement()||
+|+|Actn|global::System.Collections.Generic.List<ISO20022.Cain003001.Action16>||XmlElement()||
 |+|ActnReqrd|String||XmlElement()||
 |+|TempScrCardDataReusePrtd|String||XmlElement()||
 |+|ApprvlCd|String||XmlElement()||
@@ -7298,8 +7298,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlInf|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
-|+|Actn|List<ISO20022.Cain003001.Action16>||XmlElement()||
+|+|AddtlInf|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|Actn|global::System.Collections.Generic.List<ISO20022.Cain003001.Action16>||XmlElement()||
 |+|ActnReqrd|String||XmlElement()||
 |+|TempScrCardDataReusePrtd|String||XmlElement()||
 |+|ApprvlCd|String||XmlElement()||
@@ -7347,9 +7347,9 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|IdSelctdBy|String||XmlElement()||
-|+|AddtlId|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlId|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|ApldId|String||XmlElement()||
-|+|PropsdId|List<String>||XmlElement()||
+|+|PropsdId|global::System.Collections.Generic.List<String>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""AddtlId""",AddtlId),validElement(AddtlId))|
 
 ---
@@ -7460,7 +7460,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Dtls|List<String>||XmlElement()||
+|+|Dtls|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|OthrActn|String||XmlElement()||
 |+|Actn|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|""|
@@ -7498,7 +7498,7 @@ edge between nodes
 |+|Ccy|String||XmlElement()||
 |+|TmPrdRate|Decimal||XmlElement()||
 |+|TmPrdUnit|String||XmlElement()||
-|+|TmPrd|List<String>||XmlElement()||
+|+|TmPrd|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|Rtr|ISO20022.Cain003001.ServiceStartEnd3||XmlElement()||
 |+|Start|ISO20022.Cain003001.ServiceStartEnd3||XmlElement()||
 |+|DtTm|DateTime||XmlElement()||
@@ -7550,11 +7550,11 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalRiskData1>||XmlElement()||
-|+|Rcmmndtn|List<ISO20022.Cain003001.RecommendationAction1>||XmlElement()||
-|+|Cond|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalRiskData1>||XmlElement()||
+|+|Rcmmndtn|global::System.Collections.Generic.List<ISO20022.Cain003001.RecommendationAction1>||XmlElement()||
+|+|Cond|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|Rslt|String||XmlElement()||
-|+|Rsn|List<String>||XmlElement()||
+|+|Rsn|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|HghRskTx|String||XmlElement()||
 |+|Tp|String||XmlElement()||
 |+|NttyShrtNm|String||XmlElement()||
@@ -7572,8 +7572,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Assmnt|List<ISO20022.Cain003001.RiskAssessment3>||XmlElement()||
-|+|InptData|List<ISO20022.Cain003001.RiskInputData2>||XmlElement()||
+|+|Assmnt|global::System.Collections.Generic.List<ISO20022.Cain003001.RiskAssessment3>||XmlElement()||
+|+|InptData|global::System.Collections.Generic.List<ISO20022.Cain003001.RiskInputData2>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Assmnt""",Assmnt),validElement(Assmnt),validList("""InptData""",InptData),validElement(InptData))|
 
 ---
@@ -7596,8 +7596,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|LineItm|List<ISO20022.Cain003001.SaleItem4>||XmlElement()||
-|+|Adjstmnt|List<ISO20022.Cain003001.Adjustment13>||XmlElement()||
+|+|LineItm|global::System.Collections.Generic.List<ISO20022.Cain003001.SaleItem4>||XmlElement()||
+|+|Adjstmnt|global::System.Collections.Generic.List<ISO20022.Cain003001.Adjustment13>||XmlElement()||
 |+|LltyPrgrmm|ISO20022.Cain003001.LoyaltyProgramme4||XmlElement()||
 |+|SummryCmmdtyId|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""LineItm""",LineItm),validElement(LineItm),validList("""Adjstmnt""",Adjstmnt),validElement(Adjstmnt),validElement(LltyPrgrmm))|
@@ -7610,11 +7610,11 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|TtlAmt|Decimal||XmlElement()||
-|+|Tax|List<ISO20022.Cain003001.Tax41>||XmlElement()||
+|+|Tax|global::System.Collections.Generic.List<ISO20022.Cain003001.Tax41>||XmlElement()||
 |+|InsrncAmt|Decimal||XmlElement()||
 |+|InsrncInd|String||XmlElement()||
 |+|AdjstdAmt|Decimal||XmlElement()||
-|+|Adjstmnt|List<ISO20022.Cain003001.Adjustment14>||XmlElement()||
+|+|Adjstmnt|global::System.Collections.Generic.List<ISO20022.Cain003001.Adjustment14>||XmlElement()||
 |+|NonAdjstdTtlAmt|Decimal||XmlElement()||
 |+|NonAdjstdUnitPric|Decimal||XmlElement()||
 |+|PdctQty|Decimal||XmlElement()||
@@ -7680,7 +7680,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlInf|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlInf|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|RptgNttyId|String||XmlElement()||
 |+|RptgNttyTp|String||XmlElement()||
 |+|CutOffTm|DateTime||XmlElement()||
@@ -7702,7 +7702,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlInf|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlInf|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|RptgNttyId|String||XmlElement()||
 |+|RptgNttyTp|String||XmlElement()||
 |+|CutOffTm|DateTime||XmlElement()||
@@ -7722,11 +7722,11 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
-|+|Packg|List<ISO20022.Cain003001.ShippingPackage3>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|Packg|global::System.Collections.Generic.List<ISO20022.Cain003001.ShippingPackage3>||XmlElement()||
 |+|NbOfPackgs|String||XmlElement()||
 |+|SummryCmmdtyId|String||XmlElement()||
-|+|Tax|List<ISO20022.Cain003001.Tax41>||XmlElement()||
+|+|Tax|global::System.Collections.Generic.List<ISO20022.Cain003001.Tax41>||XmlElement()||
 |+|NetAmt|Decimal||XmlElement()||
 |+|InsrncAmt|Decimal||XmlElement()||
 |+|Insrnc|String||XmlElement()||
@@ -7746,7 +7746,7 @@ edge between nodes
 |-|-|-|-|-|-|
 |+|InsrncAmt|Decimal||XmlElement()||
 |+|Insrnc|String||XmlElement()||
-|+|Pdct|List<ISO20022.Cain003001.Product8>||XmlElement()||
+|+|Pdct|global::System.Collections.Generic.List<ISO20022.Cain003001.Product8>||XmlElement()||
 |+|NbOfUnits|Decimal||XmlElement()||
 |+|OthrWghtUnit|String||XmlElement()||
 |+|WghtUnit|String||XmlElement()||
@@ -7810,7 +7810,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Dtl|List<ISO20022.Cain003001.SpecialProgrammeDetails2>||XmlElement()||
+|+|Dtl|global::System.Collections.Generic.List<ISO20022.Cain003001.SpecialProgrammeDetails2>||XmlElement()||
 |+|Prgrmm|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Dtl""",Dtl),validElement(Dtl))|
 
@@ -7821,15 +7821,15 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|LclData|List<ISO20022.Cain003001.LocalData12>||XmlElement()||
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|LclData|global::System.Collections.Generic.List<ISO20022.Cain003001.LocalData12>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|GeogcLctn|String||XmlElement()||
 |+|AddtlAdr|String||XmlElement()||
 |+|Adr|ISO20022.Cain003001.Address2||XmlElement()||
 |+|LglCorpNm|String||XmlElement()||
 |+|CmonNm|String||XmlElement()||
 |+|Frgn|String||XmlElement()||
-|+|AddtlId|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlId|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|ShrtNm|String||XmlElement()||
 |+|Ctry|String||XmlElement()||
 |+|Assgnr|String||XmlElement()||
@@ -7861,7 +7861,7 @@ edge between nodes
 |+|RsnAuthntcnNotPrfrmd|String||XmlElement()||
 |+|Wvr|String||XmlElement()||
 |+|DlgtdAuthrty|String||XmlElement()||
-|+|Xmptn|List<ISO20022.Cain003001.Exemption2>||XmlElement()||
+|+|Xmptn|global::System.Collections.Generic.List<ISO20022.Cain003001.Exemption2>||XmlElement()||
 |+|SbjtToSCA|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Xmptn""",Xmptn),validElement(Xmptn))|
 
@@ -7922,10 +7922,10 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
-|+|LineItm|List<ISO20022.Cain003001.TelecomServicesLineItem3>||XmlElement()||
-|+|TtlTax|List<ISO20022.Cain003001.Tax41>||XmlElement()||
-|+|BllgEvt|List<ISO20022.Cain003001.Amount22>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|LineItm|global::System.Collections.Generic.List<ISO20022.Cain003001.TelecomServicesLineItem3>||XmlElement()||
+|+|TtlTax|global::System.Collections.Generic.List<ISO20022.Cain003001.Tax41>||XmlElement()||
+|+|BllgEvt|global::System.Collections.Generic.List<ISO20022.Cain003001.Amount22>||XmlElement()||
 |+|BllgEnd|DateTime||XmlElement()||
 |+|BllgStart|DateTime||XmlElement()||
 |+|CstmrPhne|String||XmlElement()||
@@ -7940,11 +7940,11 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|Desc|String||XmlElement()||
 |+|TtlAmt|Decimal||XmlElement()||
-|+|Tax|List<ISO20022.Cain003001.Tax41>||XmlElement()||
-|+|Chrg|List<ISO20022.Cain003001.Amount23>||XmlElement()||
+|+|Tax|global::System.Collections.Generic.List<ISO20022.Cain003001.Tax41>||XmlElement()||
+|+|Chrg|global::System.Collections.Generic.List<ISO20022.Cain003001.Amount23>||XmlElement()||
 |+|CallToCtry|String||XmlElement()||
 |+|CallToCtrySubDvsnMnr|String||XmlElement()||
 |+|CallToCtrySubDvsnMjr|String||XmlElement()||
@@ -7987,11 +7987,11 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
-|+|Tax|List<ISO20022.Cain003001.Tax41>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|Tax|global::System.Collections.Generic.List<ISO20022.Cain003001.Tax41>||XmlElement()||
 |+|SbttlAmt|Decimal||XmlElement()||
-|+|MiscExpnss|List<ISO20022.Cain003001.Amount13>||XmlElement()||
-|+|Chrg|List<ISO20022.Cain003001.Amount12>||XmlElement()||
+|+|MiscExpnss|global::System.Collections.Generic.List<ISO20022.Cain003001.Amount13>||XmlElement()||
+|+|Chrg|global::System.Collections.Generic.List<ISO20022.Cain003001.Amount12>||XmlElement()||
 |+|WkEndg|DateTime||XmlElement()||
 |+|TmSheet|String||XmlElement()||
 |+|SummryCmmdtyId|String||XmlElement()||
@@ -8037,7 +8037,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|CertfctnId|String||XmlElement()||
-|+|Sftwr|List<ISO20022.Cain003001.Software1>||XmlElement()||
+|+|Sftwr|global::System.Collections.Generic.List<ISO20022.Cain003001.Software1>||XmlElement()||
 |+|SrlNb|String||XmlElement()||
 |+|OnBrd|String||XmlElement()||
 |+|OffPrmiss|String||XmlElement()||
@@ -8045,8 +8045,8 @@ edge between nodes
 |+|GeogcLctn|String||XmlElement()||
 |+|IntgtnTp|String||XmlElement()||
 |+|TempScrStorg|String||XmlElement()||
-|+|CrdhldrVrfctnCpblty|List<ISO20022.Cain003001.CardholderVerificationCapabilities1>||XmlElement()||
-|+|MsgCpblty|List<ISO20022.Cain003001.DisplayCapabilities6>||XmlElement()||
+|+|CrdhldrVrfctnCpblty|global::System.Collections.Generic.List<ISO20022.Cain003001.CardholderVerificationCapabilities1>||XmlElement()||
+|+|MsgCpblty|global::System.Collections.Generic.List<ISO20022.Cain003001.DisplayCapabilities6>||XmlElement()||
 |+|OnLineCpblty|String||XmlElement()||
 |+|CardCaptrCpbl|String||XmlElement()||
 |+|MxScrptLngth|Decimal||XmlElement()||
@@ -8054,11 +8054,11 @@ edge between nodes
 |+|OthrPINNtrySctyChrtc|String||XmlElement()||
 |+|PINNtrySctyChrtc|String||XmlElement()||
 |+|PINLngthCpblty|Decimal||XmlElement()||
-|+|WrtgCpblty|List<ISO20022.Cain003001.CardWritingCapabilities1>||XmlElement()||
-|+|RdngCpblty|List<ISO20022.Cain003001.CardReadingCapabilities1>||XmlElement()||
+|+|WrtgCpblty|global::System.Collections.Generic.List<ISO20022.Cain003001.CardWritingCapabilities1>||XmlElement()||
+|+|RdngCpblty|global::System.Collections.Generic.List<ISO20022.Cain003001.CardReadingCapabilities1>||XmlElement()||
 |+|OthrTp|String||XmlElement()||
 |+|Tp|String||XmlElement()||
-|+|AddtlId|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlId|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|Id|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Sftwr""",Sftwr),validElement(Sftwr),validPattern("""GeogcLctn""",GeogcLctn,"""(\+\|-)?[\d]{1,3)(\.[\d]{1,8))?/(\+\|-)?[\d]{1,3)(\.[\d]{1,8))?"""),validList("""CrdhldrVrfctnCpblty""",CrdhldrVrfctnCpblty),validElement(CrdhldrVrfctnCpblty),validList("""MsgCpblty""",MsgCpblty),validElement(MsgCpblty),validList("""WrtgCpblty""",WrtgCpblty),validElement(WrtgCpblty),validList("""RdngCpblty""",RdngCpblty),validElement(RdngCpblty),validList("""AddtlId""",AddtlId),validElement(AddtlId))|
 
@@ -8070,7 +8070,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|CertfctnId|String||XmlElement()||
-|+|Sftwr|List<ISO20022.Cain003001.Software1>||XmlElement()||
+|+|Sftwr|global::System.Collections.Generic.List<ISO20022.Cain003001.Software1>||XmlElement()||
 |+|SrlNb|String||XmlElement()||
 |+|OnBrd|String||XmlElement()||
 |+|OffPrmiss|String||XmlElement()||
@@ -8078,8 +8078,8 @@ edge between nodes
 |+|GeogcLctn|String||XmlElement()||
 |+|IntgtnTp|String||XmlElement()||
 |+|TempScrStorg|String||XmlElement()||
-|+|CrdhldrVrfctnCpblty|List<ISO20022.Cain003001.CardholderVerificationCapabilities1>||XmlElement()||
-|+|MsgCpblty|List<ISO20022.Cain003001.DisplayCapabilities6>||XmlElement()||
+|+|CrdhldrVrfctnCpblty|global::System.Collections.Generic.List<ISO20022.Cain003001.CardholderVerificationCapabilities1>||XmlElement()||
+|+|MsgCpblty|global::System.Collections.Generic.List<ISO20022.Cain003001.DisplayCapabilities6>||XmlElement()||
 |+|OnLineCpblty|String||XmlElement()||
 |+|CardCaptrCpbl|String||XmlElement()||
 |+|MxScrptLngth|Decimal||XmlElement()||
@@ -8087,11 +8087,11 @@ edge between nodes
 |+|OthrPINNtrySctyChrtc|String||XmlElement()||
 |+|PINNtrySctyChrtc|String||XmlElement()||
 |+|PINLngthCpblty|Decimal||XmlElement()||
-|+|WrtgCpblty|List<ISO20022.Cain003001.CardWritingCapabilities1>||XmlElement()||
-|+|RdngCpblty|List<ISO20022.Cain003001.CardReadingCapabilities1>||XmlElement()||
+|+|WrtgCpblty|global::System.Collections.Generic.List<ISO20022.Cain003001.CardWritingCapabilities1>||XmlElement()||
+|+|RdngCpblty|global::System.Collections.Generic.List<ISO20022.Cain003001.CardReadingCapabilities1>||XmlElement()||
 |+|OthrTp|String||XmlElement()||
 |+|Tp|String||XmlElement()||
-|+|AddtlId|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlId|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|Id|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Sftwr""",Sftwr),validElement(Sftwr),validPattern("""GeogcLctn""",GeogcLctn,"""(\+\|-)?[\d]{1,3)(\.[\d]{1,8))?/(\+\|-)?[\d]{1,3)(\.[\d]{1,8))?"""),validList("""CrdhldrVrfctnCpblty""",CrdhldrVrfctnCpblty),validElement(CrdhldrVrfctnCpblty),validList("""MsgCpblty""",MsgCpblty),validElement(MsgCpblty),validList("""WrtgCpblty""",WrtgCpblty),validElement(WrtgCpblty),validList("""RdngCpblty""",RdngCpblty),validElement(RdngCpblty),validList("""AddtlId""",AddtlId),validElement(AddtlId))|
 
@@ -8136,7 +8136,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|OthrPrtcnMtd|String||XmlElement()||
 |+|PrtcnMtd|String||XmlElement()||
 |+|OthrStorgLctn|String||XmlElement()||
@@ -8184,7 +8184,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|DtldAmt|List<ISO20022.Cain003001.DetailedAmount22>||XmlElement()||
+|+|DtldAmt|global::System.Collections.Generic.List<ISO20022.Cain003001.DetailedAmount22>||XmlElement()||
 |+|RcncltnFctvXchgRate|Decimal||XmlElement()||
 |+|RcncltnCcy|String||XmlElement()||
 |+|RcncltnAmt|Decimal||XmlElement()||
@@ -8229,14 +8229,14 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|TxDesc|String||XmlElement()||
 |+|PreAuthstnTmLmt|String||XmlElement()||
-|+|AltrnMsgRsn|List<String>||XmlElement()||
-|+|MsgRsn|List<String>||XmlElement()||
+|+|AltrnMsgRsn|global::System.Collections.Generic.List<String>||XmlElement()||
+|+|MsgRsn|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|Cxl|String||XmlElement()||
-|+|OthrTxAttr|List<String>||XmlElement()||
-|+|TxAttr|List<String>||XmlElement()||
+|+|OthrTxAttr|global::System.Collections.Generic.List<String>||XmlElement()||
+|+|TxAttr|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|TxSubTp|String||XmlElement()||
 |+|TxTp|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""AddtlData""",AddtlData),validElement(AddtlData),validPattern("""PreAuthstnTmLmt""",PreAuthstnTmLmt,"""[0-9]{1,6)"""),validPattern("""MsgRsn""",MsgRsn,"""[0-9]{4,4)"""),validPattern("""TxTp""",TxTp,"""[0-9A-Z]{2,2)"""))|
@@ -8331,8 +8331,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
-|+|TrvlPackg|List<ISO20022.Cain003001.TravelAgencyPackage2>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|TrvlPackg|global::System.Collections.Generic.List<ISO20022.Cain003001.TravelAgencyPackage2>||XmlElement()||
 |+|Ctct|ISO20022.Cain003001.ContactBusiness1||XmlElement()||
 |+|Adr|ISO20022.Cain003001.Address2||XmlElement()||
 |+|ShrtNm|String||XmlElement()||
@@ -8355,7 +8355,7 @@ edge between nodes
 |+|CdtCardSlipNb|String||XmlElement()||
 |+|DlvryOrdrNb|String||XmlElement()||
 |+|DataSrc|String||XmlElement()||
-|+|CstmrRef|List<ISO20022.Cain003001.CustomerReference1>||XmlElement()||
+|+|CstmrRef|global::System.Collections.Generic.List<ISO20022.Cain003001.CustomerReference1>||XmlElement()||
 |+|NbInPty|String||XmlElement()||
 |+|Tp|String||XmlElement()||
 |+|RsvatnNb|String||XmlElement()||
@@ -8384,11 +8384,11 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|LltyPrgrmm|ISO20022.Cain003001.LoyaltyProgramme4||XmlElement()||
 |+|PrcdrId|String||XmlElement()||
 |+|CdtRsnCd|String||XmlElement()||
-|+|Amt|List<ISO20022.Cain003001.AmountDetails3>||XmlElement()||
+|+|Amt|global::System.Collections.Generic.List<ISO20022.Cain003001.AmountDetails3>||XmlElement()||
 |+|Insrnc|String||XmlElement()||
 |+|FairBsisCd|String||XmlElement()||
 |+|NonDrctRouteCd|String||XmlElement()||
@@ -8404,7 +8404,7 @@ edge between nodes
 |+|CmmdtyCd|String||XmlElement()||
 |+|OthrTrnsprtTp|String||XmlElement()||
 |+|TrnsprtTp|String||XmlElement()||
-|+|Doc|List<ISO20022.Cain003001.DocumentReference1>||XmlElement()||
+|+|Doc|global::System.Collections.Generic.List<ISO20022.Cain003001.DocumentReference1>||XmlElement()||
 |+|OrgnlRsvatnNb|String||XmlElement()||
 |+|OrgnlRsvatnSys|String||XmlElement()||
 |+|RsvatnNb|String||XmlElement()||
@@ -8584,7 +8584,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlData|List<ISO20022.Cain003001.Vehicle2>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.Vehicle2>||XmlElement()||
 |+|OnBrdDgnstcs|ISO20022.Cain003001.OnBoardDiagnostics1||XmlElement()||
 |+|MntncId|String||XmlElement()||
 |+|Hbmtr|Decimal||XmlElement()||
@@ -8607,13 +8607,13 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|LltyPrgrmm|List<ISO20022.Cain003001.LoyaltyProgramme5>||XmlElement()||
-|+|DscntPrgrmm|List<ISO20022.Cain003001.Discount3>||XmlElement()||
-|+|EstmtdTax|List<ISO20022.Cain003001.Tax41>||XmlElement()||
-|+|AddtlAmt|List<ISO20022.Cain003001.Amount21>||XmlElement()||
+|+|LltyPrgrmm|global::System.Collections.Generic.List<ISO20022.Cain003001.LoyaltyProgramme5>||XmlElement()||
+|+|DscntPrgrmm|global::System.Collections.Generic.List<ISO20022.Cain003001.Discount3>||XmlElement()||
+|+|EstmtdTax|global::System.Collections.Generic.List<ISO20022.Cain003001.Tax41>||XmlElement()||
+|+|AddtlAmt|global::System.Collections.Generic.List<ISO20022.Cain003001.Amount21>||XmlElement()||
 |+|Insrnc|String||XmlElement()||
 |+|RntlDtls|ISO20022.Cain003001.RentalDetails3||XmlElement()||
-|+|RntlRate|List<ISO20022.Cain003001.RentalRate2>||XmlElement()||
+|+|RntlRate|global::System.Collections.Generic.List<ISO20022.Cain003001.RentalRate2>||XmlElement()||
 |+|TrvlDstnc|ISO20022.Cain003001.Distance1||XmlElement()||
 |+|RegnNb|String||XmlElement()||
 |+|Mdl|String||XmlElement()||
@@ -8625,7 +8625,7 @@ edge between nodes
 |+|RtrLctn|ISO20022.Cain003001.Address2||XmlElement()||
 |+|ChckOutTm|DateTime||XmlElement()||
 |+|ChckOutDt|DateTime||XmlElement()||
-|+|PckpLctn|List<ISO20022.Cain003001.Address2>||XmlElement()||
+|+|PckpLctn|global::System.Collections.Generic.List<ISO20022.Cain003001.Address2>||XmlElement()||
 |+|RntlLctn|ISO20022.Cain003001.Address2||XmlElement()||
 |+|Adjstd|String||XmlElement()||
 |+|Nb|String||XmlElement()||
@@ -8638,11 +8638,11 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Tax|List<ISO20022.Cain003001.Tax41>||XmlElement()||
-|+|AddtlAmt|List<ISO20022.Cain003001.Amount21>||XmlElement()||
+|+|Tax|global::System.Collections.Generic.List<ISO20022.Cain003001.Tax41>||XmlElement()||
+|+|AddtlAmt|global::System.Collections.Generic.List<ISO20022.Cain003001.Amount21>||XmlElement()||
 |+|Insrnc|String||XmlElement()||
 |+|SummryCmmdtyId|String||XmlElement()||
-|+|Chrg|List<ISO20022.Cain003001.RentalRate1>||XmlElement()||
+|+|Chrg|global::System.Collections.Generic.List<ISO20022.Cain003001.RentalRate1>||XmlElement()||
 |+|DstncRate|Decimal||XmlElement()||
 |+|FreeDstnc|String||XmlElement()||
 |+|TtlDstnc|String||XmlElement()||
@@ -8674,12 +8674,12 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|RntlInvc|ISO20022.Cain003001.VehicleRentalInvoice3||XmlElement()||
 |+|RntlAgrmt|ISO20022.Cain003001.VehicleRentalAgreement3||XmlElement()||
 |+|SummryCmmdtyId|String||XmlElement()||
 |+|LltyPrgrmm|ISO20022.Cain003001.LoyaltyProgramme4||XmlElement()||
-|+|AddtlDrvr|List<ISO20022.Cain003001.DriverInParty3>||XmlElement()||
+|+|AddtlDrvr|global::System.Collections.Generic.List<ISO20022.Cain003001.DriverInParty3>||XmlElement()||
 |+|PmryDrvr|ISO20022.Cain003001.DriverInParty3||XmlElement()||
 |+|RntrCorpIdrAssgnr|String||XmlElement()||
 |+|RntrCorpIdr|String||XmlElement()||
@@ -8718,13 +8718,13 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|RsltDtls|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|RsltDtls|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|OthrRslt|String||XmlElement()||
 |+|Rslt|String||XmlElement()||
 |+|OthrNtty|String||XmlElement()||
 |+|Ntty|String||XmlElement()||
 |+|PINData|ISO20022.Cain003001.PINData1||XmlElement()||
-|+|Data|List<ISO20022.Cain003001.VerificationValue1>||XmlElement()||
+|+|Data|global::System.Collections.Generic.List<ISO20022.Cain003001.VerificationValue1>||XmlElement()||
 |+|SubTp|String||XmlElement()||
 |+|OthrTp|String||XmlElement()||
 |+|Tp|String||XmlElement()||
@@ -8738,7 +8738,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|AddtlInf|String||XmlElement()||
-|+|RsltDtls|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|RsltDtls|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|OthrRslt|String||XmlElement()||
 |+|Rslt|String||XmlElement()||
 |+|OthrNtty|String||XmlElement()||
@@ -8787,7 +8787,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AddtlData|List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
+|+|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain003001.AdditionalData1>||XmlElement()||
 |+|PrvdrAcctScore|Decimal||XmlElement()||
 |+|PrvdrDvcScore|Decimal||XmlElement()||
 |+|PrvdrPhneScore|Decimal||XmlElement()||
@@ -8810,7 +8810,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -8818,6 +8818,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

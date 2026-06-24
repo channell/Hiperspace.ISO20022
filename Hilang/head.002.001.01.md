@@ -1,100 +1,99 @@
- head.002.001.01
+# head.002.001.01
 ```mermaid
 classDiagram
-    class Head002001.ApplicationSpecifics1 {
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
+        # TypeName  : String
+        + Name  : String
+    }
+    class ISO20022.Head002001.ApplicationSpecifics1 {
         + TtlNbOfDocs  : Decimal
-        + Sgntr  : Head002001.SignatureEnvelope
+        + Sgntr  : ISO20022.Head002001.SignatureEnvelope
         + SysUsr  : String
-        + ValidElement_Sgntr () = validElement(Sgntr)
-        + Validation () = validation(ValidElement_Sgntr)
     }
-    class Head002001.BusinessFileHeaderV01 {
-        + Pyld  : List~Head002001.LaxPayload~
-        + PyldDesc  : Head002001.PayloadDescription2
-        + ValidList_Pyld () = validList("Pyld",Pyld)
-        + ValidElement_Pyld () = validElement(Pyld)
-        + ValidElement_PyldDesc () = validElement(PyldDesc)
-        + Validation () = validation(ValidList_Pyld,ValidElement_Pyld,ValidElement_PyldDesc)
+    ISO20022.Head002001.ApplicationSpecifics1 *-- ISO20022.Head002001.SignatureEnvelope
+    class ISO20022.Head002001.BusinessFileHeaderV01 {
+        + Pyld  : global::System.Collections.Generic.List~ISO20022.Head002001.LaxPayload~
+        + PyldDesc  : ISO20022.Head002001.PayloadDescription2
     }
-    class Head002001.LaxPayload {
-        + Validation () = ""
+    ISO20022.Head002001.BusinessFileHeaderV01 *-- ISO20022.Head002001.LaxPayload
+    ISO20022.Head002001.BusinessFileHeaderV01 *-- ISO20022.Head002001.PayloadDescription2
+    class ISO20022.Head002001.LaxPayload {
     }
-    class Head002001.ManifestData2 {
+    class ISO20022.Head002001.ManifestData2 {
         + NbOfDocs  : Decimal
         + DocTp  : String
-        + Validation () = ""
     }
-    class Head002001.PayloadData2 {
+    class ISO20022.Head002001.PayloadData2 {
         + PssblDplctFlg  : String
         + CreDtAndTm  : DateTime
         + PyldIdr  : String
-        + Validation () = ""
     }
-    class Head002001.PayloadDescription2 {
-        + MnfstData  : List~Head002001.ManifestData2~
+    class ISO20022.Head002001.PayloadDescription2 {
+        + MnfstData  : global::System.Collections.Generic.List~ISO20022.Head002001.ManifestData2~
         + PyldTp  : String
-        + ApplSpcfcs  : Head002001.ApplicationSpecifics1
-        + PyldData  : Head002001.PayloadData2
-        + ValidList_MnfstData () = validList("MnfstData",MnfstData)
-        + ValidElement_MnfstData () = validElement(MnfstData)
-        + ValidElement_ApplSpcfcs () = validElement(ApplSpcfcs)
-        + ValidElement_PyldData () = validElement(PyldData)
-        + Validation () = validation(ValidList_MnfstData,ValidElement_MnfstData,ValidElement_ApplSpcfcs,ValidElement_PyldData)
+        + ApplSpcfcs  : ISO20022.Head002001.ApplicationSpecifics1
+        + PyldData  : ISO20022.Head002001.PayloadData2
     }
-    class Head002001.SignatureEnvelope {
-        + Validation () = ""
+    ISO20022.Head002001.PayloadDescription2 *-- ISO20022.Head002001.ManifestData2
+    ISO20022.Head002001.PayloadDescription2 *-- ISO20022.Head002001.ApplicationSpecifics1
+    ISO20022.Head002001.PayloadDescription2 *-- ISO20022.Head002001.PayloadData2
+    class ISO20022.Head002001.SignatureEnvelope {
     }
-    class Edge {
-         From  : Node
-         To  : Node
-         TypeName  : String
-        + Name  : String
-    }
-    class Node {
-         SKey  : String
+    class Hiperspace.Node {
+        # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
 > The first column indicates the type of the member:
-> A ‘’ indicates that the field is a key to the element, and a ‘+’ indicates that the field is a value.
+> A ‘#’ indicates that the field is a key to the element, and a ‘+’ indicates that the field is a value.
 > The ‘*’ column contains a description for the element member.  
 > The ‘@’ column contains any properties for the member.
 > The ‘=’ column contains calculated values; or in the case of an enum, the serialized value.
 
 ---
 
-Value Head002001.ApplicationSpecifics1
+## View Hiperspace.Edge
+edge between nodes
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
+|#|TypeName|String||||
+|+|Name|String||||
+
+---
+
+## Value ISO20022.Head002001.ApplicationSpecifics1
 
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|TtlNbOfDocs|Decimal||XmlElement()||
-|+|Sgntr|Head002001.SignatureEnvelope||XmlElement()||
+|+|Sgntr|ISO20022.Head002001.SignatureEnvelope||XmlElement()||
 |+|SysUsr|String||XmlElement()||
-||ValidElement_Sgntr|Some(String)||XmlIgnore(), JsonIgnore()|validElement(Sgntr)|
-||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(ValidElement_Sgntr)|
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(Sgntr))|
 
 ---
 
-Value Head002001.BusinessFileHeaderV01
+## Value ISO20022.Head002001.BusinessFileHeaderV01
 
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Pyld|List<Head002001.LaxPayload>||XmlElement()||
-|+|PyldDesc|Head002001.PayloadDescription2||XmlElement()||
-||ValidList_Pyld|Some(String)||XmlIgnore(), JsonIgnore()|validList("Pyld",Pyld)|
-||ValidElement_Pyld|Some(String)||XmlIgnore(), JsonIgnore()|validElement(Pyld)|
-||ValidElement_PyldDesc|Some(String)||XmlIgnore(), JsonIgnore()|validElement(PyldDesc)|
-||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(ValidList_Pyld,ValidElement_Pyld,ValidElement_PyldDesc)|
+|+|Pyld|global::System.Collections.Generic.List<ISO20022.Head002001.LaxPayload>||XmlElement()||
+|+|PyldDesc|ISO20022.Head002001.PayloadDescription2||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Pyld""",Pyld),validElement(Pyld),validElement(PyldDesc))|
 
 ---
 
-Value Head002001.LaxPayload
+## Value ISO20022.Head002001.LaxPayload
 
 
 | |Name|Type|*|@|=|
@@ -103,7 +102,7 @@ Value Head002001.LaxPayload
 
 ---
 
-Value Head002001.ManifestData2
+## Value ISO20022.Head002001.ManifestData2
 
 
 | |Name|Type|*|@|=|
@@ -114,7 +113,7 @@ Value Head002001.ManifestData2
 
 ---
 
-Value Head002001.PayloadData2
+## Value ISO20022.Head002001.PayloadData2
 
 
 | |Name|Type|*|@|=|
@@ -126,24 +125,20 @@ Value Head002001.PayloadData2
 
 ---
 
-Value Head002001.PayloadDescription2
+## Value ISO20022.Head002001.PayloadDescription2
 
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|MnfstData|List<Head002001.ManifestData2>||XmlElement()||
+|+|MnfstData|global::System.Collections.Generic.List<ISO20022.Head002001.ManifestData2>||XmlElement()||
 |+|PyldTp|String||XmlElement()||
-|+|ApplSpcfcs|Head002001.ApplicationSpecifics1||XmlElement()||
-|+|PyldData|Head002001.PayloadData2||XmlElement()||
-||ValidList_MnfstData|Some(String)||XmlIgnore(), JsonIgnore()|validList("MnfstData",MnfstData)|
-||ValidElement_MnfstData|Some(String)||XmlIgnore(), JsonIgnore()|validElement(MnfstData)|
-||ValidElement_ApplSpcfcs|Some(String)||XmlIgnore(), JsonIgnore()|validElement(ApplSpcfcs)|
-||ValidElement_PyldData|Some(String)||XmlIgnore(), JsonIgnore()|validElement(PyldData)|
-||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(ValidList_MnfstData,ValidElement_MnfstData,ValidElement_ApplSpcfcs,ValidElement_PyldData)|
+|+|ApplSpcfcs|ISO20022.Head002001.ApplicationSpecifics1||XmlElement()||
+|+|PyldData|ISO20022.Head002001.PayloadData2||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""MnfstData""",MnfstData),validElement(MnfstData),validElement(ApplSpcfcs),validElement(PyldData))|
 
 ---
 
-Value Head002001.SignatureEnvelope
+## Value ISO20022.Head002001.SignatureEnvelope
 
 
 | |Name|Type|*|@|=|
@@ -152,26 +147,14 @@ Value Head002001.SignatureEnvelope
 
 ---
 
-View Edge
-edge between nodes
-
-| |Name|Type|*|@|=|
-|-|-|-|-|-|-|
-||From|Node||||
-||To|Node||||
-||TypeName|String||||
-|+|Name|String||||
-
----
-
-View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-||SKey|String||||
+|#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

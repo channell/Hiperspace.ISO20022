@@ -3,18 +3,18 @@
 classDiagram
     class ISO20022.Cain014001.RetrievalFulfilmentInitiationV03 {
         # SctyTrlr  : ISO20022.Cain014001.ContentInformationType41
-        # SplmtryData  : List~ISO20022.Cain014001.SupplementaryData1~
-        # PrtctdData  : List~ISO20022.Cain014001.ProtectedData2~
-        # AddtlData  : List~ISO20022.Cain014001.AdditionalData2~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Cain014001.SupplementaryData1~
+        # PrtctdData  : global::System.Collections.Generic.List~ISO20022.Cain014001.ProtectedData2~
+        # AddtlData  : global::System.Collections.Generic.List~ISO20022.Cain014001.AdditionalData2~
         # PrcgRslt  : ISO20022.Cain014001.ProcessingResult25
-        # RtrvlFlfmtInstrs  : List~ISO20022.Cain014001.RetrievalFulfilmentInstructions3~
+        # RtrvlFlfmtInstrs  : global::System.Collections.Generic.List~ISO20022.Cain014001.RetrievalFulfilmentInstructions3~
         # OrgnlTx  : ISO20022.Cain014001.OriginalTransaction3
-        # DsptData  : List~ISO20022.Cain014001.DisputeData4~
+        # DsptData  : global::System.Collections.Generic.List~ISO20022.Cain014001.DisputeData4~
         # Rcncltn  : ISO20022.Cain014001.Reconciliation4
-        # AddtlFee  : List~ISO20022.Cain014001.AdditionalFee3~
+        # AddtlFee  : global::System.Collections.Generic.List~ISO20022.Cain014001.AdditionalFee3~
         # SttlmSvc  : ISO20022.Cain014001.SettlementService6
         # Jursdctn  : ISO20022.Cain014001.Jurisdiction2
-        # SpclPrgrmmQlfctn  : List~ISO20022.Cain014001.SpecialProgrammeQualification2~
+        # SpclPrgrmmQlfctn  : global::System.Collections.Generic.List~ISO20022.Cain014001.SpecialProgrammeQualification2~
         # Wllt  : ISO20022.Cain014001.Wallet3
         # Tkn  : ISO20022.Cain014001.Token2
         # Pyee  : ISO20022.Cain014001.PartyIdentification287
@@ -24,7 +24,7 @@ classDiagram
         # Accptr  : ISO20022.Cain014001.PartyIdentification285
         # ConvsDtTm  : ISO20022.Cain014001.DateTime2
         # TxId  : ISO20022.Cain014001.TransactionIdentification54
-        # Prgrmm  : List~ISO20022.Cain014001.ProgrammeMode5~
+        # Prgrmm  : global::System.Collections.Generic.List~ISO20022.Cain014001.ProgrammeMode5~
         # Dstn  : ISO20022.Cain014001.PartyIdentification286
         # Issr  : ISO20022.Cain014001.PartyIdentification286
         # Rcvr  : ISO20022.Cain014001.PartyIdentification286
@@ -83,18 +83,18 @@ classDiagram
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |#|SctyTrlr|ISO20022.Cain014001.ContentInformationType41||XmlElement()||
-|#|SplmtryData|List<ISO20022.Cain014001.SupplementaryData1>||XmlElement()||
-|#|PrtctdData|List<ISO20022.Cain014001.ProtectedData2>||XmlElement()||
-|#|AddtlData|List<ISO20022.Cain014001.AdditionalData2>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Cain014001.SupplementaryData1>||XmlElement()||
+|#|PrtctdData|global::System.Collections.Generic.List<ISO20022.Cain014001.ProtectedData2>||XmlElement()||
+|#|AddtlData|global::System.Collections.Generic.List<ISO20022.Cain014001.AdditionalData2>||XmlElement()||
 |#|PrcgRslt|ISO20022.Cain014001.ProcessingResult25||XmlElement()||
-|#|RtrvlFlfmtInstrs|List<ISO20022.Cain014001.RetrievalFulfilmentInstructions3>||XmlElement()||
+|#|RtrvlFlfmtInstrs|global::System.Collections.Generic.List<ISO20022.Cain014001.RetrievalFulfilmentInstructions3>||XmlElement()||
 |#|OrgnlTx|ISO20022.Cain014001.OriginalTransaction3||XmlElement()||
-|#|DsptData|List<ISO20022.Cain014001.DisputeData4>||XmlElement()||
+|#|DsptData|global::System.Collections.Generic.List<ISO20022.Cain014001.DisputeData4>||XmlElement()||
 |#|Rcncltn|ISO20022.Cain014001.Reconciliation4||XmlElement()||
-|#|AddtlFee|List<ISO20022.Cain014001.AdditionalFee3>||XmlElement()||
+|#|AddtlFee|global::System.Collections.Generic.List<ISO20022.Cain014001.AdditionalFee3>||XmlElement()||
 |#|SttlmSvc|ISO20022.Cain014001.SettlementService6||XmlElement()||
 |#|Jursdctn|ISO20022.Cain014001.Jurisdiction2||XmlElement()||
-|#|SpclPrgrmmQlfctn|List<ISO20022.Cain014001.SpecialProgrammeQualification2>||XmlElement()||
+|#|SpclPrgrmmQlfctn|global::System.Collections.Generic.List<ISO20022.Cain014001.SpecialProgrammeQualification2>||XmlElement()||
 |#|Wllt|ISO20022.Cain014001.Wallet3||XmlElement()||
 |#|Tkn|ISO20022.Cain014001.Token2||XmlElement()||
 |#|Pyee|ISO20022.Cain014001.PartyIdentification287||XmlElement()||
@@ -104,7 +104,7 @@ classDiagram
 |#|Accptr|ISO20022.Cain014001.PartyIdentification285||XmlElement()||
 |#|ConvsDtTm|ISO20022.Cain014001.DateTime2||XmlElement()||
 |#|TxId|ISO20022.Cain014001.TransactionIdentification54||XmlElement()||
-|#|Prgrmm|List<ISO20022.Cain014001.ProgrammeMode5>||XmlElement()||
+|#|Prgrmm|global::System.Collections.Generic.List<ISO20022.Cain014001.ProgrammeMode5>||XmlElement()||
 |#|Dstn|ISO20022.Cain014001.PartyIdentification286||XmlElement()||
 |#|Issr|ISO20022.Cain014001.PartyIdentification286||XmlElement()||
 |#|Rcvr|ISO20022.Cain014001.PartyIdentification286||XmlElement()||
