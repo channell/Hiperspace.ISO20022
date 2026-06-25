@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth033001.FinancialInstrumentReportingNonEquityTransparencyDataReportV03 {
-        # SplmtryData  : List~ISO20022.Auth033001.SupplementaryData1~
-        # NonEqtyTrnsprncyData  : List~ISO20022.Auth033001.TransparencyDataReport21~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth033001.SupplementaryData1~
+        # NonEqtyTrnsprncyData  : global::System.Collections.Generic.List~ISO20022.Auth033001.TransparencyDataReport21~
         # RptHdr  : ISO20022.Auth033001.SecuritiesMarketReportHeader1
     }
     ISO20022.Auth033001.FinancialInstrumentReportingNonEquityTransparencyDataReportV03 *-- ISO20022.Auth033001.SupplementaryData1
@@ -24,8 +24,8 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth033001.SupplementaryData1>||XmlElement()||
-|#|NonEqtyTrnsprncyData|List<ISO20022.Auth033001.TransparencyDataReport21>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth033001.SupplementaryData1>||XmlElement()||
+|#|NonEqtyTrnsprncyData|global::System.Collections.Generic.List<ISO20022.Auth033001.TransparencyDataReport21>||XmlElement()||
 |#|RptHdr|ISO20022.Auth033001.SecuritiesMarketReportHeader1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""NonEqtyTrnsprncyData""",NonEqtyTrnsprncyData),validList("""NonEqtyTrnsprncyData""",NonEqtyTrnsprncyData),validElement(NonEqtyTrnsprncyData),validElement(RptHdr))|
 

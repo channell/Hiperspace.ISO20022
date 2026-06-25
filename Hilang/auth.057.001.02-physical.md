@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth057001.CCPPortfolioStressTestingDefinitionReportV02 {
-        # SplmtryData  : List~ISO20022.Auth057001.SupplementaryData1~
-        # ScnroDef  : List~ISO20022.Auth057001.ScenarioDefinition2~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth057001.SupplementaryData1~
+        # ScnroDef  : global::System.Collections.Generic.List~ISO20022.Auth057001.ScenarioDefinition2~
     }
     ISO20022.Auth057001.CCPPortfolioStressTestingDefinitionReportV02 *-- ISO20022.Auth057001.SupplementaryData1
     ISO20022.Auth057001.CCPPortfolioStressTestingDefinitionReportV02 *-- ISO20022.Auth057001.ScenarioDefinition2
@@ -22,7 +22,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth057001.SupplementaryData1>||XmlElement()||
-|#|ScnroDef|List<ISO20022.Auth057001.ScenarioDefinition2>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth057001.SupplementaryData1>||XmlElement()||
+|#|ScnroDef|global::System.Collections.Generic.List<ISO20022.Auth057001.ScenarioDefinition2>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""ScnroDef""",ScnroDef),validList("""ScnroDef""",ScnroDef),validElement(ScnroDef))|
 

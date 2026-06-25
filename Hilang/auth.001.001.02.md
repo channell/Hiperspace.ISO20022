@@ -1,14 +1,14 @@
 # auth.001.001.02
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
     class ISO20022.Auth001001.AccountAndParties3 {
-        + AuthrtyReqTp  : List~ISO20022.Auth001001.AuthorityRequestType1~
+        + AuthrtyReqTp  : global::System.Collections.Generic.List~ISO20022.Auth001001.AuthorityRequestType1~
         + InvstgtdPties  : ISO20022.Auth001001.InvestigatedParties1Choice
         + Id  : ISO20022.Auth001001.CashAccount43
     }
@@ -92,7 +92,7 @@ classDiagram
     ISO20022.Auth001001.ClearingSystemMemberIdentification2 *-- ISO20022.Auth001001.ClearingSystemIdentification2Choice
     class ISO20022.Auth001001.Contact13 {
         + PrefrdMtd  : String
-        + Othr  : List~ISO20022.Auth001001.OtherContact1~
+        + Othr  : global::System.Collections.Generic.List~ISO20022.Auth001001.OtherContact1~
         + Dept  : String
         + Rspnsblty  : String
         + JobTitl  : String
@@ -107,7 +107,7 @@ classDiagram
     }
     ISO20022.Auth001001.Contact13 *-- ISO20022.Auth001001.OtherContact1
     class ISO20022.Auth001001.CustomerIdentification2 {
-        + AuthrtyReq  : List~ISO20022.Auth001001.AuthorityInvestigation2~
+        + AuthrtyReq  : global::System.Collections.Generic.List~ISO20022.Auth001001.AuthorityInvestigation2~
         + Pty  : ISO20022.Auth001001.PartyIdentification272
     }
     ISO20022.Auth001001.CustomerIdentification2 *-- ISO20022.Auth001001.AuthorityInvestigation2
@@ -181,7 +181,7 @@ classDiagram
     }
     ISO20022.Auth001001.GenericPersonIdentification2 *-- ISO20022.Auth001001.PersonIdentificationSchemeName1Choice
     class ISO20022.Auth001001.InformationRequestOpeningV02 {
-        # SplmtryData  : List~ISO20022.Auth001001.SupplementaryData1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth001001.SupplementaryData1~
         # SchCrit  : ISO20022.Auth001001.SearchCriteria2Choice
         # InvstgtnPrd  : ISO20022.Auth001001.DateOrDateTimePeriod1Choice
         # DueDt  : ISO20022.Auth001001.DueDate1
@@ -214,7 +214,7 @@ classDiagram
         DOCT = 
     }
     class ISO20022.Auth001001.OrganisationIdentification39 {
-        + Othr  : List~ISO20022.Auth001001.GenericOrganisationIdentification3~
+        + Othr  : global::System.Collections.Generic.List~ISO20022.Auth001001.GenericOrganisationIdentification3~
         + LEI  : String
         + AnyBIC  : String
     }
@@ -245,12 +245,12 @@ classDiagram
     ISO20022.Auth001001.PartyIdentification272 *-- ISO20022.Auth001001.PostalAddress27
     class ISO20022.Auth001001.PaymentInstrumentType1 {
         + AddtlInf  : String
-        + AuthrtyReqTp  : List~ISO20022.Auth001001.AuthorityRequestType1~
+        + AuthrtyReqTp  : global::System.Collections.Generic.List~ISO20022.Auth001001.AuthorityRequestType1~
         + CardNb  : String
     }
     ISO20022.Auth001001.PaymentInstrumentType1 *-- ISO20022.Auth001001.AuthorityRequestType1
     class ISO20022.Auth001001.PersonIdentification18 {
-        + Othr  : List~ISO20022.Auth001001.GenericPersonIdentification2~
+        + Othr  : global::System.Collections.Generic.List~ISO20022.Auth001001.GenericPersonIdentification2~
         + DtAndPlcOfBirth  : ISO20022.Auth001001.DateAndPlaceOfBirth1
     }
     ISO20022.Auth001001.PersonIdentification18 *-- ISO20022.Auth001001.GenericPersonIdentification2
@@ -260,7 +260,7 @@ classDiagram
         + Cd  : String
     }
     class ISO20022.Auth001001.PostalAddress27 {
-        + AdrLine  : List~String~
+        + AdrLine  : global::System.Collections.Generic.List~String~
         + Ctry  : String
         + CtrySubDvsn  : String
         + DstrctNm  : String
@@ -299,11 +299,11 @@ classDiagram
     }
     class ISO20022.Auth001001.RequestType1 {
         + AddtlInf  : String
-        + Tp  : List~String~
+        + Tp  : global::System.Collections.Generic.List~String~
         + Nb  : String
     }
     class ISO20022.Auth001001.SearchCriteria2Choice {
-        + OrgnlTxNb  : List~ISO20022.Auth001001.RequestType1~
+        + OrgnlTxNb  : global::System.Collections.Generic.List~ISO20022.Auth001001.RequestType1~
         + PmtInstrm  : ISO20022.Auth001001.PaymentInstrumentType1
         + CstmrId  : ISO20022.Auth001001.CustomerIdentification2
         + Acct  : ISO20022.Auth001001.AccountAndParties3
@@ -323,12 +323,12 @@ classDiagram
         OREC = 
         DTTX = 
     }
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -340,13 +340,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -357,7 +357,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AuthrtyReqTp|List<ISO20022.Auth001001.AuthorityRequestType1>||XmlElement()||
+|+|AuthrtyReqTp|global::System.Collections.Generic.List<ISO20022.Auth001001.AuthorityRequestType1>||XmlElement()||
 |+|InvstgtdPties|ISO20022.Auth001001.InvestigatedParties1Choice||XmlElement()||
 |+|Id|ISO20022.Auth001001.CashAccount43||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""AuthrtyReqTp""",AuthrtyReqTp),validList("""AuthrtyReqTp""",AuthrtyReqTp),validElement(AuthrtyReqTp),validElement(InvstgtdPties),validElement(Id))|
@@ -514,7 +514,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|PrefrdMtd|String||XmlElement()||
-|+|Othr|List<ISO20022.Auth001001.OtherContact1>||XmlElement()||
+|+|Othr|global::System.Collections.Generic.List<ISO20022.Auth001001.OtherContact1>||XmlElement()||
 |+|Dept|String||XmlElement()||
 |+|Rspnsblty|String||XmlElement()||
 |+|JobTitl|String||XmlElement()||
@@ -535,7 +535,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AuthrtyReq|List<ISO20022.Auth001001.AuthorityInvestigation2>||XmlElement()||
+|+|AuthrtyReq|global::System.Collections.Generic.List<ISO20022.Auth001001.AuthorityInvestigation2>||XmlElement()||
 |+|Pty|ISO20022.Auth001001.PartyIdentification272||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""AuthrtyReq""",AuthrtyReq),validList("""AuthrtyReq""",AuthrtyReq),validElement(AuthrtyReq),validElement(Pty))|
 
@@ -699,7 +699,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth001001.SupplementaryData1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth001001.SupplementaryData1>||XmlElement()||
 |#|SchCrit|ISO20022.Auth001001.SearchCriteria2Choice||XmlElement()||
 |#|InvstgtnPrd|ISO20022.Auth001001.DateOrDateTimePeriod1Choice||XmlElement()||
 |#|DueDt|ISO20022.Auth001001.DueDate1||XmlElement()||
@@ -760,7 +760,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Othr|List<ISO20022.Auth001001.GenericOrganisationIdentification3>||XmlElement()||
+|+|Othr|global::System.Collections.Generic.List<ISO20022.Auth001001.GenericOrganisationIdentification3>||XmlElement()||
 |+|LEI|String||XmlElement()||
 |+|AnyBIC|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Othr""",Othr),validElement(Othr),validPattern("""LEI""",LEI,"""[A-Z0-9]{18,18)[0-9]{2,2)"""),validPattern("""AnyBIC""",AnyBIC,"""[A-Z0-9]{4,4)[A-Z]{2,2)[A-Z0-9]{2,2)([A-Z0-9]{3,3)){0,1)"""))|
@@ -820,7 +820,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|AddtlInf|String||XmlElement()||
-|+|AuthrtyReqTp|List<ISO20022.Auth001001.AuthorityRequestType1>||XmlElement()||
+|+|AuthrtyReqTp|global::System.Collections.Generic.List<ISO20022.Auth001001.AuthorityRequestType1>||XmlElement()||
 |+|CardNb|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""AuthrtyReqTp""",AuthrtyReqTp),validList("""AuthrtyReqTp""",AuthrtyReqTp),validElement(AuthrtyReqTp),validPattern("""CardNb""",CardNb,"""[0-9]{8,28)"""))|
 
@@ -831,7 +831,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Othr|List<ISO20022.Auth001001.GenericPersonIdentification2>||XmlElement()||
+|+|Othr|global::System.Collections.Generic.List<ISO20022.Auth001001.GenericPersonIdentification2>||XmlElement()||
 |+|DtAndPlcOfBirth|ISO20022.Auth001001.DateAndPlaceOfBirth1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Othr""",Othr),validElement(Othr),validElement(DtAndPlcOfBirth))|
 
@@ -853,7 +853,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AdrLine|List<String>||XmlElement()||
+|+|AdrLine|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|Ctry|String||XmlElement()||
 |+|CtrySubDvsn|String||XmlElement()||
 |+|DstrctNm|String||XmlElement()||
@@ -917,7 +917,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|AddtlInf|String||XmlElement()||
-|+|Tp|List<String>||XmlElement()||
+|+|Tp|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|Nb|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""Tp""",Tp))|
 
@@ -928,7 +928,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|OrgnlTxNb|List<ISO20022.Auth001001.RequestType1>||XmlElement()||
+|+|OrgnlTxNb|global::System.Collections.Generic.List<ISO20022.Auth001001.RequestType1>||XmlElement()||
 |+|PmtInstrm|ISO20022.Auth001001.PaymentInstrumentType1||XmlElement()||
 |+|CstmrId|ISO20022.Auth001001.CustomerIdentification2||XmlElement()||
 |+|Acct|ISO20022.Auth001001.AccountAndParties3||XmlElement()||
@@ -966,7 +966,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -974,6 +974,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

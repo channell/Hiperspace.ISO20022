@@ -1,9 +1,9 @@
 # auth.092.001.04
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -45,20 +45,20 @@ classDiagram
         ALOC = 
     }
     class ISO20022.Auth092001.DerivativesTradeRejectionStatisticalReportV04 {
-        # SplmtryData  : List~ISO20022.Auth092001.SupplementaryData1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth092001.SupplementaryData1~
         # RjctnSttstcs  : ISO20022.Auth092001.StatisticsPerCounterparty18Choice
     }
     ISO20022.Auth092001.DerivativesTradeRejectionStatisticalReportV04 *-- ISO20022.Auth092001.SupplementaryData1
     ISO20022.Auth092001.DerivativesTradeRejectionStatisticalReportV04 *-- ISO20022.Auth092001.StatisticsPerCounterparty18Choice
     class ISO20022.Auth092001.DetailedReportStatistics7 {
-        + NbOfRptsRjctdPerErr  : List~ISO20022.Auth092001.NumberOfTransactionsPerValidationRule6~
+        + NbOfRptsRjctdPerErr  : global::System.Collections.Generic.List~ISO20022.Auth092001.NumberOfTransactionsPerValidationRule6~
         + TtlNbOfRptsRjctd  : Decimal
         + TtlNbOfRptsAccptd  : Decimal
         + TtlNbOfRpts  : Decimal
     }
     ISO20022.Auth092001.DetailedReportStatistics7 *-- ISO20022.Auth092001.NumberOfTransactionsPerValidationRule6
     class ISO20022.Auth092001.DetailedStatisticsPerCounterparty19 {
-        + RjctnSttstcs  : List~ISO20022.Auth092001.RejectionStatistics9~
+        + RjctnSttstcs  : global::System.Collections.Generic.List~ISO20022.Auth092001.RejectionStatistics9~
         + TtlCrrctdRjctns  : Decimal
         + TtlNbOfTxsRjctd  : Decimal
         + TtlNbOfTxsAccptd  : Decimal
@@ -70,7 +70,7 @@ classDiagram
     }
     ISO20022.Auth092001.DetailedStatisticsPerCounterparty19 *-- ISO20022.Auth092001.RejectionStatistics9
     class ISO20022.Auth092001.DetailedTransactionStatistics30 {
-        + TxsRjctnsRsn  : List~ISO20022.Auth092001.RejectionReason71~
+        + TxsRjctnsRsn  : global::System.Collections.Generic.List~ISO20022.Auth092001.RejectionReason71~
         + TtlCrrctdRjctns  : Decimal
         + TtlNbOfTxsRjctd  : Decimal
         + TtlNbOfTxsAccptd  : Decimal
@@ -126,7 +126,7 @@ classDiagram
         NOAP = 
     }
     class ISO20022.Auth092001.NumberOfTransactionsPerValidationRule6 {
-        + RptSts  : List~ISO20022.Auth092001.RejectionReason70~
+        + RptSts  : global::System.Collections.Generic.List~ISO20022.Auth092001.RejectionReason70~
         + DtldNb  : String
     }
     ISO20022.Auth092001.NumberOfTransactionsPerValidationRule6 *-- ISO20022.Auth092001.RejectionReason70
@@ -168,7 +168,7 @@ classDiagram
     }
     ISO20022.Auth092001.RejectionReason70 *-- ISO20022.Auth092001.GenericValidationRuleIdentification1
     class ISO20022.Auth092001.RejectionReason71 {
-        + DtldVldtnRule  : List~ISO20022.Auth092001.GenericValidationRuleIdentification1~
+        + DtldVldtnRule  : global::System.Collections.Generic.List~ISO20022.Auth092001.GenericValidationRuleIdentification1~
         + Sts  : String
         + TxId  : ISO20022.Auth092001.TradeTransactionIdentification24
     }
@@ -243,12 +243,12 @@ classDiagram
         + Prtry  : String
         + Cd  : String
     }
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -260,13 +260,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -343,7 +343,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth092001.SupplementaryData1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth092001.SupplementaryData1>||XmlElement()||
 |#|RjctnSttstcs|ISO20022.Auth092001.StatisticsPerCounterparty18Choice||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validElement(RjctnSttstcs))|
 
@@ -354,7 +354,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|NbOfRptsRjctdPerErr|List<ISO20022.Auth092001.NumberOfTransactionsPerValidationRule6>||XmlElement()||
+|+|NbOfRptsRjctdPerErr|global::System.Collections.Generic.List<ISO20022.Auth092001.NumberOfTransactionsPerValidationRule6>||XmlElement()||
 |+|TtlNbOfRptsRjctd|Decimal||XmlElement()||
 |+|TtlNbOfRptsAccptd|Decimal||XmlElement()||
 |+|TtlNbOfRpts|Decimal||XmlElement()||
@@ -367,7 +367,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|RjctnSttstcs|List<ISO20022.Auth092001.RejectionStatistics9>||XmlElement()||
+|+|RjctnSttstcs|global::System.Collections.Generic.List<ISO20022.Auth092001.RejectionStatistics9>||XmlElement()||
 |+|TtlCrrctdRjctns|Decimal||XmlElement()||
 |+|TtlNbOfTxsRjctd|Decimal||XmlElement()||
 |+|TtlNbOfTxsAccptd|Decimal||XmlElement()||
@@ -385,7 +385,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|TxsRjctnsRsn|List<ISO20022.Auth092001.RejectionReason71>||XmlElement()||
+|+|TxsRjctnsRsn|global::System.Collections.Generic.List<ISO20022.Auth092001.RejectionReason71>||XmlElement()||
 |+|TtlCrrctdRjctns|Decimal||XmlElement()||
 |+|TtlNbOfTxsRjctd|Decimal||XmlElement()||
 |+|TtlNbOfTxsAccptd|Decimal||XmlElement()||
@@ -511,7 +511,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|RptSts|List<ISO20022.Auth092001.RejectionReason70>||XmlElement()||
+|+|RptSts|global::System.Collections.Generic.List<ISO20022.Auth092001.RejectionReason70>||XmlElement()||
 |+|DtldNb|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""RptSts""",RptSts),validList("""RptSts""",RptSts),validElement(RptSts),validPattern("""DtldNb""",DtldNb,"""[0-9]{1,15)"""))|
 
@@ -602,7 +602,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|DtldVldtnRule|List<ISO20022.Auth092001.GenericValidationRuleIdentification1>||XmlElement()||
+|+|DtldVldtnRule|global::System.Collections.Generic.List<ISO20022.Auth092001.GenericValidationRuleIdentification1>||XmlElement()||
 |+|Sts|String||XmlElement()||
 |+|TxId|ISO20022.Auth092001.TradeTransactionIdentification24||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""DtldVldtnRule""",DtldVldtnRule),validElement(DtldVldtnRule),validElement(TxId))|
@@ -734,7 +734,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -742,6 +742,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

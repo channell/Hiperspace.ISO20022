@@ -2,7 +2,7 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth101001.SettlementFailsAnnualReportV01 {
-        # SplmtryData  : List~ISO20022.Auth101001.SupplementaryData1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth101001.SupplementaryData1~
         # AnlAggt  : ISO20022.Auth101001.SettlementFailsData4
         # RptHdr  : ISO20022.Auth101001.SettlementFailsReportHeader2
     }
@@ -24,7 +24,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth101001.SupplementaryData1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth101001.SupplementaryData1>||XmlElement()||
 |#|AnlAggt|ISO20022.Auth101001.SettlementFailsData4||XmlElement()||
 |#|RptHdr|ISO20022.Auth101001.SettlementFailsReportHeader2||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validElement(AnlAggt),validElement(RptHdr))|

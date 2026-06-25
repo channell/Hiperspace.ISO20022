@@ -1,9 +1,9 @@
 # auth.091.001.03
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -646,10 +646,10 @@ classDiagram
         + NrgyPricTmIntrvlQty  : ISO20022.Auth091001.CompareAmountAndDirection3
         + NrgyQtyUnit  : ISO20022.Auth091001.CompareEnergyQuantityUnit1
         + NrgyDlvryCpcty  : ISO20022.Auth091001.CompareLongFraction19DecimalNumber1
-        + NrgyWkDay  : List~ISO20022.Auth091001.CompareWeekDay1~
+        + NrgyWkDay  : global::System.Collections.Generic.List~ISO20022.Auth091001.CompareWeekDay1~
         + NrgyDrtn  : ISO20022.Auth091001.CompareDurationType1
         + NrgyDt  : ISO20022.Auth091001.CompareDatePeriod2
-        + NrgyDlvryIntrvl  : List~ISO20022.Auth091001.CompareTimePeriod2~
+        + NrgyDlvryIntrvl  : global::System.Collections.Generic.List~ISO20022.Auth091001.CompareTimePeriod2~
     }
     ISO20022.Auth091001.CompareEnergyDeliveryAttribute1 *-- ISO20022.Auth091001.CompareAmountAndDirection3
     ISO20022.Auth091001.CompareEnergyDeliveryAttribute1 *-- ISO20022.Auth091001.CompareEnergyQuantityUnit1
@@ -923,7 +923,7 @@ classDiagram
     ISO20022.Auth091001.CounterpartyMatchingCriteria6 *-- ISO20022.Auth091001.CompareOrganisationIdentification7
     ISO20022.Auth091001.CounterpartyMatchingCriteria6 *-- ISO20022.Auth091001.CompareOrganisationIdentification6
     class ISO20022.Auth091001.CustomBasket4 {
-        + Cnsttnts  : List~ISO20022.Auth091001.BasketConstituents3~
+        + Cnsttnts  : global::System.Collections.Generic.List~ISO20022.Auth091001.BasketConstituents3~
         + Id  : String
         + Strr  : String
     }
@@ -974,7 +974,7 @@ classDiagram
         + Ctry  : String
     }
     class ISO20022.Auth091001.DerivativesTradeReconciliationStatisticalReportV03 {
-        # SplmtryData  : List~ISO20022.Auth091001.SupplementaryData1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth091001.SupplementaryData1~
         # RcncltnSttstcs  : ISO20022.Auth091001.StatisticsPerCounterparty19Choice
     }
     ISO20022.Auth091001.DerivativesTradeReconciliationStatisticalReportV03 *-- ISO20022.Auth091001.SupplementaryData1
@@ -1294,7 +1294,7 @@ classDiagram
     }
     class ISO20022.Auth091001.NonClearingReason2 {
         + NonClrRsnInf  : String
-        + ClrXmptnXcptn  : List~String~
+        + ClrXmptnXcptn  : global::System.Collections.Generic.List~String~
     }
     class ISO20022.Auth091001.NotApplicable1Code {
         NOAP = 
@@ -1431,7 +1431,7 @@ classDiagram
         + RptgTp  : String
     }
     class ISO20022.Auth091001.ReconciliationCounterpartyPairStatistics7 {
-        + RcncltnRpt  : List~ISO20022.Auth091001.ReconciliationReport15~
+        + RcncltnRpt  : global::System.Collections.Generic.List~ISO20022.Auth091001.ReconciliationReport15~
         + TtlNbOfTxs  : Decimal
         + CtrPtyId  : ISO20022.Auth091001.CounterpartyData91
     }
@@ -1444,7 +1444,7 @@ classDiagram
     ISO20022.Auth091001.ReconciliationReport15 *-- ISO20022.Auth091001.MatchingCriteria17
     ISO20022.Auth091001.ReconciliationReport15 *-- ISO20022.Auth091001.TradeTransactionIdentification24
     class ISO20022.Auth091001.ReconciliationStatisticsPerCounterparty4 {
-        + TxDtls  : List~ISO20022.Auth091001.ReconciliationCounterpartyPairStatistics7~
+        + TxDtls  : global::System.Collections.Generic.List~ISO20022.Auth091001.ReconciliationCounterpartyPairStatistics7~
         + TtlNbOfTxs  : Decimal
         + RcncltnCtgrs  : ISO20022.Auth091001.ReportingRequirement3Choice
         + RefDt  : DateTime
@@ -1516,7 +1516,7 @@ classDiagram
     ISO20022.Auth091001.SecurityIdentification41Choice *-- ISO20022.Auth091001.CustomBasket4
     ISO20022.Auth091001.SecurityIdentification41Choice *-- ISO20022.Auth091001.UniqueProductIdentifier2Choice
     class ISO20022.Auth091001.StatisticsPerCounterparty19Choice {
-        + Rpt  : List~ISO20022.Auth091001.ReconciliationStatisticsPerCounterparty4~
+        + Rpt  : global::System.Collections.Generic.List~ISO20022.Auth091001.ReconciliationStatisticsPerCounterparty4~
         + DataSetActn  : String
     }
     ISO20022.Auth091001.StatisticsPerCounterparty19Choice *-- ISO20022.Auth091001.ReconciliationStatisticsPerCounterparty4
@@ -1591,16 +1591,16 @@ classDiagram
         + OptnMtrtyDtOfUndrlyg  : ISO20022.Auth091001.CompareDate3
         + OptnPrmPmtDt  : ISO20022.Auth091001.CompareDate3
         + OptnPrmAmt  : ISO20022.Auth091001.CompareActiveOrHistoricCurrencyAndAmount4
-        + OptnStrkPricSchdlAmt  : List~ISO20022.Auth091001.CompareUnitPrice4~
-        + OptnStrkPricSchdlUadjstdEndDt  : List~ISO20022.Auth091001.CompareDate3~
-        + OptnStrkPricSchdlUadjstdFctvDt  : List~ISO20022.Auth091001.CompareDate3~
+        + OptnStrkPricSchdlAmt  : global::System.Collections.Generic.List~ISO20022.Auth091001.CompareUnitPrice4~
+        + OptnStrkPricSchdlUadjstdEndDt  : global::System.Collections.Generic.List~ISO20022.Auth091001.CompareDate3~
+        + OptnStrkPricSchdlUadjstdFctvDt  : global::System.Collections.Generic.List~ISO20022.Auth091001.CompareDate3~
         + OptnStrkPric  : ISO20022.Auth091001.CompareUnitPrice4
-        + OptnExrcStyle  : List~ISO20022.Auth091001.CompareOptionStyle1~
+        + OptnExrcStyle  : global::System.Collections.Generic.List~ISO20022.Auth091001.CompareOptionStyle1~
         + OptnTp  : ISO20022.Auth091001.CompareOptionType1
-        + DlvryAttr  : List~ISO20022.Auth091001.CompareEnergyDeliveryAttribute1~
+        + DlvryAttr  : global::System.Collections.Generic.List~ISO20022.Auth091001.CompareEnergyDeliveryAttribute1~
         + NrgyLdTp  : ISO20022.Auth091001.CompareEnergyLoadType1
         + NrgyIntrCnnctnPt  : ISO20022.Auth091001.CompareDeliveryInterconnectionPoint1
-        + NrgyDlvryPtOrZone  : List~ISO20022.Auth091001.CompareDeliveryInterconnectionPoint1~
+        + NrgyDlvryPtOrZone  : global::System.Collections.Generic.List~ISO20022.Auth091001.CompareDeliveryInterconnectionPoint1~
         + Cmmdty  : ISO20022.Auth091001.CompareCommodityAssetClass4
         + CcyXchgRateBsis  : ISO20022.Auth091001.CompareExchangeRateBasis1
         + CcyFwdXchgRate  : ISO20022.Auth091001.CompareExchangeRate1
@@ -1636,30 +1636,30 @@ classDiagram
         + IntrstFxdRateFrstLegPmtFrqcyUnit  : ISO20022.Auth091001.CompareFrequencyUnit1
         + IntrstFxdRateFrstLegDayCnt  : ISO20022.Auth091001.CompareDayCount1
         + IntrstFxdRateFrstLeg  : ISO20022.Auth091001.CompareUnitPrice7
-        + OthrPmt  : List~ISO20022.Auth091001.CompareOtherPayment1~
-        + NtnlQtyScndLegSchdlQty  : List~ISO20022.Auth091001.CompareLongFraction19DecimalNumber1~
-        + NtnlQtyScndLegUadjstdEndDt  : List~ISO20022.Auth091001.CompareDate3~
-        + NtnlQtyScndLegUadjstdFctvDt  : List~ISO20022.Auth091001.CompareDate3~
+        + OthrPmt  : global::System.Collections.Generic.List~ISO20022.Auth091001.CompareOtherPayment1~
+        + NtnlQtyScndLegSchdlQty  : global::System.Collections.Generic.List~ISO20022.Auth091001.CompareLongFraction19DecimalNumber1~
+        + NtnlQtyScndLegUadjstdEndDt  : global::System.Collections.Generic.List~ISO20022.Auth091001.CompareDate3~
+        + NtnlQtyScndLegUadjstdFctvDt  : global::System.Collections.Generic.List~ISO20022.Auth091001.CompareDate3~
         + NtnlQtyScndLeg  : ISO20022.Auth091001.CompareLongFraction19DecimalNumber1
-        + NtnlAmtScndLegSchdlAmt  : List~ISO20022.Auth091001.CompareAmountAndDirection3~
-        + NtnlAmtScndLegUadjstdEndDt  : List~ISO20022.Auth091001.CompareDate3~
-        + NtnlAmtScndLegUadjstdFctvDt  : List~ISO20022.Auth091001.CompareDate3~
+        + NtnlAmtScndLegSchdlAmt  : global::System.Collections.Generic.List~ISO20022.Auth091001.CompareAmountAndDirection3~
+        + NtnlAmtScndLegUadjstdEndDt  : global::System.Collections.Generic.List~ISO20022.Auth091001.CompareDate3~
+        + NtnlAmtScndLegUadjstdFctvDt  : global::System.Collections.Generic.List~ISO20022.Auth091001.CompareDate3~
         + NtnlAmtScndLeg  : ISO20022.Auth091001.CompareAmountAndDirection3
-        + NtnlQtyFrstLegSchdlQty  : List~ISO20022.Auth091001.CompareLongFraction19DecimalNumber1~
-        + NtnlQtyFrstLegUadjstdEndDt  : List~ISO20022.Auth091001.CompareDate3~
-        + NtnlQtyFrstLegUadjstdFctvDt  : List~ISO20022.Auth091001.CompareDate3~
+        + NtnlQtyFrstLegSchdlQty  : global::System.Collections.Generic.List~ISO20022.Auth091001.CompareLongFraction19DecimalNumber1~
+        + NtnlQtyFrstLegUadjstdEndDt  : global::System.Collections.Generic.List~ISO20022.Auth091001.CompareDate3~
+        + NtnlQtyFrstLegUadjstdFctvDt  : global::System.Collections.Generic.List~ISO20022.Auth091001.CompareDate3~
         + NtnlQtyFrstLeg  : ISO20022.Auth091001.CompareLongFraction19DecimalNumber1
-        + NtnlAmtFrstLegSchdlAmt  : List~ISO20022.Auth091001.CompareAmountAndDirection3~
-        + NtnlAmtFrstLegUadjstdEndDt  : List~ISO20022.Auth091001.CompareDate3~
-        + NtnlAmtFrstLegUadjstdFctvDt  : List~ISO20022.Auth091001.CompareDate3~
+        + NtnlAmtFrstLegSchdlAmt  : global::System.Collections.Generic.List~ISO20022.Auth091001.CompareAmountAndDirection3~
+        + NtnlAmtFrstLegUadjstdEndDt  : global::System.Collections.Generic.List~ISO20022.Auth091001.CompareDate3~
+        + NtnlAmtFrstLegUadjstdFctvDt  : global::System.Collections.Generic.List~ISO20022.Auth091001.CompareDate3~
         + NtnlAmtFrstLeg  : ISO20022.Auth091001.CompareAmountAndDirection3
         + PackgPric  : ISO20022.Auth091001.CompareUnitPrice5
-        + TxSchdlPric  : List~ISO20022.Auth091001.CompareUnitPrice5~
-        + PricSchdlUadjstdEndDt  : List~ISO20022.Auth091001.CompareDate3~
-        + PricSchdlUadjstdFctvDt  : List~ISO20022.Auth091001.CompareDate3~
+        + TxSchdlPric  : global::System.Collections.Generic.List~ISO20022.Auth091001.CompareUnitPrice5~
+        + PricSchdlUadjstdEndDt  : global::System.Collections.Generic.List~ISO20022.Auth091001.CompareDate3~
+        + PricSchdlUadjstdFctvDt  : global::System.Collections.Generic.List~ISO20022.Auth091001.CompareDate3~
         + TxPric  : ISO20022.Auth091001.CompareUnitPrice5
         + DlvryTp  : ISO20022.Auth091001.CompareDeliveryType1
-        + SttlmDt  : List~ISO20022.Auth091001.CompareDate3~
+        + SttlmDt  : global::System.Collections.Generic.List~ISO20022.Auth091001.CompareDate3~
         + EarlyTermntnDt  : ISO20022.Auth091001.CompareDate3
         + XprtnDt  : ISO20022.Auth091001.CompareDate3
         + FctvDt  : ISO20022.Auth091001.CompareDate3
@@ -1845,12 +1845,12 @@ classDiagram
         XBHL = 
         ALLD = 
     }
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -1862,13 +1862,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -3201,10 +3201,10 @@ edge between nodes
 |+|NrgyPricTmIntrvlQty|ISO20022.Auth091001.CompareAmountAndDirection3||XmlElement()||
 |+|NrgyQtyUnit|ISO20022.Auth091001.CompareEnergyQuantityUnit1||XmlElement()||
 |+|NrgyDlvryCpcty|ISO20022.Auth091001.CompareLongFraction19DecimalNumber1||XmlElement()||
-|+|NrgyWkDay|List<ISO20022.Auth091001.CompareWeekDay1>||XmlElement()||
+|+|NrgyWkDay|global::System.Collections.Generic.List<ISO20022.Auth091001.CompareWeekDay1>||XmlElement()||
 |+|NrgyDrtn|ISO20022.Auth091001.CompareDurationType1||XmlElement()||
 |+|NrgyDt|ISO20022.Auth091001.CompareDatePeriod2||XmlElement()||
-|+|NrgyDlvryIntrvl|List<ISO20022.Auth091001.CompareTimePeriod2>||XmlElement()||
+|+|NrgyDlvryIntrvl|global::System.Collections.Generic.List<ISO20022.Auth091001.CompareTimePeriod2>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(NrgyPricTmIntrvlQty),validElement(NrgyQtyUnit),validElement(NrgyDlvryCpcty),validList("""NrgyWkDay""",NrgyWkDay),validElement(NrgyWkDay),validElement(NrgyDrtn),validElement(NrgyDt),validList("""NrgyDlvryIntrvl""",NrgyDlvryIntrvl),validElement(NrgyDlvryIntrvl))|
 
 ---
@@ -3745,7 +3745,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Cnsttnts|List<ISO20022.Auth091001.BasketConstituents3>||XmlElement()||
+|+|Cnsttnts|global::System.Collections.Generic.List<ISO20022.Auth091001.BasketConstituents3>||XmlElement()||
 |+|Id|String||XmlElement()||
 |+|Strr|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Cnsttnts""",Cnsttnts),validElement(Cnsttnts),validPattern("""Strr""",Strr,"""[A-Z0-9]{18,18}[0-9]{2,2}"""))|
@@ -3847,7 +3847,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth091001.SupplementaryData1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth091001.SupplementaryData1>||XmlElement()||
 |#|RcncltnSttstcs|ISO20022.Auth091001.StatisticsPerCounterparty19Choice||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validElement(RcncltnSttstcs))|
 
@@ -4544,7 +4544,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|NonClrRsnInf|String||XmlElement()||
-|+|ClrXmptnXcptn|List<String>||XmlElement()||
+|+|ClrXmptnXcptn|global::System.Collections.Generic.List<String>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""ClrXmptnXcptn""",ClrXmptnXcptn))|
 
 ---
@@ -4866,7 +4866,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|RcncltnRpt|List<ISO20022.Auth091001.ReconciliationReport15>||XmlElement()||
+|+|RcncltnRpt|global::System.Collections.Generic.List<ISO20022.Auth091001.ReconciliationReport15>||XmlElement()||
 |+|TtlNbOfTxs|Decimal||XmlElement()||
 |+|CtrPtyId|ISO20022.Auth091001.CounterpartyData91||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""RcncltnRpt""",RcncltnRpt),validList("""RcncltnRpt""",RcncltnRpt),validElement(RcncltnRpt),validElement(CtrPtyId))|
@@ -4889,7 +4889,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|TxDtls|List<ISO20022.Auth091001.ReconciliationCounterpartyPairStatistics7>||XmlElement()||
+|+|TxDtls|global::System.Collections.Generic.List<ISO20022.Auth091001.ReconciliationCounterpartyPairStatistics7>||XmlElement()||
 |+|TtlNbOfTxs|Decimal||XmlElement()||
 |+|RcncltnCtgrs|ISO20022.Auth091001.ReportingRequirement3Choice||XmlElement()||
 |+|RefDt|DateTime||XmlElement()||
@@ -5023,7 +5023,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Rpt|List<ISO20022.Auth091001.ReconciliationStatisticsPerCounterparty4>||XmlElement()||
+|+|Rpt|global::System.Collections.Generic.List<ISO20022.Auth091001.ReconciliationStatisticsPerCounterparty4>||XmlElement()||
 |+|DataSetActn|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""Rpt""",Rpt),validList("""Rpt""",Rpt),validElement(Rpt),validChoice(Rpt,DataSetActn))|
 
@@ -5176,16 +5176,16 @@ edge between nodes
 |+|OptnMtrtyDtOfUndrlyg|ISO20022.Auth091001.CompareDate3||XmlElement()||
 |+|OptnPrmPmtDt|ISO20022.Auth091001.CompareDate3||XmlElement()||
 |+|OptnPrmAmt|ISO20022.Auth091001.CompareActiveOrHistoricCurrencyAndAmount4||XmlElement()||
-|+|OptnStrkPricSchdlAmt|List<ISO20022.Auth091001.CompareUnitPrice4>||XmlElement()||
-|+|OptnStrkPricSchdlUadjstdEndDt|List<ISO20022.Auth091001.CompareDate3>||XmlElement()||
-|+|OptnStrkPricSchdlUadjstdFctvDt|List<ISO20022.Auth091001.CompareDate3>||XmlElement()||
+|+|OptnStrkPricSchdlAmt|global::System.Collections.Generic.List<ISO20022.Auth091001.CompareUnitPrice4>||XmlElement()||
+|+|OptnStrkPricSchdlUadjstdEndDt|global::System.Collections.Generic.List<ISO20022.Auth091001.CompareDate3>||XmlElement()||
+|+|OptnStrkPricSchdlUadjstdFctvDt|global::System.Collections.Generic.List<ISO20022.Auth091001.CompareDate3>||XmlElement()||
 |+|OptnStrkPric|ISO20022.Auth091001.CompareUnitPrice4||XmlElement()||
-|+|OptnExrcStyle|List<ISO20022.Auth091001.CompareOptionStyle1>||XmlElement()||
+|+|OptnExrcStyle|global::System.Collections.Generic.List<ISO20022.Auth091001.CompareOptionStyle1>||XmlElement()||
 |+|OptnTp|ISO20022.Auth091001.CompareOptionType1||XmlElement()||
-|+|DlvryAttr|List<ISO20022.Auth091001.CompareEnergyDeliveryAttribute1>||XmlElement()||
+|+|DlvryAttr|global::System.Collections.Generic.List<ISO20022.Auth091001.CompareEnergyDeliveryAttribute1>||XmlElement()||
 |+|NrgyLdTp|ISO20022.Auth091001.CompareEnergyLoadType1||XmlElement()||
 |+|NrgyIntrCnnctnPt|ISO20022.Auth091001.CompareDeliveryInterconnectionPoint1||XmlElement()||
-|+|NrgyDlvryPtOrZone|List<ISO20022.Auth091001.CompareDeliveryInterconnectionPoint1>||XmlElement()||
+|+|NrgyDlvryPtOrZone|global::System.Collections.Generic.List<ISO20022.Auth091001.CompareDeliveryInterconnectionPoint1>||XmlElement()||
 |+|Cmmdty|ISO20022.Auth091001.CompareCommodityAssetClass4||XmlElement()||
 |+|CcyXchgRateBsis|ISO20022.Auth091001.CompareExchangeRateBasis1||XmlElement()||
 |+|CcyFwdXchgRate|ISO20022.Auth091001.CompareExchangeRate1||XmlElement()||
@@ -5221,30 +5221,30 @@ edge between nodes
 |+|IntrstFxdRateFrstLegPmtFrqcyUnit|ISO20022.Auth091001.CompareFrequencyUnit1||XmlElement()||
 |+|IntrstFxdRateFrstLegDayCnt|ISO20022.Auth091001.CompareDayCount1||XmlElement()||
 |+|IntrstFxdRateFrstLeg|ISO20022.Auth091001.CompareUnitPrice7||XmlElement()||
-|+|OthrPmt|List<ISO20022.Auth091001.CompareOtherPayment1>||XmlElement()||
-|+|NtnlQtyScndLegSchdlQty|List<ISO20022.Auth091001.CompareLongFraction19DecimalNumber1>||XmlElement()||
-|+|NtnlQtyScndLegUadjstdEndDt|List<ISO20022.Auth091001.CompareDate3>||XmlElement()||
-|+|NtnlQtyScndLegUadjstdFctvDt|List<ISO20022.Auth091001.CompareDate3>||XmlElement()||
+|+|OthrPmt|global::System.Collections.Generic.List<ISO20022.Auth091001.CompareOtherPayment1>||XmlElement()||
+|+|NtnlQtyScndLegSchdlQty|global::System.Collections.Generic.List<ISO20022.Auth091001.CompareLongFraction19DecimalNumber1>||XmlElement()||
+|+|NtnlQtyScndLegUadjstdEndDt|global::System.Collections.Generic.List<ISO20022.Auth091001.CompareDate3>||XmlElement()||
+|+|NtnlQtyScndLegUadjstdFctvDt|global::System.Collections.Generic.List<ISO20022.Auth091001.CompareDate3>||XmlElement()||
 |+|NtnlQtyScndLeg|ISO20022.Auth091001.CompareLongFraction19DecimalNumber1||XmlElement()||
-|+|NtnlAmtScndLegSchdlAmt|List<ISO20022.Auth091001.CompareAmountAndDirection3>||XmlElement()||
-|+|NtnlAmtScndLegUadjstdEndDt|List<ISO20022.Auth091001.CompareDate3>||XmlElement()||
-|+|NtnlAmtScndLegUadjstdFctvDt|List<ISO20022.Auth091001.CompareDate3>||XmlElement()||
+|+|NtnlAmtScndLegSchdlAmt|global::System.Collections.Generic.List<ISO20022.Auth091001.CompareAmountAndDirection3>||XmlElement()||
+|+|NtnlAmtScndLegUadjstdEndDt|global::System.Collections.Generic.List<ISO20022.Auth091001.CompareDate3>||XmlElement()||
+|+|NtnlAmtScndLegUadjstdFctvDt|global::System.Collections.Generic.List<ISO20022.Auth091001.CompareDate3>||XmlElement()||
 |+|NtnlAmtScndLeg|ISO20022.Auth091001.CompareAmountAndDirection3||XmlElement()||
-|+|NtnlQtyFrstLegSchdlQty|List<ISO20022.Auth091001.CompareLongFraction19DecimalNumber1>||XmlElement()||
-|+|NtnlQtyFrstLegUadjstdEndDt|List<ISO20022.Auth091001.CompareDate3>||XmlElement()||
-|+|NtnlQtyFrstLegUadjstdFctvDt|List<ISO20022.Auth091001.CompareDate3>||XmlElement()||
+|+|NtnlQtyFrstLegSchdlQty|global::System.Collections.Generic.List<ISO20022.Auth091001.CompareLongFraction19DecimalNumber1>||XmlElement()||
+|+|NtnlQtyFrstLegUadjstdEndDt|global::System.Collections.Generic.List<ISO20022.Auth091001.CompareDate3>||XmlElement()||
+|+|NtnlQtyFrstLegUadjstdFctvDt|global::System.Collections.Generic.List<ISO20022.Auth091001.CompareDate3>||XmlElement()||
 |+|NtnlQtyFrstLeg|ISO20022.Auth091001.CompareLongFraction19DecimalNumber1||XmlElement()||
-|+|NtnlAmtFrstLegSchdlAmt|List<ISO20022.Auth091001.CompareAmountAndDirection3>||XmlElement()||
-|+|NtnlAmtFrstLegUadjstdEndDt|List<ISO20022.Auth091001.CompareDate3>||XmlElement()||
-|+|NtnlAmtFrstLegUadjstdFctvDt|List<ISO20022.Auth091001.CompareDate3>||XmlElement()||
+|+|NtnlAmtFrstLegSchdlAmt|global::System.Collections.Generic.List<ISO20022.Auth091001.CompareAmountAndDirection3>||XmlElement()||
+|+|NtnlAmtFrstLegUadjstdEndDt|global::System.Collections.Generic.List<ISO20022.Auth091001.CompareDate3>||XmlElement()||
+|+|NtnlAmtFrstLegUadjstdFctvDt|global::System.Collections.Generic.List<ISO20022.Auth091001.CompareDate3>||XmlElement()||
 |+|NtnlAmtFrstLeg|ISO20022.Auth091001.CompareAmountAndDirection3||XmlElement()||
 |+|PackgPric|ISO20022.Auth091001.CompareUnitPrice5||XmlElement()||
-|+|TxSchdlPric|List<ISO20022.Auth091001.CompareUnitPrice5>||XmlElement()||
-|+|PricSchdlUadjstdEndDt|List<ISO20022.Auth091001.CompareDate3>||XmlElement()||
-|+|PricSchdlUadjstdFctvDt|List<ISO20022.Auth091001.CompareDate3>||XmlElement()||
+|+|TxSchdlPric|global::System.Collections.Generic.List<ISO20022.Auth091001.CompareUnitPrice5>||XmlElement()||
+|+|PricSchdlUadjstdEndDt|global::System.Collections.Generic.List<ISO20022.Auth091001.CompareDate3>||XmlElement()||
+|+|PricSchdlUadjstdFctvDt|global::System.Collections.Generic.List<ISO20022.Auth091001.CompareDate3>||XmlElement()||
 |+|TxPric|ISO20022.Auth091001.CompareUnitPrice5||XmlElement()||
 |+|DlvryTp|ISO20022.Auth091001.CompareDeliveryType1||XmlElement()||
-|+|SttlmDt|List<ISO20022.Auth091001.CompareDate3>||XmlElement()||
+|+|SttlmDt|global::System.Collections.Generic.List<ISO20022.Auth091001.CompareDate3>||XmlElement()||
 |+|EarlyTermntnDt|ISO20022.Auth091001.CompareDate3||XmlElement()||
 |+|XprtnDt|ISO20022.Auth091001.CompareDate3||XmlElement()||
 |+|FctvDt|ISO20022.Auth091001.CompareDate3||XmlElement()||
@@ -5395,7 +5395,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -5403,6 +5403,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

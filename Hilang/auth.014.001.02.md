@@ -1,9 +1,9 @@
 # auth.014.001.02
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -32,12 +32,12 @@ classDiagram
         + FrgnCcy  : String
     }
     class ISO20022.Auth014001.ForeignExchangeSwap3Choice {
-        + Tx  : List~ISO20022.Auth014001.ForeignExchangeSwapTransaction3~
+        + Tx  : global::System.Collections.Generic.List~ISO20022.Auth014001.ForeignExchangeSwapTransaction3~
         + DataSetActn  : String
     }
     ISO20022.Auth014001.ForeignExchangeSwap3Choice *-- ISO20022.Auth014001.ForeignExchangeSwapTransaction3
     class ISO20022.Auth014001.ForeignExchangeSwapTransaction3 {
-        + SplmtryData  : List~ISO20022.Auth014001.SupplementaryData1~
+        + SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth014001.SupplementaryData1~
         + FX  : ISO20022.Auth014001.ForeignExchange1
         + TxNmnlAmt  : ISO20022.Auth014001.ActiveCurrencyAndAmount
         + TxTp  : String
@@ -59,7 +59,7 @@ classDiagram
     ISO20022.Auth014001.ForeignExchangeSwapTransaction3 *-- ISO20022.Auth014001.DateAndDateTimeChoice
     ISO20022.Auth014001.ForeignExchangeSwapTransaction3 *-- ISO20022.Auth014001.CounterpartyIdentification3Choice
     class ISO20022.Auth014001.MoneyMarketForeignExchangeSwapsStatisticalReportV02 {
-        # SplmtryData  : List~ISO20022.Auth014001.SupplementaryData1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth014001.SupplementaryData1~
         # FXSwpsRpt  : ISO20022.Auth014001.ForeignExchangeSwap3Choice
         # RptHdr  : ISO20022.Auth014001.MoneyMarketReportHeader1
     }
@@ -104,12 +104,12 @@ classDiagram
         CANC = 
         AMND = 
     }
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -121,13 +121,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -205,7 +205,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Tx|List<ISO20022.Auth014001.ForeignExchangeSwapTransaction3>||XmlElement()||
+|+|Tx|global::System.Collections.Generic.List<ISO20022.Auth014001.ForeignExchangeSwapTransaction3>||XmlElement()||
 |+|DataSetActn|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""Tx""",Tx),validList("""Tx""",Tx),validElement(Tx),validChoice(Tx,DataSetActn))|
 
@@ -216,7 +216,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|SplmtryData|List<ISO20022.Auth014001.SupplementaryData1>||XmlElement()||
+|+|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth014001.SupplementaryData1>||XmlElement()||
 |+|FX|ISO20022.Auth014001.ForeignExchange1||XmlElement()||
 |+|TxNmnlAmt|ISO20022.Auth014001.ActiveCurrencyAndAmount||XmlElement()||
 |+|TxTp|String||XmlElement()||
@@ -240,7 +240,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth014001.SupplementaryData1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth014001.SupplementaryData1>||XmlElement()||
 |#|FXSwpsRpt|ISO20022.Auth014001.ForeignExchangeSwap3Choice||XmlElement()||
 |#|RptHdr|ISO20022.Auth014001.MoneyMarketReportHeader1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validElement(FXSwpsRpt),validElement(RptHdr))|
@@ -342,7 +342,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -350,6 +350,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth102001.FinancialInstrumentReportingCancellationReportV01 {
-        # SplmtryData  : List~ISO20022.Auth102001.SupplementaryData1~
-        # CxlData  : List~ISO20022.Auth102001.SecuritiesReferenceDataReport7~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth102001.SupplementaryData1~
+        # CxlData  : global::System.Collections.Generic.List~ISO20022.Auth102001.SecuritiesReferenceDataReport7~
         # RptHdr  : ISO20022.Auth102001.SecuritiesMarketReportHeader1
     }
     ISO20022.Auth102001.FinancialInstrumentReportingCancellationReportV01 *-- ISO20022.Auth102001.SupplementaryData1
@@ -24,8 +24,8 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth102001.SupplementaryData1>||XmlElement()||
-|#|CxlData|List<ISO20022.Auth102001.SecuritiesReferenceDataReport7>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth102001.SupplementaryData1>||XmlElement()||
+|#|CxlData|global::System.Collections.Generic.List<ISO20022.Auth102001.SecuritiesReferenceDataReport7>||XmlElement()||
 |#|RptHdr|ISO20022.Auth102001.SecuritiesMarketReportHeader1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""CxlData""",CxlData),validList("""CxlData""",CxlData),validElement(CxlData),validElement(RptHdr))|
 

@@ -2,9 +2,9 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth027001.CurrencyControlStatusAdviceV04 {
-        # SplmtryData  : List~ISO20022.Auth027001.SupplementaryData1~
-        # PackgSts  : List~ISO20022.Auth027001.CurrencyControlPackageStatus3~
-        # GrpSts  : List~ISO20022.Auth027001.CurrencyControlGroupStatus3~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth027001.SupplementaryData1~
+        # PackgSts  : global::System.Collections.Generic.List~ISO20022.Auth027001.CurrencyControlPackageStatus3~
+        # GrpSts  : global::System.Collections.Generic.List~ISO20022.Auth027001.CurrencyControlGroupStatus3~
         # GrpHdr  : ISO20022.Auth027001.CurrencyControlHeader7
     }
     ISO20022.Auth027001.CurrencyControlStatusAdviceV04 *-- ISO20022.Auth027001.SupplementaryData1
@@ -26,9 +26,9 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth027001.SupplementaryData1>||XmlElement()||
-|#|PackgSts|List<ISO20022.Auth027001.CurrencyControlPackageStatus3>||XmlElement()||
-|#|GrpSts|List<ISO20022.Auth027001.CurrencyControlGroupStatus3>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth027001.SupplementaryData1>||XmlElement()||
+|#|PackgSts|global::System.Collections.Generic.List<ISO20022.Auth027001.CurrencyControlPackageStatus3>||XmlElement()||
+|#|GrpSts|global::System.Collections.Generic.List<ISO20022.Auth027001.CurrencyControlGroupStatus3>||XmlElement()||
 |#|GrpHdr|ISO20022.Auth027001.CurrencyControlHeader7||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validList("""PackgSts""",PackgSts),validElement(PackgSts),validRequired("""GrpSts""",GrpSts),validList("""GrpSts""",GrpSts),validElement(GrpSts),validElement(GrpHdr))|
 

@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth047001.FinancialInstrumentReportingCountryCodeReportV01 {
-        # SplmtryData  : List~ISO20022.Auth047001.SupplementaryData1~
-        # CtryData  : List~ISO20022.Auth047001.SecuritiesCountryIdentification2~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth047001.SupplementaryData1~
+        # CtryData  : global::System.Collections.Generic.List~ISO20022.Auth047001.SecuritiesCountryIdentification2~
     }
     ISO20022.Auth047001.FinancialInstrumentReportingCountryCodeReportV01 *-- ISO20022.Auth047001.SupplementaryData1
     ISO20022.Auth047001.FinancialInstrumentReportingCountryCodeReportV01 *-- ISO20022.Auth047001.SecuritiesCountryIdentification2
@@ -22,7 +22,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth047001.SupplementaryData1>||XmlElement()||
-|#|CtryData|List<ISO20022.Auth047001.SecuritiesCountryIdentification2>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth047001.SupplementaryData1>||XmlElement()||
+|#|CtryData|global::System.Collections.Generic.List<ISO20022.Auth047001.SecuritiesCountryIdentification2>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""CtryData""",CtryData),validList("""CtryData""",CtryData),validElement(CtryData))|
 

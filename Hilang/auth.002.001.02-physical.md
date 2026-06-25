@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth002001.InformationRequestResponseV02 {
-        # SplmtryData  : List~ISO20022.Auth002001.SupplementaryData1~
-        # RtrInd  : List~ISO20022.Auth002001.ReturnIndicator2~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth002001.SupplementaryData1~
+        # RtrInd  : global::System.Collections.Generic.List~ISO20022.Auth002001.ReturnIndicator2~
         # SchCrit  : ISO20022.Auth002001.SearchCriteria2Choice
         # RspnSts  : String
         # InvstgtnId  : String
@@ -27,8 +27,8 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth002001.SupplementaryData1>||XmlElement()||
-|#|RtrInd|List<ISO20022.Auth002001.ReturnIndicator2>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth002001.SupplementaryData1>||XmlElement()||
+|#|RtrInd|global::System.Collections.Generic.List<ISO20022.Auth002001.ReturnIndicator2>||XmlElement()||
 |#|SchCrit|ISO20022.Auth002001.SearchCriteria2Choice||XmlElement()||
 |#|RspnSts|String||XmlElement()||
 |#|InvstgtnId|String||XmlElement()||

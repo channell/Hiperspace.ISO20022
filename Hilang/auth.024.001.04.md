@@ -1,9 +1,9 @@
 # auth.024.001.04
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -91,7 +91,7 @@ classDiagram
     ISO20022.Auth024001.ClearingSystemMemberIdentification2 *-- ISO20022.Auth024001.ClearingSystemIdentification2Choice
     class ISO20022.Auth024001.Contact13 {
         + PrefrdMtd  : String
-        + Othr  : List~ISO20022.Auth024001.OtherContact1~
+        + Othr  : global::System.Collections.Generic.List~ISO20022.Auth024001.OtherContact1~
         + Dept  : String
         + Rspnsblty  : String
         + JobTitl  : String
@@ -201,7 +201,7 @@ classDiagram
         DOCT = 
     }
     class ISO20022.Auth024001.OrganisationIdentification39 {
-        + Othr  : List~ISO20022.Auth024001.GenericOrganisationIdentification3~
+        + Othr  : global::System.Collections.Generic.List~ISO20022.Auth024001.GenericOrganisationIdentification3~
         + LEI  : String
         + AnyBIC  : String
     }
@@ -237,15 +237,15 @@ classDiagram
     ISO20022.Auth024001.PartyIdentification272 *-- ISO20022.Auth024001.Party52Choice
     ISO20022.Auth024001.PartyIdentification272 *-- ISO20022.Auth024001.PostalAddress27
     class ISO20022.Auth024001.PaymentRegulatoryInformationNotificationV04 {
-        # SplmtryData  : List~ISO20022.Auth024001.SupplementaryData1~
-        # TxNtfctn  : List~ISO20022.Auth024001.RegulatoryReportingNotification4~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth024001.SupplementaryData1~
+        # TxNtfctn  : global::System.Collections.Generic.List~ISO20022.Auth024001.RegulatoryReportingNotification4~
         # GrpHdr  : ISO20022.Auth024001.CurrencyControlHeader9
     }
     ISO20022.Auth024001.PaymentRegulatoryInformationNotificationV04 *-- ISO20022.Auth024001.SupplementaryData1
     ISO20022.Auth024001.PaymentRegulatoryInformationNotificationV04 *-- ISO20022.Auth024001.RegulatoryReportingNotification4
     ISO20022.Auth024001.PaymentRegulatoryInformationNotificationV04 *-- ISO20022.Auth024001.CurrencyControlHeader9
     class ISO20022.Auth024001.PersonIdentification18 {
-        + Othr  : List~ISO20022.Auth024001.GenericPersonIdentification2~
+        + Othr  : global::System.Collections.Generic.List~ISO20022.Auth024001.GenericPersonIdentification2~
         + DtAndPlcOfBirth  : ISO20022.Auth024001.DateAndPlaceOfBirth1
     }
     ISO20022.Auth024001.PersonIdentification18 *-- ISO20022.Auth024001.GenericPersonIdentification2
@@ -255,7 +255,7 @@ classDiagram
         + Cd  : String
     }
     class ISO20022.Auth024001.PostalAddress27 {
-        + AdrLine  : List~String~
+        + AdrLine  : global::System.Collections.Generic.List~String~
         + Ctry  : String
         + CtrySubDvsn  : String
         + DstrctNm  : String
@@ -297,7 +297,7 @@ classDiagram
         + Cd  : String
     }
     class ISO20022.Auth024001.RegulatoryReportingNotification4 {
-        + TxCert  : List~ISO20022.Auth024001.TransactionCertificate4~
+        + TxCert  : global::System.Collections.Generic.List~ISO20022.Auth024001.TransactionCertificate4~
         + AcctSvcr  : ISO20022.Auth024001.BranchAndFinancialInstitutionIdentification8
         + AcctOwnr  : ISO20022.Auth024001.PartyIdentification272
         + TxNtfctnId  : String
@@ -315,8 +315,8 @@ classDiagram
     class ISO20022.Auth024001.SupplementaryDataEnvelope1 {
     }
     class ISO20022.Auth024001.TransactionCertificate4 {
-        + SplmtryData  : List~ISO20022.Auth024001.SupplementaryData1~
-        + CertRcrd  : List~ISO20022.Auth024001.TransactionCertificateRecord2~
+        + SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth024001.SupplementaryData1~
+        + CertRcrd  : global::System.Collections.Generic.List~ISO20022.Auth024001.TransactionCertificateRecord2~
         + Amdmnt  : ISO20022.Auth024001.DocumentAmendment1
         + BkAcctDmcltnCtry  : String
         + Acct  : ISO20022.Auth024001.CashAccount40
@@ -347,7 +347,7 @@ classDiagram
     ISO20022.Auth024001.TransactionCertificateContract2 *-- ISO20022.Auth024001.ActiveCurrencyAndAmount
     ISO20022.Auth024001.TransactionCertificateContract2 *-- ISO20022.Auth024001.ContractRegistrationReference2Choice
     class ISO20022.Auth024001.TransactionCertificateRecord2 {
-        + Attchmnt  : List~ISO20022.Auth024001.DocumentGeneralInformation5~
+        + Attchmnt  : global::System.Collections.Generic.List~ISO20022.Auth024001.DocumentGeneralInformation5~
         + Ctrct  : ISO20022.Auth024001.TransactionCertificateContract2
         + Tx  : ISO20022.Auth024001.TransactionCertificate5
         + DocSubmitgPrcdr  : String
@@ -356,12 +356,12 @@ classDiagram
     ISO20022.Auth024001.TransactionCertificateRecord2 *-- ISO20022.Auth024001.DocumentGeneralInformation5
     ISO20022.Auth024001.TransactionCertificateRecord2 *-- ISO20022.Auth024001.TransactionCertificateContract2
     ISO20022.Auth024001.TransactionCertificateRecord2 *-- ISO20022.Auth024001.TransactionCertificate5
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -373,13 +373,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -559,7 +559,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|PrefrdMtd|String||XmlElement()||
-|+|Othr|List<ISO20022.Auth024001.OtherContact1>||XmlElement()||
+|+|Othr|global::System.Collections.Generic.List<ISO20022.Auth024001.OtherContact1>||XmlElement()||
 |+|Dept|String||XmlElement()||
 |+|Rspnsblty|String||XmlElement()||
 |+|JobTitl|String||XmlElement()||
@@ -777,7 +777,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Othr|List<ISO20022.Auth024001.GenericOrganisationIdentification3>||XmlElement()||
+|+|Othr|global::System.Collections.Generic.List<ISO20022.Auth024001.GenericOrganisationIdentification3>||XmlElement()||
 |+|LEI|String||XmlElement()||
 |+|AnyBIC|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Othr""",Othr),validElement(Othr),validPattern("""LEI""",LEI,"""[A-Z0-9]{18,18}[0-9]{2,2}"""),validPattern("""AnyBIC""",AnyBIC,"""[A-Z0-9]{4,4}[A-Z]{2,2}[A-Z0-9]{2,2}([A-Z0-9]{3,3}){0,1}"""))|
@@ -847,8 +847,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth024001.SupplementaryData1>||XmlElement()||
-|#|TxNtfctn|List<ISO20022.Auth024001.RegulatoryReportingNotification4>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth024001.SupplementaryData1>||XmlElement()||
+|#|TxNtfctn|global::System.Collections.Generic.List<ISO20022.Auth024001.RegulatoryReportingNotification4>||XmlElement()||
 |#|GrpHdr|ISO20022.Auth024001.CurrencyControlHeader9||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""TxNtfctn""",TxNtfctn),validList("""TxNtfctn""",TxNtfctn),validElement(TxNtfctn),validElement(GrpHdr))|
 
@@ -859,7 +859,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Othr|List<ISO20022.Auth024001.GenericPersonIdentification2>||XmlElement()||
+|+|Othr|global::System.Collections.Generic.List<ISO20022.Auth024001.GenericPersonIdentification2>||XmlElement()||
 |+|DtAndPlcOfBirth|ISO20022.Auth024001.DateAndPlaceOfBirth1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Othr""",Othr),validElement(Othr),validElement(DtAndPlcOfBirth))|
 
@@ -881,7 +881,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AdrLine|List<String>||XmlElement()||
+|+|AdrLine|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|Ctry|String||XmlElement()||
 |+|CtrySubDvsn|String||XmlElement()||
 |+|DstrctNm|String||XmlElement()||
@@ -955,7 +955,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|TxCert|List<ISO20022.Auth024001.TransactionCertificate4>||XmlElement()||
+|+|TxCert|global::System.Collections.Generic.List<ISO20022.Auth024001.TransactionCertificate4>||XmlElement()||
 |+|AcctSvcr|ISO20022.Auth024001.BranchAndFinancialInstitutionIdentification8||XmlElement()||
 |+|AcctOwnr|ISO20022.Auth024001.PartyIdentification272||XmlElement()||
 |+|TxNtfctnId|String||XmlElement()||
@@ -997,8 +997,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|SplmtryData|List<ISO20022.Auth024001.SupplementaryData1>||XmlElement()||
-|+|CertRcrd|List<ISO20022.Auth024001.TransactionCertificateRecord2>||XmlElement()||
+|+|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth024001.SupplementaryData1>||XmlElement()||
+|+|CertRcrd|global::System.Collections.Generic.List<ISO20022.Auth024001.TransactionCertificateRecord2>||XmlElement()||
 |+|Amdmnt|ISO20022.Auth024001.DocumentAmendment1||XmlElement()||
 |+|BkAcctDmcltnCtry|String||XmlElement()||
 |+|Acct|ISO20022.Auth024001.CashAccount40||XmlElement()||
@@ -1041,7 +1041,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Attchmnt|List<ISO20022.Auth024001.DocumentGeneralInformation5>||XmlElement()||
+|+|Attchmnt|global::System.Collections.Generic.List<ISO20022.Auth024001.DocumentGeneralInformation5>||XmlElement()||
 |+|Ctrct|ISO20022.Auth024001.TransactionCertificateContract2||XmlElement()||
 |+|Tx|ISO20022.Auth024001.TransactionCertificate5||XmlElement()||
 |+|DocSubmitgPrcdr|String||XmlElement()||
@@ -1050,7 +1050,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -1058,6 +1058,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

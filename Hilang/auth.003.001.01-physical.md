@@ -2,7 +2,7 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth003001.InformationRequestStatusChangeNotificationV01 {
-        # SplmtryData  : List~ISO20022.Auth003001.SupplementaryData1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth003001.SupplementaryData1~
         # CnfdtltySts  : String
         # OrgnlBizQry  : String
     }
@@ -22,7 +22,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth003001.SupplementaryData1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth003001.SupplementaryData1>||XmlElement()||
 |#|CnfdtltySts|String||XmlElement()||
 |#|OrgnlBizQry|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData))|

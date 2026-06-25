@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth061001.CCPInvestmentsReportV02 {
-        # SplmtryData  : List~ISO20022.Auth061001.SupplementaryData1~
-        # Invstmt  : List~ISO20022.Auth061001.Investment2Choice~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth061001.SupplementaryData1~
+        # Invstmt  : global::System.Collections.Generic.List~ISO20022.Auth061001.Investment2Choice~
     }
     ISO20022.Auth061001.CCPInvestmentsReportV02 *-- ISO20022.Auth061001.SupplementaryData1
     ISO20022.Auth061001.CCPInvestmentsReportV02 *-- ISO20022.Auth061001.Investment2Choice
@@ -22,7 +22,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth061001.SupplementaryData1>||XmlElement()||
-|#|Invstmt|List<ISO20022.Auth061001.Investment2Choice>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth061001.SupplementaryData1>||XmlElement()||
+|#|Invstmt|global::System.Collections.Generic.List<ISO20022.Auth061001.Investment2Choice>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""Invstmt""",Invstmt),validList("""Invstmt""",Invstmt),validElement(Invstmt))|
 

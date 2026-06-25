@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth024001.PaymentRegulatoryInformationNotificationV04 {
-        # SplmtryData  : List~ISO20022.Auth024001.SupplementaryData1~
-        # TxNtfctn  : List~ISO20022.Auth024001.RegulatoryReportingNotification4~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth024001.SupplementaryData1~
+        # TxNtfctn  : global::System.Collections.Generic.List~ISO20022.Auth024001.RegulatoryReportingNotification4~
         # GrpHdr  : ISO20022.Auth024001.CurrencyControlHeader9
     }
     ISO20022.Auth024001.PaymentRegulatoryInformationNotificationV04 *-- ISO20022.Auth024001.SupplementaryData1
@@ -24,8 +24,8 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth024001.SupplementaryData1>||XmlElement()||
-|#|TxNtfctn|List<ISO20022.Auth024001.RegulatoryReportingNotification4>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth024001.SupplementaryData1>||XmlElement()||
+|#|TxNtfctn|global::System.Collections.Generic.List<ISO20022.Auth024001.RegulatoryReportingNotification4>||XmlElement()||
 |#|GrpHdr|ISO20022.Auth024001.CurrencyControlHeader9||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""TxNtfctn""",TxNtfctn),validList("""TxNtfctn""",TxNtfctn),validElement(TxNtfctn),validElement(GrpHdr))|
 

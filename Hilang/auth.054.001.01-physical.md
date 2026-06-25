@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth054001.CCPClearingMemberReportV01 {
-        # SplmtryData  : List~ISO20022.Auth054001.SupplementaryData1~
-        # ClrMmb  : List~ISO20022.Auth054001.ClearingMember1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth054001.SupplementaryData1~
+        # ClrMmb  : global::System.Collections.Generic.List~ISO20022.Auth054001.ClearingMember1~
     }
     ISO20022.Auth054001.CCPClearingMemberReportV01 *-- ISO20022.Auth054001.SupplementaryData1
     ISO20022.Auth054001.CCPClearingMemberReportV01 *-- ISO20022.Auth054001.ClearingMember1
@@ -22,7 +22,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth054001.SupplementaryData1>||XmlElement()||
-|#|ClrMmb|List<ISO20022.Auth054001.ClearingMember1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth054001.SupplementaryData1>||XmlElement()||
+|#|ClrMmb|global::System.Collections.Generic.List<ISO20022.Auth054001.ClearingMember1>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""ClrMmb""",ClrMmb),validList("""ClrMmb""",ClrMmb),validElement(ClrMmb))|
 

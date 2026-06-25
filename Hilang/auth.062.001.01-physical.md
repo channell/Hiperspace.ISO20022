@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth062001.CCPLiquidityStressTestingDefinitionReportV01 {
-        # SplmtryData  : List~ISO20022.Auth062001.SupplementaryData1~
-        # LqdtyStrssScnroDef  : List~ISO20022.Auth062001.LiquidityStressScenarioDefinition1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth062001.SupplementaryData1~
+        # LqdtyStrssScnroDef  : global::System.Collections.Generic.List~ISO20022.Auth062001.LiquidityStressScenarioDefinition1~
     }
     ISO20022.Auth062001.CCPLiquidityStressTestingDefinitionReportV01 *-- ISO20022.Auth062001.SupplementaryData1
     ISO20022.Auth062001.CCPLiquidityStressTestingDefinitionReportV01 *-- ISO20022.Auth062001.LiquidityStressScenarioDefinition1
@@ -22,7 +22,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth062001.SupplementaryData1>||XmlElement()||
-|#|LqdtyStrssScnroDef|List<ISO20022.Auth062001.LiquidityStressScenarioDefinition1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth062001.SupplementaryData1>||XmlElement()||
+|#|LqdtyStrssScnroDef|global::System.Collections.Generic.List<ISO20022.Auth062001.LiquidityStressScenarioDefinition1>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""LqdtyStrssScnroDef""",LqdtyStrssScnroDef),validList("""LqdtyStrssScnroDef""",LqdtyStrssScnroDef),validElement(LqdtyStrssScnroDef))|
 

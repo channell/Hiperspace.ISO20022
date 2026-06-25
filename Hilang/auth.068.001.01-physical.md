@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth068001.CCPAccountPositionReportV01 {
-        # SplmtryData  : List~ISO20022.Auth068001.SupplementaryData1~
-        # Prtfl  : List~ISO20022.Auth068001.PositionAccount2~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth068001.SupplementaryData1~
+        # Prtfl  : global::System.Collections.Generic.List~ISO20022.Auth068001.PositionAccount2~
     }
     ISO20022.Auth068001.CCPAccountPositionReportV01 *-- ISO20022.Auth068001.SupplementaryData1
     ISO20022.Auth068001.CCPAccountPositionReportV01 *-- ISO20022.Auth068001.PositionAccount2
@@ -22,7 +22,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth068001.SupplementaryData1>||XmlElement()||
-|#|Prtfl|List<ISO20022.Auth068001.PositionAccount2>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth068001.SupplementaryData1>||XmlElement()||
+|#|Prtfl|global::System.Collections.Generic.List<ISO20022.Auth068001.PositionAccount2>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""Prtfl""",Prtfl),validList("""Prtfl""",Prtfl),validElement(Prtfl))|
 

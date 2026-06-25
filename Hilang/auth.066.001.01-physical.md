@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth066001.CCPBackTestingResultReportV01 {
-        # SplmtryData  : List~ISO20022.Auth066001.SupplementaryData1~
-        # MnthlyRslt  : List~ISO20022.Auth066001.MonthlyResult1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth066001.SupplementaryData1~
+        # MnthlyRslt  : global::System.Collections.Generic.List~ISO20022.Auth066001.MonthlyResult1~
     }
     ISO20022.Auth066001.CCPBackTestingResultReportV01 *-- ISO20022.Auth066001.SupplementaryData1
     ISO20022.Auth066001.CCPBackTestingResultReportV01 *-- ISO20022.Auth066001.MonthlyResult1
@@ -22,7 +22,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth066001.SupplementaryData1>||XmlElement()||
-|#|MnthlyRslt|List<ISO20022.Auth066001.MonthlyResult1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth066001.SupplementaryData1>||XmlElement()||
+|#|MnthlyRslt|global::System.Collections.Generic.List<ISO20022.Auth066001.MonthlyResult1>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""MnthlyRslt""",MnthlyRslt),validList("""MnthlyRslt""",MnthlyRslt),validElement(MnthlyRslt))|
 

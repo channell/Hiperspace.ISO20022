@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth042001.FinancialInstrumentReportingInvalidReferenceDataReportV02 {
-        # SplmtryData  : List~ISO20022.Auth042001.SupplementaryData1~
-        # FinInstrms  : List~ISO20022.Auth042001.SecuritiesInvalidReferenceDataReport4~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth042001.SupplementaryData1~
+        # FinInstrms  : global::System.Collections.Generic.List~ISO20022.Auth042001.SecuritiesInvalidReferenceDataReport4~
         # NbOfRcrds  : Decimal
         # DtPrd  : ISO20022.Auth042001.Period4Choice
     }
@@ -25,8 +25,8 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth042001.SupplementaryData1>||XmlElement()||
-|#|FinInstrms|List<ISO20022.Auth042001.SecuritiesInvalidReferenceDataReport4>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth042001.SupplementaryData1>||XmlElement()||
+|#|FinInstrms|global::System.Collections.Generic.List<ISO20022.Auth042001.SecuritiesInvalidReferenceDataReport4>||XmlElement()||
 |#|NbOfRcrds|Decimal||XmlElement()||
 |#|DtPrd|ISO20022.Auth042001.Period4Choice||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""FinInstrms""",FinInstrms),validList("""FinInstrms""",FinInstrms),validElement(FinInstrms),validElement(DtPrd))|

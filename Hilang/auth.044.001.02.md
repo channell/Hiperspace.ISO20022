@@ -1,9 +1,9 @@
 # auth.044.001.02
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -19,8 +19,8 @@ classDiagram
         SHRS = 
     }
     class ISO20022.Auth044001.FinancialInstrumentReportingEquityTradingActivityResultV02 {
-        # SplmtryData  : List~ISO20022.Auth044001.SupplementaryData1~
-        # EqtyTrnsprncyData  : List~ISO20022.Auth044001.TransparencyDataReport17~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth044001.SupplementaryData1~
+        # EqtyTrnsprncyData  : global::System.Collections.Generic.List~ISO20022.Auth044001.TransparencyDataReport17~
         # RptHdr  : ISO20022.Auth044001.SecuritiesMarketReportHeader1
     }
     ISO20022.Auth044001.FinancialInstrumentReportingEquityTradingActivityResultV02 *-- ISO20022.Auth044001.SupplementaryData1
@@ -102,12 +102,12 @@ classDiagram
         SINT = 
         YEAR = 
     }
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -119,13 +119,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -170,8 +170,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth044001.SupplementaryData1>||XmlElement()||
-|#|EqtyTrnsprncyData|List<ISO20022.Auth044001.TransparencyDataReport17>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth044001.SupplementaryData1>||XmlElement()||
+|#|EqtyTrnsprncyData|global::System.Collections.Generic.List<ISO20022.Auth044001.TransparencyDataReport17>||XmlElement()||
 |#|RptHdr|ISO20022.Auth044001.SecuritiesMarketReportHeader1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""EqtyTrnsprncyData""",EqtyTrnsprncyData),validList("""EqtyTrnsprncyData""",EqtyTrnsprncyData),validElement(EqtyTrnsprncyData),validElement(RptHdr))|
 
@@ -325,7 +325,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -333,6 +333,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

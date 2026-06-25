@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth059001.CCPIncomeStatementAndCapitalAdequacyReportV02 {
-        # SplmtryData  : List~ISO20022.Auth059001.SupplementaryData1~
-        # HpthtclCptlMeasr  : List~ISO20022.Auth059001.HypotheticalCapitalMeasure1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth059001.SupplementaryData1~
+        # HpthtclCptlMeasr  : global::System.Collections.Generic.List~ISO20022.Auth059001.HypotheticalCapitalMeasure1~
         # LqdFinRsrcs  : ISO20022.Auth059001.ActiveCurrencyAndAmount
         # TtlCptl  : ISO20022.Auth059001.ActiveCurrencyAndAmount
         # CptlRqrmnts  : ISO20022.Auth059001.CapitalRequirement1
@@ -30,8 +30,8 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth059001.SupplementaryData1>||XmlElement()||
-|#|HpthtclCptlMeasr|List<ISO20022.Auth059001.HypotheticalCapitalMeasure1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth059001.SupplementaryData1>||XmlElement()||
+|#|HpthtclCptlMeasr|global::System.Collections.Generic.List<ISO20022.Auth059001.HypotheticalCapitalMeasure1>||XmlElement()||
 |#|LqdFinRsrcs|ISO20022.Auth059001.ActiveCurrencyAndAmount||XmlElement()||
 |#|TtlCptl|ISO20022.Auth059001.ActiveCurrencyAndAmount||XmlElement()||
 |#|CptlRqrmnts|ISO20022.Auth059001.CapitalRequirement1||XmlElement()||

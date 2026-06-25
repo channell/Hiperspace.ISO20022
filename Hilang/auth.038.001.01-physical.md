@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth038001.InvoiceTaxReportStatusAdviceV01 {
-        # SplmtryData  : List~ISO20022.Auth038001.SupplementaryData1~
-        # TxSts  : List~ISO20022.Auth038001.InvoiceTaxReportTransactionStatus1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth038001.SupplementaryData1~
+        # TxSts  : global::System.Collections.Generic.List~ISO20022.Auth038001.InvoiceTaxReportTransactionStatus1~
         # StsRptHdr  : ISO20022.Auth038001.InvoiceTaxStatusReportHeader1
     }
     ISO20022.Auth038001.InvoiceTaxReportStatusAdviceV01 *-- ISO20022.Auth038001.SupplementaryData1
@@ -24,8 +24,8 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth038001.SupplementaryData1>||XmlElement()||
-|#|TxSts|List<ISO20022.Auth038001.InvoiceTaxReportTransactionStatus1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth038001.SupplementaryData1>||XmlElement()||
+|#|TxSts|global::System.Collections.Generic.List<ISO20022.Auth038001.InvoiceTaxReportTransactionStatus1>||XmlElement()||
 |#|StsRptHdr|ISO20022.Auth038001.InvoiceTaxStatusReportHeader1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validList("""TxSts""",TxSts),validElement(TxSts),validElement(StsRptHdr))|
 

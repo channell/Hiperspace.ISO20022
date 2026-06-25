@@ -1,20 +1,20 @@
 # auth.054.001.01
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
     class ISO20022.Auth054001.CCPClearingMemberReportV01 {
-        # SplmtryData  : List~ISO20022.Auth054001.SupplementaryData1~
-        # ClrMmb  : List~ISO20022.Auth054001.ClearingMember1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth054001.SupplementaryData1~
+        # ClrMmb  : global::System.Collections.Generic.List~ISO20022.Auth054001.ClearingMember1~
     }
     ISO20022.Auth054001.CCPClearingMemberReportV01 *-- ISO20022.Auth054001.SupplementaryData1
     ISO20022.Auth054001.CCPClearingMemberReportV01 *-- ISO20022.Auth054001.ClearingMember1
     class ISO20022.Auth054001.ClearingAccount1 {
-        + CollAcctOwnr  : List~ISO20022.Auth054001.CollateralAccount5~
+        + CollAcctOwnr  : global::System.Collections.Generic.List~ISO20022.Auth054001.CollateralAccount5~
         + AcctTp  : String
     }
     ISO20022.Auth054001.ClearingAccount1 *-- ISO20022.Auth054001.CollateralAccount5
@@ -25,7 +25,7 @@ classDiagram
         NOSA = 
     }
     class ISO20022.Auth054001.ClearingMember1 {
-        + ClrAcctOwnr  : List~ISO20022.Auth054001.ClearingAccount1~
+        + ClrAcctOwnr  : global::System.Collections.Generic.List~ISO20022.Auth054001.ClearingAccount1~
         + SpnsrgClrMmbId  : ISO20022.Auth054001.PartyIdentification118Choice
         + MmbshVldTo  : DateTime
         + MmbshVldFr  : DateTime
@@ -41,7 +41,7 @@ classDiagram
     class ISO20022.Auth054001.CollateralAccount5 {
         + CollSgrtnByVal  : String
         + TitlTrfCollArrgmnt  : String
-        + RltdMrgnAcct  : List~ISO20022.Auth054001.MarginAccount1~
+        + RltdMrgnAcct  : global::System.Collections.Generic.List~ISO20022.Auth054001.MarginAccount1~
         + Id  : ISO20022.Auth054001.PartyIdentification118Choice
     }
     ISO20022.Auth054001.CollateralAccount5 *-- ISO20022.Auth054001.MarginAccount1
@@ -65,7 +65,7 @@ classDiagram
         + Id  : String
     }
     class ISO20022.Auth054001.MarginAccount1 {
-        + PosAcct  : List~ISO20022.Auth054001.PositionAccount1~
+        + PosAcct  : global::System.Collections.Generic.List~ISO20022.Auth054001.PositionAccount1~
         + Id  : ISO20022.Auth054001.PartyIdentification118Choice
     }
     ISO20022.Auth054001.MarginAccount1 *-- ISO20022.Auth054001.PositionAccount1
@@ -86,12 +86,12 @@ classDiagram
     ISO20022.Auth054001.SupplementaryData1 *-- ISO20022.Auth054001.SupplementaryDataEnvelope1
     class ISO20022.Auth054001.SupplementaryDataEnvelope1 {
     }
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -103,13 +103,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -120,8 +120,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth054001.SupplementaryData1>||XmlElement()||
-|#|ClrMmb|List<ISO20022.Auth054001.ClearingMember1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth054001.SupplementaryData1>||XmlElement()||
+|#|ClrMmb|global::System.Collections.Generic.List<ISO20022.Auth054001.ClearingMember1>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""ClrMmb""",ClrMmb),validList("""ClrMmb""",ClrMmb),validElement(ClrMmb))|
 
 ---
@@ -131,7 +131,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|CollAcctOwnr|List<ISO20022.Auth054001.CollateralAccount5>||XmlElement()||
+|+|CollAcctOwnr|global::System.Collections.Generic.List<ISO20022.Auth054001.CollateralAccount5>||XmlElement()||
 |+|AcctTp|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""CollAcctOwnr""",CollAcctOwnr),validList("""CollAcctOwnr""",CollAcctOwnr),validElement(CollAcctOwnr))|
 
@@ -154,7 +154,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|ClrAcctOwnr|List<ISO20022.Auth054001.ClearingAccount1>||XmlElement()||
+|+|ClrAcctOwnr|global::System.Collections.Generic.List<ISO20022.Auth054001.ClearingAccount1>||XmlElement()||
 |+|SpnsrgClrMmbId|ISO20022.Auth054001.PartyIdentification118Choice||XmlElement()||
 |+|MmbshVldTo|DateTime||XmlElement()||
 |+|MmbshVldFr|DateTime||XmlElement()||
@@ -173,7 +173,7 @@ edge between nodes
 |-|-|-|-|-|-|
 |+|CollSgrtnByVal|String||XmlElement()||
 |+|TitlTrfCollArrgmnt|String||XmlElement()||
-|+|RltdMrgnAcct|List<ISO20022.Auth054001.MarginAccount1>||XmlElement()||
+|+|RltdMrgnAcct|global::System.Collections.Generic.List<ISO20022.Auth054001.MarginAccount1>||XmlElement()||
 |+|Id|ISO20022.Auth054001.PartyIdentification118Choice||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""RltdMrgnAcct""",RltdMrgnAcct),validList("""RltdMrgnAcct""",RltdMrgnAcct),validElement(RltdMrgnAcct),validElement(Id))|
 
@@ -225,7 +225,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|PosAcct|List<ISO20022.Auth054001.PositionAccount1>||XmlElement()||
+|+|PosAcct|global::System.Collections.Generic.List<ISO20022.Auth054001.PositionAccount1>||XmlElement()||
 |+|Id|ISO20022.Auth054001.PartyIdentification118Choice||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""PosAcct""",PosAcct),validList("""PosAcct""",PosAcct),validElement(PosAcct),validElement(Id))|
 
@@ -272,7 +272,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -280,6 +280,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

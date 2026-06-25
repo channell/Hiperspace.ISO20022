@@ -2,9 +2,9 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth060001.CCPDailyCashFlowsReportV02 {
-        # SplmtryData  : List~ISO20022.Auth060001.SupplementaryData1~
-        # SttlmAgt  : List~ISO20022.Auth060001.SettlementAgent2~
-        # CncntrtnAgt  : List~ISO20022.Auth060001.ConcentrationAgent1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth060001.SupplementaryData1~
+        # SttlmAgt  : global::System.Collections.Generic.List~ISO20022.Auth060001.SettlementAgent2~
+        # CncntrtnAgt  : global::System.Collections.Generic.List~ISO20022.Auth060001.ConcentrationAgent1~
     }
     ISO20022.Auth060001.CCPDailyCashFlowsReportV02 *-- ISO20022.Auth060001.SupplementaryData1
     ISO20022.Auth060001.CCPDailyCashFlowsReportV02 *-- ISO20022.Auth060001.SettlementAgent2
@@ -24,8 +24,8 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth060001.SupplementaryData1>||XmlElement()||
-|#|SttlmAgt|List<ISO20022.Auth060001.SettlementAgent2>||XmlElement()||
-|#|CncntrtnAgt|List<ISO20022.Auth060001.ConcentrationAgent1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth060001.SupplementaryData1>||XmlElement()||
+|#|SttlmAgt|global::System.Collections.Generic.List<ISO20022.Auth060001.SettlementAgent2>||XmlElement()||
+|#|CncntrtnAgt|global::System.Collections.Generic.List<ISO20022.Auth060001.ConcentrationAgent1>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""SttlmAgt""",SttlmAgt),validList("""SttlmAgt""",SttlmAgt),validElement(SttlmAgt),validRequired("""CncntrtnAgt""",CncntrtnAgt),validList("""CncntrtnAgt""",CncntrtnAgt),validElement(CncntrtnAgt))|
 

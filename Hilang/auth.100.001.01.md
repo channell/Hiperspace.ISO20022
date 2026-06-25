@@ -1,9 +1,9 @@
 # auth.100.001.01
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -31,7 +31,7 @@ classDiagram
         NOTX = 
     }
     class ISO20022.Auth100001.SecuritiesSettlementSystemIdentification2 {
-        + RspnsblPty  : List~ISO20022.Auth100001.Contact9~
+        + RspnsblPty  : global::System.Collections.Generic.List~ISO20022.Auth100001.Contact9~
         + LEI  : String
         + CSDLglNm  : String
         + CtryOfJursdctn  : String
@@ -41,7 +41,7 @@ classDiagram
     ISO20022.Auth100001.SecuritiesSettlementSystemIdentification2 *-- ISO20022.Auth100001.Contact9
     class ISO20022.Auth100001.SecurityIdentification19 {
         + Desc  : String
-        + OthrId  : List~ISO20022.Auth100001.OtherIdentification1~
+        + OthrId  : global::System.Collections.Generic.List~ISO20022.Auth100001.OtherIdentification1~
         + ISIN  : String
     }
     ISO20022.Auth100001.SecurityIdentification19 *-- ISO20022.Auth100001.OtherIdentification1
@@ -143,7 +143,7 @@ classDiagram
         + FlsPerTxTp  : ISO20022.Auth100001.SettlementFailsTransactionType2
         + SctiesInFail  : ISO20022.Auth100001.SettlementFailsSecuritiesRange1
         + FlsPerFinInstrmTp  : ISO20022.Auth100001.SettlementFailsInstrument2
-        + FlsPerCcy  : List~ISO20022.Auth100001.SettlementFailsCurrency2~
+        + FlsPerCcy  : global::System.Collections.Generic.List~ISO20022.Auth100001.SettlementFailsCurrency2~
         + PtcptInFail  : ISO20022.Auth100001.SettlementFailsParticipantRange1
         + Ttl  : ISO20022.Auth100001.SettlementTotalData1
     }
@@ -176,8 +176,8 @@ classDiagram
     ISO20022.Auth100001.SettlementFailsInstrument2 *-- ISO20022.Auth100001.SettlementTotalData1Choice
     ISO20022.Auth100001.SettlementFailsInstrument2 *-- ISO20022.Auth100001.SettlementTotalData1Choice
     class ISO20022.Auth100001.SettlementFailsMonthlyReportV01 {
-        # SplmtryData  : List~ISO20022.Auth100001.SupplementaryData1~
-        # DalyData  : List~ISO20022.Auth100001.SettlementFailsDailyData3~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth100001.SupplementaryData1~
+        # DalyData  : global::System.Collections.Generic.List~ISO20022.Auth100001.SettlementFailsDailyData3~
         # MnthlyAggt  : ISO20022.Auth100001.SettlementFailsData3
         # RptHdr  : ISO20022.Auth100001.SettlementFailsReportHeader2
     }
@@ -192,8 +192,8 @@ classDiagram
     }
     ISO20022.Auth100001.SettlementFailsParticipant1 *-- ISO20022.Auth100001.SettlementTotalData1
     class ISO20022.Auth100001.SettlementFailsParticipantRange1 {
-        + HghstInVal  : List~ISO20022.Auth100001.SettlementFailsParticipant1~
-        + HghstInVol  : List~ISO20022.Auth100001.SettlementFailsParticipant1~
+        + HghstInVal  : global::System.Collections.Generic.List~ISO20022.Auth100001.SettlementFailsParticipant1~
+        + HghstInVol  : global::System.Collections.Generic.List~ISO20022.Auth100001.SettlementFailsParticipant1~
     }
     ISO20022.Auth100001.SettlementFailsParticipantRange1 *-- ISO20022.Auth100001.SettlementFailsParticipant1
     ISO20022.Auth100001.SettlementFailsParticipantRange1 *-- ISO20022.Auth100001.SettlementFailsParticipant1
@@ -212,8 +212,8 @@ classDiagram
     }
     ISO20022.Auth100001.SettlementFailsSecurities1 *-- ISO20022.Auth100001.SecurityIdentification19
     class ISO20022.Auth100001.SettlementFailsSecuritiesRange1 {
-        + HghstInVal  : List~ISO20022.Auth100001.SettlementFailsSecurities1~
-        + HghstInVol  : List~ISO20022.Auth100001.SettlementFailsSecurities1~
+        + HghstInVal  : global::System.Collections.Generic.List~ISO20022.Auth100001.SettlementFailsSecurities1~
+        + HghstInVol  : global::System.Collections.Generic.List~ISO20022.Auth100001.SettlementFailsSecurities1~
     }
     ISO20022.Auth100001.SettlementFailsSecuritiesRange1 *-- ISO20022.Auth100001.SettlementFailsSecurities1
     ISO20022.Auth100001.SettlementFailsSecuritiesRange1 *-- ISO20022.Auth100001.SettlementFailsSecurities1
@@ -234,7 +234,7 @@ classDiagram
         + MainRsns  : String
     }
     class ISO20022.Auth100001.SettlementFailureReason3 {
-        + Desc  : List~ISO20022.Auth100001.SettlementFailureReason2~
+        + Desc  : global::System.Collections.Generic.List~ISO20022.Auth100001.SettlementFailureReason2~
         + AvrgDrtn  : Decimal
     }
     ISO20022.Auth100001.SettlementFailureReason3 *-- ISO20022.Auth100001.SettlementFailureReason2
@@ -265,12 +265,12 @@ classDiagram
         AMND = 
         NEWT = 
     }
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -282,13 +282,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -365,7 +365,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|RspnsblPty|List<ISO20022.Auth100001.Contact9>||XmlElement()||
+|+|RspnsblPty|global::System.Collections.Generic.List<ISO20022.Auth100001.Contact9>||XmlElement()||
 |+|LEI|String||XmlElement()||
 |+|CSDLglNm|String||XmlElement()||
 |+|CtryOfJursdctn|String||XmlElement()||
@@ -381,7 +381,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|Desc|String||XmlElement()||
-|+|OthrId|List<ISO20022.Auth100001.OtherIdentification1>||XmlElement()||
+|+|OthrId|global::System.Collections.Generic.List<ISO20022.Auth100001.OtherIdentification1>||XmlElement()||
 |+|ISIN|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""OthrId""",OthrId),validElement(OthrId),validPattern("""ISIN""",ISIN,"""[A-Z]{2,2}[A-Z0-9]{9,9}[0-9]{1,1}"""))|
 
@@ -552,7 +552,7 @@ edge between nodes
 |+|FlsPerTxTp|ISO20022.Auth100001.SettlementFailsTransactionType2||XmlElement()||
 |+|SctiesInFail|ISO20022.Auth100001.SettlementFailsSecuritiesRange1||XmlElement()||
 |+|FlsPerFinInstrmTp|ISO20022.Auth100001.SettlementFailsInstrument2||XmlElement()||
-|+|FlsPerCcy|List<ISO20022.Auth100001.SettlementFailsCurrency2>||XmlElement()||
+|+|FlsPerCcy|global::System.Collections.Generic.List<ISO20022.Auth100001.SettlementFailsCurrency2>||XmlElement()||
 |+|PtcptInFail|ISO20022.Auth100001.SettlementFailsParticipantRange1||XmlElement()||
 |+|Ttl|ISO20022.Auth100001.SettlementTotalData1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(FailrRsn),validElement(TtlSttlmPnlties),validElement(FlsPerTxTp),validElement(SctiesInFail),validElement(FlsPerFinInstrmTp),validList("""FlsPerCcy""",FlsPerCcy),validElement(FlsPerCcy),validElement(PtcptInFail),validElement(Ttl))|
@@ -582,8 +582,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth100001.SupplementaryData1>||XmlElement()||
-|#|DalyData|List<ISO20022.Auth100001.SettlementFailsDailyData3>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth100001.SupplementaryData1>||XmlElement()||
+|#|DalyData|global::System.Collections.Generic.List<ISO20022.Auth100001.SettlementFailsDailyData3>||XmlElement()||
 |#|MnthlyAggt|ISO20022.Auth100001.SettlementFailsData3||XmlElement()||
 |#|RptHdr|ISO20022.Auth100001.SettlementFailsReportHeader2||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""DalyData""",DalyData),validList("""DalyData""",DalyData),validElement(DalyData),validElement(MnthlyAggt),validElement(RptHdr))|
@@ -607,8 +607,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|HghstInVal|List<ISO20022.Auth100001.SettlementFailsParticipant1>||XmlElement()||
-|+|HghstInVol|List<ISO20022.Auth100001.SettlementFailsParticipant1>||XmlElement()||
+|+|HghstInVal|global::System.Collections.Generic.List<ISO20022.Auth100001.SettlementFailsParticipant1>||XmlElement()||
+|+|HghstInVol|global::System.Collections.Generic.List<ISO20022.Auth100001.SettlementFailsParticipant1>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""HghstInVal""",HghstInVal),validList("""HghstInVal""",HghstInVal),validElement(HghstInVal),validRequired("""HghstInVol""",HghstInVol),validList("""HghstInVol""",HghstInVol),validElement(HghstInVol))|
 
 ---
@@ -643,8 +643,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|HghstInVal|List<ISO20022.Auth100001.SettlementFailsSecurities1>||XmlElement()||
-|+|HghstInVol|List<ISO20022.Auth100001.SettlementFailsSecurities1>||XmlElement()||
+|+|HghstInVal|global::System.Collections.Generic.List<ISO20022.Auth100001.SettlementFailsSecurities1>||XmlElement()||
+|+|HghstInVol|global::System.Collections.Generic.List<ISO20022.Auth100001.SettlementFailsSecurities1>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""HghstInVal""",HghstInVal),validList("""HghstInVal""",HghstInVal),validElement(HghstInVal),validRequired("""HghstInVol""",HghstInVol),validList("""HghstInVol""",HghstInVol),validElement(HghstInVol))|
 
 ---
@@ -679,7 +679,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Desc|List<ISO20022.Auth100001.SettlementFailureReason2>||XmlElement()||
+|+|Desc|global::System.Collections.Generic.List<ISO20022.Auth100001.SettlementFailureReason2>||XmlElement()||
 |+|AvrgDrtn|Decimal||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""Desc""",Desc),validList("""Desc""",Desc),validElement(Desc))|
 
@@ -740,7 +740,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -748,6 +748,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

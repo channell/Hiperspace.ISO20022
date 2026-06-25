@@ -1,9 +1,9 @@
 # auth.025.001.04
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -54,7 +54,7 @@ classDiagram
     ISO20022.Auth025001.ClearingSystemMemberIdentification2 *-- ISO20022.Auth025001.ClearingSystemIdentification2Choice
     class ISO20022.Auth025001.Contact13 {
         + PrefrdMtd  : String
-        + Othr  : List~ISO20022.Auth025001.OtherContact1~
+        + Othr  : global::System.Collections.Generic.List~ISO20022.Auth025001.OtherContact1~
         + Dept  : String
         + Rspnsblty  : String
         + JobTitl  : String
@@ -83,8 +83,8 @@ classDiagram
     ISO20022.Auth025001.CurrencyControlHeader9 *-- ISO20022.Auth025001.BranchAndFinancialInstitutionIdentification8
     ISO20022.Auth025001.CurrencyControlHeader9 *-- ISO20022.Auth025001.Party50Choice
     class ISO20022.Auth025001.CurrencyControlSupportingDocumentDeliveryV04 {
-        # SplmtryData  : List~ISO20022.Auth025001.SupplementaryData1~
-        # SpprtgDoc  : List~ISO20022.Auth025001.SupportingDocument4~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth025001.SupplementaryData1~
+        # SpprtgDoc  : global::System.Collections.Generic.List~ISO20022.Auth025001.SupportingDocument4~
         # GrpHdr  : ISO20022.Auth025001.CurrencyControlHeader9
     }
     ISO20022.Auth025001.CurrencyControlSupportingDocumentDeliveryV04 *-- ISO20022.Auth025001.SupplementaryData1
@@ -175,7 +175,7 @@ classDiagram
         DOCT = 
     }
     class ISO20022.Auth025001.OrganisationIdentification39 {
-        + Othr  : List~ISO20022.Auth025001.GenericOrganisationIdentification3~
+        + Othr  : global::System.Collections.Generic.List~ISO20022.Auth025001.GenericOrganisationIdentification3~
         + LEI  : String
         + AnyBIC  : String
     }
@@ -211,7 +211,7 @@ classDiagram
     ISO20022.Auth025001.PartyIdentification272 *-- ISO20022.Auth025001.Party52Choice
     ISO20022.Auth025001.PartyIdentification272 *-- ISO20022.Auth025001.PostalAddress27
     class ISO20022.Auth025001.PersonIdentification18 {
-        + Othr  : List~ISO20022.Auth025001.GenericPersonIdentification2~
+        + Othr  : global::System.Collections.Generic.List~ISO20022.Auth025001.GenericPersonIdentification2~
         + DtAndPlcOfBirth  : ISO20022.Auth025001.DateAndPlaceOfBirth1
     }
     ISO20022.Auth025001.PersonIdentification18 *-- ISO20022.Auth025001.GenericPersonIdentification2
@@ -221,7 +221,7 @@ classDiagram
         + Cd  : String
     }
     class ISO20022.Auth025001.PostalAddress27 {
-        + AdrLine  : List~String~
+        + AdrLine  : global::System.Collections.Generic.List~String~
         + Ctry  : String
         + CtrySubDvsn  : String
         + DstrctNm  : String
@@ -269,8 +269,8 @@ classDiagram
     class ISO20022.Auth025001.SupplementaryDataEnvelope1 {
     }
     class ISO20022.Auth025001.SupportingDocument4 {
-        + SplmtryData  : List~ISO20022.Auth025001.SupplementaryData1~
-        + Ntry  : List~ISO20022.Auth025001.SupportingDocumentEntry2~
+        + SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth025001.SupplementaryData1~
+        + Ntry  : global::System.Collections.Generic.List~ISO20022.Auth025001.SupportingDocumentEntry2~
         + CtrctRef  : ISO20022.Auth025001.ContractRegistrationReference2Choice
         + Amdmnt  : ISO20022.Auth025001.DocumentAmendment1
         + AcctSvcr  : ISO20022.Auth025001.BranchAndFinancialInstitutionIdentification8
@@ -287,7 +287,7 @@ classDiagram
     ISO20022.Auth025001.SupportingDocument4 *-- ISO20022.Auth025001.PartyIdentification272
     ISO20022.Auth025001.SupportingDocument4 *-- ISO20022.Auth025001.DocumentIdentification28
     class ISO20022.Auth025001.SupportingDocumentEntry2 {
-        + Attchmnt  : List~ISO20022.Auth025001.DocumentGeneralInformation5~
+        + Attchmnt  : global::System.Collections.Generic.List~ISO20022.Auth025001.DocumentGeneralInformation5~
         + AddtlInf  : String
         + MtrtyData  : String
         + NtryAmdmntId  : ISO20022.Auth025001.DocumentEntryAmendment1
@@ -308,12 +308,12 @@ classDiagram
     ISO20022.Auth025001.SupportingDocumentEntry2 *-- ISO20022.Auth025001.ActiveCurrencyAndAmount
     ISO20022.Auth025001.SupportingDocumentEntry2 *-- ISO20022.Auth025001.ActiveCurrencyAndAmount
     ISO20022.Auth025001.SupportingDocumentEntry2 *-- ISO20022.Auth025001.DocumentIdentification22
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -325,13 +325,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -438,7 +438,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|PrefrdMtd|String||XmlElement()||
-|+|Othr|List<ISO20022.Auth025001.OtherContact1>||XmlElement()||
+|+|Othr|global::System.Collections.Generic.List<ISO20022.Auth025001.OtherContact1>||XmlElement()||
 |+|Dept|String||XmlElement()||
 |+|Rspnsblty|String||XmlElement()||
 |+|JobTitl|String||XmlElement()||
@@ -484,8 +484,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth025001.SupplementaryData1>||XmlElement()||
-|#|SpprtgDoc|List<ISO20022.Auth025001.SupportingDocument4>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth025001.SupplementaryData1>||XmlElement()||
+|#|SpprtgDoc|global::System.Collections.Generic.List<ISO20022.Auth025001.SupportingDocument4>||XmlElement()||
 |#|GrpHdr|ISO20022.Auth025001.CurrencyControlHeader9||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""SpprtgDoc""",SpprtgDoc),validList("""SpprtgDoc""",SpprtgDoc),validElement(SpprtgDoc),validElement(GrpHdr))|
 
@@ -678,7 +678,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Othr|List<ISO20022.Auth025001.GenericOrganisationIdentification3>||XmlElement()||
+|+|Othr|global::System.Collections.Generic.List<ISO20022.Auth025001.GenericOrganisationIdentification3>||XmlElement()||
 |+|LEI|String||XmlElement()||
 |+|AnyBIC|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Othr""",Othr),validElement(Othr),validPattern("""LEI""",LEI,"""[A-Z0-9]{18,18)[0-9]{2,2)"""),validPattern("""AnyBIC""",AnyBIC,"""[A-Z0-9]{4,4)[A-Z]{2,2)[A-Z0-9]{2,2)([A-Z0-9]{3,3)){0,1)"""))|
@@ -748,7 +748,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Othr|List<ISO20022.Auth025001.GenericPersonIdentification2>||XmlElement()||
+|+|Othr|global::System.Collections.Generic.List<ISO20022.Auth025001.GenericPersonIdentification2>||XmlElement()||
 |+|DtAndPlcOfBirth|ISO20022.Auth025001.DateAndPlaceOfBirth1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Othr""",Othr),validElement(Othr),validElement(DtAndPlcOfBirth))|
 
@@ -770,7 +770,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AdrLine|List<String>||XmlElement()||
+|+|AdrLine|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|Ctry|String||XmlElement()||
 |+|CtrySubDvsn|String||XmlElement()||
 |+|DstrctNm|String||XmlElement()||
@@ -863,8 +863,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|SplmtryData|List<ISO20022.Auth025001.SupplementaryData1>||XmlElement()||
-|+|Ntry|List<ISO20022.Auth025001.SupportingDocumentEntry2>||XmlElement()||
+|+|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth025001.SupplementaryData1>||XmlElement()||
+|+|Ntry|global::System.Collections.Generic.List<ISO20022.Auth025001.SupportingDocumentEntry2>||XmlElement()||
 |+|CtrctRef|ISO20022.Auth025001.ContractRegistrationReference2Choice||XmlElement()||
 |+|Amdmnt|ISO20022.Auth025001.DocumentAmendment1||XmlElement()||
 |+|AcctSvcr|ISO20022.Auth025001.BranchAndFinancialInstitutionIdentification8||XmlElement()||
@@ -881,7 +881,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Attchmnt|List<ISO20022.Auth025001.DocumentGeneralInformation5>||XmlElement()||
+|+|Attchmnt|global::System.Collections.Generic.List<ISO20022.Auth025001.DocumentGeneralInformation5>||XmlElement()||
 |+|AddtlInf|String||XmlElement()||
 |+|MtrtyData|String||XmlElement()||
 |+|NtryAmdmntId|ISO20022.Auth025001.DocumentEntryAmendment1||XmlElement()||
@@ -897,7 +897,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -905,6 +905,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

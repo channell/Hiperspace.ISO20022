@@ -2,7 +2,7 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth013001.MoneyMarketUnsecuredMarketStatisticalReportV02 {
-        # SplmtryData  : List~ISO20022.Auth013001.SupplementaryData1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth013001.SupplementaryData1~
         # UscrdMktRpt  : ISO20022.Auth013001.UnsecuredMarketReport4Choice
         # RptHdr  : ISO20022.Auth013001.MoneyMarketReportHeader1
     }
@@ -24,7 +24,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth013001.SupplementaryData1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth013001.SupplementaryData1>||XmlElement()||
 |#|UscrdMktRpt|ISO20022.Auth013001.UnsecuredMarketReport4Choice||XmlElement()||
 |#|RptHdr|ISO20022.Auth013001.MoneyMarketReportHeader1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validElement(UscrdMktRpt),validElement(RptHdr))|

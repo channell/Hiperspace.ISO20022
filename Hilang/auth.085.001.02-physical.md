@@ -2,7 +2,7 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth085001.SecuritiesFinancingReportingMarginDataTransactionStateReportV02 {
-        # SplmtryData  : List~ISO20022.Auth085001.SupplementaryData1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth085001.SupplementaryData1~
         # TradData  : ISO20022.Auth085001.TradeData38Choice
     }
     ISO20022.Auth085001.SecuritiesFinancingReportingMarginDataTransactionStateReportV02 *-- ISO20022.Auth085001.SupplementaryData1
@@ -22,7 +22,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth085001.SupplementaryData1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth085001.SupplementaryData1>||XmlElement()||
 |#|TradData|ISO20022.Auth085001.TradeData38Choice||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validElement(TradData))|
 

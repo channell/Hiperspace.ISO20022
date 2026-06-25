@@ -14,8 +14,8 @@ classDiagram
     ISO20022.Auth034001.GroupHeader69 *-- ISO20022.Auth034001.PartyIdentification116
     ISO20022.Auth034001.GroupHeader69 *-- ISO20022.Auth034001.PartyIdentification116
     class ISO20022.Auth034001.InvoiceTaxReportV01 {
-        # SplmtryData  : List~ISO20022.Auth034001.SupplementaryData1~
-        # TaxRpt  : List~ISO20022.Auth034001.TaxReport1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth034001.SupplementaryData1~
+        # TaxRpt  : global::System.Collections.Generic.List~ISO20022.Auth034001.TaxReport1~
         # InvcTaxRptHdr  : ISO20022.Auth034001.TaxReportHeader1
     }
     ISO20022.Auth034001.InvoiceTaxReportV01 *-- ISO20022.Auth034001.SupplementaryData1
@@ -53,8 +53,8 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth034001.SupplementaryData1>||XmlElement()||
-|#|TaxRpt|List<ISO20022.Auth034001.TaxReport1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth034001.SupplementaryData1>||XmlElement()||
+|#|TaxRpt|global::System.Collections.Generic.List<ISO20022.Auth034001.TaxReport1>||XmlElement()||
 |#|InvcTaxRptHdr|ISO20022.Auth034001.TaxReportHeader1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""TaxRpt""",TaxRpt),validList("""TaxRpt""",TaxRpt),validElement(TaxRpt),validElement(InvcTaxRptHdr))|
 

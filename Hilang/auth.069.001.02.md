@@ -1,9 +1,9 @@
 # auth.069.001.02
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -16,8 +16,8 @@ classDiagram
         + Ccy  : String
     }
     class ISO20022.Auth069001.CCPClearedProductReportV02 {
-        # SplmtryData  : List~ISO20022.Auth069001.SupplementaryData1~
-        # ClrdPdct  : List~ISO20022.Auth069001.ClearedProduct2~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth069001.SupplementaryData1~
+        # ClrdPdct  : global::System.Collections.Generic.List~ISO20022.Auth069001.ClearedProduct2~
     }
     ISO20022.Auth069001.CCPClearedProductReportV02 *-- ISO20022.Auth069001.SupplementaryData1
     ISO20022.Auth069001.CCPClearedProductReportV02 *-- ISO20022.Auth069001.ClearedProduct2
@@ -28,7 +28,7 @@ classDiagram
         + Pdct  : ISO20022.Auth069001.Product1Choice
         + UvrslPdctId  : ISO20022.Auth069001.GenericIdentification168
         + CCPPdctId  : ISO20022.Auth069001.GenericIdentification168
-        + TradgVn  : List~String~
+        + TradgVn  : global::System.Collections.Generic.List~String~
     }
     ISO20022.Auth069001.ClearedProduct2 *-- ISO20022.Auth069001.ActiveCurrencyAnd24Amount
     ISO20022.Auth069001.ClearedProduct2 *-- ISO20022.Auth069001.OpenInterest1
@@ -48,7 +48,7 @@ classDiagram
     ISO20022.Auth069001.DefinedAttributes1Choice *-- ISO20022.Auth069001.FinancialInstrumentAttributes89
     class ISO20022.Auth069001.Derivative3 {
         + OptnAttrbts  : ISO20022.Auth069001.Option14
-        + DerivUndrlygLeg  : List~ISO20022.Auth069001.DerivativeUnderlyingLeg1~
+        + DerivUndrlygLeg  : global::System.Collections.Generic.List~ISO20022.Auth069001.DerivativeUnderlyingLeg1~
         + DerivClssfctn  : ISO20022.Auth069001.DerivativeClassification1
     }
     ISO20022.Auth069001.Derivative3 *-- ISO20022.Auth069001.Option14
@@ -80,7 +80,7 @@ classDiagram
     }
     class ISO20022.Auth069001.FinancialInstrumentAttributes88 {
         + PmtFrqcy  : String
-        + Stdstn  : List~String~
+        + Stdstn  : global::System.Collections.Generic.List~String~
         + CtrctTerm  : ISO20022.Auth069001.InterestRateContractTerm1
     }
     ISO20022.Auth069001.FinancialInstrumentAttributes88 *-- ISO20022.Auth069001.InterestRateContractTerm1
@@ -115,7 +115,7 @@ classDiagram
         YEAR = 
     }
     class ISO20022.Auth069001.GeneralCollateral2 {
-        + ElgblFinInstrmId  : List~String~
+        + ElgblFinInstrmId  : global::System.Collections.Generic.List~String~
     }
     class ISO20022.Auth069001.GenericIdentification165 {
         + SchmeNm  : String
@@ -165,7 +165,7 @@ classDiagram
         + BrrrInd  : String
         + OptnTp  : String
         + OptnStyle  : String
-        + XprtnStyle  : List~String~
+        + XprtnStyle  : global::System.Collections.Generic.List~String~
     }
     ISO20022.Auth069001.Option14 *-- ISO20022.Auth069001.OptionEvent2
     class ISO20022.Auth069001.OptionEvent2 {
@@ -339,12 +339,12 @@ classDiagram
         KMET = 
         KILO = 
     }
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -356,13 +356,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -395,8 +395,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth069001.SupplementaryData1>||XmlElement()||
-|#|ClrdPdct|List<ISO20022.Auth069001.ClearedProduct2>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth069001.SupplementaryData1>||XmlElement()||
+|#|ClrdPdct|global::System.Collections.Generic.List<ISO20022.Auth069001.ClearedProduct2>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""ClrdPdct""",ClrdPdct),validList("""ClrdPdct""",ClrdPdct),validElement(ClrdPdct))|
 
 ---
@@ -412,7 +412,7 @@ edge between nodes
 |+|Pdct|ISO20022.Auth069001.Product1Choice||XmlElement()||
 |+|UvrslPdctId|ISO20022.Auth069001.GenericIdentification168||XmlElement()||
 |+|CCPPdctId|ISO20022.Auth069001.GenericIdentification168||XmlElement()||
-|+|TradgVn|List<String>||XmlElement()||
+|+|TradgVn|global::System.Collections.Generic.List<String>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(ClrdGrssNtnlAmt),validElement(OpnIntrst),validElement(Pdct),validElement(UvrslPdctId),validElement(CCPPdctId),validRequired("""TradgVn""",TradgVn),validPattern("""TradgVn""",TradgVn,"""[A-Z0-9]{4,4)"""))|
 
 ---
@@ -445,7 +445,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|OptnAttrbts|ISO20022.Auth069001.Option14||XmlElement()||
-|+|DerivUndrlygLeg|List<ISO20022.Auth069001.DerivativeUnderlyingLeg1>||XmlElement()||
+|+|DerivUndrlygLeg|global::System.Collections.Generic.List<ISO20022.Auth069001.DerivativeUnderlyingLeg1>||XmlElement()||
 |+|DerivClssfctn|ISO20022.Auth069001.DerivativeClassification1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(OptnAttrbts),validRequired("""DerivUndrlygLeg""",DerivUndrlygLeg),validList("""DerivUndrlygLeg""",DerivUndrlygLeg),validListMax("""DerivUndrlygLeg""",DerivUndrlygLeg,2),validElement(DerivUndrlygLeg),validElement(DerivClssfctn))|
 
@@ -516,7 +516,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|PmtFrqcy|String||XmlElement()||
-|+|Stdstn|List<String>||XmlElement()||
+|+|Stdstn|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|CtrctTerm|ISO20022.Auth069001.InterestRateContractTerm1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validListMax("""Stdstn""",Stdstn,3),validElement(CtrctTerm))|
 
@@ -572,7 +572,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|ElgblFinInstrmId|List<String>||XmlElement()||
+|+|ElgblFinInstrmId|global::System.Collections.Generic.List<String>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""ElgblFinInstrmId""",ElgblFinInstrmId))|
 
 ---
@@ -669,7 +669,7 @@ edge between nodes
 |+|BrrrInd|String||XmlElement()||
 |+|OptnTp|String||XmlElement()||
 |+|OptnStyle|String||XmlElement()||
-|+|XprtnStyle|List<String>||XmlElement()||
+|+|XprtnStyle|global::System.Collections.Generic.List<String>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(EvtTp),validRequired("""XprtnStyle""",XprtnStyle),validListMax("""XprtnStyle""",XprtnStyle,4))|
 
 ---
@@ -951,7 +951,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -959,6 +959,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

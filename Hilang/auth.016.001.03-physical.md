@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth016001.FinancialInstrumentReportingTransactionReportV03 {
-        # SplmtryData  : List~ISO20022.Auth016001.SupplementaryData1~
-        # Tx  : List~ISO20022.Auth016001.ReportingTransactionType3Choice~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth016001.SupplementaryData1~
+        # Tx  : global::System.Collections.Generic.List~ISO20022.Auth016001.ReportingTransactionType3Choice~
     }
     ISO20022.Auth016001.FinancialInstrumentReportingTransactionReportV03 *-- ISO20022.Auth016001.SupplementaryData1
     ISO20022.Auth016001.FinancialInstrumentReportingTransactionReportV03 *-- ISO20022.Auth016001.ReportingTransactionType3Choice
@@ -22,7 +22,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth016001.SupplementaryData1>||XmlElement()||
-|#|Tx|List<ISO20022.Auth016001.ReportingTransactionType3Choice>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth016001.SupplementaryData1>||XmlElement()||
+|#|Tx|global::System.Collections.Generic.List<ISO20022.Auth016001.ReportingTransactionType3Choice>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""Tx""",Tx),validList("""Tx""",Tx),validElement(Tx))|
 

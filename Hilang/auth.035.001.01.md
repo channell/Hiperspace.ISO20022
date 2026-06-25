@@ -1,15 +1,15 @@
 # auth.035.001.01
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
     class ISO20022.Auth035001.FinancialInstrumentReportingTradingVolumeCapDataReportV01 {
-        # SplmtryData  : List~ISO20022.Auth035001.SupplementaryData1~
-        # VolCapData  : List~ISO20022.Auth035001.VolumeCapReport1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth035001.SupplementaryData1~
+        # VolCapData  : global::System.Collections.Generic.List~ISO20022.Auth035001.VolumeCapReport1~
         # RptHdr  : ISO20022.Auth035001.SecuritiesMarketReportHeader1
     }
     ISO20022.Auth035001.FinancialInstrumentReportingTradingVolumeCapDataReportV01 *-- ISO20022.Auth035001.SupplementaryData1
@@ -55,7 +55,7 @@ classDiagram
         + Id  : String
     }
     class ISO20022.Auth035001.VolumeCapReport1 {
-        + InstrmRpt  : List~ISO20022.Auth035001.VolumeCapReport2~
+        + InstrmRpt  : global::System.Collections.Generic.List~ISO20022.Auth035001.VolumeCapReport2~
         + TradgVn  : String
         + RptgPrd  : ISO20022.Auth035001.Period4Choice
     }
@@ -69,12 +69,12 @@ classDiagram
         + Id  : String
         + TechRcrdId  : String
     }
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -86,13 +86,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -113,8 +113,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth035001.SupplementaryData1>||XmlElement()||
-|#|VolCapData|List<ISO20022.Auth035001.VolumeCapReport1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth035001.SupplementaryData1>||XmlElement()||
+|#|VolCapData|global::System.Collections.Generic.List<ISO20022.Auth035001.VolumeCapReport1>||XmlElement()||
 |#|RptHdr|ISO20022.Auth035001.SecuritiesMarketReportHeader1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""VolCapData""",VolCapData),validList("""VolCapData""",VolCapData),validElement(VolCapData),validElement(RptHdr))|
 
@@ -214,7 +214,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|InstrmRpt|List<ISO20022.Auth035001.VolumeCapReport2>||XmlElement()||
+|+|InstrmRpt|global::System.Collections.Generic.List<ISO20022.Auth035001.VolumeCapReport2>||XmlElement()||
 |+|TradgVn|String||XmlElement()||
 |+|RptgPrd|ISO20022.Auth035001.Period4Choice||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""InstrmRpt""",InstrmRpt),validList("""InstrmRpt""",InstrmRpt),validElement(InstrmRpt),validPattern("""TradgVn""",TradgVn,"""[A-Z0-9]{4,4)"""),validElement(RptgPrd))|
@@ -236,7 +236,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -244,6 +244,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth072001.SettlementInternaliserReportV01 {
-        # SplmtryData  : List~ISO20022.Auth072001.SupplementaryData1~
-        # IssrCSD  : List~ISO20022.Auth072001.IssuerCSDReport1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth072001.SupplementaryData1~
+        # IssrCSD  : global::System.Collections.Generic.List~ISO20022.Auth072001.IssuerCSDReport1~
         # SttlmIntlr  : ISO20022.Auth072001.SettlementInternaliser1
         # RptHdr  : ISO20022.Auth072001.SettlementInternaliserReportHeader1
     }
@@ -26,8 +26,8 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth072001.SupplementaryData1>||XmlElement()||
-|#|IssrCSD|List<ISO20022.Auth072001.IssuerCSDReport1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth072001.SupplementaryData1>||XmlElement()||
+|#|IssrCSD|global::System.Collections.Generic.List<ISO20022.Auth072001.IssuerCSDReport1>||XmlElement()||
 |#|SttlmIntlr|ISO20022.Auth072001.SettlementInternaliser1||XmlElement()||
 |#|RptHdr|ISO20022.Auth072001.SettlementInternaliserReportHeader1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""IssrCSD""",IssrCSD),validList("""IssrCSD""",IssrCSD),validElement(IssrCSD),validElement(SttlmIntlr),validElement(RptHdr))|

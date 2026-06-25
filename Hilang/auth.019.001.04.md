@@ -1,9 +1,9 @@
 # auth.019.001.04
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -122,7 +122,7 @@ classDiagram
     }
     class ISO20022.Auth019001.Contact13 {
         + PrefrdMtd  : String
-        + Othr  : List~ISO20022.Auth019001.OtherContact1~
+        + Othr  : global::System.Collections.Generic.List~ISO20022.Auth019001.OtherContact1~
         + Dept  : String
         + Rspnsblty  : String
         + JobTitl  : String
@@ -153,14 +153,14 @@ classDiagram
     }
     class ISO20022.Auth019001.ContractCollateral1 {
         + AddtlInf  : String
-        + CollDesc  : List~ISO20022.Auth019001.CashCollateral5~
+        + CollDesc  : global::System.Collections.Generic.List~ISO20022.Auth019001.CashCollateral5~
         + TtlAmt  : ISO20022.Auth019001.ActiveCurrencyAndAmount
     }
     ISO20022.Auth019001.ContractCollateral1 *-- ISO20022.Auth019001.CashCollateral5
     ISO20022.Auth019001.ContractCollateral1 *-- ISO20022.Auth019001.ActiveCurrencyAndAmount
     class ISO20022.Auth019001.ContractRegistrationConfirmationV04 {
-        # SplmtryData  : List~ISO20022.Auth019001.SupplementaryData1~
-        # RegdCtrct  : List~ISO20022.Auth019001.RegisteredContract20~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth019001.SupplementaryData1~
+        # RegdCtrct  : global::System.Collections.Generic.List~ISO20022.Auth019001.RegisteredContract20~
         # GrpHdr  : ISO20022.Auth019001.CurrencyControlHeader7
     }
     ISO20022.Auth019001.ContractRegistrationConfirmationV04 *-- ISO20022.Auth019001.SupplementaryData1
@@ -304,13 +304,13 @@ classDiagram
         + Id  : String
     }
     class ISO20022.Auth019001.LoanContract4 {
-        + Attchmnt  : List~ISO20022.Auth019001.DocumentGeneralInformation5~
-        + SndctdLn  : List~ISO20022.Auth019001.SyndicatedLoan3~
+        + Attchmnt  : global::System.Collections.Generic.List~ISO20022.Auth019001.DocumentGeneralInformation5~
+        + SndctdLn  : global::System.Collections.Generic.List~ISO20022.Auth019001.SyndicatedLoan3~
         + Coll  : ISO20022.Auth019001.ContractCollateral1
         + IntraCpnyLn  : String
-        + IntrstSchdl  : List~ISO20022.Auth019001.InterestPaymentSchedule1~
-        + PmtSchdl  : List~ISO20022.Auth019001.PaymentSchedule1~
-        + Trch  : List~ISO20022.Auth019001.LoanContractTranche1~
+        + IntrstSchdl  : global::System.Collections.Generic.List~ISO20022.Auth019001.InterestPaymentSchedule1~
+        + PmtSchdl  : global::System.Collections.Generic.List~ISO20022.Auth019001.PaymentSchedule1~
+        + Trch  : global::System.Collections.Generic.List~ISO20022.Auth019001.LoanContractTranche1~
         + IntrstRate  : ISO20022.Auth019001.InterestRate2Choice
         + DrtnCd  : String
         + SpclConds  : ISO20022.Auth019001.SpecialCondition1
@@ -319,8 +319,8 @@ classDiagram
         + PrlngtnFlg  : String
         + MtrtyDt  : DateTime
         + Amt  : ISO20022.Auth019001.ActiveCurrencyAndAmount
-        + Sellr  : List~ISO20022.Auth019001.TradeParty6~
-        + Buyr  : List~ISO20022.Auth019001.TradeParty6~
+        + Sellr  : global::System.Collections.Generic.List~ISO20022.Auth019001.TradeParty6~
+        + Buyr  : global::System.Collections.Generic.List~ISO20022.Auth019001.TradeParty6~
         + LnTpId  : String
         + CtrctDocId  : ISO20022.Auth019001.DocumentIdentification22
     }
@@ -353,7 +353,7 @@ classDiagram
         DOCT = 
     }
     class ISO20022.Auth019001.OrganisationIdentification39 {
-        + Othr  : List~ISO20022.Auth019001.GenericOrganisationIdentification3~
+        + Othr  : global::System.Collections.Generic.List~ISO20022.Auth019001.GenericOrganisationIdentification3~
         + LEI  : String
         + AnyBIC  : String
     }
@@ -400,7 +400,7 @@ classDiagram
         CNTR = 
     }
     class ISO20022.Auth019001.PersonIdentification18 {
-        + Othr  : List~ISO20022.Auth019001.GenericPersonIdentification2~
+        + Othr  : global::System.Collections.Generic.List~ISO20022.Auth019001.GenericPersonIdentification2~
         + DtAndPlcOfBirth  : ISO20022.Auth019001.DateAndPlaceOfBirth1
     }
     ISO20022.Auth019001.PersonIdentification18 *-- ISO20022.Auth019001.GenericPersonIdentification2
@@ -410,7 +410,7 @@ classDiagram
         + Cd  : String
     }
     class ISO20022.Auth019001.PostalAddress27 {
-        + AdrLine  : List~String~
+        + AdrLine  : global::System.Collections.Generic.List~String~
         + Ctry  : String
         + CtrySubDvsn  : String
         + DstrctNm  : String
@@ -445,19 +445,19 @@ classDiagram
         DAYS = 
     }
     class ISO20022.Auth019001.RegisteredContract20 {
-        + SplmtryData  : List~ISO20022.Auth019001.SupplementaryData1~
+        + SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth019001.SupplementaryData1~
         + AddtlInf  : String
         + IntrCpnyLn  : String
         + EstmtdDtInd  : String
         + LnPrncplAmt  : ISO20022.Auth019001.ActiveCurrencyAndAmount
         + Dlvry  : ISO20022.Auth019001.RegisteredContractCommunication1
         + Submissn  : ISO20022.Auth019001.RegisteredContractCommunication1
-        + Amdmnt  : List~ISO20022.Auth019001.RegisteredContractAmendment1~
-        + RegdCtrctJrnl  : List~ISO20022.Auth019001.RegisteredContractJournal3~
+        + Amdmnt  : global::System.Collections.Generic.List~ISO20022.Auth019001.RegisteredContractAmendment1~
+        + RegdCtrctJrnl  : global::System.Collections.Generic.List~ISO20022.Auth019001.RegisteredContractJournal3~
         + PrvsRegdCtrctId  : ISO20022.Auth019001.DocumentIdentification22
         + RegdCtrctId  : ISO20022.Auth019001.DocumentIdentification29
         + PmtSchdlTp  : ISO20022.Auth019001.PaymentScheduleType2Choice
-        + CtrctBal  : List~ISO20022.Auth019001.ContractBalance1~
+        + CtrctBal  : global::System.Collections.Generic.List~ISO20022.Auth019001.ContractBalance1~
         + Ctrct  : ISO20022.Auth019001.UnderlyingContract4Choice
         + IssrFI  : ISO20022.Auth019001.BranchAndFinancialInstitutionIdentification8
         + RegnAgt  : ISO20022.Auth019001.BranchAndFinancialInstitutionIdentification8
@@ -509,7 +509,7 @@ classDiagram
         + SubQtyVal  : Decimal
     }
     class ISO20022.Auth019001.ShipmentSchedule2Choice {
-        + ShipmntSubSchdl  : List~ISO20022.Auth019001.ShipmentDateRange2~
+        + ShipmntSubSchdl  : global::System.Collections.Generic.List~ISO20022.Auth019001.ShipmentDateRange2~
         + ShipmntDtRg  : ISO20022.Auth019001.ShipmentDateRange1
     }
     ISO20022.Auth019001.ShipmentSchedule2Choice *-- ISO20022.Auth019001.ShipmentDateRange2
@@ -580,14 +580,14 @@ classDiagram
         + Ustrd  : String
     }
     class ISO20022.Auth019001.TaxParty4 {
-        + TaxXmptnRsn  : List~ISO20022.Auth019001.TaxExemptionReasonFormat1Choice~
+        + TaxXmptnRsn  : global::System.Collections.Generic.List~ISO20022.Auth019001.TaxExemptionReasonFormat1Choice~
         + RegnId  : String
         + TaxTp  : String
         + TaxId  : String
     }
     ISO20022.Auth019001.TaxParty4 *-- ISO20022.Auth019001.TaxExemptionReasonFormat1Choice
     class ISO20022.Auth019001.TradeContract4 {
-        + Attchmnt  : List~ISO20022.Auth019001.DocumentGeneralInformation5~
+        + Attchmnt  : global::System.Collections.Generic.List~ISO20022.Auth019001.DocumentGeneralInformation5~
         + ShipmntSchdl  : ISO20022.Auth019001.ShipmentSchedule2Choice
         + PmtSchdl  : ISO20022.Auth019001.InterestPaymentDateRange1
         + XchgRateInf  : ISO20022.Auth019001.ExchangeRate1
@@ -595,8 +595,8 @@ classDiagram
         + StartDt  : DateTime
         + PrlngtnFlg  : String
         + MtrtyDt  : DateTime
-        + Sellr  : List~ISO20022.Auth019001.TradeParty6~
-        + Buyr  : List~ISO20022.Auth019001.TradeParty6~
+        + Sellr  : global::System.Collections.Generic.List~ISO20022.Auth019001.TradeParty6~
+        + Buyr  : global::System.Collections.Generic.List~ISO20022.Auth019001.TradeParty6~
         + Amt  : ISO20022.Auth019001.ActiveCurrencyAndAmount
         + TradTpId  : String
         + CtrctDocId  : ISO20022.Auth019001.DocumentIdentification22
@@ -610,7 +610,7 @@ classDiagram
     ISO20022.Auth019001.TradeContract4 *-- ISO20022.Auth019001.ActiveCurrencyAndAmount
     ISO20022.Auth019001.TradeContract4 *-- ISO20022.Auth019001.DocumentIdentification22
     class ISO20022.Auth019001.TradeParty6 {
-        + TaxPty  : List~ISO20022.Auth019001.TaxParty4~
+        + TaxPty  : global::System.Collections.Generic.List~ISO20022.Auth019001.TaxParty4~
         + LglOrg  : ISO20022.Auth019001.LegalOrganisation2
         + PtyId  : ISO20022.Auth019001.PartyIdentification272
     }
@@ -623,12 +623,12 @@ classDiagram
     }
     ISO20022.Auth019001.UnderlyingContract4Choice *-- ISO20022.Auth019001.TradeContract4
     ISO20022.Auth019001.UnderlyingContract4Choice *-- ISO20022.Auth019001.LoanContract4
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -640,13 +640,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -857,7 +857,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|PrefrdMtd|String||XmlElement()||
-|+|Othr|List<ISO20022.Auth019001.OtherContact1>||XmlElement()||
+|+|Othr|global::System.Collections.Generic.List<ISO20022.Auth019001.OtherContact1>||XmlElement()||
 |+|Dept|String||XmlElement()||
 |+|Rspnsblty|String||XmlElement()||
 |+|JobTitl|String||XmlElement()||
@@ -913,7 +913,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|AddtlInf|String||XmlElement()||
-|+|CollDesc|List<ISO20022.Auth019001.CashCollateral5>||XmlElement()||
+|+|CollDesc|global::System.Collections.Generic.List<ISO20022.Auth019001.CashCollateral5>||XmlElement()||
 |+|TtlAmt|ISO20022.Auth019001.ActiveCurrencyAndAmount||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""CollDesc""",CollDesc),validElement(CollDesc),validElement(TtlAmt))|
 
@@ -924,8 +924,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth019001.SupplementaryData1>||XmlElement()||
-|#|RegdCtrct|List<ISO20022.Auth019001.RegisteredContract20>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth019001.SupplementaryData1>||XmlElement()||
+|#|RegdCtrct|global::System.Collections.Generic.List<ISO20022.Auth019001.RegisteredContract20>||XmlElement()||
 |#|GrpHdr|ISO20022.Auth019001.CurrencyControlHeader7||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""RegdCtrct""",RegdCtrct),validList("""RegdCtrct""",RegdCtrct),validElement(RegdCtrct),validElement(GrpHdr))|
 
@@ -1226,13 +1226,13 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Attchmnt|List<ISO20022.Auth019001.DocumentGeneralInformation5>||XmlElement()||
-|+|SndctdLn|List<ISO20022.Auth019001.SyndicatedLoan3>||XmlElement()||
+|+|Attchmnt|global::System.Collections.Generic.List<ISO20022.Auth019001.DocumentGeneralInformation5>||XmlElement()||
+|+|SndctdLn|global::System.Collections.Generic.List<ISO20022.Auth019001.SyndicatedLoan3>||XmlElement()||
 |+|Coll|ISO20022.Auth019001.ContractCollateral1||XmlElement()||
 |+|IntraCpnyLn|String||XmlElement()||
-|+|IntrstSchdl|List<ISO20022.Auth019001.InterestPaymentSchedule1>||XmlElement()||
-|+|PmtSchdl|List<ISO20022.Auth019001.PaymentSchedule1>||XmlElement()||
-|+|Trch|List<ISO20022.Auth019001.LoanContractTranche1>||XmlElement()||
+|+|IntrstSchdl|global::System.Collections.Generic.List<ISO20022.Auth019001.InterestPaymentSchedule1>||XmlElement()||
+|+|PmtSchdl|global::System.Collections.Generic.List<ISO20022.Auth019001.PaymentSchedule1>||XmlElement()||
+|+|Trch|global::System.Collections.Generic.List<ISO20022.Auth019001.LoanContractTranche1>||XmlElement()||
 |+|IntrstRate|ISO20022.Auth019001.InterestRate2Choice||XmlElement()||
 |+|DrtnCd|String||XmlElement()||
 |+|SpclConds|ISO20022.Auth019001.SpecialCondition1||XmlElement()||
@@ -1241,8 +1241,8 @@ edge between nodes
 |+|PrlngtnFlg|String||XmlElement()||
 |+|MtrtyDt|DateTime||XmlElement()||
 |+|Amt|ISO20022.Auth019001.ActiveCurrencyAndAmount||XmlElement()||
-|+|Sellr|List<ISO20022.Auth019001.TradeParty6>||XmlElement()||
-|+|Buyr|List<ISO20022.Auth019001.TradeParty6>||XmlElement()||
+|+|Sellr|global::System.Collections.Generic.List<ISO20022.Auth019001.TradeParty6>||XmlElement()||
+|+|Buyr|global::System.Collections.Generic.List<ISO20022.Auth019001.TradeParty6>||XmlElement()||
 |+|LnTpId|String||XmlElement()||
 |+|CtrctDocId|ISO20022.Auth019001.DocumentIdentification22||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Attchmnt""",Attchmnt),validElement(Attchmnt),validList("""SndctdLn""",SndctdLn),validElement(SndctdLn),validElement(Coll),validList("""IntrstSchdl""",IntrstSchdl),validElement(IntrstSchdl),validList("""PmtSchdl""",PmtSchdl),validElement(PmtSchdl),validList("""Trch""",Trch),validElement(Trch),validElement(IntrstRate),validPattern("""DrtnCd""",DrtnCd,"""[0-9]"""),validElement(SpclConds),validPattern("""SttlmCcy""",SttlmCcy,"""[A-Z]{3,3)"""),validElement(Amt),validRequired("""Sellr""",Sellr),validList("""Sellr""",Sellr),validElement(Sellr),validRequired("""Buyr""",Buyr),validList("""Buyr""",Buyr),validElement(Buyr),validElement(CtrctDocId))|
@@ -1282,7 +1282,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Othr|List<ISO20022.Auth019001.GenericOrganisationIdentification3>||XmlElement()||
+|+|Othr|global::System.Collections.Generic.List<ISO20022.Auth019001.GenericOrganisationIdentification3>||XmlElement()||
 |+|LEI|String||XmlElement()||
 |+|AnyBIC|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Othr""",Othr),validElement(Othr),validPattern("""LEI""",LEI,"""[A-Z0-9]{18,18)[0-9]{2,2)"""),validPattern("""AnyBIC""",AnyBIC,"""[A-Z0-9]{4,4)[A-Z]{2,2)[A-Z0-9]{2,2)([A-Z0-9]{3,3)){0,1)"""))|
@@ -1377,7 +1377,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Othr|List<ISO20022.Auth019001.GenericPersonIdentification2>||XmlElement()||
+|+|Othr|global::System.Collections.Generic.List<ISO20022.Auth019001.GenericPersonIdentification2>||XmlElement()||
 |+|DtAndPlcOfBirth|ISO20022.Auth019001.DateAndPlaceOfBirth1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Othr""",Othr),validElement(Othr),validElement(DtAndPlcOfBirth))|
 
@@ -1399,7 +1399,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AdrLine|List<String>||XmlElement()||
+|+|AdrLine|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|Ctry|String||XmlElement()||
 |+|CtrySubDvsn|String||XmlElement()||
 |+|DstrctNm|String||XmlElement()||
@@ -1452,19 +1452,19 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|SplmtryData|List<ISO20022.Auth019001.SupplementaryData1>||XmlElement()||
+|+|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth019001.SupplementaryData1>||XmlElement()||
 |+|AddtlInf|String||XmlElement()||
 |+|IntrCpnyLn|String||XmlElement()||
 |+|EstmtdDtInd|String||XmlElement()||
 |+|LnPrncplAmt|ISO20022.Auth019001.ActiveCurrencyAndAmount||XmlElement()||
 |+|Dlvry|ISO20022.Auth019001.RegisteredContractCommunication1||XmlElement()||
 |+|Submissn|ISO20022.Auth019001.RegisteredContractCommunication1||XmlElement()||
-|+|Amdmnt|List<ISO20022.Auth019001.RegisteredContractAmendment1>||XmlElement()||
-|+|RegdCtrctJrnl|List<ISO20022.Auth019001.RegisteredContractJournal3>||XmlElement()||
+|+|Amdmnt|global::System.Collections.Generic.List<ISO20022.Auth019001.RegisteredContractAmendment1>||XmlElement()||
+|+|RegdCtrctJrnl|global::System.Collections.Generic.List<ISO20022.Auth019001.RegisteredContractJournal3>||XmlElement()||
 |+|PrvsRegdCtrctId|ISO20022.Auth019001.DocumentIdentification22||XmlElement()||
 |+|RegdCtrctId|ISO20022.Auth019001.DocumentIdentification29||XmlElement()||
 |+|PmtSchdlTp|ISO20022.Auth019001.PaymentScheduleType2Choice||XmlElement()||
-|+|CtrctBal|List<ISO20022.Auth019001.ContractBalance1>||XmlElement()||
+|+|CtrctBal|global::System.Collections.Generic.List<ISO20022.Auth019001.ContractBalance1>||XmlElement()||
 |+|Ctrct|ISO20022.Auth019001.UnderlyingContract4Choice||XmlElement()||
 |+|IssrFI|ISO20022.Auth019001.BranchAndFinancialInstitutionIdentification8||XmlElement()||
 |+|RegnAgt|ISO20022.Auth019001.BranchAndFinancialInstitutionIdentification8||XmlElement()||
@@ -1540,7 +1540,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|ShipmntSubSchdl|List<ISO20022.Auth019001.ShipmentDateRange2>||XmlElement()||
+|+|ShipmntSubSchdl|global::System.Collections.Generic.List<ISO20022.Auth019001.ShipmentDateRange2>||XmlElement()||
 |+|ShipmntDtRg|ISO20022.Auth019001.ShipmentDateRange1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""ShipmntSubSchdl""",ShipmntSubSchdl),validListMin("""ShipmntSubSchdl""",ShipmntSubSchdl,2),validElement(ShipmntSubSchdl),validElement(ShipmntDtRg),validChoice(ShipmntSubSchdl,ShipmntDtRg))|
 
@@ -1655,7 +1655,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|TaxXmptnRsn|List<ISO20022.Auth019001.TaxExemptionReasonFormat1Choice>||XmlElement()||
+|+|TaxXmptnRsn|global::System.Collections.Generic.List<ISO20022.Auth019001.TaxExemptionReasonFormat1Choice>||XmlElement()||
 |+|RegnId|String||XmlElement()||
 |+|TaxTp|String||XmlElement()||
 |+|TaxId|String||XmlElement()||
@@ -1668,7 +1668,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Attchmnt|List<ISO20022.Auth019001.DocumentGeneralInformation5>||XmlElement()||
+|+|Attchmnt|global::System.Collections.Generic.List<ISO20022.Auth019001.DocumentGeneralInformation5>||XmlElement()||
 |+|ShipmntSchdl|ISO20022.Auth019001.ShipmentSchedule2Choice||XmlElement()||
 |+|PmtSchdl|ISO20022.Auth019001.InterestPaymentDateRange1||XmlElement()||
 |+|XchgRateInf|ISO20022.Auth019001.ExchangeRate1||XmlElement()||
@@ -1676,8 +1676,8 @@ edge between nodes
 |+|StartDt|DateTime||XmlElement()||
 |+|PrlngtnFlg|String||XmlElement()||
 |+|MtrtyDt|DateTime||XmlElement()||
-|+|Sellr|List<ISO20022.Auth019001.TradeParty6>||XmlElement()||
-|+|Buyr|List<ISO20022.Auth019001.TradeParty6>||XmlElement()||
+|+|Sellr|global::System.Collections.Generic.List<ISO20022.Auth019001.TradeParty6>||XmlElement()||
+|+|Buyr|global::System.Collections.Generic.List<ISO20022.Auth019001.TradeParty6>||XmlElement()||
 |+|Amt|ISO20022.Auth019001.ActiveCurrencyAndAmount||XmlElement()||
 |+|TradTpId|String||XmlElement()||
 |+|CtrctDocId|ISO20022.Auth019001.DocumentIdentification22||XmlElement()||
@@ -1690,7 +1690,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|TaxPty|List<ISO20022.Auth019001.TaxParty4>||XmlElement()||
+|+|TaxPty|global::System.Collections.Generic.List<ISO20022.Auth019001.TaxParty4>||XmlElement()||
 |+|LglOrg|ISO20022.Auth019001.LegalOrganisation2||XmlElement()||
 |+|PtyId|ISO20022.Auth019001.PartyIdentification272||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""TaxPty""",TaxPty),validElement(TaxPty),validElement(LglOrg),validElement(PtyId))|
@@ -1708,7 +1708,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -1716,6 +1716,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

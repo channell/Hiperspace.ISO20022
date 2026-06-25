@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth067001.CCPCollateralReportV01 {
-        # SplmtryData  : List~ISO20022.Auth067001.SupplementaryData1~
-        # CollAcctOwnr  : List~ISO20022.Auth067001.CollateralAccount4~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth067001.SupplementaryData1~
+        # CollAcctOwnr  : global::System.Collections.Generic.List~ISO20022.Auth067001.CollateralAccount4~
     }
     ISO20022.Auth067001.CCPCollateralReportV01 *-- ISO20022.Auth067001.SupplementaryData1
     ISO20022.Auth067001.CCPCollateralReportV01 *-- ISO20022.Auth067001.CollateralAccount4
@@ -22,7 +22,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth067001.SupplementaryData1>||XmlElement()||
-|#|CollAcctOwnr|List<ISO20022.Auth067001.CollateralAccount4>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth067001.SupplementaryData1>||XmlElement()||
+|#|CollAcctOwnr|global::System.Collections.Generic.List<ISO20022.Auth067001.CollateralAccount4>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""CollAcctOwnr""",CollAcctOwnr),validList("""CollAcctOwnr""",CollAcctOwnr),validElement(CollAcctOwnr))|
 

@@ -1,9 +1,9 @@
 # auth.061.001.02
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -16,8 +16,8 @@ classDiagram
         + Ccy  : String
     }
     class ISO20022.Auth061001.CCPInvestmentsReportV02 {
-        # SplmtryData  : List~ISO20022.Auth061001.SupplementaryData1~
-        # Invstmt  : List~ISO20022.Auth061001.Investment2Choice~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth061001.SupplementaryData1~
+        # Invstmt  : global::System.Collections.Generic.List~ISO20022.Auth061001.Investment2Choice~
     }
     ISO20022.Auth061001.CCPInvestmentsReportV02 *-- ISO20022.Auth061001.SupplementaryData1
     ISO20022.Auth061001.CCPInvestmentsReportV02 *-- ISO20022.Auth061001.Investment2Choice
@@ -40,8 +40,8 @@ classDiagram
         + Id  : String
     }
     class ISO20022.Auth061001.GeneralCollateral3 {
-        + ElgblFinInstrmId  : List~String~
-        + FinInstrmId  : List~ISO20022.Auth061001.FinancialInstrument59~
+        + ElgblFinInstrmId  : global::System.Collections.Generic.List~String~
+        + FinInstrmId  : global::System.Collections.Generic.List~ISO20022.Auth061001.FinancialInstrument59~
     }
     ISO20022.Auth061001.GeneralCollateral3 *-- ISO20022.Auth061001.FinancialInstrument59
     class ISO20022.Auth061001.Investment2Choice {
@@ -102,12 +102,12 @@ classDiagram
     ISO20022.Auth061001.SupplementaryData1 *-- ISO20022.Auth061001.SupplementaryDataEnvelope1
     class ISO20022.Auth061001.SupplementaryDataEnvelope1 {
     }
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -119,13 +119,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -158,8 +158,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth061001.SupplementaryData1>||XmlElement()||
-|#|Invstmt|List<ISO20022.Auth061001.Investment2Choice>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth061001.SupplementaryData1>||XmlElement()||
+|#|Invstmt|global::System.Collections.Generic.List<ISO20022.Auth061001.Investment2Choice>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""Invstmt""",Invstmt),validList("""Invstmt""",Invstmt),validElement(Invstmt))|
 
 ---
@@ -216,8 +216,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|ElgblFinInstrmId|List<String>||XmlElement()||
-|+|FinInstrmId|List<ISO20022.Auth061001.FinancialInstrument59>||XmlElement()||
+|+|ElgblFinInstrmId|global::System.Collections.Generic.List<String>||XmlElement()||
+|+|FinInstrmId|global::System.Collections.Generic.List<ISO20022.Auth061001.FinancialInstrument59>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validPattern("""ElgblFinInstrmId""",ElgblFinInstrmId,"""[A-Z]{2,2)[A-Z0-9]{9,9)[0-9]{1,1)"""),validList("""FinInstrmId""",FinInstrmId),validElement(FinInstrmId))|
 
 ---
@@ -328,7 +328,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -336,6 +336,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

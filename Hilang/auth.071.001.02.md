@@ -1,9 +1,9 @@
 # auth.071.001.02
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -18,12 +18,12 @@ classDiagram
     ISO20022.Auth071001.AmountAndDirection53 *-- ISO20022.Auth071001.ActiveOrHistoricCurrencyAndAmount
     class ISO20022.Auth071001.CashReuseData1 {
         + CshRinvstmtRate  : Decimal
-        + RinvstdCsh  : List~ISO20022.Auth071001.ReinvestedCashTypeAndAmount1~
+        + RinvstdCsh  : global::System.Collections.Generic.List~ISO20022.Auth071001.ReinvestedCashTypeAndAmount1~
     }
     ISO20022.Auth071001.CashReuseData1 *-- ISO20022.Auth071001.ReinvestedCashTypeAndAmount1
     class ISO20022.Auth071001.CollateralType19 {
-        + Csh  : List~ISO20022.Auth071001.CashReuseData1~
-        + Scty  : List~ISO20022.Auth071001.SecurityReuseData1~
+        + Csh  : global::System.Collections.Generic.List~ISO20022.Auth071001.CashReuseData1~
+        + Scty  : global::System.Collections.Generic.List~ISO20022.Auth071001.SecurityReuseData1~
     }
     ISO20022.Auth071001.CollateralType19 *-- ISO20022.Auth071001.CashReuseData1
     ISO20022.Auth071001.CollateralType19 *-- ISO20022.Auth071001.SecurityReuseData1
@@ -92,10 +92,10 @@ classDiagram
     ISO20022.Auth071001.ReuseDataReport6Choice *-- ISO20022.Auth071001.ReuseDataReportError5
     ISO20022.Auth071001.ReuseDataReport6Choice *-- ISO20022.Auth071001.ReuseDataReportNew6
     class ISO20022.Auth071001.ReuseDataReportCorrection14 {
-        + SplmtryData  : List~ISO20022.Auth071001.SupplementaryData1~
-        + FndgSrc  : List~ISO20022.Auth071001.FundingSource3~
+        + SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth071001.SupplementaryData1~
+        + FndgSrc  : global::System.Collections.Generic.List~ISO20022.Auth071001.FundingSource3~
         + EvtDay  : DateTime
-        + CollCmpnt  : List~ISO20022.Auth071001.CollateralType19~
+        + CollCmpnt  : global::System.Collections.Generic.List~ISO20022.Auth071001.CollateralType19~
         + CtrPty  : ISO20022.Auth071001.CounterpartyData87
         + RptgDtTm  : DateTime
         + TechRcrdId  : String
@@ -105,7 +105,7 @@ classDiagram
     ISO20022.Auth071001.ReuseDataReportCorrection14 *-- ISO20022.Auth071001.CollateralType19
     ISO20022.Auth071001.ReuseDataReportCorrection14 *-- ISO20022.Auth071001.CounterpartyData87
     class ISO20022.Auth071001.ReuseDataReportError5 {
-        + SplmtryData  : List~ISO20022.Auth071001.SupplementaryData1~
+        + SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth071001.SupplementaryData1~
         + CtrPty  : ISO20022.Auth071001.CounterpartyData87
         + RptgDtTm  : DateTime
         + TechRcrdId  : String
@@ -113,10 +113,10 @@ classDiagram
     ISO20022.Auth071001.ReuseDataReportError5 *-- ISO20022.Auth071001.SupplementaryData1
     ISO20022.Auth071001.ReuseDataReportError5 *-- ISO20022.Auth071001.CounterpartyData87
     class ISO20022.Auth071001.ReuseDataReportNew6 {
-        + SplmtryData  : List~ISO20022.Auth071001.SupplementaryData1~
-        + FndgSrc  : List~ISO20022.Auth071001.FundingSource3~
+        + SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth071001.SupplementaryData1~
+        + FndgSrc  : global::System.Collections.Generic.List~ISO20022.Auth071001.FundingSource3~
         + EvtDay  : DateTime
-        + CollCmpnt  : List~ISO20022.Auth071001.CollateralType19~
+        + CollCmpnt  : global::System.Collections.Generic.List~ISO20022.Auth071001.CollateralType19~
         + CtrPty  : ISO20022.Auth071001.CounterpartyData87
         + RptgDtTm  : DateTime
         + TechRcrdId  : String
@@ -132,7 +132,7 @@ classDiagram
     ISO20022.Auth071001.ReuseValue1Choice *-- ISO20022.Auth071001.ActiveOrHistoricCurrencyAndAmount
     ISO20022.Auth071001.ReuseValue1Choice *-- ISO20022.Auth071001.ActiveOrHistoricCurrencyAndAmount
     class ISO20022.Auth071001.SecuritiesFinancingReportingTransactionReusedCollateralDataReportV02 {
-        # SplmtryData  : List~ISO20022.Auth071001.SupplementaryData1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth071001.SupplementaryData1~
         # TradData  : ISO20022.Auth071001.TradeData36Choice
     }
     ISO20022.Auth071001.SecuritiesFinancingReportingTransactionReusedCollateralDataReportV02 *-- ISO20022.Auth071001.SupplementaryData1
@@ -150,16 +150,16 @@ classDiagram
     class ISO20022.Auth071001.SupplementaryDataEnvelope1 {
     }
     class ISO20022.Auth071001.TradeData36Choice {
-        + Rpt  : List~ISO20022.Auth071001.ReuseDataReport6Choice~
+        + Rpt  : global::System.Collections.Generic.List~ISO20022.Auth071001.ReuseDataReport6Choice~
         + DataSetActn  : String
     }
     ISO20022.Auth071001.TradeData36Choice *-- ISO20022.Auth071001.ReuseDataReport6Choice
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -171,13 +171,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -211,7 +211,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|CshRinvstmtRate|Decimal||XmlElement()||
-|+|RinvstdCsh|List<ISO20022.Auth071001.ReinvestedCashTypeAndAmount1>||XmlElement()||
+|+|RinvstdCsh|global::System.Collections.Generic.List<ISO20022.Auth071001.ReinvestedCashTypeAndAmount1>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""RinvstdCsh""",RinvstdCsh),validList("""RinvstdCsh""",RinvstdCsh),validElement(RinvstdCsh))|
 
 ---
@@ -221,8 +221,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Csh|List<ISO20022.Auth071001.CashReuseData1>||XmlElement()||
-|+|Scty|List<ISO20022.Auth071001.SecurityReuseData1>||XmlElement()||
+|+|Csh|global::System.Collections.Generic.List<ISO20022.Auth071001.CashReuseData1>||XmlElement()||
+|+|Scty|global::System.Collections.Generic.List<ISO20022.Auth071001.SecurityReuseData1>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Csh""",Csh),validElement(Csh),validList("""Scty""",Scty),validElement(Scty))|
 
 ---
@@ -362,10 +362,10 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|SplmtryData|List<ISO20022.Auth071001.SupplementaryData1>||XmlElement()||
-|+|FndgSrc|List<ISO20022.Auth071001.FundingSource3>||XmlElement()||
+|+|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth071001.SupplementaryData1>||XmlElement()||
+|+|FndgSrc|global::System.Collections.Generic.List<ISO20022.Auth071001.FundingSource3>||XmlElement()||
 |+|EvtDay|DateTime||XmlElement()||
-|+|CollCmpnt|List<ISO20022.Auth071001.CollateralType19>||XmlElement()||
+|+|CollCmpnt|global::System.Collections.Generic.List<ISO20022.Auth071001.CollateralType19>||XmlElement()||
 |+|CtrPty|ISO20022.Auth071001.CounterpartyData87||XmlElement()||
 |+|RptgDtTm|DateTime||XmlElement()||
 |+|TechRcrdId|String||XmlElement()||
@@ -378,7 +378,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|SplmtryData|List<ISO20022.Auth071001.SupplementaryData1>||XmlElement()||
+|+|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth071001.SupplementaryData1>||XmlElement()||
 |+|CtrPty|ISO20022.Auth071001.CounterpartyData87||XmlElement()||
 |+|RptgDtTm|DateTime||XmlElement()||
 |+|TechRcrdId|String||XmlElement()||
@@ -391,10 +391,10 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|SplmtryData|List<ISO20022.Auth071001.SupplementaryData1>||XmlElement()||
-|+|FndgSrc|List<ISO20022.Auth071001.FundingSource3>||XmlElement()||
+|+|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth071001.SupplementaryData1>||XmlElement()||
+|+|FndgSrc|global::System.Collections.Generic.List<ISO20022.Auth071001.FundingSource3>||XmlElement()||
 |+|EvtDay|DateTime||XmlElement()||
-|+|CollCmpnt|List<ISO20022.Auth071001.CollateralType19>||XmlElement()||
+|+|CollCmpnt|global::System.Collections.Generic.List<ISO20022.Auth071001.CollateralType19>||XmlElement()||
 |+|CtrPty|ISO20022.Auth071001.CounterpartyData87||XmlElement()||
 |+|RptgDtTm|DateTime||XmlElement()||
 |+|TechRcrdId|String||XmlElement()||
@@ -418,7 +418,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth071001.SupplementaryData1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth071001.SupplementaryData1>||XmlElement()||
 |#|TradData|ISO20022.Auth071001.TradeData36Choice||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validElement(TradData))|
 
@@ -460,13 +460,13 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Rpt|List<ISO20022.Auth071001.ReuseDataReport6Choice>||XmlElement()||
+|+|Rpt|global::System.Collections.Generic.List<ISO20022.Auth071001.ReuseDataReport6Choice>||XmlElement()||
 |+|DataSetActn|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""Rpt""",Rpt),validList("""Rpt""",Rpt),validElement(Rpt),validChoice(Rpt,DataSetActn))|
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -474,6 +474,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

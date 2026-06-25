@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth077001.FinancialBenchmarkReportV01 {
-        # SplmtryData  : List~ISO20022.Auth077001.SupplementaryData1~
-        # BchmkData  : List~ISO20022.Auth077001.BenchmarkReport1Choice~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth077001.SupplementaryData1~
+        # BchmkData  : global::System.Collections.Generic.List~ISO20022.Auth077001.BenchmarkReport1Choice~
     }
     ISO20022.Auth077001.FinancialBenchmarkReportV01 *-- ISO20022.Auth077001.SupplementaryData1
     ISO20022.Auth077001.FinancialBenchmarkReportV01 *-- ISO20022.Auth077001.BenchmarkReport1Choice
@@ -22,7 +22,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth077001.SupplementaryData1>||XmlElement()||
-|#|BchmkData|List<ISO20022.Auth077001.BenchmarkReport1Choice>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth077001.SupplementaryData1>||XmlElement()||
+|#|BchmkData|global::System.Collections.Generic.List<ISO20022.Auth077001.BenchmarkReport1Choice>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""BchmkData""",BchmkData),validList("""BchmkData""",BchmkData),validElement(BchmkData))|
 

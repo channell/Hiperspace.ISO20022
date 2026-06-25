@@ -2,7 +2,7 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth090001.DerivativesTradePositionSetReportV02 {
-        # SplmtryData  : List~ISO20022.Auth090001.SupplementaryData1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth090001.SupplementaryData1~
         # AggtdPos  : ISO20022.Auth090001.PositionSetAggregated2Choice
     }
     ISO20022.Auth090001.DerivativesTradePositionSetReportV02 *-- ISO20022.Auth090001.SupplementaryData1
@@ -22,7 +22,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth090001.SupplementaryData1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth090001.SupplementaryData1>||XmlElement()||
 |#|AggtdPos|ISO20022.Auth090001.PositionSetAggregated2Choice||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validElement(AggtdPos))|
 

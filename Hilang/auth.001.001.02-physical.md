@@ -2,7 +2,7 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth001001.InformationRequestOpeningV02 {
-        # SplmtryData  : List~ISO20022.Auth001001.SupplementaryData1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth001001.SupplementaryData1~
         # SchCrit  : ISO20022.Auth001001.SearchCriteria2Choice
         # InvstgtnPrd  : ISO20022.Auth001001.DateOrDateTimePeriod1Choice
         # DueDt  : ISO20022.Auth001001.DueDate1
@@ -30,7 +30,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth001001.SupplementaryData1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth001001.SupplementaryData1>||XmlElement()||
 |#|SchCrit|ISO20022.Auth001001.SearchCriteria2Choice||XmlElement()||
 |#|InvstgtnPrd|ISO20022.Auth001001.DateOrDateTimePeriod1Choice||XmlElement()||
 |#|DueDt|ISO20022.Auth001001.DueDate1||XmlElement()||

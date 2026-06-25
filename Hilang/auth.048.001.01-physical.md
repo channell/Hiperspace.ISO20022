@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth048001.FinancialInstrumentReportingCurrencyCodeReportV01 {
-        # SplmtryData  : List~ISO20022.Auth048001.SupplementaryData1~
-        # CcyData  : List~ISO20022.Auth048001.SecuritiesCurrencyIdentification2~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth048001.SupplementaryData1~
+        # CcyData  : global::System.Collections.Generic.List~ISO20022.Auth048001.SecuritiesCurrencyIdentification2~
     }
     ISO20022.Auth048001.FinancialInstrumentReportingCurrencyCodeReportV01 *-- ISO20022.Auth048001.SupplementaryData1
     ISO20022.Auth048001.FinancialInstrumentReportingCurrencyCodeReportV01 *-- ISO20022.Auth048001.SecuritiesCurrencyIdentification2
@@ -22,7 +22,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth048001.SupplementaryData1>||XmlElement()||
-|#|CcyData|List<ISO20022.Auth048001.SecuritiesCurrencyIdentification2>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth048001.SupplementaryData1>||XmlElement()||
+|#|CcyData|global::System.Collections.Generic.List<ISO20022.Auth048001.SecuritiesCurrencyIdentification2>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""CcyData""",CcyData),validList("""CcyData""",CcyData),validElement(CcyData))|
 

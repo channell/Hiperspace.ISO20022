@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth050001.FinancialInstrumentReportingInstrumentClassificationReportV01 {
-        # SplmtryData  : List~ISO20022.Auth050001.SupplementaryData1~
-        # InstrmClssfctn  : List~ISO20022.Auth050001.SecuritiesInstrumentClassification2~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth050001.SupplementaryData1~
+        # InstrmClssfctn  : global::System.Collections.Generic.List~ISO20022.Auth050001.SecuritiesInstrumentClassification2~
     }
     ISO20022.Auth050001.FinancialInstrumentReportingInstrumentClassificationReportV01 *-- ISO20022.Auth050001.SupplementaryData1
     ISO20022.Auth050001.FinancialInstrumentReportingInstrumentClassificationReportV01 *-- ISO20022.Auth050001.SecuritiesInstrumentClassification2
@@ -22,7 +22,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth050001.SupplementaryData1>||XmlElement()||
-|#|InstrmClssfctn|List<ISO20022.Auth050001.SecuritiesInstrumentClassification2>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth050001.SupplementaryData1>||XmlElement()||
+|#|InstrmClssfctn|global::System.Collections.Generic.List<ISO20022.Auth050001.SecuritiesInstrumentClassification2>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""InstrmClssfctn""",InstrmClssfctn),validList("""InstrmClssfctn""",InstrmClssfctn),validElement(InstrmClssfctn))|
 

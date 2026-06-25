@@ -1,9 +1,9 @@
 # auth.070.001.02
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -12,7 +12,7 @@ classDiagram
         + Ccy  : String
     }
     class ISO20022.Auth070001.CollateralMarginCorrection6 {
-        + SplmtryData  : List~ISO20022.Auth070001.SupplementaryData1~
+        + SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth070001.SupplementaryData1~
         + RcvdMrgnOrColl  : ISO20022.Auth070001.ReceivedMarginOrCollateral4
         + PstdMrgnOrColl  : ISO20022.Auth070001.PostedMarginOrCollateral4
         + CollPrtflId  : String
@@ -26,7 +26,7 @@ classDiagram
     ISO20022.Auth070001.CollateralMarginCorrection6 *-- ISO20022.Auth070001.PostedMarginOrCollateral4
     ISO20022.Auth070001.CollateralMarginCorrection6 *-- ISO20022.Auth070001.Counterparty39
     class ISO20022.Auth070001.CollateralMarginError4 {
-        + SplmtryData  : List~ISO20022.Auth070001.SupplementaryData1~
+        + SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth070001.SupplementaryData1~
         + CollPrtflId  : String
         + CtrPty  : ISO20022.Auth070001.Counterparty39
         + RptgDtTm  : DateTime
@@ -35,7 +35,7 @@ classDiagram
     ISO20022.Auth070001.CollateralMarginError4 *-- ISO20022.Auth070001.SupplementaryData1
     ISO20022.Auth070001.CollateralMarginError4 *-- ISO20022.Auth070001.Counterparty39
     class ISO20022.Auth070001.CollateralMarginMarginUpdate5 {
-        + SplmtryData  : List~ISO20022.Auth070001.SupplementaryData1~
+        + SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth070001.SupplementaryData1~
         + RcvdMrgnOrColl  : ISO20022.Auth070001.ReceivedMarginOrCollateral4
         + PstdMrgnOrColl  : ISO20022.Auth070001.PostedMarginOrCollateral4
         + CollPrtflId  : String
@@ -107,7 +107,7 @@ classDiagram
         NOTX = 
     }
     class ISO20022.Auth070001.SecuritiesFinancingReportingTransactionMarginDataReportV02 {
-        # SplmtryData  : List~ISO20022.Auth070001.SupplementaryData1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth070001.SupplementaryData1~
         # TradData  : ISO20022.Auth070001.TradeData39Choice
     }
     ISO20022.Auth070001.SecuritiesFinancingReportingTransactionMarginDataReportV02 *-- ISO20022.Auth070001.SupplementaryData1
@@ -120,7 +120,7 @@ classDiagram
     class ISO20022.Auth070001.SupplementaryDataEnvelope1 {
     }
     class ISO20022.Auth070001.TradeData39Choice {
-        + Rpt  : List~ISO20022.Auth070001.TradeReport21Choice~
+        + Rpt  : global::System.Collections.Generic.List~ISO20022.Auth070001.TradeReport21Choice~
         + DataSetActn  : String
     }
     ISO20022.Auth070001.TradeData39Choice *-- ISO20022.Auth070001.TradeReport21Choice
@@ -134,12 +134,12 @@ classDiagram
     ISO20022.Auth070001.TradeReport21Choice *-- ISO20022.Auth070001.CollateralMarginCorrection6
     ISO20022.Auth070001.TradeReport21Choice *-- ISO20022.Auth070001.CollateralMarginError4
     ISO20022.Auth070001.TradeReport21Choice *-- ISO20022.Auth070001.CollateralMarginCorrection6
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -151,13 +151,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -179,7 +179,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|SplmtryData|List<ISO20022.Auth070001.SupplementaryData1>||XmlElement()||
+|+|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth070001.SupplementaryData1>||XmlElement()||
 |+|RcvdMrgnOrColl|ISO20022.Auth070001.ReceivedMarginOrCollateral4||XmlElement()||
 |+|PstdMrgnOrColl|ISO20022.Auth070001.PostedMarginOrCollateral4||XmlElement()||
 |+|CollPrtflId|String||XmlElement()||
@@ -196,7 +196,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|SplmtryData|List<ISO20022.Auth070001.SupplementaryData1>||XmlElement()||
+|+|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth070001.SupplementaryData1>||XmlElement()||
 |+|CollPrtflId|String||XmlElement()||
 |+|CtrPty|ISO20022.Auth070001.Counterparty39||XmlElement()||
 |+|RptgDtTm|DateTime||XmlElement()||
@@ -210,7 +210,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|SplmtryData|List<ISO20022.Auth070001.SupplementaryData1>||XmlElement()||
+|+|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth070001.SupplementaryData1>||XmlElement()||
 |+|RcvdMrgnOrColl|ISO20022.Auth070001.ReceivedMarginOrCollateral4||XmlElement()||
 |+|PstdMrgnOrColl|ISO20022.Auth070001.PostedMarginOrCollateral4||XmlElement()||
 |+|CollPrtflId|String||XmlElement()||
@@ -342,7 +342,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth070001.SupplementaryData1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth070001.SupplementaryData1>||XmlElement()||
 |#|TradData|ISO20022.Auth070001.TradeData39Choice||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validElement(TradData))|
 
@@ -373,7 +373,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Rpt|List<ISO20022.Auth070001.TradeReport21Choice>||XmlElement()||
+|+|Rpt|global::System.Collections.Generic.List<ISO20022.Auth070001.TradeReport21Choice>||XmlElement()||
 |+|DataSetActn|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""Rpt""",Rpt),validList("""Rpt""",Rpt),validElement(Rpt),validChoice(Rpt,DataSetActn))|
 
@@ -392,7 +392,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -400,6 +400,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

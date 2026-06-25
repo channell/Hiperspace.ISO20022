@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth035001.FinancialInstrumentReportingTradingVolumeCapDataReportV01 {
-        # SplmtryData  : List~ISO20022.Auth035001.SupplementaryData1~
-        # VolCapData  : List~ISO20022.Auth035001.VolumeCapReport1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth035001.SupplementaryData1~
+        # VolCapData  : global::System.Collections.Generic.List~ISO20022.Auth035001.VolumeCapReport1~
         # RptHdr  : ISO20022.Auth035001.SecuritiesMarketReportHeader1
     }
     ISO20022.Auth035001.FinancialInstrumentReportingTradingVolumeCapDataReportV01 *-- ISO20022.Auth035001.SupplementaryData1
@@ -24,8 +24,8 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth035001.SupplementaryData1>||XmlElement()||
-|#|VolCapData|List<ISO20022.Auth035001.VolumeCapReport1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth035001.SupplementaryData1>||XmlElement()||
+|#|VolCapData|global::System.Collections.Generic.List<ISO20022.Auth035001.VolumeCapReport1>||XmlElement()||
 |#|RptHdr|ISO20022.Auth035001.SecuritiesMarketReportHeader1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""VolCapData""",VolCapData),validList("""VolCapData""",VolCapData),validElement(VolCapData),validElement(RptHdr))|
 

@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth043001.FinancialInstrumentReportingReferenceDataIndexReportV01 {
-        # SplmtryData  : List~ISO20022.Auth043001.SupplementaryData1~
-        # IndxData  : List~ISO20022.Auth043001.SecuritiesIndexReport1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth043001.SupplementaryData1~
+        # IndxData  : global::System.Collections.Generic.List~ISO20022.Auth043001.SecuritiesIndexReport1~
         # RptHdr  : ISO20022.Auth043001.SecuritiesMarketReportHeader1
     }
     ISO20022.Auth043001.FinancialInstrumentReportingReferenceDataIndexReportV01 *-- ISO20022.Auth043001.SupplementaryData1
@@ -24,8 +24,8 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth043001.SupplementaryData1>||XmlElement()||
-|#|IndxData|List<ISO20022.Auth043001.SecuritiesIndexReport1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth043001.SupplementaryData1>||XmlElement()||
+|#|IndxData|global::System.Collections.Generic.List<ISO20022.Auth043001.SecuritiesIndexReport1>||XmlElement()||
 |#|RptHdr|ISO20022.Auth043001.SecuritiesMarketReportHeader1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""IndxData""",IndxData),validList("""IndxData""",IndxData),validElement(IndxData),validElement(RptHdr))|
 

@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth114001.RegulatoryMetadataReportV01 {
-        # SplmtryData  : List~ISO20022.Auth114001.SupplementaryData1~
-        # MetadataRpt  : List~ISO20022.Auth114001.MetadataReport5~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth114001.SupplementaryData1~
+        # MetadataRpt  : global::System.Collections.Generic.List~ISO20022.Auth114001.MetadataReport5~
     }
     ISO20022.Auth114001.RegulatoryMetadataReportV01 *-- ISO20022.Auth114001.SupplementaryData1
     ISO20022.Auth114001.RegulatoryMetadataReportV01 *-- ISO20022.Auth114001.MetadataReport5
@@ -22,7 +22,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth114001.SupplementaryData1>||XmlElement()||
-|#|MetadataRpt|List<ISO20022.Auth114001.MetadataReport5>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth114001.SupplementaryData1>||XmlElement()||
+|#|MetadataRpt|global::System.Collections.Generic.List<ISO20022.Auth114001.MetadataReport5>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""MetadataRpt""",MetadataRpt),validList("""MetadataRpt""",MetadataRpt),validElement(MetadataRpt))|
 

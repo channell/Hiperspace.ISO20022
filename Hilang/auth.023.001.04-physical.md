@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth023001.ContractRegistrationStatementRequestV04 {
-        # SplmtryData  : List~ISO20022.Auth023001.SupplementaryData1~
-        # StmtReq  : List~ISO20022.Auth023001.ContractRegistrationStatementRequest3~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth023001.SupplementaryData1~
+        # StmtReq  : global::System.Collections.Generic.List~ISO20022.Auth023001.ContractRegistrationStatementRequest3~
         # GrpHdr  : ISO20022.Auth023001.CurrencyControlHeader8
     }
     ISO20022.Auth023001.ContractRegistrationStatementRequestV04 *-- ISO20022.Auth023001.SupplementaryData1
@@ -24,8 +24,8 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth023001.SupplementaryData1>||XmlElement()||
-|#|StmtReq|List<ISO20022.Auth023001.ContractRegistrationStatementRequest3>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth023001.SupplementaryData1>||XmlElement()||
+|#|StmtReq|global::System.Collections.Generic.List<ISO20022.Auth023001.ContractRegistrationStatementRequest3>||XmlElement()||
 |#|GrpHdr|ISO20022.Auth023001.CurrencyControlHeader8||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""StmtReq""",StmtReq),validList("""StmtReq""",StmtReq),validElement(StmtReq),validElement(GrpHdr))|
 

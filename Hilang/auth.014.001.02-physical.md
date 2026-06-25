@@ -2,7 +2,7 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth014001.MoneyMarketForeignExchangeSwapsStatisticalReportV02 {
-        # SplmtryData  : List~ISO20022.Auth014001.SupplementaryData1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth014001.SupplementaryData1~
         # FXSwpsRpt  : ISO20022.Auth014001.ForeignExchangeSwap3Choice
         # RptHdr  : ISO20022.Auth014001.MoneyMarketReportHeader1
     }
@@ -24,7 +24,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth014001.SupplementaryData1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth014001.SupplementaryData1>||XmlElement()||
 |#|FXSwpsRpt|ISO20022.Auth014001.ForeignExchangeSwap3Choice||XmlElement()||
 |#|RptHdr|ISO20022.Auth014001.MoneyMarketReportHeader1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validElement(FXSwpsRpt),validElement(RptHdr))|

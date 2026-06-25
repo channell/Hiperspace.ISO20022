@@ -1,9 +1,9 @@
 # auth.113.001.01
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -46,7 +46,7 @@ classDiagram
     }
     ISO20022.Auth113001.ExecutingParty2Choice *-- ISO20022.Auth113001.GenericPersonIdentification1
     class ISO20022.Auth113001.FinancialInstrument99Choice {
-        + StrtgyInstrms  : List~String~
+        + StrtgyInstrms  : global::System.Collections.Generic.List~String~
         + Id  : String
     }
     class ISO20022.Auth113001.FinancialInstrumentQuantity25Choice {
@@ -73,7 +73,7 @@ classDiagram
     }
     ISO20022.Auth113001.MinimumExecutable1 *-- ISO20022.Auth113001.FinancialInstrumentQuantity25Choice
     class ISO20022.Auth113001.NewOrderReport2 {
-        + Ordr  : List~ISO20022.Auth113001.OrderData3~
+        + Ordr  : global::System.Collections.Generic.List~ISO20022.Auth113001.OrderData3~
         + RptId  : String
     }
     ISO20022.Auth113001.NewOrderReport2 *-- ISO20022.Auth113001.OrderData3
@@ -81,8 +81,8 @@ classDiagram
         NORE = 
     }
     class ISO20022.Auth113001.OrderBookReportV01 {
-        # SplmtryData  : List~ISO20022.Auth113001.SupplementaryData1~
-        # OrdrRpt  : List~ISO20022.Auth113001.OrderReport2Choice~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth113001.SupplementaryData1~
+        # OrdrRpt  : global::System.Collections.Generic.List~ISO20022.Auth113001.OrderReport2Choice~
         # RptHdr  : ISO20022.Auth113001.SecuritiesMarketReportHeader3
     }
     ISO20022.Auth113001.OrderBookReportV01 *-- ISO20022.Auth113001.SupplementaryData1
@@ -146,7 +146,7 @@ classDiagram
     class ISO20022.Auth113001.OrderIdentification2 {
         + EvtTp  : ISO20022.Auth113001.OrderEventType1Choice
         + VldtyDtTm  : DateTime
-        + OrdrRstrctn  : List~ISO20022.Auth113001.OrderRestriction1Choice~
+        + OrdrRstrctn  : global::System.Collections.Generic.List~ISO20022.Auth113001.OrderRestriction1Choice~
         + VldtyPrd  : ISO20022.Auth113001.ValidityPeriod1Choice
         + DtOfRct  : DateTime
         + OrdrId  : String
@@ -171,7 +171,7 @@ classDiagram
         + DispdQty  : ISO20022.Auth113001.FinancialInstrumentQuantity25Choice
         + RmngQty  : ISO20022.Auth113001.FinancialInstrumentQuantity25Choice
         + InitlQty  : ISO20022.Auth113001.FinancialInstrumentQuantity25Choice
-        + OrdrSts  : List~String~
+        + OrdrSts  : global::System.Collections.Generic.List~String~
         + OrdrVldtySts  : String
         + BuySellInd  : String
     }
@@ -274,7 +274,7 @@ classDiagram
         + NbRcrds  : Decimal
         + MsgPgntn  : ISO20022.Auth113001.Pagination1
         + SubmissnDtTm  : DateTime
-        + ISIN  : List~String~
+        + ISIN  : global::System.Collections.Generic.List~String~
         + RptgPrd  : ISO20022.Auth113001.Period11Choice
         + RptgNtty  : ISO20022.Auth113001.TradingVenueIdentification1Choice
     }
@@ -358,12 +358,12 @@ classDiagram
         GADV = 
         FOKV = 
     }
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -375,13 +375,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -491,7 +491,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|StrtgyInstrms|List<String>||XmlElement()||
+|+|StrtgyInstrms|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|Id|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validPattern("""StrtgyInstrms""",StrtgyInstrms,"""[A-Z]{2,2}[A-Z0-9]{9,9}[0-9]{1,1}"""),validListMin("""StrtgyInstrms""",StrtgyInstrms,2),validPattern("""Id""",Id,"""[A-Z]{2,2}[A-Z0-9]{9,9}[0-9]{1,1}"""),validChoice(StrtgyInstrms,Id))|
 
@@ -549,7 +549,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Ordr|List<ISO20022.Auth113001.OrderData3>||XmlElement()||
+|+|Ordr|global::System.Collections.Generic.List<ISO20022.Auth113001.OrderData3>||XmlElement()||
 |+|RptId|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""Ordr""",Ordr),validList("""Ordr""",Ordr),validElement(Ordr))|
 
@@ -569,8 +569,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth113001.SupplementaryData1>||XmlElement()||
-|#|OrdrRpt|List<ISO20022.Auth113001.OrderReport2Choice>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth113001.SupplementaryData1>||XmlElement()||
+|#|OrdrRpt|global::System.Collections.Generic.List<ISO20022.Auth113001.OrderReport2Choice>||XmlElement()||
 |#|RptHdr|ISO20022.Auth113001.SecuritiesMarketReportHeader3||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""OrdrRpt""",OrdrRpt),validList("""OrdrRpt""",OrdrRpt),validElement(OrdrRpt),validElement(RptHdr))|
 
@@ -661,7 +661,7 @@ edge between nodes
 |-|-|-|-|-|-|
 |+|EvtTp|ISO20022.Auth113001.OrderEventType1Choice||XmlElement()||
 |+|VldtyDtTm|DateTime||XmlElement()||
-|+|OrdrRstrctn|List<ISO20022.Auth113001.OrderRestriction1Choice>||XmlElement()||
+|+|OrdrRstrctn|global::System.Collections.Generic.List<ISO20022.Auth113001.OrderRestriction1Choice>||XmlElement()||
 |+|VldtyPrd|ISO20022.Auth113001.ValidityPeriod1Choice||XmlElement()||
 |+|DtOfRct|DateTime||XmlElement()||
 |+|OrdrId|String||XmlElement()||
@@ -688,7 +688,7 @@ edge between nodes
 |+|DispdQty|ISO20022.Auth113001.FinancialInstrumentQuantity25Choice||XmlElement()||
 |+|RmngQty|ISO20022.Auth113001.FinancialInstrumentQuantity25Choice||XmlElement()||
 |+|InitlQty|ISO20022.Auth113001.FinancialInstrumentQuantity25Choice||XmlElement()||
-|+|OrdrSts|List<String>||XmlElement()||
+|+|OrdrSts|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|OrdrVldtySts|String||XmlElement()||
 |+|BuySellInd|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(MinExctbl),validElement(MinAccptblQty),validElement(DispdQty),validElement(RmngQty),validElement(InitlQty))|
@@ -894,7 +894,7 @@ edge between nodes
 |+|NbRcrds|Decimal||XmlElement()||
 |+|MsgPgntn|ISO20022.Auth113001.Pagination1||XmlElement()||
 |+|SubmissnDtTm|DateTime||XmlElement()||
-|+|ISIN|List<String>||XmlElement()||
+|+|ISIN|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|RptgPrd|ISO20022.Auth113001.Period11Choice||XmlElement()||
 |+|RptgNtty|ISO20022.Auth113001.TradingVenueIdentification1Choice||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(MsgPgntn),validPattern("""ISIN""",ISIN,"""[A-Z]{2,2)[A-Z0-9]{9,9)[0-9]{1,1)"""),validElement(RptgPrd),validElement(RptgNtty))|
@@ -1056,7 +1056,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -1064,6 +1064,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

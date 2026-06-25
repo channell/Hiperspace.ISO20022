@@ -1,9 +1,9 @@
 # auth.060.001.02
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -21,9 +21,9 @@ classDiagram
         + Amt  : Decimal
     }
     class ISO20022.Auth060001.CCPDailyCashFlowsReportV02 {
-        # SplmtryData  : List~ISO20022.Auth060001.SupplementaryData1~
-        # SttlmAgt  : List~ISO20022.Auth060001.SettlementAgent2~
-        # CncntrtnAgt  : List~ISO20022.Auth060001.ConcentrationAgent1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth060001.SupplementaryData1~
+        # SttlmAgt  : global::System.Collections.Generic.List~ISO20022.Auth060001.SettlementAgent2~
+        # CncntrtnAgt  : global::System.Collections.Generic.List~ISO20022.Auth060001.ConcentrationAgent1~
     }
     ISO20022.Auth060001.CCPDailyCashFlowsReportV02 *-- ISO20022.Auth060001.SupplementaryData1
     ISO20022.Auth060001.CCPDailyCashFlowsReportV02 *-- ISO20022.Auth060001.SettlementAgent2
@@ -42,7 +42,7 @@ classDiagram
     ISO20022.Auth060001.ConcentrationAccount1 *-- ISO20022.Auth060001.Flows1
     ISO20022.Auth060001.ConcentrationAccount1 *-- ISO20022.Auth060001.Flows1
     class ISO20022.Auth060001.ConcentrationAgent1 {
-        + Acct  : List~ISO20022.Auth060001.ConcentrationAccount1~
+        + Acct  : global::System.Collections.Generic.List~ISO20022.Auth060001.ConcentrationAccount1~
         + Id  : String
     }
     ISO20022.Auth060001.ConcentrationAgent1 *-- ISO20022.Auth060001.ConcentrationAccount1
@@ -61,7 +61,7 @@ classDiagram
     }
     ISO20022.Auth060001.PaymentAccount4 *-- ISO20022.Auth060001.AmountAndDirection86
     class ISO20022.Auth060001.SettlementAgent2 {
-        + Acct  : List~ISO20022.Auth060001.PaymentAccount4~
+        + Acct  : global::System.Collections.Generic.List~ISO20022.Auth060001.PaymentAccount4~
         + Id  : String
     }
     ISO20022.Auth060001.SettlementAgent2 *-- ISO20022.Auth060001.PaymentAccount4
@@ -72,12 +72,12 @@ classDiagram
     ISO20022.Auth060001.SupplementaryData1 *-- ISO20022.Auth060001.SupplementaryDataEnvelope1
     class ISO20022.Auth060001.SupplementaryDataEnvelope1 {
     }
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -89,13 +89,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -139,9 +139,9 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth060001.SupplementaryData1>||XmlElement()||
-|#|SttlmAgt|List<ISO20022.Auth060001.SettlementAgent2>||XmlElement()||
-|#|CncntrtnAgt|List<ISO20022.Auth060001.ConcentrationAgent1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth060001.SupplementaryData1>||XmlElement()||
+|#|SttlmAgt|global::System.Collections.Generic.List<ISO20022.Auth060001.SettlementAgent2>||XmlElement()||
+|#|CncntrtnAgt|global::System.Collections.Generic.List<ISO20022.Auth060001.ConcentrationAgent1>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""SttlmAgt""",SttlmAgt),validList("""SttlmAgt""",SttlmAgt),validElement(SttlmAgt),validRequired("""CncntrtnAgt""",CncntrtnAgt),validList("""CncntrtnAgt""",CncntrtnAgt),validElement(CncntrtnAgt))|
 
 ---
@@ -166,7 +166,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Acct|List<ISO20022.Auth060001.ConcentrationAccount1>||XmlElement()||
+|+|Acct|global::System.Collections.Generic.List<ISO20022.Auth060001.ConcentrationAccount1>||XmlElement()||
 |+|Id|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""Acct""",Acct),validList("""Acct""",Acct),validElement(Acct),validPattern("""Id""",Id,"""[A-Z0-9]{18,18)[0-9]{2,2)"""))|
 
@@ -212,7 +212,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Acct|List<ISO20022.Auth060001.PaymentAccount4>||XmlElement()||
+|+|Acct|global::System.Collections.Generic.List<ISO20022.Auth060001.PaymentAccount4>||XmlElement()||
 |+|Id|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""Acct""",Acct),validList("""Acct""",Acct),validElement(Acct),validPattern("""Id""",Id,"""[A-Z0-9]{18,18)[0-9]{2,2)"""))|
 
@@ -238,7 +238,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -246,6 +246,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

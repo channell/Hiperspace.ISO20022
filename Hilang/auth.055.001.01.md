@@ -1,9 +1,9 @@
 # auth.055.001.01
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -23,11 +23,11 @@ classDiagram
     }
     ISO20022.Auth055001.AmountAndDirection102 *-- ISO20022.Auth055001.ActiveCurrencyAndAmount
     class ISO20022.Auth055001.CCPMemberRequirementsReportV01 {
-        # SplmtryData  : List~ISO20022.Auth055001.SupplementaryData1~
-        # DfltFndRqrmnt  : List~ISO20022.Auth055001.DefaultFundRequirement1~
-        # EndOfDayRqrmnt  : List~ISO20022.Auth055001.EndOfDayRequirement2~
-        # IntraDayMrgnCall  : List~ISO20022.Auth055001.IntraDayMarginCall1~
-        # IntraDayRqrmntAmt  : List~ISO20022.Auth055001.IntraDayRequirement1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth055001.SupplementaryData1~
+        # DfltFndRqrmnt  : global::System.Collections.Generic.List~ISO20022.Auth055001.DefaultFundRequirement1~
+        # EndOfDayRqrmnt  : global::System.Collections.Generic.List~ISO20022.Auth055001.EndOfDayRequirement2~
+        # IntraDayMrgnCall  : global::System.Collections.Generic.List~ISO20022.Auth055001.IntraDayMarginCall1~
+        # IntraDayRqrmntAmt  : global::System.Collections.Generic.List~ISO20022.Auth055001.IntraDayRequirement1~
     }
     ISO20022.Auth055001.CCPMemberRequirementsReportV01 *-- ISO20022.Auth055001.SupplementaryData1
     ISO20022.Auth055001.CCPMemberRequirementsReportV01 *-- ISO20022.Auth055001.DefaultFundRequirement1
@@ -69,7 +69,7 @@ classDiagram
     ISO20022.Auth055001.InitialMarginExposure1 *-- ISO20022.Auth055001.Amount3
     class ISO20022.Auth055001.InitialMarginRequirement1 {
         + Cdt  : ISO20022.Auth055001.ActiveCurrencyAndAmount
-        + InitlMrgnXpsr  : List~ISO20022.Auth055001.InitialMarginExposure1~
+        + InitlMrgnXpsr  : global::System.Collections.Generic.List~ISO20022.Auth055001.InitialMarginExposure1~
     }
     ISO20022.Auth055001.InitialMarginRequirement1 *-- ISO20022.Auth055001.ActiveCurrencyAndAmount
     ISO20022.Auth055001.InitialMarginRequirement1 *-- ISO20022.Auth055001.InitialMarginExposure1
@@ -129,12 +129,12 @@ classDiagram
     ISO20022.Auth055001.SupplementaryData1 *-- ISO20022.Auth055001.SupplementaryDataEnvelope1
     class ISO20022.Auth055001.SupplementaryDataEnvelope1 {
     }
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -146,13 +146,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -196,11 +196,11 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth055001.SupplementaryData1>||XmlElement()||
-|#|DfltFndRqrmnt|List<ISO20022.Auth055001.DefaultFundRequirement1>||XmlElement()||
-|#|EndOfDayRqrmnt|List<ISO20022.Auth055001.EndOfDayRequirement2>||XmlElement()||
-|#|IntraDayMrgnCall|List<ISO20022.Auth055001.IntraDayMarginCall1>||XmlElement()||
-|#|IntraDayRqrmntAmt|List<ISO20022.Auth055001.IntraDayRequirement1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth055001.SupplementaryData1>||XmlElement()||
+|#|DfltFndRqrmnt|global::System.Collections.Generic.List<ISO20022.Auth055001.DefaultFundRequirement1>||XmlElement()||
+|#|EndOfDayRqrmnt|global::System.Collections.Generic.List<ISO20022.Auth055001.EndOfDayRequirement2>||XmlElement()||
+|#|IntraDayMrgnCall|global::System.Collections.Generic.List<ISO20022.Auth055001.IntraDayMarginCall1>||XmlElement()||
+|#|IntraDayRqrmntAmt|global::System.Collections.Generic.List<ISO20022.Auth055001.IntraDayRequirement1>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""DfltFndRqrmnt""",DfltFndRqrmnt),validList("""DfltFndRqrmnt""",DfltFndRqrmnt),validElement(DfltFndRqrmnt),validRequired("""EndOfDayRqrmnt""",EndOfDayRqrmnt),validList("""EndOfDayRqrmnt""",EndOfDayRqrmnt),validElement(EndOfDayRqrmnt),validList("""IntraDayMrgnCall""",IntraDayMrgnCall),validElement(IntraDayMrgnCall),validRequired("""IntraDayRqrmntAmt""",IntraDayRqrmntAmt),validList("""IntraDayRqrmntAmt""",IntraDayRqrmntAmt),validElement(IntraDayRqrmntAmt))|
 
 ---
@@ -282,7 +282,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|Cdt|ISO20022.Auth055001.ActiveCurrencyAndAmount||XmlElement()||
-|+|InitlMrgnXpsr|List<ISO20022.Auth055001.InitialMarginExposure1>||XmlElement()||
+|+|InitlMrgnXpsr|global::System.Collections.Generic.List<ISO20022.Auth055001.InitialMarginExposure1>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(Cdt),validRequired("""InitlMrgnXpsr""",InitlMrgnXpsr),validList("""InitlMrgnXpsr""",InitlMrgnXpsr),validElement(InitlMrgnXpsr))|
 
 ---
@@ -381,7 +381,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -389,6 +389,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

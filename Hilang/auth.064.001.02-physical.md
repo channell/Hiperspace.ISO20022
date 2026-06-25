@@ -2,7 +2,7 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth064001.CCPAvailableFinancialResourcesReportV02 {
-        # SplmtryData  : List~ISO20022.Auth064001.SupplementaryData1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth064001.SupplementaryData1~
         # OthrPrfnddRsrcs  : ISO20022.Auth064001.ReportingAssetBreakdown2
         # AvlblFinRsrcsAmt  : ISO20022.Auth064001.AvailableFinancialResourcesAmount2
     }
@@ -24,7 +24,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth064001.SupplementaryData1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth064001.SupplementaryData1>||XmlElement()||
 |#|OthrPrfnddRsrcs|ISO20022.Auth064001.ReportingAssetBreakdown2||XmlElement()||
 |#|AvlblFinRsrcsAmt|ISO20022.Auth064001.AvailableFinancialResourcesAmount2||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validElement(OthrPrfnddRsrcs),validElement(AvlblFinRsrcsAmt))|

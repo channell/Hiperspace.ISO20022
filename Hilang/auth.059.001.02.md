@@ -1,9 +1,9 @@
 # auth.059.001.02
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -17,8 +17,8 @@ classDiagram
     }
     ISO20022.Auth059001.AmountAndDirection102 *-- ISO20022.Auth059001.ActiveCurrencyAndAmount
     class ISO20022.Auth059001.CCPIncomeStatementAndCapitalAdequacyReportV02 {
-        # SplmtryData  : List~ISO20022.Auth059001.SupplementaryData1~
-        # HpthtclCptlMeasr  : List~ISO20022.Auth059001.HypotheticalCapitalMeasure1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth059001.SupplementaryData1~
+        # HpthtclCptlMeasr  : global::System.Collections.Generic.List~ISO20022.Auth059001.HypotheticalCapitalMeasure1~
         # LqdFinRsrcs  : ISO20022.Auth059001.ActiveCurrencyAndAmount
         # TtlCptl  : ISO20022.Auth059001.ActiveCurrencyAndAmount
         # CptlRqrmnts  : ISO20022.Auth059001.CapitalRequirement1
@@ -71,7 +71,7 @@ classDiagram
         + OprgPrftOrLoss  : ISO20022.Auth059001.AmountAndDirection102
         + OprgExpnss  : ISO20022.Auth059001.ActiveCurrencyAndAmount
         + OthrOprgRvn  : ISO20022.Auth059001.ActiveCurrencyAndAmount
-        + ClrMmbFee  : List~ISO20022.Auth059001.ClearingMemberFee1~
+        + ClrMmbFee  : global::System.Collections.Generic.List~ISO20022.Auth059001.ClearingMemberFee1~
     }
     ISO20022.Auth059001.IncomeStatement2 *-- ISO20022.Auth059001.AmountAndDirection102
     ISO20022.Auth059001.IncomeStatement2 *-- ISO20022.Auth059001.AmountAndDirection102
@@ -94,12 +94,12 @@ classDiagram
     ISO20022.Auth059001.SupplementaryData1 *-- ISO20022.Auth059001.SupplementaryDataEnvelope1
     class ISO20022.Auth059001.SupplementaryDataEnvelope1 {
     }
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -111,13 +111,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -150,8 +150,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth059001.SupplementaryData1>||XmlElement()||
-|#|HpthtclCptlMeasr|List<ISO20022.Auth059001.HypotheticalCapitalMeasure1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth059001.SupplementaryData1>||XmlElement()||
+|#|HpthtclCptlMeasr|global::System.Collections.Generic.List<ISO20022.Auth059001.HypotheticalCapitalMeasure1>||XmlElement()||
 |#|LqdFinRsrcs|ISO20022.Auth059001.ActiveCurrencyAndAmount||XmlElement()||
 |#|TtlCptl|ISO20022.Auth059001.ActiveCurrencyAndAmount||XmlElement()||
 |#|CptlRqrmnts|ISO20022.Auth059001.CapitalRequirement1||XmlElement()||
@@ -234,7 +234,7 @@ edge between nodes
 |+|OprgPrftOrLoss|ISO20022.Auth059001.AmountAndDirection102||XmlElement()||
 |+|OprgExpnss|ISO20022.Auth059001.ActiveCurrencyAndAmount||XmlElement()||
 |+|OthrOprgRvn|ISO20022.Auth059001.ActiveCurrencyAndAmount||XmlElement()||
-|+|ClrMmbFee|List<ISO20022.Auth059001.ClearingMemberFee1>||XmlElement()||
+|+|ClrMmbFee|global::System.Collections.Generic.List<ISO20022.Auth059001.ClearingMemberFee1>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(PstTaxPrftOrLoss),validElement(PreTaxPrftOrLoss),validElement(NonOprgExpnss),validElement(OthrNonOprgRvn),validElement(NetIntrstIncm),validElement(OprgPrftOrLoss),validElement(OprgExpnss),validElement(OthrOprgRvn),validRequired("""ClrMmbFee""",ClrMmbFee),validList("""ClrMmbFee""",ClrMmbFee),validElement(ClrMmbFee))|
 
 ---
@@ -270,7 +270,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -278,6 +278,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

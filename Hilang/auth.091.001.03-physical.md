@@ -2,7 +2,7 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth091001.DerivativesTradeReconciliationStatisticalReportV03 {
-        # SplmtryData  : List~ISO20022.Auth091001.SupplementaryData1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth091001.SupplementaryData1~
         # RcncltnSttstcs  : ISO20022.Auth091001.StatisticsPerCounterparty19Choice
     }
     ISO20022.Auth091001.DerivativesTradeReconciliationStatisticalReportV03 *-- ISO20022.Auth091001.SupplementaryData1
@@ -22,7 +22,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth091001.SupplementaryData1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth091001.SupplementaryData1>||XmlElement()||
 |#|RcncltnSttstcs|ISO20022.Auth091001.StatisticsPerCounterparty19Choice||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validElement(RcncltnSttstcs))|
 

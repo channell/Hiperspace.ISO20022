@@ -1,9 +1,9 @@
 # auth.038.001.01
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -32,23 +32,23 @@ classDiagram
     }
     ISO20022.Auth038001.GenericValidationRuleIdentification1 *-- ISO20022.Auth038001.ValidationRuleSchemeName1Choice
     class ISO20022.Auth038001.InvoiceTaxReportStatusAdviceV01 {
-        # SplmtryData  : List~ISO20022.Auth038001.SupplementaryData1~
-        # TxSts  : List~ISO20022.Auth038001.InvoiceTaxReportTransactionStatus1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth038001.SupplementaryData1~
+        # TxSts  : global::System.Collections.Generic.List~ISO20022.Auth038001.InvoiceTaxReportTransactionStatus1~
         # StsRptHdr  : ISO20022.Auth038001.InvoiceTaxStatusReportHeader1
     }
     ISO20022.Auth038001.InvoiceTaxReportStatusAdviceV01 *-- ISO20022.Auth038001.SupplementaryData1
     ISO20022.Auth038001.InvoiceTaxReportStatusAdviceV01 *-- ISO20022.Auth038001.InvoiceTaxReportTransactionStatus1
     ISO20022.Auth038001.InvoiceTaxReportStatusAdviceV01 *-- ISO20022.Auth038001.InvoiceTaxStatusReportHeader1
     class ISO20022.Auth038001.InvoiceTaxReportTransactionStatus1 {
-        + SplmtryData  : List~ISO20022.Auth038001.SupplementaryData1~
-        + VldtnRule  : List~ISO20022.Auth038001.GenericValidationRuleIdentification1~
+        + SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth038001.SupplementaryData1~
+        + VldtnRule  : global::System.Collections.Generic.List~ISO20022.Auth038001.GenericValidationRuleIdentification1~
         + Sts  : String
         + TaxRptId  : String
     }
     ISO20022.Auth038001.InvoiceTaxReportTransactionStatus1 *-- ISO20022.Auth038001.SupplementaryData1
     ISO20022.Auth038001.InvoiceTaxReportTransactionStatus1 *-- ISO20022.Auth038001.GenericValidationRuleIdentification1
     class ISO20022.Auth038001.InvoiceTaxStatusReportHeader1 {
-        + VldtnRule  : List~ISO20022.Auth038001.GenericValidationRuleIdentification1~
+        + VldtnRule  : global::System.Collections.Generic.List~ISO20022.Auth038001.GenericValidationRuleIdentification1~
         + RptSts  : String
         + OrgnlMsgId  : ISO20022.Auth038001.MessageIdentification1
         + MsgId  : ISO20022.Auth038001.MessageIdentification1
@@ -69,7 +69,7 @@ classDiagram
         DOCT = 
     }
     class ISO20022.Auth038001.PostalAddress6 {
-        + AdrLine  : List~String~
+        + AdrLine  : global::System.Collections.Generic.List~String~
         + Ctry  : String
         + CtrySubDvsn  : String
         + TwnNm  : String
@@ -113,12 +113,12 @@ classDiagram
         + Prtry  : String
         + Cd  : String
     }
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -130,13 +130,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -200,8 +200,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth038001.SupplementaryData1>||XmlElement()||
-|#|TxSts|List<ISO20022.Auth038001.InvoiceTaxReportTransactionStatus1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth038001.SupplementaryData1>||XmlElement()||
+|#|TxSts|global::System.Collections.Generic.List<ISO20022.Auth038001.InvoiceTaxReportTransactionStatus1>||XmlElement()||
 |#|StsRptHdr|ISO20022.Auth038001.InvoiceTaxStatusReportHeader1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validList("""TxSts""",TxSts),validElement(TxSts),validElement(StsRptHdr))|
 
@@ -212,8 +212,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|SplmtryData|List<ISO20022.Auth038001.SupplementaryData1>||XmlElement()||
-|+|VldtnRule|List<ISO20022.Auth038001.GenericValidationRuleIdentification1>||XmlElement()||
+|+|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth038001.SupplementaryData1>||XmlElement()||
+|+|VldtnRule|global::System.Collections.Generic.List<ISO20022.Auth038001.GenericValidationRuleIdentification1>||XmlElement()||
 |+|Sts|String||XmlElement()||
 |+|TaxRptId|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validList("""VldtnRule""",VldtnRule),validElement(VldtnRule))|
@@ -225,7 +225,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|VldtnRule|List<ISO20022.Auth038001.GenericValidationRuleIdentification1>||XmlElement()||
+|+|VldtnRule|global::System.Collections.Generic.List<ISO20022.Auth038001.GenericValidationRuleIdentification1>||XmlElement()||
 |+|RptSts|String||XmlElement()||
 |+|OrgnlMsgId|ISO20022.Auth038001.MessageIdentification1||XmlElement()||
 |+|MsgId|ISO20022.Auth038001.MessageIdentification1||XmlElement()||
@@ -262,7 +262,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AdrLine|List<String>||XmlElement()||
+|+|AdrLine|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|Ctry|String||XmlElement()||
 |+|CtrySubDvsn|String||XmlElement()||
 |+|TwnNm|String||XmlElement()||
@@ -346,7 +346,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -354,6 +354,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

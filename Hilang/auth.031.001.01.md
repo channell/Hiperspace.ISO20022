@@ -1,15 +1,15 @@
 # auth.031.001.01
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
     class ISO20022.Auth031001.FinancialInstrumentReportingStatusAdviceV01 {
-        # SplmtryData  : List~ISO20022.Auth031001.SupplementaryData1~
-        # StsAdvc  : List~ISO20022.Auth031001.MessageReportHeader4~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth031001.SupplementaryData1~
+        # StsAdvc  : global::System.Collections.Generic.List~ISO20022.Auth031001.MessageReportHeader4~
     }
     ISO20022.Auth031001.FinancialInstrumentReportingStatusAdviceV01 *-- ISO20022.Auth031001.SupplementaryData1
     ISO20022.Auth031001.FinancialInstrumentReportingStatusAdviceV01 *-- ISO20022.Auth031001.MessageReportHeader4
@@ -21,8 +21,8 @@ classDiagram
     }
     ISO20022.Auth031001.GenericValidationRuleIdentification1 *-- ISO20022.Auth031001.ValidationRuleSchemeName1Choice
     class ISO20022.Auth031001.MessageReportHeader4 {
-        + SplmtryData  : List~ISO20022.Auth031001.SupplementaryData1~
-        + RcrdSts  : List~ISO20022.Auth031001.StatusReportRecord3~
+        + SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth031001.SupplementaryData1~
+        + RcrdSts  : global::System.Collections.Generic.List~ISO20022.Auth031001.StatusReportRecord3~
         + MsgSts  : ISO20022.Auth031001.StatusAdviceReport3
         + MsgRptIdr  : String
     }
@@ -34,7 +34,7 @@ classDiagram
         + DtldNbOfRcrds  : String
     }
     class ISO20022.Auth031001.OriginalReportStatistics3 {
-        + NbOfRcrdsPerSts  : List~ISO20022.Auth031001.NumberOfRecordsPerStatus1~
+        + NbOfRcrdsPerSts  : global::System.Collections.Generic.List~ISO20022.Auth031001.NumberOfRecordsPerStatus1~
         + TtlNbOfRcrds  : String
     }
     ISO20022.Auth031001.OriginalReportStatistics3 *-- ISO20022.Auth031001.NumberOfRecordsPerStatus1
@@ -61,14 +61,14 @@ classDiagram
     class ISO20022.Auth031001.StatusAdviceReport3 {
         + Sttstcs  : ISO20022.Auth031001.OriginalReportStatistics3
         + MsgDt  : DateTime
-        + VldtnRule  : List~ISO20022.Auth031001.GenericValidationRuleIdentification1~
+        + VldtnRule  : global::System.Collections.Generic.List~ISO20022.Auth031001.GenericValidationRuleIdentification1~
         + Sts  : String
     }
     ISO20022.Auth031001.StatusAdviceReport3 *-- ISO20022.Auth031001.OriginalReportStatistics3
     ISO20022.Auth031001.StatusAdviceReport3 *-- ISO20022.Auth031001.GenericValidationRuleIdentification1
     class ISO20022.Auth031001.StatusReportRecord3 {
-        + SplmtryData  : List~ISO20022.Auth031001.SupplementaryData1~
-        + VldtnRule  : List~ISO20022.Auth031001.GenericValidationRuleIdentification1~
+        + SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth031001.SupplementaryData1~
+        + VldtnRule  : global::System.Collections.Generic.List~ISO20022.Auth031001.GenericValidationRuleIdentification1~
         + Sts  : String
         + OrgnlRcrdId  : String
     }
@@ -85,12 +85,12 @@ classDiagram
         + Prtry  : String
         + Cd  : String
     }
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -102,13 +102,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -129,8 +129,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth031001.SupplementaryData1>||XmlElement()||
-|#|StsAdvc|List<ISO20022.Auth031001.MessageReportHeader4>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth031001.SupplementaryData1>||XmlElement()||
+|#|StsAdvc|global::System.Collections.Generic.List<ISO20022.Auth031001.MessageReportHeader4>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""StsAdvc""",StsAdvc),validList("""StsAdvc""",StsAdvc),validElement(StsAdvc))|
 
 ---
@@ -153,8 +153,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|SplmtryData|List<ISO20022.Auth031001.SupplementaryData1>||XmlElement()||
-|+|RcrdSts|List<ISO20022.Auth031001.StatusReportRecord3>||XmlElement()||
+|+|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth031001.SupplementaryData1>||XmlElement()||
+|+|RcrdSts|global::System.Collections.Generic.List<ISO20022.Auth031001.StatusReportRecord3>||XmlElement()||
 |+|MsgSts|ISO20022.Auth031001.StatusAdviceReport3||XmlElement()||
 |+|MsgRptIdr|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validList("""RcrdSts""",RcrdSts),validElement(RcrdSts),validElement(MsgSts))|
@@ -177,7 +177,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|NbOfRcrdsPerSts|List<ISO20022.Auth031001.NumberOfRecordsPerStatus1>||XmlElement()||
+|+|NbOfRcrdsPerSts|global::System.Collections.Generic.List<ISO20022.Auth031001.NumberOfRecordsPerStatus1>||XmlElement()||
 |+|TtlNbOfRcrds|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""NbOfRcrdsPerSts""",NbOfRcrdsPerSts),validList("""NbOfRcrdsPerSts""",NbOfRcrdsPerSts),validElement(NbOfRcrdsPerSts),validPattern("""TtlNbOfRcrds""",TtlNbOfRcrds,"""[0-9]{1,15)"""))|
 
@@ -222,7 +222,7 @@ edge between nodes
 |-|-|-|-|-|-|
 |+|Sttstcs|ISO20022.Auth031001.OriginalReportStatistics3||XmlElement()||
 |+|MsgDt|DateTime||XmlElement()||
-|+|VldtnRule|List<ISO20022.Auth031001.GenericValidationRuleIdentification1>||XmlElement()||
+|+|VldtnRule|global::System.Collections.Generic.List<ISO20022.Auth031001.GenericValidationRuleIdentification1>||XmlElement()||
 |+|Sts|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(Sttstcs),validList("""VldtnRule""",VldtnRule),validElement(VldtnRule))|
 
@@ -233,8 +233,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|SplmtryData|List<ISO20022.Auth031001.SupplementaryData1>||XmlElement()||
-|+|VldtnRule|List<ISO20022.Auth031001.GenericValidationRuleIdentification1>||XmlElement()||
+|+|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth031001.SupplementaryData1>||XmlElement()||
+|+|VldtnRule|global::System.Collections.Generic.List<ISO20022.Auth031001.GenericValidationRuleIdentification1>||XmlElement()||
 |+|Sts|String||XmlElement()||
 |+|OrgnlRcrdId|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validList("""VldtnRule""",VldtnRule),validElement(VldtnRule))|
@@ -272,7 +272,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -280,6 +280,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

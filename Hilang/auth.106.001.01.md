@@ -1,14 +1,14 @@
 # auth.106.001.01
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
     class ISO20022.Auth106001.AbnormalValuesData4 {
-        + TxDtls  : List~ISO20022.Auth106001.AbnormalValuesTransactionData2~
+        + TxDtls  : global::System.Collections.Generic.List~ISO20022.Auth106001.AbnormalValuesTransactionData2~
         + NbOfDerivsRptdWthOtlrs  : Decimal
         + NbOfDerivsRptd  : Decimal
         + CtrPtyId  : ISO20022.Auth106001.CounterpartyData92
@@ -70,7 +70,7 @@ classDiagram
         ALOC = 
     }
     class ISO20022.Auth106001.DerivativesTradeWarningsReportV01 {
-        # SplmtryData  : List~ISO20022.Auth106001.SupplementaryData1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth106001.SupplementaryData1~
         # WrnngsSttstcs  : ISO20022.Auth106001.StatisticsPerCounterparty16Choice
     }
     ISO20022.Auth106001.DerivativesTradeWarningsReportV01 *-- ISO20022.Auth106001.SupplementaryData1
@@ -100,21 +100,21 @@ classDiagram
     ISO20022.Auth106001.DetailedStatisticsPerCounterparty17 *-- ISO20022.Auth106001.DetailedMissingMarginInformationStatistics4Choice
     ISO20022.Auth106001.DetailedStatisticsPerCounterparty17 *-- ISO20022.Auth106001.DetailedMissingValuationsStatistics4Choice
     class ISO20022.Auth106001.DetailedTransactionStatistics26 {
-        + Wrnngs  : List~ISO20022.Auth106001.MissingMarginData2~
+        + Wrnngs  : global::System.Collections.Generic.List~ISO20022.Auth106001.MissingMarginData2~
         + NbOfOutsdngDerivsWthOutdtdMrgnInf  : Decimal
         + NbOfOutsdngDerivsWthNoMrgnInf  : Decimal
         + NbOfOutsdngDerivs  : Decimal
     }
     ISO20022.Auth106001.DetailedTransactionStatistics26 *-- ISO20022.Auth106001.MissingMarginData2
     class ISO20022.Auth106001.DetailedTransactionStatistics27 {
-        + Wrnngs  : List~ISO20022.Auth106001.MissingValuationsData2~
+        + Wrnngs  : global::System.Collections.Generic.List~ISO20022.Auth106001.MissingValuationsData2~
         + NbOfOutsdngDerivsWthOutdtdValtn  : Decimal
         + NbOfOutsdngDerivsWthNoValtn  : Decimal
         + NbOfOutsdngDerivs  : Decimal
     }
     ISO20022.Auth106001.DetailedTransactionStatistics27 *-- ISO20022.Auth106001.MissingValuationsData2
     class ISO20022.Auth106001.DetailedTransactionStatistics28 {
-        + Wrnngs  : List~ISO20022.Auth106001.AbnormalValuesData4~
+        + Wrnngs  : global::System.Collections.Generic.List~ISO20022.Auth106001.AbnormalValuesData4~
         + NbOfDerivsRptdWthOtlrs  : Decimal
         + NbOfDerivsRptd  : Decimal
     }
@@ -154,7 +154,7 @@ classDiagram
     }
     ISO20022.Auth106001.MasterAgreement8 *-- ISO20022.Auth106001.AgreementType2Choice
     class ISO20022.Auth106001.MissingMarginData2 {
-        + TxDtls  : List~ISO20022.Auth106001.MissingMarginTransactionData2~
+        + TxDtls  : global::System.Collections.Generic.List~ISO20022.Auth106001.MissingMarginTransactionData2~
         + NbOfOutsdngDerivsWthOutdtdMrgnInf  : Decimal
         + NbOfOutsdngDerivsWthNoMrgnInf  : Decimal
         + NbOfOutsdngDerivs  : Decimal
@@ -168,7 +168,7 @@ classDiagram
     }
     ISO20022.Auth106001.MissingMarginTransactionData2 *-- ISO20022.Auth106001.TradeTransactionIdentification24
     class ISO20022.Auth106001.MissingValuationsData2 {
-        + TxDtls  : List~ISO20022.Auth106001.MissingValuationsTransactionData2~
+        + TxDtls  : global::System.Collections.Generic.List~ISO20022.Auth106001.MissingValuationsTransactionData2~
         + NbOfOutsdngDerivsWthOutdtdValtn  : Decimal
         + NbOfOutsdngDerivsWthNoValtn  : Decimal
         + NbOfOutsdngDerivs  : Decimal
@@ -199,14 +199,14 @@ classDiagram
         NOAP = 
     }
     class ISO20022.Auth106001.NotionalAmount5 {
-        + SchdlPrd  : List~ISO20022.Auth106001.Schedule11~
+        + SchdlPrd  : global::System.Collections.Generic.List~ISO20022.Auth106001.Schedule11~
         + Amt  : ISO20022.Auth106001.AmountAndDirection106
     }
     ISO20022.Auth106001.NotionalAmount5 *-- ISO20022.Auth106001.Schedule11
     ISO20022.Auth106001.NotionalAmount5 *-- ISO20022.Auth106001.AmountAndDirection106
     class ISO20022.Auth106001.NotionalAmount6 {
         + Ccy  : String
-        + SchdlPrd  : List~ISO20022.Auth106001.Schedule11~
+        + SchdlPrd  : global::System.Collections.Generic.List~ISO20022.Auth106001.Schedule11~
         + Amt  : ISO20022.Auth106001.AmountAndDirection106
     }
     ISO20022.Auth106001.NotionalAmount6 *-- ISO20022.Auth106001.Schedule11
@@ -263,7 +263,7 @@ classDiagram
     }
     class ISO20022.Auth106001.QuantityOrTerm1Choice {
         + Term  : ISO20022.Auth106001.QuantityTerm1
-        + SchdlPrd  : List~ISO20022.Auth106001.Schedule10~
+        + SchdlPrd  : global::System.Collections.Generic.List~ISO20022.Auth106001.Schedule10~
     }
     ISO20022.Auth106001.QuantityOrTerm1Choice *-- ISO20022.Auth106001.QuantityTerm1
     ISO20022.Auth106001.QuantityOrTerm1Choice *-- ISO20022.Auth106001.Schedule10
@@ -342,12 +342,12 @@ classDiagram
         + Cd  : String
     }
     ISO20022.Auth106001.UnitOfMeasure8Choice *-- ISO20022.Auth106001.GenericIdentification175
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -359,13 +359,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -376,7 +376,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|TxDtls|List<ISO20022.Auth106001.AbnormalValuesTransactionData2>||XmlElement()||
+|+|TxDtls|global::System.Collections.Generic.List<ISO20022.Auth106001.AbnormalValuesTransactionData2>||XmlElement()||
 |+|NbOfDerivsRptdWthOtlrs|Decimal||XmlElement()||
 |+|NbOfDerivsRptd|Decimal||XmlElement()||
 |+|CtrPtyId|ISO20022.Auth106001.CounterpartyData92||XmlElement()||
@@ -489,7 +489,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth106001.SupplementaryData1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth106001.SupplementaryData1>||XmlElement()||
 |#|WrnngsSttstcs|ISO20022.Auth106001.StatisticsPerCounterparty16Choice||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validElement(WrnngsSttstcs))|
 
@@ -546,7 +546,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Wrnngs|List<ISO20022.Auth106001.MissingMarginData2>||XmlElement()||
+|+|Wrnngs|global::System.Collections.Generic.List<ISO20022.Auth106001.MissingMarginData2>||XmlElement()||
 |+|NbOfOutsdngDerivsWthOutdtdMrgnInf|Decimal||XmlElement()||
 |+|NbOfOutsdngDerivsWthNoMrgnInf|Decimal||XmlElement()||
 |+|NbOfOutsdngDerivs|Decimal||XmlElement()||
@@ -559,7 +559,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Wrnngs|List<ISO20022.Auth106001.MissingValuationsData2>||XmlElement()||
+|+|Wrnngs|global::System.Collections.Generic.List<ISO20022.Auth106001.MissingValuationsData2>||XmlElement()||
 |+|NbOfOutsdngDerivsWthOutdtdValtn|Decimal||XmlElement()||
 |+|NbOfOutsdngDerivsWthNoValtn|Decimal||XmlElement()||
 |+|NbOfOutsdngDerivs|Decimal||XmlElement()||
@@ -572,7 +572,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Wrnngs|List<ISO20022.Auth106001.AbnormalValuesData4>||XmlElement()||
+|+|Wrnngs|global::System.Collections.Generic.List<ISO20022.Auth106001.AbnormalValuesData4>||XmlElement()||
 |+|NbOfDerivsRptdWthOtlrs|Decimal||XmlElement()||
 |+|NbOfDerivsRptd|Decimal||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""Wrnngs""",Wrnngs),validList("""Wrnngs""",Wrnngs),validElement(Wrnngs))|
@@ -658,7 +658,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|TxDtls|List<ISO20022.Auth106001.MissingMarginTransactionData2>||XmlElement()||
+|+|TxDtls|global::System.Collections.Generic.List<ISO20022.Auth106001.MissingMarginTransactionData2>||XmlElement()||
 |+|NbOfOutsdngDerivsWthOutdtdMrgnInf|Decimal||XmlElement()||
 |+|NbOfOutsdngDerivsWthNoMrgnInf|Decimal||XmlElement()||
 |+|NbOfOutsdngDerivs|Decimal||XmlElement()||
@@ -683,7 +683,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|TxDtls|List<ISO20022.Auth106001.MissingValuationsTransactionData2>||XmlElement()||
+|+|TxDtls|global::System.Collections.Generic.List<ISO20022.Auth106001.MissingValuationsTransactionData2>||XmlElement()||
 |+|NbOfOutsdngDerivsWthOutdtdValtn|Decimal||XmlElement()||
 |+|NbOfOutsdngDerivsWthNoValtn|Decimal||XmlElement()||
 |+|NbOfOutsdngDerivs|Decimal||XmlElement()||
@@ -741,7 +741,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|SchdlPrd|List<ISO20022.Auth106001.Schedule11>||XmlElement()||
+|+|SchdlPrd|global::System.Collections.Generic.List<ISO20022.Auth106001.Schedule11>||XmlElement()||
 |+|Amt|ISO20022.Auth106001.AmountAndDirection106||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SchdlPrd""",SchdlPrd),validElement(SchdlPrd),validElement(Amt))|
 
@@ -753,7 +753,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|Ccy|String||XmlElement()||
-|+|SchdlPrd|List<ISO20022.Auth106001.Schedule11>||XmlElement()||
+|+|SchdlPrd|global::System.Collections.Generic.List<ISO20022.Auth106001.Schedule11>||XmlElement()||
 |+|Amt|ISO20022.Auth106001.AmountAndDirection106||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validPattern("""Ccy""",Ccy,"""[A-Z]{3,3)"""),validList("""SchdlPrd""",SchdlPrd),validElement(SchdlPrd),validElement(Amt))|
 
@@ -867,7 +867,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|Term|ISO20022.Auth106001.QuantityTerm1||XmlElement()||
-|+|SchdlPrd|List<ISO20022.Auth106001.Schedule10>||XmlElement()||
+|+|SchdlPrd|global::System.Collections.Generic.List<ISO20022.Auth106001.Schedule10>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(Term),validRequired("""SchdlPrd""",SchdlPrd),validList("""SchdlPrd""",SchdlPrd),validElement(SchdlPrd),validChoice(Term,SchdlPrd))|
 
 ---
@@ -1010,7 +1010,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -1018,6 +1018,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

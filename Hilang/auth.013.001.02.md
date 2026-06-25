@@ -1,9 +1,9 @@
 # auth.013.001.02
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -57,7 +57,7 @@ classDiagram
         BORR = 
     }
     class ISO20022.Auth013001.MoneyMarketUnsecuredMarketStatisticalReportV02 {
-        # SplmtryData  : List~ISO20022.Auth013001.SupplementaryData1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth013001.SupplementaryData1~
         # UscrdMktRpt  : ISO20022.Auth013001.UnsecuredMarketReport4Choice
         # RptHdr  : ISO20022.Auth013001.MoneyMarketReportHeader1
     }
@@ -107,13 +107,13 @@ classDiagram
         AMND = 
     }
     class ISO20022.Auth013001.UnsecuredMarketReport4Choice {
-        + Tx  : List~ISO20022.Auth013001.UnsecuredMarketTransaction4~
+        + Tx  : global::System.Collections.Generic.List~ISO20022.Auth013001.UnsecuredMarketTransaction4~
         + DataSetActn  : String
     }
     ISO20022.Auth013001.UnsecuredMarketReport4Choice *-- ISO20022.Auth013001.UnsecuredMarketTransaction4
     class ISO20022.Auth013001.UnsecuredMarketTransaction4 {
-        + SplmtryData  : List~ISO20022.Auth013001.SupplementaryData1~
-        + CallPutOptn  : List~ISO20022.Auth013001.Option12~
+        + SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth013001.SupplementaryData1~
+        + CallPutOptn  : global::System.Collections.Generic.List~ISO20022.Auth013001.Option12~
         + BrkrdDeal  : String
         + FltgRateNote  : ISO20022.Auth013001.FloatingRateNote2
         + DealRate  : Decimal
@@ -140,12 +140,12 @@ classDiagram
     ISO20022.Auth013001.UnsecuredMarketTransaction4 *-- ISO20022.Auth013001.ActiveCurrencyAndAmount
     ISO20022.Auth013001.UnsecuredMarketTransaction4 *-- ISO20022.Auth013001.DateAndDateTimeChoice
     ISO20022.Auth013001.UnsecuredMarketTransaction4 *-- ISO20022.Auth013001.CounterpartyIdentification3Choice
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -157,13 +157,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -296,7 +296,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth013001.SupplementaryData1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth013001.SupplementaryData1>||XmlElement()||
 |#|UscrdMktRpt|ISO20022.Auth013001.UnsecuredMarketReport4Choice||XmlElement()||
 |#|RptHdr|ISO20022.Auth013001.MoneyMarketReportHeader1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validElement(UscrdMktRpt),validElement(RptHdr))|
@@ -414,7 +414,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Tx|List<ISO20022.Auth013001.UnsecuredMarketTransaction4>||XmlElement()||
+|+|Tx|global::System.Collections.Generic.List<ISO20022.Auth013001.UnsecuredMarketTransaction4>||XmlElement()||
 |+|DataSetActn|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""Tx""",Tx),validList("""Tx""",Tx),validElement(Tx),validChoice(Tx,DataSetActn))|
 
@@ -425,8 +425,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|SplmtryData|List<ISO20022.Auth013001.SupplementaryData1>||XmlElement()||
-|+|CallPutOptn|List<ISO20022.Auth013001.Option12>||XmlElement()||
+|+|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth013001.SupplementaryData1>||XmlElement()||
+|+|CallPutOptn|global::System.Collections.Generic.List<ISO20022.Auth013001.Option12>||XmlElement()||
 |+|BrkrdDeal|String||XmlElement()||
 |+|FltgRateNote|ISO20022.Auth013001.FloatingRateNote2||XmlElement()||
 |+|DealRate|Decimal||XmlElement()||
@@ -450,7 +450,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -458,6 +458,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

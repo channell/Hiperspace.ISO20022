@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth083001.SecuritiesFinancingReportingMissingCollateralRequestV02 {
-        # SplmtryData  : List~ISO20022.Auth083001.SupplementaryData1~
-        # TxId  : List~ISO20022.Auth083001.TradeTransactionIdentification18~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth083001.SupplementaryData1~
+        # TxId  : global::System.Collections.Generic.List~ISO20022.Auth083001.TradeTransactionIdentification18~
     }
     ISO20022.Auth083001.SecuritiesFinancingReportingMissingCollateralRequestV02 *-- ISO20022.Auth083001.SupplementaryData1
     ISO20022.Auth083001.SecuritiesFinancingReportingMissingCollateralRequestV02 *-- ISO20022.Auth083001.TradeTransactionIdentification18
@@ -22,7 +22,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth083001.SupplementaryData1>||XmlElement()||
-|#|TxId|List<ISO20022.Auth083001.TradeTransactionIdentification18>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth083001.SupplementaryData1>||XmlElement()||
+|#|TxId|global::System.Collections.Generic.List<ISO20022.Auth083001.TradeTransactionIdentification18>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""TxId""",TxId),validList("""TxId""",TxId),validElement(TxId))|
 

@@ -2,7 +2,7 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth015001.MoneyMarketOvernightIndexSwapsStatisticalReportV02 {
-        # SplmtryData  : List~ISO20022.Auth015001.SupplementaryData1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth015001.SupplementaryData1~
         # OvrnghtIndxSwpsRpt  : ISO20022.Auth015001.OvernightIndexSwap4Choice
         # RptHdr  : ISO20022.Auth015001.MoneyMarketReportHeader1
     }
@@ -24,7 +24,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth015001.SupplementaryData1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth015001.SupplementaryData1>||XmlElement()||
 |#|OvrnghtIndxSwpsRpt|ISO20022.Auth015001.OvernightIndexSwap4Choice||XmlElement()||
 |#|RptHdr|ISO20022.Auth015001.MoneyMarketReportHeader1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validElement(OvrnghtIndxSwpsRpt),validElement(RptHdr))|

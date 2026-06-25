@@ -1,9 +1,9 @@
 # auth.108.001.02
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -58,7 +58,7 @@ classDiagram
     ISO20022.Auth108001.CounterpartyTradeNature15Choice *-- ISO20022.Auth108001.NonFinancialInstitutionSector10
     ISO20022.Auth108001.CounterpartyTradeNature15Choice *-- ISO20022.Auth108001.FinancialInstitutionSector1
     class ISO20022.Auth108001.DerivativesTradeMarginDataReportV02 {
-        # SplmtryData  : List~ISO20022.Auth108001.SupplementaryData1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth108001.SupplementaryData1~
         # TradData  : ISO20022.Auth108001.TradeData61Choice
         # RptHdr  : ISO20022.Auth108001.TradeReportHeader4
     }
@@ -76,7 +76,7 @@ classDiagram
     ISO20022.Auth108001.Direction4Choice *-- ISO20022.Auth108001.Direction2
     class ISO20022.Auth108001.FinancialInstitutionSector1 {
         + ClrThrshld  : String
-        + Sctr  : List~ISO20022.Auth108001.FinancialPartyClassification2Choice~
+        + Sctr  : global::System.Collections.Generic.List~ISO20022.Auth108001.FinancialPartyClassification2Choice~
     }
     ISO20022.Auth108001.FinancialInstitutionSector1 *-- ISO20022.Auth108001.FinancialPartyClassification2Choice
     class ISO20022.Auth108001.FinancialPartyClassification2Choice {
@@ -120,7 +120,7 @@ classDiagram
     ISO20022.Auth108001.MarginPortfolio4 *-- ISO20022.Auth108001.PortfolioCode5Choice
     ISO20022.Auth108001.MarginPortfolio4 *-- ISO20022.Auth108001.PortfolioCode5Choice
     class ISO20022.Auth108001.MarginReportData9 {
-        + SplmtryData  : List~ISO20022.Auth108001.SupplementaryData1~
+        + SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth108001.SupplementaryData1~
         + TechAttrbts  : ISO20022.Auth108001.TechnicalAttributes6
         + CtrPtyRatgThrshldInd  : String
         + CtrPtyRatgTrggrInd  : String
@@ -157,7 +157,7 @@ classDiagram
         + FdrlInstn  : String
         + DrctlyLkdActvty  : String
         + ClrThrshld  : String
-        + Sctr  : List~ISO20022.Auth108001.GenericIdentification175~
+        + Sctr  : global::System.Collections.Generic.List~ISO20022.Auth108001.GenericIdentification175~
     }
     ISO20022.Auth108001.NonFinancialInstitutionSector10 *-- ISO20022.Auth108001.GenericIdentification175
     class ISO20022.Auth108001.NotApplicable1Code {
@@ -260,10 +260,10 @@ classDiagram
     }
     ISO20022.Auth108001.TradeCounterpartyRelationshipRecord1 *-- ISO20022.Auth108001.TradeCounterpartyRelationship1Choice
     class ISO20022.Auth108001.TradeCounterpartyReport20 {
-        + RltshRcrd  : List~ISO20022.Auth108001.TradeCounterpartyRelationshipRecord1~
-        + ExctnAgt  : List~ISO20022.Auth108001.OrganisationIdentification15Choice~
+        + RltshRcrd  : global::System.Collections.Generic.List~ISO20022.Auth108001.TradeCounterpartyRelationshipRecord1~
+        + ExctnAgt  : global::System.Collections.Generic.List~ISO20022.Auth108001.OrganisationIdentification15Choice~
         + NttyRspnsblForRpt  : ISO20022.Auth108001.OrganisationIdentification15Choice
-        + Bnfcry  : List~ISO20022.Auth108001.PartyIdentification248Choice~
+        + Bnfcry  : global::System.Collections.Generic.List~ISO20022.Auth108001.PartyIdentification248Choice~
         + ClrMmb  : ISO20022.Auth108001.PartyIdentification248Choice
         + SubmitgAgt  : ISO20022.Auth108001.OrganisationIdentification15Choice
         + Brkr  : ISO20022.Auth108001.OrganisationIdentification15Choice
@@ -290,7 +290,7 @@ classDiagram
         BENE = 
     }
     class ISO20022.Auth108001.TradeData61Choice {
-        + Rpt  : List~ISO20022.Auth108001.TradeReport34Choice~
+        + Rpt  : global::System.Collections.Generic.List~ISO20022.Auth108001.TradeReport34Choice~
         + DataSetActn  : String
     }
     ISO20022.Auth108001.TradeData61Choice *-- ISO20022.Auth108001.TradeReport34Choice
@@ -305,9 +305,9 @@ classDiagram
     ISO20022.Auth108001.TradeReport34Choice *-- ISO20022.Auth108001.MarginReportData9
     ISO20022.Auth108001.TradeReport34Choice *-- ISO20022.Auth108001.MarginReportData9
     class ISO20022.Auth108001.TradeReportHeader4 {
-        + RptgPurp  : List~String~
+        + RptgPurp  : global::System.Collections.Generic.List~String~
         + NewTradRpstryIdr  : ISO20022.Auth108001.OrganisationIdentification15Choice
-        + CmptntAuthrty  : List~String~
+        + CmptntAuthrty  : global::System.Collections.Generic.List~String~
         + NbRcrds  : Decimal
         + MsgPgntn  : ISO20022.Auth108001.Pagination1
         + RptExctnDt  : DateTime
@@ -323,12 +323,12 @@ classDiagram
         + UnqTxIdr  : String
     }
     ISO20022.Auth108001.UniqueTransactionIdentifier2Choice *-- ISO20022.Auth108001.GenericIdentification175
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -340,13 +340,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -438,7 +438,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth108001.SupplementaryData1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth108001.SupplementaryData1>||XmlElement()||
 |#|TradData|ISO20022.Auth108001.TradeData61Choice||XmlElement()||
 |#|RptHdr|ISO20022.Auth108001.TradeReportHeader4||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validElement(TradData),validElement(RptHdr))|
@@ -483,7 +483,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|ClrThrshld|String||XmlElement()||
-|+|Sctr|List<ISO20022.Auth108001.FinancialPartyClassification2Choice>||XmlElement()||
+|+|Sctr|global::System.Collections.Generic.List<ISO20022.Auth108001.FinancialPartyClassification2Choice>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""Sctr""",Sctr),validList("""Sctr""",Sctr),validElement(Sctr))|
 
 ---
@@ -569,7 +569,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|SplmtryData|List<ISO20022.Auth108001.SupplementaryData1>||XmlElement()||
+|+|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth108001.SupplementaryData1>||XmlElement()||
 |+|TechAttrbts|ISO20022.Auth108001.TechnicalAttributes6||XmlElement()||
 |+|CtrPtyRatgThrshldInd|String||XmlElement()||
 |+|CtrPtyRatgTrggrInd|String||XmlElement()||
@@ -624,7 +624,7 @@ edge between nodes
 |+|FdrlInstn|String||XmlElement()||
 |+|DrctlyLkdActvty|String||XmlElement()||
 |+|ClrThrshld|String||XmlElement()||
-|+|Sctr|List<ISO20022.Auth108001.GenericIdentification175>||XmlElement()||
+|+|Sctr|global::System.Collections.Generic.List<ISO20022.Auth108001.GenericIdentification175>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""Sctr""",Sctr),validList("""Sctr""",Sctr),validElement(Sctr))|
 
 ---
@@ -845,10 +845,10 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|RltshRcrd|List<ISO20022.Auth108001.TradeCounterpartyRelationshipRecord1>||XmlElement()||
-|+|ExctnAgt|List<ISO20022.Auth108001.OrganisationIdentification15Choice>||XmlElement()||
+|+|RltshRcrd|global::System.Collections.Generic.List<ISO20022.Auth108001.TradeCounterpartyRelationshipRecord1>||XmlElement()||
+|+|ExctnAgt|global::System.Collections.Generic.List<ISO20022.Auth108001.OrganisationIdentification15Choice>||XmlElement()||
 |+|NttyRspnsblForRpt|ISO20022.Auth108001.OrganisationIdentification15Choice||XmlElement()||
-|+|Bnfcry|List<ISO20022.Auth108001.PartyIdentification248Choice>||XmlElement()||
+|+|Bnfcry|global::System.Collections.Generic.List<ISO20022.Auth108001.PartyIdentification248Choice>||XmlElement()||
 |+|ClrMmb|ISO20022.Auth108001.PartyIdentification248Choice||XmlElement()||
 |+|SubmitgAgt|ISO20022.Auth108001.OrganisationIdentification15Choice||XmlElement()||
 |+|Brkr|ISO20022.Auth108001.OrganisationIdentification15Choice||XmlElement()||
@@ -879,7 +879,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Rpt|List<ISO20022.Auth108001.TradeReport34Choice>||XmlElement()||
+|+|Rpt|global::System.Collections.Generic.List<ISO20022.Auth108001.TradeReport34Choice>||XmlElement()||
 |+|DataSetActn|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""Rpt""",Rpt),validList("""Rpt""",Rpt),validElement(Rpt),validChoice(Rpt,DataSetActn))|
 
@@ -903,9 +903,9 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|RptgPurp|List<String>||XmlElement()||
+|+|RptgPurp|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|NewTradRpstryIdr|ISO20022.Auth108001.OrganisationIdentification15Choice||XmlElement()||
-|+|CmptntAuthrty|List<String>||XmlElement()||
+|+|CmptntAuthrty|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|NbRcrds|Decimal||XmlElement()||
 |+|MsgPgntn|ISO20022.Auth108001.Pagination1||XmlElement()||
 |+|RptExctnDt|DateTime||XmlElement()||
@@ -934,7 +934,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -942,6 +942,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

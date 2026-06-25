@@ -104,7 +104,7 @@ a sample XML document
 can be loaded to **Hiperspace** with 
 ```CS
 var document = xmlSerialiser.Deserialize(stringReader) as Document;
-pain.Documents.BindAll(document); // Binds the document and al content
+pain.Documents.BindAll(document); // Binds the document and all content
 ```
 
 and queried using LINQ (Language Integrated Query) in C# / F# / VB.net, or remotely using [Hiperspace.SQL](https://www.nuget.org/packages/Hiperspace.SQL)

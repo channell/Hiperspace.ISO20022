@@ -1,9 +1,9 @@
 # auth.077.001.01
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -16,14 +16,14 @@ classDiagram
         ADDR = 
     }
     class ISO20022.Auth077001.BenchmarkCancellation1 {
-        + SplmtryData  : List~ISO20022.Auth077001.SupplementaryData1~
+        + SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth077001.SupplementaryData1~
         + Id  : ISO20022.Auth077001.SecurityIdentification19
         + TechRcrdId  : String
     }
     ISO20022.Auth077001.BenchmarkCancellation1 *-- ISO20022.Auth077001.SupplementaryData1
     ISO20022.Auth077001.BenchmarkCancellation1 *-- ISO20022.Auth077001.SecurityIdentification19
     class ISO20022.Auth077001.BenchmarkCreate1 {
-        + SplmtryData  : List~ISO20022.Auth077001.SupplementaryData1~
+        + SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth077001.SupplementaryData1~
         + TechVldtyPrd  : ISO20022.Auth077001.Period4Choice
         + Sts  : ISO20022.Auth077001.StatusDetail1
         + NdrsngPty  : ISO20022.Auth077001.PartyIdentification136
@@ -81,7 +81,7 @@ classDiagram
     ISO20022.Auth077001.BenchmarkReport1Choice *-- ISO20022.Auth077001.BenchmarkUpdate1
     ISO20022.Auth077001.BenchmarkReport1Choice *-- ISO20022.Auth077001.BenchmarkCreate1
     class ISO20022.Auth077001.BenchmarkUpdate1 {
-        + SplmtryData  : List~ISO20022.Auth077001.SupplementaryData1~
+        + SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth077001.SupplementaryData1~
         + TechVldtyPrd  : ISO20022.Auth077001.Period4Choice
         + Sts  : ISO20022.Auth077001.StatusDetail1
         + NdrsngPty  : ISO20022.Auth077001.PartyIdentification136
@@ -100,8 +100,8 @@ classDiagram
     ISO20022.Auth077001.BenchmarkUpdate1 *-- ISO20022.Auth077001.SecurityIdentification19
     ISO20022.Auth077001.BenchmarkUpdate1 *-- ISO20022.Auth077001.SecurityIdentification19
     class ISO20022.Auth077001.FinancialBenchmarkReportV01 {
-        # SplmtryData  : List~ISO20022.Auth077001.SupplementaryData1~
-        # BchmkData  : List~ISO20022.Auth077001.BenchmarkReport1Choice~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth077001.SupplementaryData1~
+        # BchmkData  : global::System.Collections.Generic.List~ISO20022.Auth077001.BenchmarkReport1Choice~
     }
     ISO20022.Auth077001.FinancialBenchmarkReportV01 *-- ISO20022.Auth077001.SupplementaryData1
     ISO20022.Auth077001.FinancialBenchmarkReportV01 *-- ISO20022.Auth077001.BenchmarkReport1Choice
@@ -155,12 +155,12 @@ classDiagram
         + PstCd  : String
         + BldgNb  : String
         + StrtNm  : String
-        + AdrLine  : List~String~
+        + AdrLine  : global::System.Collections.Generic.List~String~
         + AdrTp  : String
     }
     class ISO20022.Auth077001.SecurityIdentification19 {
         + Desc  : String
-        + OthrId  : List~ISO20022.Auth077001.OtherIdentification1~
+        + OthrId  : global::System.Collections.Generic.List~ISO20022.Auth077001.OtherIdentification1~
         + ISIN  : String
     }
     ISO20022.Auth077001.SecurityIdentification19 *-- ISO20022.Auth077001.OtherIdentification1
@@ -190,12 +190,12 @@ classDiagram
     ISO20022.Auth077001.SupplementaryData1 *-- ISO20022.Auth077001.SupplementaryDataEnvelope1
     class ISO20022.Auth077001.SupplementaryDataEnvelope1 {
     }
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -207,13 +207,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -238,7 +238,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|SplmtryData|List<ISO20022.Auth077001.SupplementaryData1>||XmlElement()||
+|+|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth077001.SupplementaryData1>||XmlElement()||
 |+|Id|ISO20022.Auth077001.SecurityIdentification19||XmlElement()||
 |+|TechRcrdId|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validElement(Id))|
@@ -250,7 +250,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|SplmtryData|List<ISO20022.Auth077001.SupplementaryData1>||XmlElement()||
+|+|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth077001.SupplementaryData1>||XmlElement()||
 |+|TechVldtyPrd|ISO20022.Auth077001.Period4Choice||XmlElement()||
 |+|Sts|ISO20022.Auth077001.StatusDetail1||XmlElement()||
 |+|NdrsngPty|ISO20022.Auth077001.PartyIdentification136||XmlElement()||
@@ -325,7 +325,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|SplmtryData|List<ISO20022.Auth077001.SupplementaryData1>||XmlElement()||
+|+|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth077001.SupplementaryData1>||XmlElement()||
 |+|TechVldtyPrd|ISO20022.Auth077001.Period4Choice||XmlElement()||
 |+|Sts|ISO20022.Auth077001.StatusDetail1||XmlElement()||
 |+|NdrsngPty|ISO20022.Auth077001.PartyIdentification136||XmlElement()||
@@ -353,8 +353,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth077001.SupplementaryData1>||XmlElement()||
-|#|BchmkData|List<ISO20022.Auth077001.BenchmarkReport1Choice>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth077001.SupplementaryData1>||XmlElement()||
+|#|BchmkData|global::System.Collections.Generic.List<ISO20022.Auth077001.BenchmarkReport1Choice>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""BchmkData""",BchmkData),validList("""BchmkData""",BchmkData),validElement(BchmkData))|
 
 ---
@@ -463,7 +463,7 @@ edge between nodes
 |+|PstCd|String||XmlElement()||
 |+|BldgNb|String||XmlElement()||
 |+|StrtNm|String||XmlElement()||
-|+|AdrLine|List<String>||XmlElement()||
+|+|AdrLine|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|AdrTp|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validPattern("""Ctry""",Ctry,"""[A-Z]{2,2)"""),validListMax("""AdrLine""",AdrLine,5))|
 
@@ -475,7 +475,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|Desc|String||XmlElement()||
-|+|OthrId|List<ISO20022.Auth077001.OtherIdentification1>||XmlElement()||
+|+|OthrId|global::System.Collections.Generic.List<ISO20022.Auth077001.OtherIdentification1>||XmlElement()||
 |+|ISIN|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""OthrId""",OthrId),validElement(OthrId),validPattern("""ISIN""",ISIN,"""[A-Z]{2,2)[A-Z0-9]{9,9)[0-9]{1,1)"""))|
 
@@ -538,7 +538,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -546,6 +546,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

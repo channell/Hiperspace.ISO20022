@@ -1,9 +1,9 @@
 # auth.057.001.02
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -12,8 +12,8 @@ classDiagram
         + Unit  : String
     }
     class ISO20022.Auth057001.CCPPortfolioStressTestingDefinitionReportV02 {
-        # SplmtryData  : List~ISO20022.Auth057001.SupplementaryData1~
-        # ScnroDef  : List~ISO20022.Auth057001.ScenarioDefinition2~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth057001.SupplementaryData1~
+        # ScnroDef  : global::System.Collections.Generic.List~ISO20022.Auth057001.ScenarioDefinition2~
     }
     ISO20022.Auth057001.CCPPortfolioStressTestingDefinitionReportV02 *-- ISO20022.Auth057001.SupplementaryData1
     ISO20022.Auth057001.CCPPortfolioStressTestingDefinitionReportV02 *-- ISO20022.Auth057001.ScenarioDefinition2
@@ -36,7 +36,7 @@ classDiagram
     ISO20022.Auth057001.RiskFactor1 *-- ISO20022.Auth057001.StressSize1Choice
     class ISO20022.Auth057001.ScenarioDefinition2 {
         + Desc  : String
-        + StrssItm  : List~ISO20022.Auth057001.StressItem1~
+        + StrssItm  : global::System.Collections.Generic.List~ISO20022.Auth057001.StressItem1~
         + StrtgyStrssTp  : String
         + ScnroTp  : String
         + Id  : ISO20022.Auth057001.GenericIdentification165
@@ -95,12 +95,12 @@ classDiagram
     ISO20022.Auth057001.SupplementaryData1 *-- ISO20022.Auth057001.SupplementaryDataEnvelope1
     class ISO20022.Auth057001.SupplementaryDataEnvelope1 {
     }
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -112,13 +112,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -140,8 +140,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth057001.SupplementaryData1>||XmlElement()||
-|#|ScnroDef|List<ISO20022.Auth057001.ScenarioDefinition2>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth057001.SupplementaryData1>||XmlElement()||
+|#|ScnroDef|global::System.Collections.Generic.List<ISO20022.Auth057001.ScenarioDefinition2>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""ScnroDef""",ScnroDef),validList("""ScnroDef""",ScnroDef),validElement(ScnroDef))|
 
 ---
@@ -199,7 +199,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|Desc|String||XmlElement()||
-|+|StrssItm|List<ISO20022.Auth057001.StressItem1>||XmlElement()||
+|+|StrssItm|global::System.Collections.Generic.List<ISO20022.Auth057001.StressItem1>||XmlElement()||
 |+|StrtgyStrssTp|String||XmlElement()||
 |+|ScnroTp|String||XmlElement()||
 |+|Id|ISO20022.Auth057001.GenericIdentification165||XmlElement()||
@@ -316,7 +316,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -324,6 +324,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

@@ -2,7 +2,7 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth030001.DerivativesTradeReportV04 {
-        # SplmtryData  : List~ISO20022.Auth030001.SupplementaryData1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth030001.SupplementaryData1~
         # TradData  : ISO20022.Auth030001.TradeData59Choice
         # RptHdr  : ISO20022.Auth030001.TradeReportHeader4
     }
@@ -24,7 +24,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth030001.SupplementaryData1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth030001.SupplementaryData1>||XmlElement()||
 |#|TradData|ISO20022.Auth030001.TradeData59Choice||XmlElement()||
 |#|RptHdr|ISO20022.Auth030001.TradeReportHeader4||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validElement(TradData),validElement(RptHdr))|

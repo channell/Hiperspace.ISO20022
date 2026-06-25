@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth028001.MoneyMarketStatisticalReportStatusAdviceV01 {
-        # SplmtryData  : List~ISO20022.Auth028001.SupplementaryData1~
-        # TxSts  : List~ISO20022.Auth028001.MoneyMarketTransactionStatus2~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth028001.SupplementaryData1~
+        # TxSts  : global::System.Collections.Generic.List~ISO20022.Auth028001.MoneyMarketTransactionStatus2~
         # StsRptHdr  : ISO20022.Auth028001.MoneyMarketStatusReportHeader1
     }
     ISO20022.Auth028001.MoneyMarketStatisticalReportStatusAdviceV01 *-- ISO20022.Auth028001.SupplementaryData1
@@ -24,8 +24,8 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth028001.SupplementaryData1>||XmlElement()||
-|#|TxSts|List<ISO20022.Auth028001.MoneyMarketTransactionStatus2>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth028001.SupplementaryData1>||XmlElement()||
+|#|TxSts|global::System.Collections.Generic.List<ISO20022.Auth028001.MoneyMarketTransactionStatus2>||XmlElement()||
 |#|StsRptHdr|ISO20022.Auth028001.MoneyMarketStatusReportHeader1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validList("""TxSts""",TxSts),validElement(TxSts),validElement(StsRptHdr))|
 

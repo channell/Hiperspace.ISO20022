@@ -1,9 +1,9 @@
 # auth.023.001.04
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -44,7 +44,7 @@ classDiagram
     ISO20022.Auth023001.ClearingSystemMemberIdentification2 *-- ISO20022.Auth023001.ClearingSystemIdentification2Choice
     class ISO20022.Auth023001.Contact13 {
         + PrefrdMtd  : String
-        + Othr  : List~ISO20022.Auth023001.OtherContact1~
+        + Othr  : global::System.Collections.Generic.List~ISO20022.Auth023001.OtherContact1~
         + Dept  : String
         + Rspnsblty  : String
         + JobTitl  : String
@@ -65,7 +65,7 @@ classDiagram
         + TxJrnl  : String
     }
     class ISO20022.Auth023001.ContractRegistrationStatementRequest3 {
-        + SplmtryData  : List~ISO20022.Auth023001.SupplementaryData1~
+        + SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth023001.SupplementaryData1~
         + RtrCrit  : ISO20022.Auth023001.ContractRegistrationStatementCriteria1
         + RegdCtrctId  : String
         + RegnAgt  : ISO20022.Auth023001.BranchAndFinancialInstitutionIdentification8
@@ -79,8 +79,8 @@ classDiagram
     ISO20022.Auth023001.ContractRegistrationStatementRequest3 *-- ISO20022.Auth023001.TradeParty6
     ISO20022.Auth023001.ContractRegistrationStatementRequest3 *-- ISO20022.Auth023001.ReportingPeriod4
     class ISO20022.Auth023001.ContractRegistrationStatementRequestV04 {
-        # SplmtryData  : List~ISO20022.Auth023001.SupplementaryData1~
-        # StmtReq  : List~ISO20022.Auth023001.ContractRegistrationStatementRequest3~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth023001.SupplementaryData1~
+        # StmtReq  : global::System.Collections.Generic.List~ISO20022.Auth023001.ContractRegistrationStatementRequest3~
         # GrpHdr  : ISO20022.Auth023001.CurrencyControlHeader8
     }
     ISO20022.Auth023001.ContractRegistrationStatementRequestV04 *-- ISO20022.Auth023001.SupplementaryData1
@@ -157,7 +157,7 @@ classDiagram
         DOCT = 
     }
     class ISO20022.Auth023001.OrganisationIdentification39 {
-        + Othr  : List~ISO20022.Auth023001.GenericOrganisationIdentification3~
+        + Othr  : global::System.Collections.Generic.List~ISO20022.Auth023001.GenericOrganisationIdentification3~
         + LEI  : String
         + AnyBIC  : String
     }
@@ -187,7 +187,7 @@ classDiagram
     ISO20022.Auth023001.PartyIdentification272 *-- ISO20022.Auth023001.Party52Choice
     ISO20022.Auth023001.PartyIdentification272 *-- ISO20022.Auth023001.PostalAddress27
     class ISO20022.Auth023001.PersonIdentification18 {
-        + Othr  : List~ISO20022.Auth023001.GenericPersonIdentification2~
+        + Othr  : global::System.Collections.Generic.List~ISO20022.Auth023001.GenericPersonIdentification2~
         + DtAndPlcOfBirth  : ISO20022.Auth023001.DateAndPlaceOfBirth1
     }
     ISO20022.Auth023001.PersonIdentification18 *-- ISO20022.Auth023001.GenericPersonIdentification2
@@ -197,7 +197,7 @@ classDiagram
         + Cd  : String
     }
     class ISO20022.Auth023001.PostalAddress27 {
-        + AdrLine  : List~String~
+        + AdrLine  : global::System.Collections.Generic.List~String~
         + Ctry  : String
         + CtrySubDvsn  : String
         + DstrctNm  : String
@@ -280,7 +280,7 @@ classDiagram
         + Ustrd  : String
     }
     class ISO20022.Auth023001.TaxParty4 {
-        + TaxXmptnRsn  : List~ISO20022.Auth023001.TaxExemptionReasonFormat1Choice~
+        + TaxXmptnRsn  : global::System.Collections.Generic.List~ISO20022.Auth023001.TaxExemptionReasonFormat1Choice~
         + RegnId  : String
         + TaxTp  : String
         + TaxId  : String
@@ -291,19 +291,19 @@ classDiagram
         + FrTm  : DateTime
     }
     class ISO20022.Auth023001.TradeParty6 {
-        + TaxPty  : List~ISO20022.Auth023001.TaxParty4~
+        + TaxPty  : global::System.Collections.Generic.List~ISO20022.Auth023001.TaxParty4~
         + LglOrg  : ISO20022.Auth023001.LegalOrganisation2
         + PtyId  : ISO20022.Auth023001.PartyIdentification272
     }
     ISO20022.Auth023001.TradeParty6 *-- ISO20022.Auth023001.TaxParty4
     ISO20022.Auth023001.TradeParty6 *-- ISO20022.Auth023001.LegalOrganisation2
     ISO20022.Auth023001.TradeParty6 *-- ISO20022.Auth023001.PartyIdentification272
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -315,13 +315,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -404,7 +404,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|PrefrdMtd|String||XmlElement()||
-|+|Othr|List<ISO20022.Auth023001.OtherContact1>||XmlElement()||
+|+|Othr|global::System.Collections.Generic.List<ISO20022.Auth023001.OtherContact1>||XmlElement()||
 |+|Dept|String||XmlElement()||
 |+|Rspnsblty|String||XmlElement()||
 |+|JobTitl|String||XmlElement()||
@@ -438,7 +438,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|SplmtryData|List<ISO20022.Auth023001.SupplementaryData1>||XmlElement()||
+|+|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth023001.SupplementaryData1>||XmlElement()||
 |+|RtrCrit|ISO20022.Auth023001.ContractRegistrationStatementCriteria1||XmlElement()||
 |+|RegdCtrctId|String||XmlElement()||
 |+|RegnAgt|ISO20022.Auth023001.BranchAndFinancialInstitutionIdentification8||XmlElement()||
@@ -454,8 +454,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth023001.SupplementaryData1>||XmlElement()||
-|#|StmtReq|List<ISO20022.Auth023001.ContractRegistrationStatementRequest3>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth023001.SupplementaryData1>||XmlElement()||
+|#|StmtReq|global::System.Collections.Generic.List<ISO20022.Auth023001.ContractRegistrationStatementRequest3>||XmlElement()||
 |#|GrpHdr|ISO20022.Auth023001.CurrencyControlHeader8||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""StmtReq""",StmtReq),validList("""StmtReq""",StmtReq),validElement(StmtReq),validElement(GrpHdr))|
 
@@ -614,7 +614,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Othr|List<ISO20022.Auth023001.GenericOrganisationIdentification3>||XmlElement()||
+|+|Othr|global::System.Collections.Generic.List<ISO20022.Auth023001.GenericOrganisationIdentification3>||XmlElement()||
 |+|LEI|String||XmlElement()||
 |+|AnyBIC|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Othr""",Othr),validElement(Othr),validPattern("""LEI""",LEI,"""[A-Z0-9]{18,18)[0-9]{2,2)"""),validPattern("""AnyBIC""",AnyBIC,"""[A-Z0-9]{4,4)[A-Z]{2,2)[A-Z0-9]{2,2)([A-Z0-9]{3,3)){0,1)"""))|
@@ -673,7 +673,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Othr|List<ISO20022.Auth023001.GenericPersonIdentification2>||XmlElement()||
+|+|Othr|global::System.Collections.Generic.List<ISO20022.Auth023001.GenericPersonIdentification2>||XmlElement()||
 |+|DtAndPlcOfBirth|ISO20022.Auth023001.DateAndPlaceOfBirth1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Othr""",Othr),validElement(Othr),validElement(DtAndPlcOfBirth))|
 
@@ -695,7 +695,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AdrLine|List<String>||XmlElement()||
+|+|AdrLine|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|Ctry|String||XmlElement()||
 |+|CtrySubDvsn|String||XmlElement()||
 |+|DstrctNm|String||XmlElement()||
@@ -827,7 +827,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|TaxXmptnRsn|List<ISO20022.Auth023001.TaxExemptionReasonFormat1Choice>||XmlElement()||
+|+|TaxXmptnRsn|global::System.Collections.Generic.List<ISO20022.Auth023001.TaxExemptionReasonFormat1Choice>||XmlElement()||
 |+|RegnId|String||XmlElement()||
 |+|TaxTp|String||XmlElement()||
 |+|TaxId|String||XmlElement()||
@@ -851,14 +851,14 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|TaxPty|List<ISO20022.Auth023001.TaxParty4>||XmlElement()||
+|+|TaxPty|global::System.Collections.Generic.List<ISO20022.Auth023001.TaxParty4>||XmlElement()||
 |+|LglOrg|ISO20022.Auth023001.LegalOrganisation2||XmlElement()||
 |+|PtyId|ISO20022.Auth023001.PartyIdentification272||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""TaxPty""",TaxPty),validElement(TaxPty),validElement(LglOrg),validElement(PtyId))|
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -866,6 +866,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

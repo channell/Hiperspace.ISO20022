@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth039001.FinancialInstrumentReportingNonWorkingDayReportV01 {
-        # SplmtryData  : List~ISO20022.Auth039001.SupplementaryData1~
-        # NonWorkgDay  : List~ISO20022.Auth039001.SecuritiesNonTradingDayReport1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth039001.SupplementaryData1~
+        # NonWorkgDay  : global::System.Collections.Generic.List~ISO20022.Auth039001.SecuritiesNonTradingDayReport1~
         # RptHdr  : ISO20022.Auth039001.SecuritiesMarketReportHeader1
     }
     ISO20022.Auth039001.FinancialInstrumentReportingNonWorkingDayReportV01 *-- ISO20022.Auth039001.SupplementaryData1
@@ -24,8 +24,8 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth039001.SupplementaryData1>||XmlElement()||
-|#|NonWorkgDay|List<ISO20022.Auth039001.SecuritiesNonTradingDayReport1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth039001.SupplementaryData1>||XmlElement()||
+|#|NonWorkgDay|global::System.Collections.Generic.List<ISO20022.Auth039001.SecuritiesNonTradingDayReport1>||XmlElement()||
 |#|RptHdr|ISO20022.Auth039001.SecuritiesMarketReportHeader1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""NonWorkgDay""",NonWorkgDay),validList("""NonWorkgDay""",NonWorkgDay),validElement(NonWorkgDay),validElement(RptHdr))|
 

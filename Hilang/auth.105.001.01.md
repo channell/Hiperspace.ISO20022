@@ -1,9 +1,9 @@
 # auth.105.001.01
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -151,11 +151,11 @@ classDiagram
         + Unit  : String
     }
     class ISO20022.Auth105001.NamedPosition3 {
-        + Reuse  : List~ISO20022.Auth105001.PositionSet19~
-        + Mrgn  : List~ISO20022.Auth105001.PositionSet20~
-        + Coll  : List~ISO20022.Auth105001.PositionSet18~
-        + Ln  : List~ISO20022.Auth105001.PositionSet17~
-        + GnlInf  : List~ISO20022.Auth105001.PositionSet16~
+        + Reuse  : global::System.Collections.Generic.List~ISO20022.Auth105001.PositionSet19~
+        + Mrgn  : global::System.Collections.Generic.List~ISO20022.Auth105001.PositionSet20~
+        + Coll  : global::System.Collections.Generic.List~ISO20022.Auth105001.PositionSet18~
+        + Ln  : global::System.Collections.Generic.List~ISO20022.Auth105001.PositionSet17~
+        + GnlInf  : global::System.Collections.Generic.List~ISO20022.Auth105001.PositionSet16~
         + RefDt  : DateTime
     }
     ISO20022.Auth105001.NamedPosition3 *-- ISO20022.Auth105001.PositionSet19
@@ -336,7 +336,7 @@ classDiagram
     ISO20022.Auth105001.ReuseValue1Choice *-- ISO20022.Auth105001.ActiveOrHistoricCurrencyAndAmount
     ISO20022.Auth105001.ReuseValue1Choice *-- ISO20022.Auth105001.ActiveOrHistoricCurrencyAndAmount
     class ISO20022.Auth105001.SecuritiesFinancingReportingPositionSetReportV01 {
-        # SplmtryData  : List~ISO20022.Auth105001.SupplementaryData1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth105001.SupplementaryData1~
         # AggtdPoss  : ISO20022.Auth105001.PositionSetReport3Choice
     }
     ISO20022.Auth105001.SecuritiesFinancingReportingPositionSetReportV01 *-- ISO20022.Auth105001.SupplementaryData1
@@ -369,7 +369,7 @@ classDiagram
     }
     class ISO20022.Auth105001.Security49 {
         + ExclsvArrgmnt  : String
-        + Tp  : List~ISO20022.Auth105001.SecuritiesLendingType3Choice~
+        + Tp  : global::System.Collections.Generic.List~ISO20022.Auth105001.SecuritiesLendingType3Choice~
         + Issr  : ISO20022.Auth105001.SecurityIssuer4
         + Mtrty  : DateTime
         + Qlty  : String
@@ -444,12 +444,12 @@ classDiagram
     }
     ISO20022.Auth105001.VolumeMetrics6 *-- ISO20022.Auth105001.ExposureMetrics5
     ISO20022.Auth105001.VolumeMetrics6 *-- ISO20022.Auth105001.ExposureMetrics5
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -461,13 +461,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -733,11 +733,11 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Reuse|List<ISO20022.Auth105001.PositionSet19>||XmlElement()||
-|+|Mrgn|List<ISO20022.Auth105001.PositionSet20>||XmlElement()||
-|+|Coll|List<ISO20022.Auth105001.PositionSet18>||XmlElement()||
-|+|Ln|List<ISO20022.Auth105001.PositionSet17>||XmlElement()||
-|+|GnlInf|List<ISO20022.Auth105001.PositionSet16>||XmlElement()||
+|+|Reuse|global::System.Collections.Generic.List<ISO20022.Auth105001.PositionSet19>||XmlElement()||
+|+|Mrgn|global::System.Collections.Generic.List<ISO20022.Auth105001.PositionSet20>||XmlElement()||
+|+|Coll|global::System.Collections.Generic.List<ISO20022.Auth105001.PositionSet18>||XmlElement()||
+|+|Ln|global::System.Collections.Generic.List<ISO20022.Auth105001.PositionSet17>||XmlElement()||
+|+|GnlInf|global::System.Collections.Generic.List<ISO20022.Auth105001.PositionSet16>||XmlElement()||
 |+|RefDt|DateTime||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Reuse""",Reuse),validElement(Reuse),validList("""Mrgn""",Mrgn),validElement(Mrgn),validList("""Coll""",Coll),validElement(Coll),validList("""Ln""",Ln),validElement(Ln),validList("""GnlInf""",GnlInf),validElement(GnlInf))|
 
@@ -1088,7 +1088,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth105001.SupplementaryData1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth105001.SupplementaryData1>||XmlElement()||
 |#|AggtdPoss|ISO20022.Auth105001.PositionSetReport3Choice||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validElement(AggtdPoss))|
 
@@ -1151,7 +1151,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|ExclsvArrgmnt|String||XmlElement()||
-|+|Tp|List<ISO20022.Auth105001.SecuritiesLendingType3Choice>||XmlElement()||
+|+|Tp|global::System.Collections.Generic.List<ISO20022.Auth105001.SecuritiesLendingType3Choice>||XmlElement()||
 |+|Issr|ISO20022.Auth105001.SecurityIssuer4||XmlElement()||
 |+|Mtrty|DateTime||XmlElement()||
 |+|Qlty|String||XmlElement()||
@@ -1301,7 +1301,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -1309,6 +1309,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

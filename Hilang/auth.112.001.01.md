@@ -1,9 +1,9 @@
 # auth.112.001.01
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -115,8 +115,8 @@ classDiagram
     ISO20022.Auth112001.AssetHolding3Choice *-- ISO20022.Auth112001.TripartyCollateralAndAmount1
     ISO20022.Auth112001.AssetHolding3Choice *-- ISO20022.Auth112001.ActiveCurrencyAndAmount
     class ISO20022.Auth112001.CCPInteroperabilityReportV01 {
-        # SplmtryData  : List~ISO20022.Auth112001.SupplementaryData1~
-        # IntrprbltyCCP  : List~ISO20022.Auth112001.InteroperabilityCCP1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth112001.SupplementaryData1~
+        # IntrprbltyCCP  : global::System.Collections.Generic.List~ISO20022.Auth112001.InteroperabilityCCP1~
     }
     ISO20022.Auth112001.CCPInteroperabilityReportV01 *-- ISO20022.Auth112001.SupplementaryData1
     ISO20022.Auth112001.CCPInteroperabilityReportV01 *-- ISO20022.Auth112001.InteroperabilityCCP1
@@ -142,7 +142,7 @@ classDiagram
     }
     class ISO20022.Auth112001.GeneralCollateral4 {
         + MktVal  : ISO20022.Auth112001.ActiveCurrencyAnd24Amount
-        + FinInstrmId  : List~ISO20022.Auth112001.FinancialInstrument104~
+        + FinInstrmId  : global::System.Collections.Generic.List~ISO20022.Auth112001.FinancialInstrument104~
     }
     ISO20022.Auth112001.GeneralCollateral4 *-- ISO20022.Auth112001.ActiveCurrencyAnd24Amount
     ISO20022.Auth112001.GeneralCollateral4 *-- ISO20022.Auth112001.FinancialInstrument104
@@ -164,10 +164,10 @@ classDiagram
     ISO20022.Auth112001.Guarantee1 *-- ISO20022.Auth112001.ActiveCurrencyAndAmount
     ISO20022.Auth112001.Guarantee1 *-- ISO20022.Auth112001.PartyIdentification118Choice
     class ISO20022.Auth112001.InteroperabilityCCP1 {
-        + AsstHldg  : List~ISO20022.Auth112001.AssetHolding3~
-        + GrssNtnlAmt  : List~ISO20022.Auth112001.ActiveCurrencyAnd24Amount~
+        + AsstHldg  : global::System.Collections.Generic.List~ISO20022.Auth112001.AssetHolding3~
+        + GrssNtnlAmt  : global::System.Collections.Generic.List~ISO20022.Auth112001.ActiveCurrencyAnd24Amount~
         + TrdsClrd  : Decimal
-        + TtlInitlMrgn  : List~ISO20022.Auth112001.ActiveCurrencyAndAmount~
+        + TtlInitlMrgn  : global::System.Collections.Generic.List~ISO20022.Auth112001.ActiveCurrencyAndAmount~
         + Id  : ISO20022.Auth112001.GenericIdentification168
     }
     ISO20022.Auth112001.InteroperabilityCCP1 *-- ISO20022.Auth112001.AssetHolding3
@@ -209,12 +209,12 @@ classDiagram
     }
     ISO20022.Auth112001.TripartyCollateralAndAmount1 *-- ISO20022.Auth112001.CollateralType22Choice
     ISO20022.Auth112001.TripartyCollateralAndAmount1 *-- ISO20022.Auth112001.ActiveCurrencyAndAmount
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -226,13 +226,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -382,8 +382,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth112001.SupplementaryData1>||XmlElement()||
-|#|IntrprbltyCCP|List<ISO20022.Auth112001.InteroperabilityCCP1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth112001.SupplementaryData1>||XmlElement()||
+|#|IntrprbltyCCP|global::System.Collections.Generic.List<ISO20022.Auth112001.InteroperabilityCCP1>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""IntrprbltyCCP""",IntrprbltyCCP),validList("""IntrprbltyCCP""",IntrprbltyCCP),validElement(IntrprbltyCCP))|
 
 ---
@@ -447,7 +447,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|MktVal|ISO20022.Auth112001.ActiveCurrencyAnd24Amount||XmlElement()||
-|+|FinInstrmId|List<ISO20022.Auth112001.FinancialInstrument104>||XmlElement()||
+|+|FinInstrmId|global::System.Collections.Generic.List<ISO20022.Auth112001.FinancialInstrument104>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(MktVal),validList("""FinInstrmId""",FinInstrmId),validElement(FinInstrmId))|
 
 ---
@@ -493,10 +493,10 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AsstHldg|List<ISO20022.Auth112001.AssetHolding3>||XmlElement()||
-|+|GrssNtnlAmt|List<ISO20022.Auth112001.ActiveCurrencyAnd24Amount>||XmlElement()||
+|+|AsstHldg|global::System.Collections.Generic.List<ISO20022.Auth112001.AssetHolding3>||XmlElement()||
+|+|GrssNtnlAmt|global::System.Collections.Generic.List<ISO20022.Auth112001.ActiveCurrencyAnd24Amount>||XmlElement()||
 |+|TrdsClrd|Decimal||XmlElement()||
-|+|TtlInitlMrgn|List<ISO20022.Auth112001.ActiveCurrencyAndAmount>||XmlElement()||
+|+|TtlInitlMrgn|global::System.Collections.Generic.List<ISO20022.Auth112001.ActiveCurrencyAndAmount>||XmlElement()||
 |+|Id|ISO20022.Auth112001.GenericIdentification168||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""AsstHldg""",AsstHldg),validList("""AsstHldg""",AsstHldg),validElement(AsstHldg),validRequired("""GrssNtnlAmt""",GrssNtnlAmt),validList("""GrssNtnlAmt""",GrssNtnlAmt),validElement(GrssNtnlAmt),validRequired("""TtlInitlMrgn""",TtlInitlMrgn),validList("""TtlInitlMrgn""",TtlInitlMrgn),validElement(TtlInitlMrgn),validElement(Id))|
 
@@ -578,7 +578,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -586,6 +586,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

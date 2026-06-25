@@ -1,9 +1,9 @@
 # auth.063.001.01
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -17,8 +17,8 @@ classDiagram
     }
     ISO20022.Auth063001.AmountAndDirection102 *-- ISO20022.Auth063001.ActiveCurrencyAndAmount
     class ISO20022.Auth063001.CCPLiquidityStressTestingResultReportV01 {
-        # SplmtryData  : List~ISO20022.Auth063001.SupplementaryData1~
-        # LqdtyStrssTstRslt  : List~ISO20022.Auth063001.LiquidityStressTestResult1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth063001.SupplementaryData1~
+        # LqdtyStrssTstRslt  : global::System.Collections.Generic.List~ISO20022.Auth063001.LiquidityStressTestResult1~
     }
     ISO20022.Auth063001.CCPLiquidityStressTestingResultReportV01 *-- ISO20022.Auth063001.SupplementaryData1
     ISO20022.Auth063001.CCPLiquidityStressTestingResultReportV01 *-- ISO20022.Auth063001.LiquidityStressTestResult1
@@ -38,16 +38,16 @@ classDiagram
     ISO20022.Auth063001.LiquidResourceInformation1 *-- ISO20022.Auth063001.AmountAndDirection102
     ISO20022.Auth063001.LiquidResourceInformation1 *-- ISO20022.Auth063001.AmountAndDirection102
     class ISO20022.Auth063001.LiquidResources1 {
-        + FinInstrmsDfltrsNonCshColl  : List~ISO20022.Auth063001.LiquidResourceInformation1~
-        + FinInstrmsDfltrsSttlmColl  : List~ISO20022.Auth063001.LiquidResourceInformation1~
-        + FinInstrmsTrsrInvstmts  : List~ISO20022.Auth063001.LiquidResourceInformation1~
-        + FinInstrmsCCP  : List~ISO20022.Auth063001.LiquidResourceInformation1~
-        + FcltiesUcmmtd  : List~ISO20022.Auth063001.LiquidResourceInformation1~
-        + FcltiesOthrCmmtd  : List~ISO20022.Auth063001.LiquidResourceInformation1~
-        + FcltiesCmmtdFxSwps  : List~ISO20022.Auth063001.LiquidResourceInformation1~
-        + FcltiesCmmtdRpAgrmts  : List~ISO20022.Auth063001.LiquidResourceInformation1~
-        + FcltiesCmmtdLinesOfCdt  : List~ISO20022.Auth063001.LiquidResourceInformation1~
-        + CshDue  : List~ISO20022.Auth063001.LiquidResourceInformation1~
+        + FinInstrmsDfltrsNonCshColl  : global::System.Collections.Generic.List~ISO20022.Auth063001.LiquidResourceInformation1~
+        + FinInstrmsDfltrsSttlmColl  : global::System.Collections.Generic.List~ISO20022.Auth063001.LiquidResourceInformation1~
+        + FinInstrmsTrsrInvstmts  : global::System.Collections.Generic.List~ISO20022.Auth063001.LiquidResourceInformation1~
+        + FinInstrmsCCP  : global::System.Collections.Generic.List~ISO20022.Auth063001.LiquidResourceInformation1~
+        + FcltiesUcmmtd  : global::System.Collections.Generic.List~ISO20022.Auth063001.LiquidResourceInformation1~
+        + FcltiesOthrCmmtd  : global::System.Collections.Generic.List~ISO20022.Auth063001.LiquidResourceInformation1~
+        + FcltiesCmmtdFxSwps  : global::System.Collections.Generic.List~ISO20022.Auth063001.LiquidResourceInformation1~
+        + FcltiesCmmtdRpAgrmts  : global::System.Collections.Generic.List~ISO20022.Auth063001.LiquidResourceInformation1~
+        + FcltiesCmmtdLinesOfCdt  : global::System.Collections.Generic.List~ISO20022.Auth063001.LiquidResourceInformation1~
+        + CshDue  : global::System.Collections.Generic.List~ISO20022.Auth063001.LiquidResourceInformation1~
     }
     ISO20022.Auth063001.LiquidResources1 *-- ISO20022.Auth063001.LiquidResourceInformation1
     ISO20022.Auth063001.LiquidResources1 *-- ISO20022.Auth063001.LiquidResourceInformation1
@@ -67,7 +67,7 @@ classDiagram
     ISO20022.Auth063001.LiquidityRequiredAndAvailable1 *-- ISO20022.Auth063001.StressLiquidResourceRequirement1
     ISO20022.Auth063001.LiquidityRequiredAndAvailable1 *-- ISO20022.Auth063001.LiquidResources1
     class ISO20022.Auth063001.LiquidityStressTestResult1 {
-        + LqdtyReqrdAndAvlbl  : List~ISO20022.Auth063001.LiquidityRequiredAndAvailable1~
+        + LqdtyReqrdAndAvlbl  : global::System.Collections.Generic.List~ISO20022.Auth063001.LiquidityRequiredAndAvailable1~
         + ScnroDfltrs  : ISO20022.Auth063001.CoverTwoDefaulters1
         + Id  : String
     }
@@ -98,12 +98,12 @@ classDiagram
     ISO20022.Auth063001.SupplementaryData1 *-- ISO20022.Auth063001.SupplementaryDataEnvelope1
     class ISO20022.Auth063001.SupplementaryDataEnvelope1 {
     }
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -115,13 +115,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -154,8 +154,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth063001.SupplementaryData1>||XmlElement()||
-|#|LqdtyStrssTstRslt|List<ISO20022.Auth063001.LiquidityStressTestResult1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth063001.SupplementaryData1>||XmlElement()||
+|#|LqdtyStrssTstRslt|global::System.Collections.Generic.List<ISO20022.Auth063001.LiquidityStressTestResult1>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""LqdtyStrssTstRslt""",LqdtyStrssTstRslt),validList("""LqdtyStrssTstRslt""",LqdtyStrssTstRslt),validElement(LqdtyStrssTstRslt))|
 
 ---
@@ -202,16 +202,16 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|FinInstrmsDfltrsNonCshColl|List<ISO20022.Auth063001.LiquidResourceInformation1>||XmlElement()||
-|+|FinInstrmsDfltrsSttlmColl|List<ISO20022.Auth063001.LiquidResourceInformation1>||XmlElement()||
-|+|FinInstrmsTrsrInvstmts|List<ISO20022.Auth063001.LiquidResourceInformation1>||XmlElement()||
-|+|FinInstrmsCCP|List<ISO20022.Auth063001.LiquidResourceInformation1>||XmlElement()||
-|+|FcltiesUcmmtd|List<ISO20022.Auth063001.LiquidResourceInformation1>||XmlElement()||
-|+|FcltiesOthrCmmtd|List<ISO20022.Auth063001.LiquidResourceInformation1>||XmlElement()||
-|+|FcltiesCmmtdFxSwps|List<ISO20022.Auth063001.LiquidResourceInformation1>||XmlElement()||
-|+|FcltiesCmmtdRpAgrmts|List<ISO20022.Auth063001.LiquidResourceInformation1>||XmlElement()||
-|+|FcltiesCmmtdLinesOfCdt|List<ISO20022.Auth063001.LiquidResourceInformation1>||XmlElement()||
-|+|CshDue|List<ISO20022.Auth063001.LiquidResourceInformation1>||XmlElement()||
+|+|FinInstrmsDfltrsNonCshColl|global::System.Collections.Generic.List<ISO20022.Auth063001.LiquidResourceInformation1>||XmlElement()||
+|+|FinInstrmsDfltrsSttlmColl|global::System.Collections.Generic.List<ISO20022.Auth063001.LiquidResourceInformation1>||XmlElement()||
+|+|FinInstrmsTrsrInvstmts|global::System.Collections.Generic.List<ISO20022.Auth063001.LiquidResourceInformation1>||XmlElement()||
+|+|FinInstrmsCCP|global::System.Collections.Generic.List<ISO20022.Auth063001.LiquidResourceInformation1>||XmlElement()||
+|+|FcltiesUcmmtd|global::System.Collections.Generic.List<ISO20022.Auth063001.LiquidResourceInformation1>||XmlElement()||
+|+|FcltiesOthrCmmtd|global::System.Collections.Generic.List<ISO20022.Auth063001.LiquidResourceInformation1>||XmlElement()||
+|+|FcltiesCmmtdFxSwps|global::System.Collections.Generic.List<ISO20022.Auth063001.LiquidResourceInformation1>||XmlElement()||
+|+|FcltiesCmmtdRpAgrmts|global::System.Collections.Generic.List<ISO20022.Auth063001.LiquidResourceInformation1>||XmlElement()||
+|+|FcltiesCmmtdLinesOfCdt|global::System.Collections.Generic.List<ISO20022.Auth063001.LiquidResourceInformation1>||XmlElement()||
+|+|CshDue|global::System.Collections.Generic.List<ISO20022.Auth063001.LiquidResourceInformation1>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""FinInstrmsDfltrsNonCshColl""",FinInstrmsDfltrsNonCshColl),validElement(FinInstrmsDfltrsNonCshColl),validList("""FinInstrmsDfltrsSttlmColl""",FinInstrmsDfltrsSttlmColl),validElement(FinInstrmsDfltrsSttlmColl),validList("""FinInstrmsTrsrInvstmts""",FinInstrmsTrsrInvstmts),validElement(FinInstrmsTrsrInvstmts),validList("""FinInstrmsCCP""",FinInstrmsCCP),validElement(FinInstrmsCCP),validList("""FcltiesUcmmtd""",FcltiesUcmmtd),validElement(FcltiesUcmmtd),validList("""FcltiesOthrCmmtd""",FcltiesOthrCmmtd),validElement(FcltiesOthrCmmtd),validList("""FcltiesCmmtdFxSwps""",FcltiesCmmtdFxSwps),validElement(FcltiesCmmtdFxSwps),validList("""FcltiesCmmtdRpAgrmts""",FcltiesCmmtdRpAgrmts),validElement(FcltiesCmmtdRpAgrmts),validList("""FcltiesCmmtdLinesOfCdt""",FcltiesCmmtdLinesOfCdt),validElement(FcltiesCmmtdLinesOfCdt),validRequired("""CshDue""",CshDue),validList("""CshDue""",CshDue),validElement(CshDue))|
 
 ---
@@ -233,7 +233,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|LqdtyReqrdAndAvlbl|List<ISO20022.Auth063001.LiquidityRequiredAndAvailable1>||XmlElement()||
+|+|LqdtyReqrdAndAvlbl|global::System.Collections.Generic.List<ISO20022.Auth063001.LiquidityRequiredAndAvailable1>||XmlElement()||
 |+|ScnroDfltrs|ISO20022.Auth063001.CoverTwoDefaulters1||XmlElement()||
 |+|Id|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""LqdtyReqrdAndAvlbl""",LqdtyReqrdAndAvlbl),validListMin("""LqdtyReqrdAndAvlbl""",LqdtyReqrdAndAvlbl,6),validListMax("""LqdtyReqrdAndAvlbl""",LqdtyReqrdAndAvlbl,6),validElement(LqdtyReqrdAndAvlbl),validElement(ScnroDfltrs))|
@@ -287,7 +287,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -295,6 +295,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

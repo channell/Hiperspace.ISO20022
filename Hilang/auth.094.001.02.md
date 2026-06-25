@@ -1,9 +1,9 @@
 # auth.094.001.02
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -32,8 +32,8 @@ classDiagram
     }
     class ISO20022.Auth094001.CorporateSectorCriteria5 {
         + NotRptd  : String
-        + NFISctr  : List~String~
-        + FISctr  : List~String~
+        + NFISctr  : global::System.Collections.Generic.List~String~
+        + FISctr  : global::System.Collections.Generic.List~String~
     }
     class ISO20022.Auth094001.DateOrBlankQuery2Choice {
         + NotRptd  : String
@@ -109,11 +109,11 @@ classDiagram
         + PstCd  : String
         + BldgNb  : String
         + StrtNm  : String
-        + AdrLine  : List~String~
+        + AdrLine  : global::System.Collections.Generic.List~String~
         + AdrTp  : String
     }
     class ISO20022.Auth094001.SecuritiesFinancingReportingTransactionQueryV02 {
-        # SplmtryData  : List~ISO20022.Auth094001.SupplementaryData1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth094001.SupplementaryData1~
         # TradQryData  : ISO20022.Auth094001.TradeReportQuery13Choice
         # RqstngAuthrty  : ISO20022.Auth094001.PartyIdentification121Choice
     }
@@ -122,7 +122,7 @@ classDiagram
     ISO20022.Auth094001.SecuritiesFinancingReportingTransactionQueryV02 *-- ISO20022.Auth094001.PartyIdentification121Choice
     class ISO20022.Auth094001.SecuritiesTradeVenueCriteria1Choice {
         + AnyMIC  : String
-        + MIC  : List~String~
+        + MIC  : global::System.Collections.Generic.List~String~
     }
     class ISO20022.Auth094001.SupplementaryData1 {
         + Envlp  : ISO20022.Auth094001.SupplementaryDataEnvelope1
@@ -132,10 +132,10 @@ classDiagram
     class ISO20022.Auth094001.SupplementaryDataEnvelope1 {
     }
     class ISO20022.Auth094001.TradeAdditionalQueryCriteria7 {
-        + CorpSctr  : List~ISO20022.Auth094001.CorporateSectorCriteria5~
-        + NtrOfCtrPty  : List~String~
+        + CorpSctr  : global::System.Collections.Generic.List~ISO20022.Auth094001.CorporateSectorCriteria5~
+        + NtrOfCtrPty  : global::System.Collections.Generic.List~String~
         + ExctnVn  : ISO20022.Auth094001.SecuritiesTradeVenueCriteria1Choice
-        + ActnTp  : List~String~
+        + ActnTp  : global::System.Collections.Generic.List~String~
     }
     ISO20022.Auth094001.TradeAdditionalQueryCriteria7 *-- ISO20022.Auth094001.CorporateSectorCriteria5
     ISO20022.Auth094001.TradeAdditionalQueryCriteria7 *-- ISO20022.Auth094001.SecuritiesTradeVenueCriteria1Choice
@@ -151,16 +151,16 @@ classDiagram
     ISO20022.Auth094001.TradeDateTimeQueryCriteria2 *-- ISO20022.Auth094001.DateTimePeriod1
     class ISO20022.Auth094001.TradePartyIdentificationQuery8 {
         + NotRptd  : String
-        + ClntId  : List~String~
-        + AnyBIC  : List~String~
-        + LEI  : List~String~
+        + ClntId  : global::System.Collections.Generic.List~String~
+        + AnyBIC  : global::System.Collections.Generic.List~String~
+        + LEI  : global::System.Collections.Generic.List~String~
     }
     class ISO20022.Auth094001.TradePartyIdentificationQuery9 {
         + NotRptd  : String
-        + ClntId  : List~String~
-        + AnyBIC  : List~String~
-        + CtryCd  : List~String~
-        + LEI  : List~String~
+        + ClntId  : global::System.Collections.Generic.List~String~
+        + AnyBIC  : global::System.Collections.Generic.List~String~
+        + CtryCd  : global::System.Collections.Generic.List~String~
+        + LEI  : global::System.Collections.Generic.List~String~
     }
     class ISO20022.Auth094001.TradePartyQueryCriteria5 {
         + TrptyAgt  : ISO20022.Auth094001.TradePartyIdentificationQuery8
@@ -198,8 +198,8 @@ classDiagram
     ISO20022.Auth094001.TradeQueryCriteria10 *-- ISO20022.Auth094001.TradeTypeQueryCriteria2
     ISO20022.Auth094001.TradeQueryCriteria10 *-- ISO20022.Auth094001.TradePartyQueryCriteria5
     class ISO20022.Auth094001.TradeQueryExecutionFrequency3 {
-        + DayOfMnth  : List~Decimal~
-        + DlvryDay  : List~String~
+        + DayOfMnth  : global::System.Collections.Generic.List~Decimal~
+        + DlvryDay  : global::System.Collections.Generic.List~String~
         + FrqcyTp  : String
     }
     class ISO20022.Auth094001.TradeRecurrentQuery5 {
@@ -215,8 +215,8 @@ classDiagram
     ISO20022.Auth094001.TradeReportQuery13Choice *-- ISO20022.Auth094001.TradeRecurrentQuery5
     ISO20022.Auth094001.TradeReportQuery13Choice *-- ISO20022.Auth094001.TradeQueryCriteria10
     class ISO20022.Auth094001.TradeTypeQueryCriteria2 {
-        + CollCmpntTp  : List~String~
-        + SctiesFincgTxTp  : List~String~
+        + CollCmpntTp  : global::System.Collections.Generic.List~String~
+        + SctiesFincgTxTp  : global::System.Collections.Generic.List~String~
         + Oprtr  : String
     }
     class ISO20022.Auth094001.TransactionOperationType6Code {
@@ -245,12 +245,12 @@ classDiagram
         XBHL = 
         ALLD = 
     }
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -262,13 +262,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -321,8 +321,8 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|NotRptd|String||XmlElement()||
-|+|NFISctr|List<String>||XmlElement()||
-|+|FISctr|List<String>||XmlElement()||
+|+|NFISctr|global::System.Collections.Generic.List<String>||XmlElement()||
+|+|FISctr|global::System.Collections.Generic.List<String>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validPattern("""NFISctr""",NFISctr,"""[A-U]{1,1}"""))|
 
 ---
@@ -489,7 +489,7 @@ edge between nodes
 |+|PstCd|String||XmlElement()||
 |+|BldgNb|String||XmlElement()||
 |+|StrtNm|String||XmlElement()||
-|+|AdrLine|List<String>||XmlElement()||
+|+|AdrLine|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|AdrTp|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validPattern("""Ctry""",Ctry,"""[A-Z]{2,2}"""),validListMax("""AdrLine""",AdrLine,5))|
 
@@ -500,7 +500,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth094001.SupplementaryData1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth094001.SupplementaryData1>||XmlElement()||
 |#|TradQryData|ISO20022.Auth094001.TradeReportQuery13Choice||XmlElement()||
 |#|RqstngAuthrty|ISO20022.Auth094001.PartyIdentification121Choice||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validElement(TradQryData),validElement(RqstngAuthrty))|
@@ -513,7 +513,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|AnyMIC|String||XmlElement()||
-|+|MIC|List<String>||XmlElement()||
+|+|MIC|global::System.Collections.Generic.List<String>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""MIC""",MIC),validPattern("""MIC""",MIC,"""[A-Z0-9]{4,4)"""),validChoice(AnyMIC,MIC))|
 
 ---
@@ -543,10 +543,10 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|CorpSctr|List<ISO20022.Auth094001.CorporateSectorCriteria5>||XmlElement()||
-|+|NtrOfCtrPty|List<String>||XmlElement()||
+|+|CorpSctr|global::System.Collections.Generic.List<ISO20022.Auth094001.CorporateSectorCriteria5>||XmlElement()||
+|+|NtrOfCtrPty|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|ExctnVn|ISO20022.Auth094001.SecuritiesTradeVenueCriteria1Choice||XmlElement()||
-|+|ActnTp|List<String>||XmlElement()||
+|+|ActnTp|global::System.Collections.Generic.List<String>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""CorpSctr""",CorpSctr),validElement(CorpSctr),validElement(ExctnVn))|
 
 ---
@@ -570,9 +570,9 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|NotRptd|String||XmlElement()||
-|+|ClntId|List<String>||XmlElement()||
-|+|AnyBIC|List<String>||XmlElement()||
-|+|LEI|List<String>||XmlElement()||
+|+|ClntId|global::System.Collections.Generic.List<String>||XmlElement()||
+|+|AnyBIC|global::System.Collections.Generic.List<String>||XmlElement()||
+|+|LEI|global::System.Collections.Generic.List<String>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validPattern("""AnyBIC""",AnyBIC,"""[A-Z0-9]{4,4)[A-Z]{2,2)[A-Z0-9]{2,2)([A-Z0-9]{3,3)){0,1)"""),validPattern("""LEI""",LEI,"""[A-Z0-9]{18,18)[0-9]{2,2)"""))|
 
 ---
@@ -583,10 +583,10 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|NotRptd|String||XmlElement()||
-|+|ClntId|List<String>||XmlElement()||
-|+|AnyBIC|List<String>||XmlElement()||
-|+|CtryCd|List<String>||XmlElement()||
-|+|LEI|List<String>||XmlElement()||
+|+|ClntId|global::System.Collections.Generic.List<String>||XmlElement()||
+|+|AnyBIC|global::System.Collections.Generic.List<String>||XmlElement()||
+|+|CtryCd|global::System.Collections.Generic.List<String>||XmlElement()||
+|+|LEI|global::System.Collections.Generic.List<String>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validPattern("""AnyBIC""",AnyBIC,"""[A-Z0-9]{4,4)[A-Z]{2,2)[A-Z0-9]{2,2)([A-Z0-9]{3,3)){0,1)"""),validPattern("""CtryCd""",CtryCd,"""[A-Z]{2,2)"""),validPattern("""LEI""",LEI,"""[A-Z0-9]{18,18)[0-9]{2,2)"""))|
 
 ---
@@ -631,8 +631,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|DayOfMnth|List<Decimal>||XmlElement()||
-|+|DlvryDay|List<String>||XmlElement()||
+|+|DayOfMnth|global::System.Collections.Generic.List<Decimal>||XmlElement()||
+|+|DlvryDay|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|FrqcyTp|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|""|
 
@@ -666,8 +666,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|CollCmpntTp|List<String>||XmlElement()||
-|+|SctiesFincgTxTp|List<String>||XmlElement()||
+|+|CollCmpntTp|global::System.Collections.Generic.List<String>||XmlElement()||
+|+|SctiesFincgTxTp|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|Oprtr|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|""|
 
@@ -711,7 +711,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -719,6 +719,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

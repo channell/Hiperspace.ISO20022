@@ -1,9 +1,9 @@
 # auth.017.001.02
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -658,8 +658,8 @@ classDiagram
     }
     ISO20022.Auth017001.FinancialInstrument48Choice *-- ISO20022.Auth017001.FinancialInstrument58
     class ISO20022.Auth017001.FinancialInstrument53 {
-        + LEI  : List~String~
-        + ISIN  : List~String~
+        + LEI  : global::System.Collections.Generic.List~String~
+        + ISIN  : global::System.Collections.Generic.List~String~
     }
     class ISO20022.Auth017001.FinancialInstrument58 {
         + Nm  : ISO20022.Auth017001.FloatingInterestRate8
@@ -673,8 +673,8 @@ classDiagram
     ISO20022.Auth017001.FinancialInstrumentIdentification5Choice *-- ISO20022.Auth017001.FinancialInstrument53
     ISO20022.Auth017001.FinancialInstrumentIdentification5Choice *-- ISO20022.Auth017001.FinancialInstrument48Choice
     class ISO20022.Auth017001.FinancialInstrumentReportingReferenceDataReportV02 {
-        # SplmtryData  : List~ISO20022.Auth017001.SupplementaryData1~
-        # RefData  : List~ISO20022.Auth017001.SecuritiesReferenceDataReport6~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth017001.SupplementaryData1~
+        # RefData  : global::System.Collections.Generic.List~ISO20022.Auth017001.SecuritiesReferenceDataReport6~
         # RptHdr  : ISO20022.Auth017001.SecuritiesMarketReportHeader1
     }
     ISO20022.Auth017001.FinancialInstrumentReportingReferenceDataReportV02 *-- ISO20022.Auth017001.SupplementaryData1
@@ -826,7 +826,7 @@ classDiagram
         + TechAttrbts  : ISO20022.Auth017001.RecordTechnicalData4
         + DerivInstrmAttrbts  : ISO20022.Auth017001.DerivativeInstrument5
         + DebtInstrmAttrbts  : ISO20022.Auth017001.DebtInstrument2
-        + TradgVnRltdAttrbts  : List~ISO20022.Auth017001.TradingVenueAttributes1~
+        + TradgVnRltdAttrbts  : global::System.Collections.Generic.List~ISO20022.Auth017001.TradingVenueAttributes1~
         + Issr  : String
         + FinInstrmGnlAttrbts  : ISO20022.Auth017001.SecurityInstrumentDescription9
         + TechRcrdId  : String
@@ -890,12 +890,12 @@ classDiagram
         + Tp  : String
         + Id  : String
     }
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -907,13 +907,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -2312,8 +2312,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|LEI|List<String>||XmlElement()||
-|+|ISIN|List<String>||XmlElement()||
+|+|LEI|global::System.Collections.Generic.List<String>||XmlElement()||
+|+|ISIN|global::System.Collections.Generic.List<String>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validPattern("""LEI""",LEI,"""[A-Z0-9]{18,18}[0-9]{2,2}"""),validPattern("""ISIN""",ISIN,"""[A-Z]{2,2}[A-Z0-9]{9,9}[0-9]{1,1}"""))|
 
 ---
@@ -2345,8 +2345,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth017001.SupplementaryData1>||XmlElement()||
-|#|RefData|List<ISO20022.Auth017001.SecuritiesReferenceDataReport6>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth017001.SupplementaryData1>||XmlElement()||
+|#|RefData|global::System.Collections.Generic.List<ISO20022.Auth017001.SecuritiesReferenceDataReport6>||XmlElement()||
 |#|RptHdr|ISO20022.Auth017001.SecuritiesMarketReportHeader1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""RefData""",RefData),validList("""RefData""",RefData),validElement(RefData),validElement(RptHdr))|
 
@@ -2683,7 +2683,7 @@ edge between nodes
 |+|TechAttrbts|ISO20022.Auth017001.RecordTechnicalData4||XmlElement()||
 |+|DerivInstrmAttrbts|ISO20022.Auth017001.DerivativeInstrument5||XmlElement()||
 |+|DebtInstrmAttrbts|ISO20022.Auth017001.DebtInstrument2||XmlElement()||
-|+|TradgVnRltdAttrbts|List<ISO20022.Auth017001.TradingVenueAttributes1>||XmlElement()||
+|+|TradgVnRltdAttrbts|global::System.Collections.Generic.List<ISO20022.Auth017001.TradingVenueAttributes1>||XmlElement()||
 |+|Issr|String||XmlElement()||
 |+|FinInstrmGnlAttrbts|ISO20022.Auth017001.SecurityInstrumentDescription9||XmlElement()||
 |+|TechRcrdId|String||XmlElement()||
@@ -2809,7 +2809,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -2817,6 +2817,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

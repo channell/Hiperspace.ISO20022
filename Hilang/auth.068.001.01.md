@@ -1,9 +1,9 @@
 # auth.068.001.01
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -21,8 +21,8 @@ classDiagram
     }
     ISO20022.Auth068001.AmountAndDirection102 *-- ISO20022.Auth068001.ActiveCurrencyAndAmount
     class ISO20022.Auth068001.CCPAccountPositionReportV01 {
-        # SplmtryData  : List~ISO20022.Auth068001.SupplementaryData1~
-        # Prtfl  : List~ISO20022.Auth068001.PositionAccount2~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth068001.SupplementaryData1~
+        # Prtfl  : global::System.Collections.Generic.List~ISO20022.Auth068001.PositionAccount2~
     }
     ISO20022.Auth068001.CCPAccountPositionReportV01 *-- ISO20022.Auth068001.SupplementaryData1
     ISO20022.Auth068001.CCPAccountPositionReportV01 *-- ISO20022.Auth068001.PositionAccount2
@@ -56,7 +56,7 @@ classDiagram
     ISO20022.Auth068001.Position1 *-- ISO20022.Auth068001.ActiveCurrencyAnd24Amount
     ISO20022.Auth068001.Position1 *-- ISO20022.Auth068001.EndOfDayRequirement1
     class ISO20022.Auth068001.PositionAccount2 {
-        + Pos  : List~ISO20022.Auth068001.Position1~
+        + Pos  : global::System.Collections.Generic.List~ISO20022.Auth068001.Position1~
         + Id  : ISO20022.Auth068001.GenericIdentification165
     }
     ISO20022.Auth068001.PositionAccount2 *-- ISO20022.Auth068001.Position1
@@ -74,12 +74,12 @@ classDiagram
     ISO20022.Auth068001.SupplementaryData1 *-- ISO20022.Auth068001.SupplementaryDataEnvelope1
     class ISO20022.Auth068001.SupplementaryDataEnvelope1 {
     }
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -91,13 +91,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -141,8 +141,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth068001.SupplementaryData1>||XmlElement()||
-|#|Prtfl|List<ISO20022.Auth068001.PositionAccount2>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth068001.SupplementaryData1>||XmlElement()||
+|#|Prtfl|global::System.Collections.Generic.List<ISO20022.Auth068001.PositionAccount2>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""Prtfl""",Prtfl),validList("""Prtfl""",Prtfl),validElement(Prtfl))|
 
 ---
@@ -204,7 +204,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Pos|List<ISO20022.Auth068001.Position1>||XmlElement()||
+|+|Pos|global::System.Collections.Generic.List<ISO20022.Auth068001.Position1>||XmlElement()||
 |+|Id|ISO20022.Auth068001.GenericIdentification165||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""Pos""",Pos),validList("""Pos""",Pos),validElement(Pos),validElement(Id))|
 
@@ -242,7 +242,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -250,6 +250,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

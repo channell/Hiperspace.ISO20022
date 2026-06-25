@@ -142,10 +142,6 @@ classDiagram
     }
     ISO20022.Static.PartyIdentificationRole~TRole~ *-- ISO20022.Static.Contact
     ISO20022.Static.PartyIdentificationRole~TRole~ *-- ISO20022.Static.PostalAddress
-    class ISO20022.Static.PartyIdentification_Cdtr {
-        + Cdtr () = Id
-    }
-    ISO20022.Static.PartyIdentification_Cdtr --|> ISO20022.Static.PartyIdentificationRoleParty_Cdtr
     class ISO20022.Static.PersonIdentification {
         + Othr  : global::System.Collections.Generic.List~ISO20022.Static.GenericPersonIdentification~
         + DtAndPlcOfBirth  : ISO20022.Static.DateAndPlaceOfBirth
@@ -476,15 +472,6 @@ Common static definition of a Party in the ISO20022 model
 |#|PstlAdr|ISO20022.Static.PostalAddress||XmlElement()||
 |#|Nm|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(CtctDtls),validPattern("""CtryOfRes""",CtryOfRes,"""[A-Z]{2,2}"""),validElement(Id),validElement(PstlAdr))|
-
----
-
-## Value ISO20022.Static.PartyIdentification_Cdtr
-
-
-| |Name|Type|*|@|=|
-|-|-|-|-|-|-|
-||Cdtr|Some(ISO20022.Static.Party_Cdtr)||XmlIgnore(), JsonIgnore()|Id|
 
 ---
 

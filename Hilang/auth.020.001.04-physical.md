@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth020001.ContractRegistrationClosureRequestV04 {
-        # SplmtryData  : List~ISO20022.Auth020001.SupplementaryData1~
-        # RegdCtrctClsr  : List~ISO20022.Auth020001.RegisteredContract19~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth020001.SupplementaryData1~
+        # RegdCtrctClsr  : global::System.Collections.Generic.List~ISO20022.Auth020001.RegisteredContract19~
         # GrpHdr  : ISO20022.Auth020001.CurrencyControlHeader8
     }
     ISO20022.Auth020001.ContractRegistrationClosureRequestV04 *-- ISO20022.Auth020001.SupplementaryData1
@@ -24,8 +24,8 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth020001.SupplementaryData1>||XmlElement()||
-|#|RegdCtrctClsr|List<ISO20022.Auth020001.RegisteredContract19>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth020001.SupplementaryData1>||XmlElement()||
+|#|RegdCtrctClsr|global::System.Collections.Generic.List<ISO20022.Auth020001.RegisteredContract19>||XmlElement()||
 |#|GrpHdr|ISO20022.Auth020001.CurrencyControlHeader8||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""RegdCtrctClsr""",RegdCtrctClsr),validList("""RegdCtrctClsr""",RegdCtrctClsr),validElement(RegdCtrctClsr),validElement(GrpHdr))|
 

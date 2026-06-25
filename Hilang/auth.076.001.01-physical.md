@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth076001.FinancialSupervisedPartyIdentityReportV01 {
-        # SplmtryData  : List~ISO20022.Auth076001.SupplementaryData1~
-        # PtyData  : List~ISO20022.Auth076001.PartyReport1Choice~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth076001.SupplementaryData1~
+        # PtyData  : global::System.Collections.Generic.List~ISO20022.Auth076001.PartyReport1Choice~
     }
     ISO20022.Auth076001.FinancialSupervisedPartyIdentityReportV01 *-- ISO20022.Auth076001.SupplementaryData1
     ISO20022.Auth076001.FinancialSupervisedPartyIdentityReportV01 *-- ISO20022.Auth076001.PartyReport1Choice
@@ -22,7 +22,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth076001.SupplementaryData1>||XmlElement()||
-|#|PtyData|List<ISO20022.Auth076001.PartyReport1Choice>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth076001.SupplementaryData1>||XmlElement()||
+|#|PtyData|global::System.Collections.Generic.List<ISO20022.Auth076001.PartyReport1Choice>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""PtyData""",PtyData),validList("""PtyData""",PtyData),validElement(PtyData))|
 

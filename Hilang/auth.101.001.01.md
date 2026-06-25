@@ -1,9 +1,9 @@
 # auth.101.001.01
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -18,7 +18,7 @@ classDiagram
         + FrDt  : DateTime
     }
     class ISO20022.Auth101001.SecuritiesSettlementSystemIdentification2 {
-        + RspnsblPty  : List~ISO20022.Auth101001.Contact9~
+        + RspnsblPty  : global::System.Collections.Generic.List~ISO20022.Auth101001.Contact9~
         + LEI  : String
         + CSDLglNm  : String
         + CtryOfJursdctn  : String
@@ -39,7 +39,7 @@ classDiagram
         + Vol  : Decimal
     }
     class ISO20022.Auth101001.SettlementFailsAnnualReportV01 {
-        # SplmtryData  : List~ISO20022.Auth101001.SupplementaryData1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth101001.SupplementaryData1~
         # AnlAggt  : ISO20022.Auth101001.SettlementFailsData4
         # RptHdr  : ISO20022.Auth101001.SettlementFailsReportHeader2
     }
@@ -78,7 +78,7 @@ classDiagram
         + MainRsns  : String
     }
     class ISO20022.Auth101001.SettlementFailureReason3 {
-        + Desc  : List~ISO20022.Auth101001.SettlementFailureReason2~
+        + Desc  : global::System.Collections.Generic.List~ISO20022.Auth101001.SettlementFailureReason2~
         + AvrgDrtn  : Decimal
     }
     ISO20022.Auth101001.SettlementFailureReason3 *-- ISO20022.Auth101001.SettlementFailureReason2
@@ -104,12 +104,12 @@ classDiagram
         AMND = 
         NEWT = 
     }
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -121,13 +121,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -172,7 +172,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|RspnsblPty|List<ISO20022.Auth101001.Contact9>||XmlElement()||
+|+|RspnsblPty|global::System.Collections.Generic.List<ISO20022.Auth101001.Contact9>||XmlElement()||
 |+|LEI|String||XmlElement()||
 |+|CSDLglNm|String||XmlElement()||
 |+|CtryOfJursdctn|String||XmlElement()||
@@ -220,7 +220,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth101001.SupplementaryData1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth101001.SupplementaryData1>||XmlElement()||
 |#|AnlAggt|ISO20022.Auth101001.SettlementFailsData4||XmlElement()||
 |#|RptHdr|ISO20022.Auth101001.SettlementFailsReportHeader2||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validElement(AnlAggt),validElement(RptHdr))|
@@ -291,7 +291,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Desc|List<ISO20022.Auth101001.SettlementFailureReason2>||XmlElement()||
+|+|Desc|global::System.Collections.Generic.List<ISO20022.Auth101001.SettlementFailureReason2>||XmlElement()||
 |+|AvrgDrtn|Decimal||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""Desc""",Desc),validList("""Desc""",Desc),validElement(Desc))|
 
@@ -341,7 +341,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -349,6 +349,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

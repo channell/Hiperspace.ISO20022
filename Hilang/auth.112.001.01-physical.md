@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth112001.CCPInteroperabilityReportV01 {
-        # SplmtryData  : List~ISO20022.Auth112001.SupplementaryData1~
-        # IntrprbltyCCP  : List~ISO20022.Auth112001.InteroperabilityCCP1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth112001.SupplementaryData1~
+        # IntrprbltyCCP  : global::System.Collections.Generic.List~ISO20022.Auth112001.InteroperabilityCCP1~
     }
     ISO20022.Auth112001.CCPInteroperabilityReportV01 *-- ISO20022.Auth112001.SupplementaryData1
     ISO20022.Auth112001.CCPInteroperabilityReportV01 *-- ISO20022.Auth112001.InteroperabilityCCP1
@@ -22,7 +22,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth112001.SupplementaryData1>||XmlElement()||
-|#|IntrprbltyCCP|List<ISO20022.Auth112001.InteroperabilityCCP1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth112001.SupplementaryData1>||XmlElement()||
+|#|IntrprbltyCCP|global::System.Collections.Generic.List<ISO20022.Auth112001.InteroperabilityCCP1>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""IntrprbltyCCP""",IntrprbltyCCP),validList("""IntrprbltyCCP""",IntrprbltyCCP),validElement(IntrprbltyCCP))|
 

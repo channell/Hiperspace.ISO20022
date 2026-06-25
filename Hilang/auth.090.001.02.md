@@ -1,9 +1,9 @@
 # auth.090.001.02
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -547,7 +547,7 @@ classDiagram
     }
     ISO20022.Auth090001.CreditDerivative7 *-- ISO20022.Auth090001.DerivativePartyIdentification1Choice
     class ISO20022.Auth090001.CustomBasket4 {
-        + Cnsttnts  : List~ISO20022.Auth090001.BasketConstituents3~
+        + Cnsttnts  : global::System.Collections.Generic.List~ISO20022.Auth090001.BasketConstituents3~
         + Id  : String
         + Strr  : String
     }
@@ -563,7 +563,7 @@ classDiagram
         + Ctry  : String
     }
     class ISO20022.Auth090001.DerivativesTradePositionSetReportV02 {
-        # SplmtryData  : List~ISO20022.Auth090001.SupplementaryData1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth090001.SupplementaryData1~
         # AggtdPos  : ISO20022.Auth090001.PositionSetAggregated2Choice
     }
     ISO20022.Auth090001.DerivativesTradePositionSetReportV02 *-- ISO20022.Auth090001.SupplementaryData1
@@ -672,7 +672,7 @@ classDiagram
     }
     class ISO20022.Auth090001.FinancialInstitutionSector1 {
         + ClrThrshld  : String
-        + Sctr  : List~ISO20022.Auth090001.FinancialPartyClassification2Choice~
+        + Sctr  : global::System.Collections.Generic.List~ISO20022.Auth090001.FinancialPartyClassification2Choice~
     }
     ISO20022.Auth090001.FinancialInstitutionSector1 *-- ISO20022.Auth090001.FinancialPartyClassification2Choice
     class ISO20022.Auth090001.FinancialInstrumentContractType2Code {
@@ -822,7 +822,7 @@ classDiagram
         + FdrlInstn  : String
         + DrctlyLkdActvty  : String
         + ClrThrshld  : String
-        + Sctr  : List~ISO20022.Auth090001.GenericIdentification175~
+        + Sctr  : global::System.Collections.Generic.List~ISO20022.Auth090001.GenericIdentification175~
     }
     ISO20022.Auth090001.NonFinancialInstitutionSector10 *-- ISO20022.Auth090001.GenericIdentification175
     class ISO20022.Auth090001.NotApplicable1Code {
@@ -830,7 +830,7 @@ classDiagram
     }
     class ISO20022.Auth090001.NotionalAmount7 {
         + WghtdAvrgDlta  : Decimal
-        + AmtInFct  : List~ISO20022.Auth090001.ActiveOrHistoricCurrencyAnd19DecimalAmount~
+        + AmtInFct  : global::System.Collections.Generic.List~ISO20022.Auth090001.ActiveOrHistoricCurrencyAnd19DecimalAmount~
         + Amt  : ISO20022.Auth090001.ActiveOrHistoricCurrencyAnd19DecimalAmount
     }
     ISO20022.Auth090001.NotionalAmount7 *-- ISO20022.Auth090001.ActiveOrHistoricCurrencyAnd19DecimalAmount
@@ -952,10 +952,10 @@ classDiagram
     }
     ISO20022.Auth090001.PositionSetAggregated2Choice *-- ISO20022.Auth090001.PositionSetAggregated4
     class ISO20022.Auth090001.PositionSetAggregated4 {
-        + CcyCollPosSet  : List~ISO20022.Auth090001.PositionSet22~
-        + CollPosSet  : List~ISO20022.Auth090001.PositionSet22~
-        + CcyPosSet  : List~ISO20022.Auth090001.PositionSet21~
-        + PosSet  : List~ISO20022.Auth090001.PositionSet21~
+        + CcyCollPosSet  : global::System.Collections.Generic.List~ISO20022.Auth090001.PositionSet22~
+        + CollPosSet  : global::System.Collections.Generic.List~ISO20022.Auth090001.PositionSet22~
+        + CcyPosSet  : global::System.Collections.Generic.List~ISO20022.Auth090001.PositionSet21~
+        + PosSet  : global::System.Collections.Generic.List~ISO20022.Auth090001.PositionSet21~
         + RefDt  : DateTime
     }
     ISO20022.Auth090001.PositionSetAggregated4 *-- ISO20022.Auth090001.PositionSet22
@@ -1031,7 +1031,7 @@ classDiagram
     ISO20022.Auth090001.PositionSetMetrics14 *-- ISO20022.Auth090001.PositionSetBuyerAndSeller2
     ISO20022.Auth090001.PositionSetMetrics14 *-- ISO20022.Auth090001.PositionSetBuyerAndSeller2
     class ISO20022.Auth090001.PositionSetTotal2 {
-        + OthrPmtAmt  : List~ISO20022.Auth090001.ActiveOrHistoricCurrencyAnd19DecimalAmount~
+        + OthrPmtAmt  : global::System.Collections.Generic.List~ISO20022.Auth090001.ActiveOrHistoricCurrencyAnd19DecimalAmount~
         + Ntnl  : ISO20022.Auth090001.NotionalAmountLegs6
         + NegVal  : ISO20022.Auth090001.ActiveOrHistoricCurrencyAnd19DecimalAmount
         + PostvVal  : ISO20022.Auth090001.ActiveOrHistoricCurrencyAnd19DecimalAmount
@@ -1133,10 +1133,10 @@ classDiagram
     }
     ISO20022.Auth090001.TradeCounterpartyRelationshipRecord1 *-- ISO20022.Auth090001.TradeCounterpartyRelationship1Choice
     class ISO20022.Auth090001.TradeCounterpartyReport20 {
-        + RltshRcrd  : List~ISO20022.Auth090001.TradeCounterpartyRelationshipRecord1~
-        + ExctnAgt  : List~ISO20022.Auth090001.OrganisationIdentification15Choice~
+        + RltshRcrd  : global::System.Collections.Generic.List~ISO20022.Auth090001.TradeCounterpartyRelationshipRecord1~
+        + ExctnAgt  : global::System.Collections.Generic.List~ISO20022.Auth090001.OrganisationIdentification15Choice~
         + NttyRspnsblForRpt  : ISO20022.Auth090001.OrganisationIdentification15Choice
-        + Bnfcry  : List~ISO20022.Auth090001.PartyIdentification248Choice~
+        + Bnfcry  : global::System.Collections.Generic.List~ISO20022.Auth090001.PartyIdentification248Choice~
         + ClrMmb  : ISO20022.Auth090001.PartyIdentification248Choice
         + SubmitgAgt  : ISO20022.Auth090001.OrganisationIdentification15Choice
         + Brkr  : ISO20022.Auth090001.OrganisationIdentification15Choice
@@ -1186,12 +1186,12 @@ classDiagram
         + Cd  : String
     }
     ISO20022.Auth090001.UnitOfMeasure8Choice *-- ISO20022.Auth090001.GenericIdentification175
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -1203,13 +1203,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -2327,7 +2327,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Cnsttnts|List<ISO20022.Auth090001.BasketConstituents3>||XmlElement()||
+|+|Cnsttnts|global::System.Collections.Generic.List<ISO20022.Auth090001.BasketConstituents3>||XmlElement()||
 |+|Id|String||XmlElement()||
 |+|Strr|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Cnsttnts""",Cnsttnts),validElement(Cnsttnts),validPattern("""Strr""",Strr,"""[A-Z0-9]{18,18}[0-9]{2,2}"""))|
@@ -2362,7 +2362,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth090001.SupplementaryData1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth090001.SupplementaryData1>||XmlElement()||
 |#|AggtdPos|ISO20022.Auth090001.PositionSetAggregated2Choice||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validElement(AggtdPos))|
 
@@ -2652,7 +2652,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|ClrThrshld|String||XmlElement()||
-|+|Sctr|List<ISO20022.Auth090001.FinancialPartyClassification2Choice>||XmlElement()||
+|+|Sctr|global::System.Collections.Generic.List<ISO20022.Auth090001.FinancialPartyClassification2Choice>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""Sctr""",Sctr),validList("""Sctr""",Sctr),validElement(Sctr))|
 
 ---
@@ -2969,7 +2969,7 @@ edge between nodes
 |+|FdrlInstn|String||XmlElement()||
 |+|DrctlyLkdActvty|String||XmlElement()||
 |+|ClrThrshld|String||XmlElement()||
-|+|Sctr|List<ISO20022.Auth090001.GenericIdentification175>||XmlElement()||
+|+|Sctr|global::System.Collections.Generic.List<ISO20022.Auth090001.GenericIdentification175>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""Sctr""",Sctr),validList("""Sctr""",Sctr),validElement(Sctr))|
 
 ---
@@ -2989,7 +2989,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|WghtdAvrgDlta|Decimal||XmlElement()||
-|+|AmtInFct|List<ISO20022.Auth090001.ActiveOrHistoricCurrencyAnd19DecimalAmount>||XmlElement()||
+|+|AmtInFct|global::System.Collections.Generic.List<ISO20022.Auth090001.ActiveOrHistoricCurrencyAnd19DecimalAmount>||XmlElement()||
 |+|Amt|ISO20022.Auth090001.ActiveOrHistoricCurrencyAnd19DecimalAmount||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""AmtInFct""",AmtInFct),validElement(AmtInFct),validElement(Amt))|
 
@@ -3256,10 +3256,10 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|CcyCollPosSet|List<ISO20022.Auth090001.PositionSet22>||XmlElement()||
-|+|CollPosSet|List<ISO20022.Auth090001.PositionSet22>||XmlElement()||
-|+|CcyPosSet|List<ISO20022.Auth090001.PositionSet21>||XmlElement()||
-|+|PosSet|List<ISO20022.Auth090001.PositionSet21>||XmlElement()||
+|+|CcyCollPosSet|global::System.Collections.Generic.List<ISO20022.Auth090001.PositionSet22>||XmlElement()||
+|+|CollPosSet|global::System.Collections.Generic.List<ISO20022.Auth090001.PositionSet22>||XmlElement()||
+|+|CcyPosSet|global::System.Collections.Generic.List<ISO20022.Auth090001.PositionSet21>||XmlElement()||
+|+|PosSet|global::System.Collections.Generic.List<ISO20022.Auth090001.PositionSet21>||XmlElement()||
 |+|RefDt|DateTime||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""CcyCollPosSet""",CcyCollPosSet),validElement(CcyCollPosSet),validList("""CollPosSet""",CollPosSet),validElement(CollPosSet),validList("""CcyPosSet""",CcyPosSet),validElement(CcyPosSet),validList("""PosSet""",PosSet),validElement(PosSet))|
 
@@ -3361,7 +3361,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|OthrPmtAmt|List<ISO20022.Auth090001.ActiveOrHistoricCurrencyAnd19DecimalAmount>||XmlElement()||
+|+|OthrPmtAmt|global::System.Collections.Generic.List<ISO20022.Auth090001.ActiveOrHistoricCurrencyAnd19DecimalAmount>||XmlElement()||
 |+|Ntnl|ISO20022.Auth090001.NotionalAmountLegs6||XmlElement()||
 |+|NegVal|ISO20022.Auth090001.ActiveOrHistoricCurrencyAnd19DecimalAmount||XmlElement()||
 |+|PostvVal|ISO20022.Auth090001.ActiveOrHistoricCurrencyAnd19DecimalAmount||XmlElement()||
@@ -3541,10 +3541,10 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|RltshRcrd|List<ISO20022.Auth090001.TradeCounterpartyRelationshipRecord1>||XmlElement()||
-|+|ExctnAgt|List<ISO20022.Auth090001.OrganisationIdentification15Choice>||XmlElement()||
+|+|RltshRcrd|global::System.Collections.Generic.List<ISO20022.Auth090001.TradeCounterpartyRelationshipRecord1>||XmlElement()||
+|+|ExctnAgt|global::System.Collections.Generic.List<ISO20022.Auth090001.OrganisationIdentification15Choice>||XmlElement()||
 |+|NttyRspnsblForRpt|ISO20022.Auth090001.OrganisationIdentification15Choice||XmlElement()||
-|+|Bnfcry|List<ISO20022.Auth090001.PartyIdentification248Choice>||XmlElement()||
+|+|Bnfcry|global::System.Collections.Generic.List<ISO20022.Auth090001.PartyIdentification248Choice>||XmlElement()||
 |+|ClrMmb|ISO20022.Auth090001.PartyIdentification248Choice||XmlElement()||
 |+|SubmitgAgt|ISO20022.Auth090001.OrganisationIdentification15Choice||XmlElement()||
 |+|Brkr|ISO20022.Auth090001.OrganisationIdentification15Choice||XmlElement()||
@@ -3624,7 +3624,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -3632,6 +3632,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

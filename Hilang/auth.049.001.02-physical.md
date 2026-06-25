@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth049001.FinancialInstrumentReportingMarketIdentificationCodeReportV02 {
-        # SplmtryData  : List~ISO20022.Auth049001.SupplementaryData1~
-        # MktId  : List~ISO20022.Auth049001.MarketIdentification95~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth049001.SupplementaryData1~
+        # MktId  : global::System.Collections.Generic.List~ISO20022.Auth049001.MarketIdentification95~
     }
     ISO20022.Auth049001.FinancialInstrumentReportingMarketIdentificationCodeReportV02 *-- ISO20022.Auth049001.SupplementaryData1
     ISO20022.Auth049001.FinancialInstrumentReportingMarketIdentificationCodeReportV02 *-- ISO20022.Auth049001.MarketIdentification95
@@ -22,7 +22,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth049001.SupplementaryData1>||XmlElement()||
-|#|MktId|List<ISO20022.Auth049001.MarketIdentification95>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth049001.SupplementaryData1>||XmlElement()||
+|#|MktId|global::System.Collections.Generic.List<ISO20022.Auth049001.MarketIdentification95>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""MktId""",MktId),validList("""MktId""",MktId),validElement(MktId))|
 

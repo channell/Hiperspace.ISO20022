@@ -1,29 +1,29 @@
 # auth.114.001.01
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
     class ISO20022.Auth114001.ClassificationType4 {
         + InfTp  : String
-        + LglFrmwk  : List~String~
+        + LglFrmwk  : global::System.Collections.Generic.List~String~
     }
     class ISO20022.Auth114001.Document26 {
         + ElctrncSealRef  : String
         + Ref  : String
         + Desc  : String
         + OrgnlOrTrnsltd  : String
-        + Lang  : List~String~
+        + Lang  : global::System.Collections.Generic.List~String~
     }
     class ISO20022.Auth114001.Document28 {
         + DataRcrd  : ISO20022.Auth114001.SupplementaryDataEnvelope1
-        + RltdRgltryData  : List~ISO20022.Auth114001.GenericIdentification190~
-        + DocRef  : List~ISO20022.Auth114001.Document26~
-        + RltdPdctIdr  : List~ISO20022.Auth114001.SecurityIdentification49~
-        + HstCtry  : List~String~
+        + RltdRgltryData  : global::System.Collections.Generic.List~ISO20022.Auth114001.GenericIdentification190~
+        + DocRef  : global::System.Collections.Generic.List~ISO20022.Auth114001.Document26~
+        + RltdPdctIdr  : global::System.Collections.Generic.List~ISO20022.Auth114001.SecurityIdentification49~
+        + HstCtry  : global::System.Collections.Generic.List~String~
         + HomeCtry  : String
         + SubmissnDtTm  : DateTime
         + PblctnPrd  : ISO20022.Auth114001.Period4Choice
@@ -31,8 +31,8 @@ classDiagram
         + RltdPrd  : ISO20022.Auth114001.Period4Choice
         + HstrclData  : String
         + Vlntry  : String
-        + RgltryDataTp  : List~ISO20022.Auth114001.ClassificationType4~
-        + RltdNtty  : List~ISO20022.Auth114001.PartyIdentification260Choice~
+        + RgltryDataTp  : global::System.Collections.Generic.List~ISO20022.Auth114001.ClassificationType4~
+        + RltdNtty  : global::System.Collections.Generic.List~ISO20022.Auth114001.PartyIdentification260Choice~
         + SubmissnTp  : String
         + Vrsn  : Decimal
         + TechRcrdIdr  : String
@@ -75,10 +75,10 @@ classDiagram
         ORIG = 
     }
     class ISO20022.Auth114001.MetadataReport5 {
-        + RgltryData  : List~ISO20022.Auth114001.Document28~
-        + RgltryDataTp  : List~ISO20022.Auth114001.ClassificationType4~
-        + RltdPdctIdr  : List~ISO20022.Auth114001.SecurityIdentification49~
-        + RltdNtty  : List~ISO20022.Auth114001.PartyIdentification260Choice~
+        + RgltryData  : global::System.Collections.Generic.List~ISO20022.Auth114001.Document28~
+        + RgltryDataTp  : global::System.Collections.Generic.List~ISO20022.Auth114001.ClassificationType4~
+        + RltdPdctIdr  : global::System.Collections.Generic.List~ISO20022.Auth114001.SecurityIdentification49~
+        + RltdNtty  : global::System.Collections.Generic.List~ISO20022.Auth114001.PartyIdentification260Choice~
         + ColltnBody  : ISO20022.Auth114001.GenericIdentification175
         + SubmitgNtty  : ISO20022.Auth114001.PartyIdentification260Choice
     }
@@ -90,23 +90,23 @@ classDiagram
     ISO20022.Auth114001.MetadataReport5 *-- ISO20022.Auth114001.PartyIdentification260Choice
     class ISO20022.Auth114001.NaturalPersonIdentification5 {
         + NttyTp  : String
-        + Sctr  : List~ISO20022.Auth114001.IndustrySector3Choice~
+        + Sctr  : global::System.Collections.Generic.List~ISO20022.Auth114001.IndustrySector3Choice~
         + NttySz  : String
         + AltrnId  : ISO20022.Auth114001.GenericIdentification175
         + NPI  : String
-        + PrsnNm  : List~String~
+        + PrsnNm  : global::System.Collections.Generic.List~String~
     }
     ISO20022.Auth114001.NaturalPersonIdentification5 *-- ISO20022.Auth114001.IndustrySector3Choice
     ISO20022.Auth114001.NaturalPersonIdentification5 *-- ISO20022.Auth114001.GenericIdentification175
     class ISO20022.Auth114001.OrganisationIdentification49 {
         + NttyTp  : String
         + NPI  : String
-        + PrsnNm  : List~String~
-        + Sctr  : List~ISO20022.Auth114001.IndustrySector3Choice~
+        + PrsnNm  : global::System.Collections.Generic.List~String~
+        + Sctr  : global::System.Collections.Generic.List~ISO20022.Auth114001.IndustrySector3Choice~
         + NttySz  : String
         + RegdCtry  : String
-        + AltrnOrgId  : List~ISO20022.Auth114001.GenericOrganisationIdentification3~
-        + OrgNm  : List~ISO20022.Auth114001.PartyName5~
+        + AltrnOrgId  : global::System.Collections.Generic.List~ISO20022.Auth114001.GenericOrganisationIdentification3~
+        + OrgNm  : global::System.Collections.Generic.List~ISO20022.Auth114001.PartyName5~
         + LEI  : String
     }
     ISO20022.Auth114001.OrganisationIdentification49 *-- ISO20022.Auth114001.IndustrySector3Choice
@@ -139,8 +139,8 @@ classDiagram
     }
     ISO20022.Auth114001.Period4Choice *-- ISO20022.Auth114001.Period2
     class ISO20022.Auth114001.RegulatoryMetadataReportV01 {
-        # SplmtryData  : List~ISO20022.Auth114001.SupplementaryData1~
-        # MetadataRpt  : List~ISO20022.Auth114001.MetadataReport5~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth114001.SupplementaryData1~
+        # MetadataRpt  : global::System.Collections.Generic.List~ISO20022.Auth114001.MetadataReport5~
     }
     ISO20022.Auth114001.RegulatoryMetadataReportV01 *-- ISO20022.Auth114001.SupplementaryData1
     ISO20022.Auth114001.RegulatoryMetadataReportV01 *-- ISO20022.Auth114001.MetadataReport5
@@ -170,12 +170,12 @@ classDiagram
         + Id  : String
     }
     ISO20022.Auth114001.UniqueProductIdentifier2Choice *-- ISO20022.Auth114001.GenericIdentification185
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -187,13 +187,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -205,7 +205,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|InfTp|String||XmlElement()||
-|+|LglFrmwk|List<String>||XmlElement()||
+|+|LglFrmwk|global::System.Collections.Generic.List<String>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""LglFrmwk""",LglFrmwk))|
 
 ---
@@ -229,7 +229,7 @@ edge between nodes
 |+|Ref|String||XmlElement()||
 |+|Desc|String||XmlElement()||
 |+|OrgnlOrTrnsltd|String||XmlElement()||
-|+|Lang|List<String>||XmlElement()||
+|+|Lang|global::System.Collections.Generic.List<String>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validPattern("""Lang""",Lang,"""[a-z]{2,2}"""))|
 
 ---
@@ -240,10 +240,10 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|DataRcrd|ISO20022.Auth114001.SupplementaryDataEnvelope1||XmlElement()||
-|+|RltdRgltryData|List<ISO20022.Auth114001.GenericIdentification190>||XmlElement()||
-|+|DocRef|List<ISO20022.Auth114001.Document26>||XmlElement()||
-|+|RltdPdctIdr|List<ISO20022.Auth114001.SecurityIdentification49>||XmlElement()||
-|+|HstCtry|List<String>||XmlElement()||
+|+|RltdRgltryData|global::System.Collections.Generic.List<ISO20022.Auth114001.GenericIdentification190>||XmlElement()||
+|+|DocRef|global::System.Collections.Generic.List<ISO20022.Auth114001.Document26>||XmlElement()||
+|+|RltdPdctIdr|global::System.Collections.Generic.List<ISO20022.Auth114001.SecurityIdentification49>||XmlElement()||
+|+|HstCtry|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|HomeCtry|String||XmlElement()||
 |+|SubmissnDtTm|DateTime||XmlElement()||
 |+|PblctnPrd|ISO20022.Auth114001.Period4Choice||XmlElement()||
@@ -251,8 +251,8 @@ edge between nodes
 |+|RltdPrd|ISO20022.Auth114001.Period4Choice||XmlElement()||
 |+|HstrclData|String||XmlElement()||
 |+|Vlntry|String||XmlElement()||
-|+|RgltryDataTp|List<ISO20022.Auth114001.ClassificationType4>||XmlElement()||
-|+|RltdNtty|List<ISO20022.Auth114001.PartyIdentification260Choice>||XmlElement()||
+|+|RgltryDataTp|global::System.Collections.Generic.List<ISO20022.Auth114001.ClassificationType4>||XmlElement()||
+|+|RltdNtty|global::System.Collections.Generic.List<ISO20022.Auth114001.PartyIdentification260Choice>||XmlElement()||
 |+|SubmissnTp|String||XmlElement()||
 |+|Vrsn|Decimal||XmlElement()||
 |+|TechRcrdIdr|String||XmlElement()||
@@ -334,10 +334,10 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|RgltryData|List<ISO20022.Auth114001.Document28>||XmlElement()||
-|+|RgltryDataTp|List<ISO20022.Auth114001.ClassificationType4>||XmlElement()||
-|+|RltdPdctIdr|List<ISO20022.Auth114001.SecurityIdentification49>||XmlElement()||
-|+|RltdNtty|List<ISO20022.Auth114001.PartyIdentification260Choice>||XmlElement()||
+|+|RgltryData|global::System.Collections.Generic.List<ISO20022.Auth114001.Document28>||XmlElement()||
+|+|RgltryDataTp|global::System.Collections.Generic.List<ISO20022.Auth114001.ClassificationType4>||XmlElement()||
+|+|RltdPdctIdr|global::System.Collections.Generic.List<ISO20022.Auth114001.SecurityIdentification49>||XmlElement()||
+|+|RltdNtty|global::System.Collections.Generic.List<ISO20022.Auth114001.PartyIdentification260Choice>||XmlElement()||
 |+|ColltnBody|ISO20022.Auth114001.GenericIdentification175||XmlElement()||
 |+|SubmitgNtty|ISO20022.Auth114001.PartyIdentification260Choice||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""RgltryData""",RgltryData),validList("""RgltryData""",RgltryData),validElement(RgltryData),validList("""RgltryDataTp""",RgltryDataTp),validElement(RgltryDataTp),validList("""RltdPdctIdr""",RltdPdctIdr),validElement(RltdPdctIdr),validList("""RltdNtty""",RltdNtty),validElement(RltdNtty),validElement(ColltnBody),validElement(SubmitgNtty))|
@@ -350,11 +350,11 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|NttyTp|String||XmlElement()||
-|+|Sctr|List<ISO20022.Auth114001.IndustrySector3Choice>||XmlElement()||
+|+|Sctr|global::System.Collections.Generic.List<ISO20022.Auth114001.IndustrySector3Choice>||XmlElement()||
 |+|NttySz|String||XmlElement()||
 |+|AltrnId|ISO20022.Auth114001.GenericIdentification175||XmlElement()||
 |+|NPI|String||XmlElement()||
-|+|PrsnNm|List<String>||XmlElement()||
+|+|PrsnNm|global::System.Collections.Generic.List<String>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Sctr""",Sctr),validElement(Sctr),validElement(AltrnId))|
 
 ---
@@ -366,12 +366,12 @@ edge between nodes
 |-|-|-|-|-|-|
 |+|NttyTp|String||XmlElement()||
 |+|NPI|String||XmlElement()||
-|+|PrsnNm|List<String>||XmlElement()||
-|+|Sctr|List<ISO20022.Auth114001.IndustrySector3Choice>||XmlElement()||
+|+|PrsnNm|global::System.Collections.Generic.List<String>||XmlElement()||
+|+|Sctr|global::System.Collections.Generic.List<ISO20022.Auth114001.IndustrySector3Choice>||XmlElement()||
 |+|NttySz|String||XmlElement()||
 |+|RegdCtry|String||XmlElement()||
-|+|AltrnOrgId|List<ISO20022.Auth114001.GenericOrganisationIdentification3>||XmlElement()||
-|+|OrgNm|List<ISO20022.Auth114001.PartyName5>||XmlElement()||
+|+|AltrnOrgId|global::System.Collections.Generic.List<ISO20022.Auth114001.GenericOrganisationIdentification3>||XmlElement()||
+|+|OrgNm|global::System.Collections.Generic.List<ISO20022.Auth114001.PartyName5>||XmlElement()||
 |+|LEI|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Sctr""",Sctr),validElement(Sctr),validPattern("""RegdCtry""",RegdCtry,"""[A-Z]{2,2}"""),validList("""AltrnOrgId""",AltrnOrgId),validElement(AltrnOrgId),validList("""OrgNm""",OrgNm),validElement(OrgNm),validPattern("""LEI""",LEI,"""[A-Z0-9]{18,18}[0-9]{2,2}"""))|
 
@@ -440,8 +440,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth114001.SupplementaryData1>||XmlElement()||
-|#|MetadataRpt|List<ISO20022.Auth114001.MetadataReport5>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth114001.SupplementaryData1>||XmlElement()||
+|#|MetadataRpt|global::System.Collections.Generic.List<ISO20022.Auth114001.MetadataReport5>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""MetadataRpt""",MetadataRpt),validList("""MetadataRpt""",MetadataRpt),validElement(MetadataRpt))|
 
 ---
@@ -502,7 +502,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -510,6 +510,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

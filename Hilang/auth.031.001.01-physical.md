@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth031001.FinancialInstrumentReportingStatusAdviceV01 {
-        # SplmtryData  : List~ISO20022.Auth031001.SupplementaryData1~
-        # StsAdvc  : List~ISO20022.Auth031001.MessageReportHeader4~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth031001.SupplementaryData1~
+        # StsAdvc  : global::System.Collections.Generic.List~ISO20022.Auth031001.MessageReportHeader4~
     }
     ISO20022.Auth031001.FinancialInstrumentReportingStatusAdviceV01 *-- ISO20022.Auth031001.SupplementaryData1
     ISO20022.Auth031001.FinancialInstrumentReportingStatusAdviceV01 *-- ISO20022.Auth031001.MessageReportHeader4
@@ -22,7 +22,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth031001.SupplementaryData1>||XmlElement()||
-|#|StsAdvc|List<ISO20022.Auth031001.MessageReportHeader4>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth031001.SupplementaryData1>||XmlElement()||
+|#|StsAdvc|global::System.Collections.Generic.List<ISO20022.Auth031001.MessageReportHeader4>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""StsAdvc""",StsAdvc),validList("""StsAdvc""",StsAdvc),validElement(StsAdvc))|
 

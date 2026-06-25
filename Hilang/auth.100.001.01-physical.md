@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth100001.SettlementFailsMonthlyReportV01 {
-        # SplmtryData  : List~ISO20022.Auth100001.SupplementaryData1~
-        # DalyData  : List~ISO20022.Auth100001.SettlementFailsDailyData3~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth100001.SupplementaryData1~
+        # DalyData  : global::System.Collections.Generic.List~ISO20022.Auth100001.SettlementFailsDailyData3~
         # MnthlyAggt  : ISO20022.Auth100001.SettlementFailsData3
         # RptHdr  : ISO20022.Auth100001.SettlementFailsReportHeader2
     }
@@ -26,8 +26,8 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth100001.SupplementaryData1>||XmlElement()||
-|#|DalyData|List<ISO20022.Auth100001.SettlementFailsDailyData3>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth100001.SupplementaryData1>||XmlElement()||
+|#|DalyData|global::System.Collections.Generic.List<ISO20022.Auth100001.SettlementFailsDailyData3>||XmlElement()||
 |#|MnthlyAggt|ISO20022.Auth100001.SettlementFailsData3||XmlElement()||
 |#|RptHdr|ISO20022.Auth100001.SettlementFailsReportHeader2||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""DalyData""",DalyData),validList("""DalyData""",DalyData),validElement(DalyData),validElement(MnthlyAggt),validElement(RptHdr))|

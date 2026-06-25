@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth078001.SecuritiesFinancingReportingPairingRequestV02 {
-        # SplmtryData  : List~ISO20022.Auth078001.SupplementaryData1~
-        # TxId  : List~ISO20022.Auth078001.TradeTransactionIdentification15~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth078001.SupplementaryData1~
+        # TxId  : global::System.Collections.Generic.List~ISO20022.Auth078001.TradeTransactionIdentification15~
     }
     ISO20022.Auth078001.SecuritiesFinancingReportingPairingRequestV02 *-- ISO20022.Auth078001.SupplementaryData1
     ISO20022.Auth078001.SecuritiesFinancingReportingPairingRequestV02 *-- ISO20022.Auth078001.TradeTransactionIdentification15
@@ -22,7 +22,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth078001.SupplementaryData1>||XmlElement()||
-|#|TxId|List<ISO20022.Auth078001.TradeTransactionIdentification15>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth078001.SupplementaryData1>||XmlElement()||
+|#|TxId|global::System.Collections.Generic.List<ISO20022.Auth078001.TradeTransactionIdentification15>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""TxId""",TxId),validList("""TxId""",TxId),validElement(TxId))|
 

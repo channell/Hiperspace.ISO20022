@@ -1,9 +1,9 @@
 # auth.067.001.01
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -115,13 +115,13 @@ classDiagram
     ISO20022.Auth067001.AssetHolding1Choice *-- ISO20022.Auth067001.ActiveCurrencyAndAmount
     ISO20022.Auth067001.AssetHolding1Choice *-- ISO20022.Auth067001.ActiveCurrencyAndAmount
     class ISO20022.Auth067001.CCPCollateralReportV01 {
-        # SplmtryData  : List~ISO20022.Auth067001.SupplementaryData1~
-        # CollAcctOwnr  : List~ISO20022.Auth067001.CollateralAccount4~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth067001.SupplementaryData1~
+        # CollAcctOwnr  : global::System.Collections.Generic.List~ISO20022.Auth067001.CollateralAccount4~
     }
     ISO20022.Auth067001.CCPCollateralReportV01 *-- ISO20022.Auth067001.SupplementaryData1
     ISO20022.Auth067001.CCPCollateralReportV01 *-- ISO20022.Auth067001.CollateralAccount4
     class ISO20022.Auth067001.CollateralAccount4 {
-        + AsstHldg  : List~ISO20022.Auth067001.AssetHolding1~
+        + AsstHldg  : global::System.Collections.Generic.List~ISO20022.Auth067001.AssetHolding1~
         + Id  : ISO20022.Auth067001.GenericIdentification165
     }
     ISO20022.Auth067001.CollateralAccount4 *-- ISO20022.Auth067001.AssetHolding1
@@ -188,12 +188,12 @@ classDiagram
     ISO20022.Auth067001.SupplementaryData1 *-- ISO20022.Auth067001.SupplementaryDataEnvelope1
     class ISO20022.Auth067001.SupplementaryDataEnvelope1 {
     }
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -205,13 +205,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -361,8 +361,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth067001.SupplementaryData1>||XmlElement()||
-|#|CollAcctOwnr|List<ISO20022.Auth067001.CollateralAccount4>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth067001.SupplementaryData1>||XmlElement()||
+|#|CollAcctOwnr|global::System.Collections.Generic.List<ISO20022.Auth067001.CollateralAccount4>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""CollAcctOwnr""",CollAcctOwnr),validList("""CollAcctOwnr""",CollAcctOwnr),validElement(CollAcctOwnr))|
 
 ---
@@ -372,7 +372,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AsstHldg|List<ISO20022.Auth067001.AssetHolding1>||XmlElement()||
+|+|AsstHldg|global::System.Collections.Generic.List<ISO20022.Auth067001.AssetHolding1>||XmlElement()||
 |+|Id|ISO20022.Auth067001.GenericIdentification165||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""AsstHldg""",AsstHldg),validList("""AsstHldg""",AsstHldg),validElement(AsstHldg),validElement(Id))|
 
@@ -524,7 +524,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -532,6 +532,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

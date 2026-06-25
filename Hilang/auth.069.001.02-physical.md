@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth069001.CCPClearedProductReportV02 {
-        # SplmtryData  : List~ISO20022.Auth069001.SupplementaryData1~
-        # ClrdPdct  : List~ISO20022.Auth069001.ClearedProduct2~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth069001.SupplementaryData1~
+        # ClrdPdct  : global::System.Collections.Generic.List~ISO20022.Auth069001.ClearedProduct2~
     }
     ISO20022.Auth069001.CCPClearedProductReportV02 *-- ISO20022.Auth069001.SupplementaryData1
     ISO20022.Auth069001.CCPClearedProductReportV02 *-- ISO20022.Auth069001.ClearedProduct2
@@ -22,7 +22,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth069001.SupplementaryData1>||XmlElement()||
-|#|ClrdPdct|List<ISO20022.Auth069001.ClearedProduct2>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth069001.SupplementaryData1>||XmlElement()||
+|#|ClrdPdct|global::System.Collections.Generic.List<ISO20022.Auth069001.ClearedProduct2>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""ClrdPdct""",ClrdPdct),validList("""ClrdPdct""",ClrdPdct),validElement(ClrdPdct))|
 

@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth058001.CCPPortfolioStressTestingResultReportV01 {
-        # SplmtryData  : List~ISO20022.Auth058001.SupplementaryData1~
-        # ScnroStrssTstRslt  : List~ISO20022.Auth058001.ScenarioStressTestResult1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth058001.SupplementaryData1~
+        # ScnroStrssTstRslt  : global::System.Collections.Generic.List~ISO20022.Auth058001.ScenarioStressTestResult1~
     }
     ISO20022.Auth058001.CCPPortfolioStressTestingResultReportV01 *-- ISO20022.Auth058001.SupplementaryData1
     ISO20022.Auth058001.CCPPortfolioStressTestingResultReportV01 *-- ISO20022.Auth058001.ScenarioStressTestResult1
@@ -22,7 +22,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth058001.SupplementaryData1>||XmlElement()||
-|#|ScnroStrssTstRslt|List<ISO20022.Auth058001.ScenarioStressTestResult1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth058001.SupplementaryData1>||XmlElement()||
+|#|ScnroStrssTstRslt|global::System.Collections.Generic.List<ISO20022.Auth058001.ScenarioStressTestResult1>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""ScnroStrssTstRslt""",ScnroStrssTstRslt),validList("""ScnroStrssTstRslt""",ScnroStrssTstRslt),validElement(ScnroStrssTstRslt))|
 

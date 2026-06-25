@@ -2,11 +2,11 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth055001.CCPMemberRequirementsReportV01 {
-        # SplmtryData  : List~ISO20022.Auth055001.SupplementaryData1~
-        # DfltFndRqrmnt  : List~ISO20022.Auth055001.DefaultFundRequirement1~
-        # EndOfDayRqrmnt  : List~ISO20022.Auth055001.EndOfDayRequirement2~
-        # IntraDayMrgnCall  : List~ISO20022.Auth055001.IntraDayMarginCall1~
-        # IntraDayRqrmntAmt  : List~ISO20022.Auth055001.IntraDayRequirement1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth055001.SupplementaryData1~
+        # DfltFndRqrmnt  : global::System.Collections.Generic.List~ISO20022.Auth055001.DefaultFundRequirement1~
+        # EndOfDayRqrmnt  : global::System.Collections.Generic.List~ISO20022.Auth055001.EndOfDayRequirement2~
+        # IntraDayMrgnCall  : global::System.Collections.Generic.List~ISO20022.Auth055001.IntraDayMarginCall1~
+        # IntraDayRqrmntAmt  : global::System.Collections.Generic.List~ISO20022.Auth055001.IntraDayRequirement1~
     }
     ISO20022.Auth055001.CCPMemberRequirementsReportV01 *-- ISO20022.Auth055001.SupplementaryData1
     ISO20022.Auth055001.CCPMemberRequirementsReportV01 *-- ISO20022.Auth055001.DefaultFundRequirement1
@@ -28,10 +28,10 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth055001.SupplementaryData1>||XmlElement()||
-|#|DfltFndRqrmnt|List<ISO20022.Auth055001.DefaultFundRequirement1>||XmlElement()||
-|#|EndOfDayRqrmnt|List<ISO20022.Auth055001.EndOfDayRequirement2>||XmlElement()||
-|#|IntraDayMrgnCall|List<ISO20022.Auth055001.IntraDayMarginCall1>||XmlElement()||
-|#|IntraDayRqrmntAmt|List<ISO20022.Auth055001.IntraDayRequirement1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth055001.SupplementaryData1>||XmlElement()||
+|#|DfltFndRqrmnt|global::System.Collections.Generic.List<ISO20022.Auth055001.DefaultFundRequirement1>||XmlElement()||
+|#|EndOfDayRqrmnt|global::System.Collections.Generic.List<ISO20022.Auth055001.EndOfDayRequirement2>||XmlElement()||
+|#|IntraDayMrgnCall|global::System.Collections.Generic.List<ISO20022.Auth055001.IntraDayMarginCall1>||XmlElement()||
+|#|IntraDayRqrmntAmt|global::System.Collections.Generic.List<ISO20022.Auth055001.IntraDayRequirement1>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""DfltFndRqrmnt""",DfltFndRqrmnt),validList("""DfltFndRqrmnt""",DfltFndRqrmnt),validElement(DfltFndRqrmnt),validRequired("""EndOfDayRqrmnt""",EndOfDayRqrmnt),validList("""EndOfDayRqrmnt""",EndOfDayRqrmnt),validElement(EndOfDayRqrmnt),validList("""IntraDayMrgnCall""",IntraDayMrgnCall),validElement(IntraDayMrgnCall),validRequired("""IntraDayRqrmntAmt""",IntraDayRqrmntAmt),validList("""IntraDayRqrmntAmt""",IntraDayRqrmntAmt),validElement(IntraDayRqrmntAmt))|
 

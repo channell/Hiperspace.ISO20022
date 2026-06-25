@@ -1,9 +1,9 @@
 # auth.053.001.01
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -12,8 +12,8 @@ classDiagram
         + Ccy  : String
     }
     class ISO20022.Auth053001.FinancialInstrumentReportingTradingVolumeCapResultReportV01 {
-        # SplmtryData  : List~ISO20022.Auth053001.SupplementaryData1~
-        # VolCapRslt  : List~ISO20022.Auth053001.VolumeCapResult1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth053001.SupplementaryData1~
+        # VolCapRslt  : global::System.Collections.Generic.List~ISO20022.Auth053001.VolumeCapResult1~
         # RptHdr  : ISO20022.Auth053001.SecuritiesMarketReportHeader1
     }
     ISO20022.Auth053001.FinancialInstrumentReportingTradingVolumeCapResultReportV01 *-- ISO20022.Auth053001.SupplementaryData1
@@ -65,7 +65,7 @@ classDiagram
     }
     class ISO20022.Auth053001.VolumeCapResult1 {
         + Dsclmr  : String
-        + TradgUdrWvrBrkdwn  : List~ISO20022.Auth053001.TradingUnderWaiversPercentage1~
+        + TradgUdrWvrBrkdwn  : global::System.Collections.Generic.List~ISO20022.Auth053001.TradingUnderWaiversPercentage1~
         + TradgUdrWvrPctg  : Decimal
         + TtlTradgVol  : ISO20022.Auth053001.ActiveCurrencyAndAmount
         + LastUpdDt  : DateTime
@@ -75,12 +75,12 @@ classDiagram
     ISO20022.Auth053001.VolumeCapResult1 *-- ISO20022.Auth053001.TradingUnderWaiversPercentage1
     ISO20022.Auth053001.VolumeCapResult1 *-- ISO20022.Auth053001.ActiveCurrencyAndAmount
     ISO20022.Auth053001.VolumeCapResult1 *-- ISO20022.Auth053001.Period4Choice
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -92,13 +92,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -130,8 +130,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth053001.SupplementaryData1>||XmlElement()||
-|#|VolCapRslt|List<ISO20022.Auth053001.VolumeCapResult1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth053001.SupplementaryData1>||XmlElement()||
+|#|VolCapRslt|global::System.Collections.Generic.List<ISO20022.Auth053001.VolumeCapResult1>||XmlElement()||
 |#|RptHdr|ISO20022.Auth053001.SecuritiesMarketReportHeader1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""VolCapRslt""",VolCapRslt),validList("""VolCapRslt""",VolCapRslt),validElement(VolCapRslt),validElement(RptHdr))|
 
@@ -244,7 +244,7 @@ edge between nodes
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
 |+|Dsclmr|String||XmlElement()||
-|+|TradgUdrWvrBrkdwn|List<ISO20022.Auth053001.TradingUnderWaiversPercentage1>||XmlElement()||
+|+|TradgUdrWvrBrkdwn|global::System.Collections.Generic.List<ISO20022.Auth053001.TradingUnderWaiversPercentage1>||XmlElement()||
 |+|TradgUdrWvrPctg|Decimal||XmlElement()||
 |+|TtlTradgVol|ISO20022.Auth053001.ActiveCurrencyAndAmount||XmlElement()||
 |+|LastUpdDt|DateTime||XmlElement()||
@@ -254,7 +254,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -262,6 +262,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

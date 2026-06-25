@@ -1,9 +1,9 @@
 # auth.034.001.01
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -54,7 +54,7 @@ classDiagram
         + Ccy  : String
     }
     class ISO20022.Auth034001.CurrencyReference3 {
-        + XchgRateInf  : List~ISO20022.Auth034001.ExchangeRateInformation1~
+        + XchgRateInf  : global::System.Collections.Generic.List~ISO20022.Auth034001.ExchangeRateInformation1~
         + SrcCcy  : String
         + TrgtCcy  : String
     }
@@ -66,7 +66,7 @@ classDiagram
         + BirthDt  : DateTime
     }
     class ISO20022.Auth034001.DocumentGeneralInformation2 {
-        + AttchdBinryFile  : List~ISO20022.Auth034001.BinaryFile1~
+        + AttchdBinryFile  : global::System.Collections.Generic.List~ISO20022.Auth034001.BinaryFile1~
         + URL  : String
         + IsseDt  : DateTime
         + SndrRcvrSeqId  : String
@@ -85,7 +85,7 @@ classDiagram
     class ISO20022.Auth034001.EarlyPayment1 {
         + DuePyblAmtWthEarlyPmt  : ISO20022.Auth034001.CurrencyAndAmount
         + EarlyPmtTaxTtl  : ISO20022.Auth034001.CurrencyAndAmount
-        + EarlyPmtTaxSpcfctn  : List~ISO20022.Auth034001.EarlyPaymentsVAT1~
+        + EarlyPmtTaxSpcfctn  : global::System.Collections.Generic.List~ISO20022.Auth034001.EarlyPaymentsVAT1~
         + DscntAmt  : ISO20022.Auth034001.CurrencyAndAmount
         + DscntPct  : Decimal
         + EarlyPmtDt  : DateTime
@@ -143,8 +143,8 @@ classDiagram
         INST = 
     }
     class ISO20022.Auth034001.InvoiceTaxReportV01 {
-        # SplmtryData  : List~ISO20022.Auth034001.SupplementaryData1~
-        # TaxRpt  : List~ISO20022.Auth034001.TaxReport1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth034001.SupplementaryData1~
+        # TaxRpt  : global::System.Collections.Generic.List~ISO20022.Auth034001.TaxReport1~
         # InvcTaxRptHdr  : ISO20022.Auth034001.TaxReportHeader1
     }
     ISO20022.Auth034001.InvoiceTaxReportV01 *-- ISO20022.Auth034001.SupplementaryData1
@@ -175,7 +175,7 @@ classDiagram
     ISO20022.Auth034001.OrganisationIdentification28 *-- ISO20022.Auth034001.OrganisationIdentification8
     ISO20022.Auth034001.OrganisationIdentification28 *-- ISO20022.Auth034001.PostalAddress6
     class ISO20022.Auth034001.OrganisationIdentification8 {
-        + Othr  : List~ISO20022.Auth034001.GenericOrganisationIdentification1~
+        + Othr  : global::System.Collections.Generic.List~ISO20022.Auth034001.GenericOrganisationIdentification1~
         + AnyBIC  : String
     }
     ISO20022.Auth034001.OrganisationIdentification8 *-- ISO20022.Auth034001.GenericOrganisationIdentification1
@@ -220,7 +220,7 @@ classDiagram
         + FrDt  : DateTime
     }
     class ISO20022.Auth034001.PersonIdentification5 {
-        + Othr  : List~ISO20022.Auth034001.GenericPersonIdentification1~
+        + Othr  : global::System.Collections.Generic.List~ISO20022.Auth034001.GenericPersonIdentification1~
         + DtAndPlcOfBirth  : ISO20022.Auth034001.DateAndPlaceOfBirth
     }
     ISO20022.Auth034001.PersonIdentification5 *-- ISO20022.Auth034001.GenericPersonIdentification1
@@ -230,7 +230,7 @@ classDiagram
         + Cd  : String
     }
     class ISO20022.Auth034001.PostalAddress6 {
-        + AdrLine  : List~String~
+        + AdrLine  : global::System.Collections.Generic.List~String~
         + Ctry  : String
         + CtrySubDvsn  : String
         + TwnNm  : String
@@ -245,8 +245,8 @@ classDiagram
         + TaxCcyXchg  : ISO20022.Auth034001.CurrencyReference3
         + XmptnRsnTxt  : String
         + XmptnRsnCd  : String
-        + ClctdAmt  : List~ISO20022.Auth034001.CurrencyAndAmount~
-        + BsisAmt  : List~ISO20022.Auth034001.CurrencyAndAmount~
+        + ClctdAmt  : global::System.Collections.Generic.List~ISO20022.Auth034001.CurrencyAndAmount~
+        + BsisAmt  : global::System.Collections.Generic.List~ISO20022.Auth034001.CurrencyAndAmount~
         + ClctdRate  : Decimal
         + TpCd  : String
     }
@@ -273,10 +273,10 @@ classDiagram
         + TaxId  : String
     }
     class ISO20022.Auth034001.TaxReport1 {
-        + SplmtryData  : List~ISO20022.Auth034001.SupplementaryData1~
-        + AddtlRef  : List~ISO20022.Auth034001.DocumentGeneralInformation2~
-        + AddtlInf  : List~ISO20022.Auth034001.AdditionalInformation1~
-        + OthrPty  : List~ISO20022.Auth034001.PartyIdentification72~
+        + SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth034001.SupplementaryData1~
+        + AddtlRef  : global::System.Collections.Generic.List~ISO20022.Auth034001.DocumentGeneralInformation2~
+        + AddtlInf  : global::System.Collections.Generic.List~ISO20022.Auth034001.AdditionalInformation1~
+        + OthrPty  : global::System.Collections.Generic.List~ISO20022.Auth034001.PartyIdentification72~
         + TradSttlm  : ISO20022.Auth034001.TradeSettlement2
         + Buyr  : ISO20022.Auth034001.PartyIdentification72
         + Sellr  : ISO20022.Auth034001.PartyIdentification72
@@ -291,15 +291,15 @@ classDiagram
     ISO20022.Auth034001.TaxReport1 *-- ISO20022.Auth034001.PartyIdentification72
     ISO20022.Auth034001.TaxReport1 --> ISO20022.Auth034001.GroupHeader69
     class ISO20022.Auth034001.TaxReportHeader1 {
-        + TaxAuthrty  : List~ISO20022.Auth034001.TaxOrganisationIdentification1~
+        + TaxAuthrty  : global::System.Collections.Generic.List~ISO20022.Auth034001.TaxOrganisationIdentification1~
         + NbOfTaxRpts  : Decimal
         + MsgId  : ISO20022.Auth034001.MessageIdentification1
     }
     ISO20022.Auth034001.TaxReportHeader1 *-- ISO20022.Auth034001.TaxOrganisationIdentification1
     ISO20022.Auth034001.TaxReportHeader1 *-- ISO20022.Auth034001.MessageIdentification1
     class ISO20022.Auth034001.TradeSettlement2 {
-        + EarlyPmts  : List~ISO20022.Auth034001.EarlyPayment1~
-        + SubTtlClctdTax  : List~ISO20022.Auth034001.SettlementSubTotalCalculatedTax2~
+        + EarlyPmts  : global::System.Collections.Generic.List~ISO20022.Auth034001.EarlyPayment1~
+        + SubTtlClctdTax  : global::System.Collections.Generic.List~ISO20022.Auth034001.SettlementSubTotalCalculatedTax2~
         + XmptnRsn  : String
         + XmptnRsnCd  : String
         + TaxTtlAmt  : ISO20022.Auth034001.CurrencyAndAmount
@@ -317,12 +317,12 @@ classDiagram
     ISO20022.Auth034001.TradeSettlement2 *-- ISO20022.Auth034001.CurrencyReference3
     ISO20022.Auth034001.TradeSettlement2 *-- ISO20022.Auth034001.CurrencyAndAmount
     ISO20022.Auth034001.TradeSettlement2 *-- ISO20022.Auth034001.CreditorReferenceInformation2
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -334,13 +334,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -449,7 +449,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|XchgRateInf|List<ISO20022.Auth034001.ExchangeRateInformation1>||XmlElement()||
+|+|XchgRateInf|global::System.Collections.Generic.List<ISO20022.Auth034001.ExchangeRateInformation1>||XmlElement()||
 |+|SrcCcy|String||XmlElement()||
 |+|TrgtCcy|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""XchgRateInf""",XchgRateInf),validElement(XchgRateInf),validPattern("""SrcCcy""",SrcCcy,"""[A-Z]{3,3}"""),validPattern("""TrgtCcy""",TrgtCcy,"""[A-Z]{3,3}"""))|
@@ -484,7 +484,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AttchdBinryFile|List<ISO20022.Auth034001.BinaryFile1>||XmlElement()||
+|+|AttchdBinryFile|global::System.Collections.Generic.List<ISO20022.Auth034001.BinaryFile1>||XmlElement()||
 |+|URL|String||XmlElement()||
 |+|IsseDt|DateTime||XmlElement()||
 |+|SndrRcvrSeqId|String||XmlElement()||
@@ -515,7 +515,7 @@ edge between nodes
 |-|-|-|-|-|-|
 |+|DuePyblAmtWthEarlyPmt|ISO20022.Auth034001.CurrencyAndAmount||XmlElement()||
 |+|EarlyPmtTaxTtl|ISO20022.Auth034001.CurrencyAndAmount||XmlElement()||
-|+|EarlyPmtTaxSpcfctn|List<ISO20022.Auth034001.EarlyPaymentsVAT1>||XmlElement()||
+|+|EarlyPmtTaxSpcfctn|global::System.Collections.Generic.List<ISO20022.Auth034001.EarlyPaymentsVAT1>||XmlElement()||
 |+|DscntAmt|ISO20022.Auth034001.CurrencyAndAmount||XmlElement()||
 |+|DscntPct|Decimal||XmlElement()||
 |+|EarlyPmtDt|DateTime||XmlElement()||
@@ -625,8 +625,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth034001.SupplementaryData1>||XmlElement()||
-|#|TaxRpt|List<ISO20022.Auth034001.TaxReport1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth034001.SupplementaryData1>||XmlElement()||
+|#|TaxRpt|global::System.Collections.Generic.List<ISO20022.Auth034001.TaxReport1>||XmlElement()||
 |#|InvcTaxRptHdr|ISO20022.Auth034001.TaxReportHeader1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""TaxRpt""",TaxRpt),validList("""TaxRpt""",TaxRpt),validElement(TaxRpt),validElement(InvcTaxRptHdr))|
 
@@ -685,7 +685,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Othr|List<ISO20022.Auth034001.GenericOrganisationIdentification1>||XmlElement()||
+|+|Othr|global::System.Collections.Generic.List<ISO20022.Auth034001.GenericOrganisationIdentification1>||XmlElement()||
 |+|AnyBIC|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Othr""",Othr),validElement(Othr),validPattern("""AnyBIC""",AnyBIC,"""[A-Z]{6,6)[A-Z2-9][A-NP-Z0-9]([A-Z0-9]{3,3)){0,1)"""))|
 
@@ -767,7 +767,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|Othr|List<ISO20022.Auth034001.GenericPersonIdentification1>||XmlElement()||
+|+|Othr|global::System.Collections.Generic.List<ISO20022.Auth034001.GenericPersonIdentification1>||XmlElement()||
 |+|DtAndPlcOfBirth|ISO20022.Auth034001.DateAndPlaceOfBirth||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""Othr""",Othr),validElement(Othr),validElement(DtAndPlcOfBirth))|
 
@@ -789,7 +789,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|AdrLine|List<String>||XmlElement()||
+|+|AdrLine|global::System.Collections.Generic.List<String>||XmlElement()||
 |+|Ctry|String||XmlElement()||
 |+|CtrySubDvsn|String||XmlElement()||
 |+|TwnNm|String||XmlElement()||
@@ -811,8 +811,8 @@ edge between nodes
 |+|TaxCcyXchg|ISO20022.Auth034001.CurrencyReference3||XmlElement()||
 |+|XmptnRsnTxt|String||XmlElement()||
 |+|XmptnRsnCd|String||XmlElement()||
-|+|ClctdAmt|List<ISO20022.Auth034001.CurrencyAndAmount>||XmlElement()||
-|+|BsisAmt|List<ISO20022.Auth034001.CurrencyAndAmount>||XmlElement()||
+|+|ClctdAmt|global::System.Collections.Generic.List<ISO20022.Auth034001.CurrencyAndAmount>||XmlElement()||
+|+|BsisAmt|global::System.Collections.Generic.List<ISO20022.Auth034001.CurrencyAndAmount>||XmlElement()||
 |+|ClctdRate|Decimal||XmlElement()||
 |+|TpCd|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(TaxCcyXchg),validList("""ClctdAmt""",ClctdAmt),validElement(ClctdAmt),validList("""BsisAmt""",BsisAmt),validElement(BsisAmt))|
@@ -868,10 +868,10 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|SplmtryData|List<ISO20022.Auth034001.SupplementaryData1>||XmlElement()||
-|+|AddtlRef|List<ISO20022.Auth034001.DocumentGeneralInformation2>||XmlElement()||
-|+|AddtlInf|List<ISO20022.Auth034001.AdditionalInformation1>||XmlElement()||
-|+|OthrPty|List<ISO20022.Auth034001.PartyIdentification72>||XmlElement()||
+|+|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth034001.SupplementaryData1>||XmlElement()||
+|+|AddtlRef|global::System.Collections.Generic.List<ISO20022.Auth034001.DocumentGeneralInformation2>||XmlElement()||
+|+|AddtlInf|global::System.Collections.Generic.List<ISO20022.Auth034001.AdditionalInformation1>||XmlElement()||
+|+|OthrPty|global::System.Collections.Generic.List<ISO20022.Auth034001.PartyIdentification72>||XmlElement()||
 |+|TradSttlm|ISO20022.Auth034001.TradeSettlement2||XmlElement()||
 |+|Buyr|ISO20022.Auth034001.PartyIdentification72||XmlElement()||
 |+|Sellr|ISO20022.Auth034001.PartyIdentification72||XmlElement()||
@@ -885,7 +885,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|TaxAuthrty|List<ISO20022.Auth034001.TaxOrganisationIdentification1>||XmlElement()||
+|+|TaxAuthrty|global::System.Collections.Generic.List<ISO20022.Auth034001.TaxOrganisationIdentification1>||XmlElement()||
 |+|NbOfTaxRpts|Decimal||XmlElement()||
 |+|MsgId|ISO20022.Auth034001.MessageIdentification1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""TaxAuthrty""",TaxAuthrty),validElement(TaxAuthrty),validElement(MsgId))|
@@ -897,8 +897,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|EarlyPmts|List<ISO20022.Auth034001.EarlyPayment1>||XmlElement()||
-|+|SubTtlClctdTax|List<ISO20022.Auth034001.SettlementSubTotalCalculatedTax2>||XmlElement()||
+|+|EarlyPmts|global::System.Collections.Generic.List<ISO20022.Auth034001.EarlyPayment1>||XmlElement()||
+|+|SubTtlClctdTax|global::System.Collections.Generic.List<ISO20022.Auth034001.SettlementSubTotalCalculatedTax2>||XmlElement()||
 |+|XmptnRsn|String||XmlElement()||
 |+|XmptnRsnCd|String||XmlElement()||
 |+|TaxTtlAmt|ISO20022.Auth034001.CurrencyAndAmount||XmlElement()||
@@ -912,7 +912,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -920,6 +920,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

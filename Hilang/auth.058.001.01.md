@@ -1,9 +1,9 @@
 # auth.058.001.01
 ```mermaid
 classDiagram
-    class Edge {
-        # From  : Node
-        # To  : Node
+    class Hiperspace.Edge {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
         # TypeName  : String
         + Name  : String
     }
@@ -17,8 +17,8 @@ classDiagram
     }
     ISO20022.Auth058001.AmountAndDirection102 *-- ISO20022.Auth058001.ActiveCurrencyAndAmount
     class ISO20022.Auth058001.CCPPortfolioStressTestingResultReportV01 {
-        # SplmtryData  : List~ISO20022.Auth058001.SupplementaryData1~
-        # ScnroStrssTstRslt  : List~ISO20022.Auth058001.ScenarioStressTestResult1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth058001.SupplementaryData1~
+        # ScnroStrssTstRslt  : global::System.Collections.Generic.List~ISO20022.Auth058001.ScenarioStressTestResult1~
     }
     ISO20022.Auth058001.CCPPortfolioStressTestingResultReportV01 *-- ISO20022.Auth058001.SupplementaryData1
     ISO20022.Auth058001.CCPPortfolioStressTestingResultReportV01 *-- ISO20022.Auth058001.ScenarioStressTestResult1
@@ -45,7 +45,7 @@ classDiagram
     ISO20022.Auth058001.PortfolioStressTestResult1 *-- ISO20022.Auth058001.AmountAndDirection102
     ISO20022.Auth058001.PortfolioStressTestResult1 *-- ISO20022.Auth058001.GenericIdentification165
     class ISO20022.Auth058001.ScenarioStressTestResult1 {
-        + PrtflStrssTstRslt  : List~ISO20022.Auth058001.PortfolioStressTestResult1~
+        + PrtflStrssTstRslt  : global::System.Collections.Generic.List~ISO20022.Auth058001.PortfolioStressTestResult1~
         + Id  : ISO20022.Auth058001.GenericIdentification168
     }
     ISO20022.Auth058001.ScenarioStressTestResult1 *-- ISO20022.Auth058001.PortfolioStressTestResult1
@@ -63,12 +63,12 @@ classDiagram
     ISO20022.Auth058001.SupplementaryData1 *-- ISO20022.Auth058001.SupplementaryDataEnvelope1
     class ISO20022.Auth058001.SupplementaryDataEnvelope1 {
     }
-    class Node {
+    class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Edge
-        + Tos (To = this) : Edge
+        + Froms (From = this) : Hiperspace.Edge
+        + Tos (To = this) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -80,13 +80,13 @@ classDiagram
 
 ---
 
-## View Edge
+## View Hiperspace.Edge
 edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|From|Node||||
-|#|To|Node||||
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
 |#|TypeName|String||||
 |+|Name|String||||
 
@@ -119,8 +119,8 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth058001.SupplementaryData1>||XmlElement()||
-|#|ScnroStrssTstRslt|List<ISO20022.Auth058001.ScenarioStressTestResult1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth058001.SupplementaryData1>||XmlElement()||
+|#|ScnroStrssTstRslt|global::System.Collections.Generic.List<ISO20022.Auth058001.ScenarioStressTestResult1>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""ScnroStrssTstRslt""",ScnroStrssTstRslt),validList("""ScnroStrssTstRslt""",ScnroStrssTstRslt),validElement(ScnroStrssTstRslt))|
 
 ---
@@ -180,7 +180,7 @@ edge between nodes
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|+|PrtflStrssTstRslt|List<ISO20022.Auth058001.PortfolioStressTestResult1>||XmlElement()||
+|+|PrtflStrssTstRslt|global::System.Collections.Generic.List<ISO20022.Auth058001.PortfolioStressTestResult1>||XmlElement()||
 |+|Id|ISO20022.Auth058001.GenericIdentification168||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validRequired("""PrtflStrssTstRslt""",PrtflStrssTstRslt),validList("""PrtflStrssTstRslt""",PrtflStrssTstRslt),validElement(PrtflStrssTstRslt),validElement(Id))|
 
@@ -218,7 +218,7 @@ edge between nodes
 
 ---
 
-## View Node
+## View Hiperspace.Node
 node in a graph view of data
 
 | |Name|Type|*|@|=|
@@ -226,6 +226,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Edge|||From = this|
-||Tos|Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = this|
+||Tos|Hiperspace.Edge|||To = this|
 

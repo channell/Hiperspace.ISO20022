@@ -2,7 +2,7 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth105001.SecuritiesFinancingReportingPositionSetReportV01 {
-        # SplmtryData  : List~ISO20022.Auth105001.SupplementaryData1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth105001.SupplementaryData1~
         # AggtdPoss  : ISO20022.Auth105001.PositionSetReport3Choice
     }
     ISO20022.Auth105001.SecuritiesFinancingReportingPositionSetReportV01 *-- ISO20022.Auth105001.SupplementaryData1
@@ -22,7 +22,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth105001.SupplementaryData1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth105001.SupplementaryData1>||XmlElement()||
 |#|AggtdPoss|ISO20022.Auth105001.PositionSetReport3Choice||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validElement(AggtdPoss))|
 

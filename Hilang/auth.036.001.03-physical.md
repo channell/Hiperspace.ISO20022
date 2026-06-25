@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth036001.FinancialInstrumentReportingReferenceDataDeltaReportV03 {
-        # SplmtryData  : List~ISO20022.Auth036001.SupplementaryData1~
-        # FinInstrm  : List~ISO20022.Auth036001.SecuritiesReferenceDeltaStatusReport5Choice~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth036001.SupplementaryData1~
+        # FinInstrm  : global::System.Collections.Generic.List~ISO20022.Auth036001.SecuritiesReferenceDeltaStatusReport5Choice~
         # RptHdr  : ISO20022.Auth036001.SecuritiesMarketReportHeader1
     }
     ISO20022.Auth036001.FinancialInstrumentReportingReferenceDataDeltaReportV03 *-- ISO20022.Auth036001.SupplementaryData1
@@ -24,8 +24,8 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth036001.SupplementaryData1>||XmlElement()||
-|#|FinInstrm|List<ISO20022.Auth036001.SecuritiesReferenceDeltaStatusReport5Choice>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth036001.SupplementaryData1>||XmlElement()||
+|#|FinInstrm|global::System.Collections.Generic.List<ISO20022.Auth036001.SecuritiesReferenceDeltaStatusReport5Choice>||XmlElement()||
 |#|RptHdr|ISO20022.Auth036001.SecuritiesMarketReportHeader1||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validList("""FinInstrm""",FinInstrm),validElement(FinInstrm),validElement(RptHdr))|
 

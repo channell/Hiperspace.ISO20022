@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth056001.CCPMemberObligationsReportV01 {
-        # SplmtryData  : List~ISO20022.Auth056001.SupplementaryData1~
-        # SttlmAcct  : List~ISO20022.Auth056001.SettlementAccount1~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth056001.SupplementaryData1~
+        # SttlmAcct  : global::System.Collections.Generic.List~ISO20022.Auth056001.SettlementAccount1~
     }
     ISO20022.Auth056001.CCPMemberObligationsReportV01 *-- ISO20022.Auth056001.SupplementaryData1
     ISO20022.Auth056001.CCPMemberObligationsReportV01 *-- ISO20022.Auth056001.SettlementAccount1
@@ -22,7 +22,7 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth056001.SupplementaryData1>||XmlElement()||
-|#|SttlmAcct|List<ISO20022.Auth056001.SettlementAccount1>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth056001.SupplementaryData1>||XmlElement()||
+|#|SttlmAcct|global::System.Collections.Generic.List<ISO20022.Auth056001.SettlementAccount1>||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""SttlmAcct""",SttlmAcct),validList("""SttlmAcct""",SttlmAcct),validElement(SttlmAcct))|
 

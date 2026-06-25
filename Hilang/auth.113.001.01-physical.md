@@ -2,8 +2,8 @@
 ```mermaid
 classDiagram
     class ISO20022.Auth113001.OrderBookReportV01 {
-        # SplmtryData  : List~ISO20022.Auth113001.SupplementaryData1~
-        # OrdrRpt  : List~ISO20022.Auth113001.OrderReport2Choice~
+        # SplmtryData  : global::System.Collections.Generic.List~ISO20022.Auth113001.SupplementaryData1~
+        # OrdrRpt  : global::System.Collections.Generic.List~ISO20022.Auth113001.OrderReport2Choice~
         # RptHdr  : ISO20022.Auth113001.SecuritiesMarketReportHeader3
     }
     ISO20022.Auth113001.OrderBookReportV01 *-- ISO20022.Auth113001.SupplementaryData1
@@ -24,8 +24,8 @@ classDiagram
 
 | |Name|Type|*|@|=|
 |-|-|-|-|-|-|
-|#|SplmtryData|List<ISO20022.Auth113001.SupplementaryData1>||XmlElement()||
-|#|OrdrRpt|List<ISO20022.Auth113001.OrderReport2Choice>||XmlElement()||
+|#|SplmtryData|global::System.Collections.Generic.List<ISO20022.Auth113001.SupplementaryData1>||XmlElement()||
+|#|OrdrRpt|global::System.Collections.Generic.List<ISO20022.Auth113001.OrderReport2Choice>||XmlElement()||
 |#|RptHdr|ISO20022.Auth113001.SecuritiesMarketReportHeader3||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validList("""SplmtryData""",SplmtryData),validElement(SplmtryData),validRequired("""OrdrRpt""",OrdrRpt),validList("""OrdrRpt""",OrdrRpt),validElement(OrdrRpt),validElement(RptHdr))|
 
