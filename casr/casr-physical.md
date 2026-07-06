@@ -1,12 +1,12 @@
 # casr-physical
 ```mermaid
 classDiagram
-    class ISO20022.Document {
+    class ISO20022.Casr.Document {
         # SttlmRptgInitn  : ISO20022.Casr001001.SettlementReportingInitiationV03
         # SttlmRptgRspn  : ISO20022.Casr002001.SettlementReportingResponseV03
     }
-    ISO20022.Document --> ISO20022.Casr001001.SettlementReportingInitiationV03
-    ISO20022.Document --> ISO20022.Casr002001.SettlementReportingResponseV03
+    ISO20022.Casr.Document --> ISO20022.Casr001001.SettlementReportingInitiationV03
+    ISO20022.Casr.Document --> ISO20022.Casr002001.SettlementReportingResponseV03
 ```
 > The tables below contain descriptions of the members of each Element. 
 > The first column indicates the type of the member:
@@ -17,7 +17,7 @@ classDiagram
 
 ---
 
-## EntityImpl ISO20022.Document
+## EntityImpl ISO20022.Casr.Document
 
 
 | |Name|Type|*|@|=|

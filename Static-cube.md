@@ -87,7 +87,7 @@ classDiagram
 |+|External_Reference|String|Reference to a Node in Data-Warehouse Space|||
 |+|Parent|ISO20022.Static.Bank||XmlIgnore(), JsonIgnore()||
 ||External_Node|Some(Hiperspace.Node)||XmlIgnore(), JsonIgnore()|externalnode(External_Reference)|
-||Branches|ISO20022.Static.Bank||XmlIgnore(), JsonIgnore()|Parent = this|
+||Branches|ISO20022.Static.Bank||XmlIgnore(), JsonIgnore()|Parent = |
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validPattern("""AnyBIC""",AnyBIC,"""[A-Z0-9]{4,4}[A-Z]{2,2}[A-Z0-9]{2,2}([A-Z0-9]{3,3}){0,1}"""))|
 
 ---
@@ -150,7 +150,7 @@ CashAccount in the role of ChrgsAcct, providing a distinct dimension
 |+|External_Reference|String|Reference to a Node in Data-Warehouse Space|||
 |+|Parent|ISO20022.Static.LegalEntity||XmlIgnore(), JsonIgnore()||
 ||External_Node|Some(Hiperspace.Node)||XmlIgnore(), JsonIgnore()|externalnode(External_Reference)|
-||Parts|ISO20022.Static.LegalEntity||XmlIgnore(), JsonIgnore()|Parent = this|
+||Parts|ISO20022.Static.LegalEntity||XmlIgnore(), JsonIgnore()|Parent = |
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validPattern("""LEI""",LEI,"""[A-Z0-9]{18,18}[0-9]{2,2}"""))|
 
 ---

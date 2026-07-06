@@ -7,7 +7,7 @@ classDiagram
         # TypeName  : String
         + Name  : String
     }
-    class ISO20022.Document {
+    class ISO20022.Caam.Document {
         # ATMDvcRpt  : ISO20022.Caam001001.ATMDeviceReportV04
         # ATMDvcCtrl  : ISO20022.Caam002001.ATMDeviceControlV04
         # ATMKeyDwnldReq  : ISO20022.Caam003001.ATMKeyDownloadRequestV04
@@ -25,28 +25,28 @@ classDiagram
         # ATMRcncltnReq  : ISO20022.Caam015001.ATMReconciliationRequestV01
         # ATMRcncltnRspn  : ISO20022.Caam016001.ATMReconciliationResponseV01
     }
-    ISO20022.Document --> ISO20022.Caam001001.ATMDeviceReportV04
-    ISO20022.Document --> ISO20022.Caam002001.ATMDeviceControlV04
-    ISO20022.Document --> ISO20022.Caam003001.ATMKeyDownloadRequestV04
-    ISO20022.Document --> ISO20022.Caam004001.ATMKeyDownloadResponseV04
-    ISO20022.Document --> ISO20022.Caam005001.ATMDiagnosticRequestV03
-    ISO20022.Document --> ISO20022.Caam006001.ATMDiagnosticResponseV02
-    ISO20022.Document --> ISO20022.Caam007001.HostToATMRequestV01
-    ISO20022.Document --> ISO20022.Caam008001.HostToATMAcknowledgementV01
-    ISO20022.Document --> ISO20022.Caam009001.ATMReconciliationAdviceV03
-    ISO20022.Document --> ISO20022.Caam010001.ATMReconciliationAcknowledgementV03
-    ISO20022.Document --> ISO20022.Caam011001.ATMExceptionAdviceV02
-    ISO20022.Document --> ISO20022.Caam012001.ATMExceptionAcknowledgementV02
-    ISO20022.Document --> ISO20022.Caam013001.ATMConfigurationReportV01
-    ISO20022.Document --> ISO20022.Caam014001.ATMConfigurationControlV01
-    ISO20022.Document --> ISO20022.Caam015001.ATMReconciliationRequestV01
-    ISO20022.Document --> ISO20022.Caam016001.ATMReconciliationResponseV01
+    ISO20022.Caam.Document --> ISO20022.Caam001001.ATMDeviceReportV04
+    ISO20022.Caam.Document --> ISO20022.Caam002001.ATMDeviceControlV04
+    ISO20022.Caam.Document --> ISO20022.Caam003001.ATMKeyDownloadRequestV04
+    ISO20022.Caam.Document --> ISO20022.Caam004001.ATMKeyDownloadResponseV04
+    ISO20022.Caam.Document --> ISO20022.Caam005001.ATMDiagnosticRequestV03
+    ISO20022.Caam.Document --> ISO20022.Caam006001.ATMDiagnosticResponseV02
+    ISO20022.Caam.Document --> ISO20022.Caam007001.HostToATMRequestV01
+    ISO20022.Caam.Document --> ISO20022.Caam008001.HostToATMAcknowledgementV01
+    ISO20022.Caam.Document --> ISO20022.Caam009001.ATMReconciliationAdviceV03
+    ISO20022.Caam.Document --> ISO20022.Caam010001.ATMReconciliationAcknowledgementV03
+    ISO20022.Caam.Document --> ISO20022.Caam011001.ATMExceptionAdviceV02
+    ISO20022.Caam.Document --> ISO20022.Caam012001.ATMExceptionAcknowledgementV02
+    ISO20022.Caam.Document --> ISO20022.Caam013001.ATMConfigurationReportV01
+    ISO20022.Caam.Document --> ISO20022.Caam014001.ATMConfigurationControlV01
+    ISO20022.Caam.Document --> ISO20022.Caam015001.ATMReconciliationRequestV01
+    ISO20022.Caam.Document --> ISO20022.Caam016001.ATMReconciliationResponseV01
     class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Hiperspace.Edge
-        + Tos (To = this) : Hiperspace.Edge
+        + Froms (From = ) : Hiperspace.Edge
+        + Tos (To = ) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -70,7 +70,7 @@ edge between nodes
 
 ---
 
-## Entity ISO20022.Document
+## Entity ISO20022.Caam.Document
 
 
 | |Name|Type|*|@|=|
@@ -103,6 +103,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Hiperspace.Edge|||From = this|
-||Tos|Hiperspace.Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = |
+||Tos|Hiperspace.Edge|||To = |
 

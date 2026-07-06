@@ -43,8 +43,8 @@ classDiagram
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Hiperspace.Edge
-        + Tos (To = this) : Hiperspace.Edge
+        + Froms (From = ) : Hiperspace.Edge
+        + Tos (To = ) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -153,6 +153,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Hiperspace.Edge|||From = this|
-||Tos|Hiperspace.Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = |
+||Tos|Hiperspace.Edge|||To = |
 

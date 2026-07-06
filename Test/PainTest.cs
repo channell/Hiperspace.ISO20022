@@ -23,7 +23,7 @@ namespace Hiperspace.ISO20022.Test
         {
             using var heap = new HeapSpace();
             using var pain = new ISO20022painSpace(heap);
-            var serialiser = new XmlSerializer(typeof(Document),
+            var serialiser = new XmlSerializer(typeof(global::ISO20022.Pain.Document),
                 new XmlRootAttribute("Document")
                 {
                     Namespace = "urn:iso:std:iso:20022:tech:xsd:pain.001.001.12"
@@ -94,7 +94,7 @@ namespace Hiperspace.ISO20022.Test
                 </Document>
                 """;
             using var stringReader = new StringReader(source);
-            var document = serialiser.Deserialize(stringReader) as Document;
+            var document = serialiser.Deserialize(stringReader) as global::ISO20022.Pain.Document;
             document.Should().NotBeNull();
             if (document is not null)
             {
@@ -153,7 +153,7 @@ namespace Hiperspace.ISO20022.Test
                     sum.Should().Be(adoc?.CstmrCdtTrfInitn?.GrpHdr?.CtrlSum);
 
                     _output.WriteLine("========================================================================");
-                    _output.WriteLine("Cdtr ,\tCdtrAcct ,\tDbtr ,\tDbtrAcct ,\tCcy ,\tValue");
+                    _output.WriteLine("Cdtr,\tCdtrAcct,\tDbtr,\tDbtrAcct,\tCcy,\tValue");
 
                     foreach (var item in query)
                     {
@@ -173,13 +173,12 @@ namespace Hiperspace.ISO20022.Test
             }
         }
 
-
         [Fact]
         public void Test2()
         {
             using var heap = new HeapSpace();
             using var pain = new ISO20022painSpace(heap);
-            var serialiser = new XmlSerializer(typeof(Document),
+            var serialiser = new XmlSerializer(typeof(global::ISO20022.Pain.Document),
                 new XmlRootAttribute("Document")
                 {
                     Namespace = "urn:iso:std:iso:20022:tech:xsd:pain.001.001.12"
@@ -192,15 +191,15 @@ namespace Hiperspace.ISO20022.Test
             {
                 _output.WriteLine($"Loading file {files[c]}");
                 var reader = new StreamReader(files[c]);
-                var document = serialiser.Deserialize(reader) as Document;
+                var document = serialiser.Deserialize(reader) as global::ISO20022.Pain.Document;
                 if (document is not null)
                     pain.Documents.BindAll(document);
             }
 
             using var read = new ISO20022painSpace(pain);
 
-            var all = (from tran in read.CreditTransferTransaction61s select tran).ToArray();
-
+#pragma warning disable CS8602 // LINQ does not support null coalescent (?.) in expressions and raised warnings
+#pragma warning disable CS8629 // LINQ does not support null coalescent (?.) in results and raised warnings
             var query = from tran in read.CreditTransferTransaction61s
                         select new
                         { 
@@ -209,6 +208,8 @@ namespace Hiperspace.ISO20022.Test
                             tran.Amt.Value.InstdAmt.Value.Ccy, 
                             tran.Amt.Value.InstdAmt.Value.Value
                         };
+#pragma warning restore CS8629 // LINQ does not support null coalescent (?.) in results and raised warnings
+#pragma warning restore CS8602 // LINQ does not support null coalescent (?.) in expressions and raised warnings
 
             _output.WriteLine("Query explain output");
             var explain = new QueryExplain(query.Expression);
@@ -225,14 +226,14 @@ namespace Hiperspace.ISO20022.Test
             var sum = query.Select(row => row.Value).Sum();
             total.Should().Be(sum);
 
-            //_output.WriteLine("========================================================================");
-            //_output.WriteLine("Dump");
+            _output.WriteLine("========================================================================");
+            _output.WriteLine("Dump");
 
-            //foreach (var item in pain.Dump())
-            //{
-            //    _output.WriteLine($"{item}");
-            //}
-            //_output.WriteLine("========================================================================");
+            foreach (var item in pain.Dump())
+            {
+                _output.WriteLine($"{item}");
+            }
+            _output.WriteLine("========================================================================");
         }
 
         [Fact]
@@ -240,7 +241,7 @@ namespace Hiperspace.ISO20022.Test
         {
             using var heap = new HeapSpace();
             using var pain = new ISO20022painSpace(heap);
-            var serialiser = new XmlSerializer(typeof(Document),
+            var serialiser = new XmlSerializer(typeof(global::ISO20022.Pain.Document),
                 new XmlRootAttribute("Document")
                 {
                     Namespace = "urn:iso:std:iso:20022:tech:xsd:pain.001.001.12"
@@ -253,20 +254,33 @@ namespace Hiperspace.ISO20022.Test
             {
                 _output.WriteLine($"Loading file {files[c]}");
                 var reader = new StreamReader(files[c]);
-                var document = serialiser.Deserialize(reader) as Document;
+                var document = serialiser.Deserialize(reader) as global::ISO20022.Pain.Document;
                 if (document is not null)
                     pain.Documents.BindAll(document);
             }
 
             using var read = new ISO20022painSpace(pain);
             var engine = new Hiperspace.SQL.Engine(read);
-
+            /*                    var query = from d in read.Documents               // documents set
+                                            from pay in d.CstmrCdtTrfInitn.PmtInf  // payments set
+                                            from trans in pay.CdtTrfTxInf          // transfers set
+                                            where d.CstmrCdtTrfInitn.GrpHdr.MsgId == "Message-Id"
+                                            select new
+                                            { 
+                                                d.CstmrCdtTrfInitn.GrpHdr.CtrlSum, 
+                                                trans.Cdtr, 
+                                                trans.CdtrAcct, pay.Dbtr,
+                                                pay.DbtrAcct,
+                                                trans.Amt.Value.InstdAmt.Value.Ccy,
+                                                trans.Amt.Value.InstdAmt.Value.Value
+                                            };
+            */
             var sqlQuery = @"
-    SELECT  tran.Cdtr,
-            tran.CdtrAcct,
-            tran.Amt.Value.InstdAmt.Value.Ccy,
-            tran.Amt.Value.InstdAmt.Value.Value
-    FROM    CreditTransferTransaction61s;
+    SELECT tran.Cdtr.Value.Nm
+         , tran.CdtrAcct.Id.Value.Othr.Value.Id
+         , tran.Amt.Value.InstdAmt.Value.Ccy
+         , tran.Amt.Value.InstdAmt.Value.Value
+    FROM   CreditTransferTransaction61s AS tran;
                 ";
 
             _output.WriteLine("Query explain output");
@@ -278,23 +292,56 @@ namespace Hiperspace.ISO20022.Test
 
             if (results is not null && results.Length > 0)
             {
-                foreach(var result in results)
+                foreach (var result in results)
                 {
-                    var headers = String.Join('\t', result.Keys);
-                    _output.WriteLine(headers);
-                    int size = result.Count;
-                    for (int c = 0; c < size; c++)
-                    {
-                        var sb = new StringBuilder();
-                        foreach (var col in result.Keys)
-                        {
-                            sb.Append(result[col][c].ToString());
-                        }
-                        sb.AppendLine();
-                        _output.WriteLine(sb.ToString());
-                    }
+                    PrintResultSet(result);
                 }
             }
+        }
+        void PrintResultSet(IDictionary<string, object[]> result)
+        {
+            if (result is null) return;
+            var cols = result.Keys.ToArray();
+            if (cols is null || cols.Length == 0) return;
+            var rows = result.First().Value.Length; // all items in a frame has the same number of rows
+
+            var grid = new string[cols.Length, rows];
+            var sizes = cols.Select(c => c.Length).ToArray();
+
+            for (int c = 0; c < cols.Length; c++)
+            {
+                var row = result[cols[c]];
+                for (int r = 0; r < row.Length && r < rows; r++)
+                {
+                    var node = row[r].ToString() ?? "N/A";
+                    grid[c, r] = node;
+                    if (node.Length > sizes[c]) sizes[c] = node.Length;
+                }
+            }
+
+            var sb = new StringBuilder("|");
+
+            for (int c = 0; c < cols.Length; c++)
+            {
+                sb.Append($" {cols[c].PadLeft(sizes[c])} |");
+            }
+            sb.AppendLine();
+            sb.Append("|");
+            for (int c = 0; c < cols.Length; c++)
+            {
+                sb.Append($"-{new string('-', sizes[c])}-|");
+            }
+            sb.AppendLine();
+            for (int r = 0; r < rows; r++)
+            {
+                sb.Append("|");
+                for (int c = 0; c < cols.Length; c++)
+                {
+                    sb.Append($" {grid[c, r].PadLeft(sizes[c])} |");
+                }
+                sb.AppendLine();
+            }
+            _output.WriteLine(sb.ToString());
         }
     }
 }

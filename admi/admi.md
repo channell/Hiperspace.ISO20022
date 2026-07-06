@@ -7,24 +7,24 @@ classDiagram
         # TypeName  : String
         + Name  : String
     }
-    class ISO20022.Document {
+    class ISO20022.Admi.Document {
         # SysEvtNtfctn  : ISO20022.Admi004001.SystemEventNotificationV02
         # RptQryReq  : ISO20022.Admi005001.ReportQueryRequestV02
         # RsndReq  : ISO20022.Admi006001.ResendRequestV01
         # RctAck  : ISO20022.Admi007001.ReceiptAcknowledgementV01
         # NtfctnOfCrspdc  : ISO20022.Admi024001.NotificationOfCorrespondenceV01
     }
-    ISO20022.Document --> ISO20022.Admi004001.SystemEventNotificationV02
-    ISO20022.Document --> ISO20022.Admi005001.ReportQueryRequestV02
-    ISO20022.Document --> ISO20022.Admi006001.ResendRequestV01
-    ISO20022.Document --> ISO20022.Admi007001.ReceiptAcknowledgementV01
-    ISO20022.Document --> ISO20022.Admi024001.NotificationOfCorrespondenceV01
+    ISO20022.Admi.Document --> ISO20022.Admi004001.SystemEventNotificationV02
+    ISO20022.Admi.Document --> ISO20022.Admi005001.ReportQueryRequestV02
+    ISO20022.Admi.Document --> ISO20022.Admi006001.ResendRequestV01
+    ISO20022.Admi.Document --> ISO20022.Admi007001.ReceiptAcknowledgementV01
+    ISO20022.Admi.Document --> ISO20022.Admi024001.NotificationOfCorrespondenceV01
     class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Hiperspace.Edge
-        + Tos (To = this) : Hiperspace.Edge
+        + Froms (From = ) : Hiperspace.Edge
+        + Tos (To = ) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -48,7 +48,7 @@ edge between nodes
 
 ---
 
-## Entity ISO20022.Document
+## Entity ISO20022.Admi.Document
 
 
 | |Name|Type|*|@|=|
@@ -70,6 +70,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Hiperspace.Edge|||From = this|
-||Tos|Hiperspace.Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = |
+||Tos|Hiperspace.Edge|||To = |
 

@@ -1,7 +1,7 @@
 # colr-physical
 ```mermaid
 classDiagram
-    class ISO20022.Document {
+    class ISO20022.Colr.Document {
         # CollValQry  : ISO20022.Colr001001.CollateralValueQueryV02
         # CollValRpt  : ISO20022.Colr002001.CollateralValueReportV02
         # MrgnCallReq  : ISO20022.Colr003001.MarginCallRequestV05
@@ -25,28 +25,28 @@ classDiagram
         # TrptyCollStsAdvc  : ISO20022.Colr023001.TripartyCollateralStatusAdviceV01
         # TrptyCollAllgmtNtfctnCxlAdvc  : ISO20022.Colr024001.TripartyCollateralAllegementNotificationCancellationAdviceV01
     }
-    ISO20022.Document --> ISO20022.Colr001001.CollateralValueQueryV02
-    ISO20022.Document --> ISO20022.Colr002001.CollateralValueReportV02
-    ISO20022.Document --> ISO20022.Colr003001.MarginCallRequestV05
-    ISO20022.Document --> ISO20022.Colr004001.MarginCallResponseV05
-    ISO20022.Document --> ISO20022.Colr005001.CollateralManagementCancellationRequestV06
-    ISO20022.Document --> ISO20022.Colr006001.CollateralManagementCancellationStatusV05
-    ISO20022.Document --> ISO20022.Colr007001.CollateralProposalV06
-    ISO20022.Document --> ISO20022.Colr008001.CollateralProposalResponseV06
-    ISO20022.Document --> ISO20022.Colr009001.MarginCallDisputeNotificationV05
-    ISO20022.Document --> ISO20022.Colr010001.CollateralSubstitutionRequestV05
-    ISO20022.Document --> ISO20022.Colr011001.CollateralSubstitutionResponseV05
-    ISO20022.Document --> ISO20022.Colr012001.CollateralSubstitutionConfirmationV05
-    ISO20022.Document --> ISO20022.Colr013001.InterestPaymentRequestV05
-    ISO20022.Document --> ISO20022.Colr014001.InterestPaymentResponseV05
-    ISO20022.Document --> ISO20022.Colr015001.InterestPaymentStatementV05
-    ISO20022.Document --> ISO20022.Colr016001.CollateralAndExposureReportV05
-    ISO20022.Document --> ISO20022.Colr019001.TripartyCollateralTransactionInstructionV01
-    ISO20022.Document --> ISO20022.Colr020001.TripartyCollateralTransactionInstructionProcessingStatusAdviceV01
-    ISO20022.Document --> ISO20022.Colr021001.TripartyCollateralAllegementNotificationV01
-    ISO20022.Document --> ISO20022.Colr022001.TripartyCollateralAndExposureReportV01
-    ISO20022.Document --> ISO20022.Colr023001.TripartyCollateralStatusAdviceV01
-    ISO20022.Document --> ISO20022.Colr024001.TripartyCollateralAllegementNotificationCancellationAdviceV01
+    ISO20022.Colr.Document --> ISO20022.Colr001001.CollateralValueQueryV02
+    ISO20022.Colr.Document --> ISO20022.Colr002001.CollateralValueReportV02
+    ISO20022.Colr.Document --> ISO20022.Colr003001.MarginCallRequestV05
+    ISO20022.Colr.Document --> ISO20022.Colr004001.MarginCallResponseV05
+    ISO20022.Colr.Document --> ISO20022.Colr005001.CollateralManagementCancellationRequestV06
+    ISO20022.Colr.Document --> ISO20022.Colr006001.CollateralManagementCancellationStatusV05
+    ISO20022.Colr.Document --> ISO20022.Colr007001.CollateralProposalV06
+    ISO20022.Colr.Document --> ISO20022.Colr008001.CollateralProposalResponseV06
+    ISO20022.Colr.Document --> ISO20022.Colr009001.MarginCallDisputeNotificationV05
+    ISO20022.Colr.Document --> ISO20022.Colr010001.CollateralSubstitutionRequestV05
+    ISO20022.Colr.Document --> ISO20022.Colr011001.CollateralSubstitutionResponseV05
+    ISO20022.Colr.Document --> ISO20022.Colr012001.CollateralSubstitutionConfirmationV05
+    ISO20022.Colr.Document --> ISO20022.Colr013001.InterestPaymentRequestV05
+    ISO20022.Colr.Document --> ISO20022.Colr014001.InterestPaymentResponseV05
+    ISO20022.Colr.Document --> ISO20022.Colr015001.InterestPaymentStatementV05
+    ISO20022.Colr.Document --> ISO20022.Colr016001.CollateralAndExposureReportV05
+    ISO20022.Colr.Document --> ISO20022.Colr019001.TripartyCollateralTransactionInstructionV01
+    ISO20022.Colr.Document --> ISO20022.Colr020001.TripartyCollateralTransactionInstructionProcessingStatusAdviceV01
+    ISO20022.Colr.Document --> ISO20022.Colr021001.TripartyCollateralAllegementNotificationV01
+    ISO20022.Colr.Document --> ISO20022.Colr022001.TripartyCollateralAndExposureReportV01
+    ISO20022.Colr.Document --> ISO20022.Colr023001.TripartyCollateralStatusAdviceV01
+    ISO20022.Colr.Document --> ISO20022.Colr024001.TripartyCollateralAllegementNotificationCancellationAdviceV01
 ```
 > The tables below contain descriptions of the members of each Element. 
 > The first column indicates the type of the member:
@@ -57,7 +57,7 @@ classDiagram
 
 ---
 
-## EntityImpl ISO20022.Document
+## EntityImpl ISO20022.Colr.Document
 
 
 | |Name|Type|*|@|=|

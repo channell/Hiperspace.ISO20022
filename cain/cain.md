@@ -7,7 +7,7 @@ classDiagram
         # TypeName  : String
         + Name  : String
     }
-    class ISO20022.Document {
+    class ISO20022.Cain.Document {
         # AuthstnInitn  : ISO20022.Cain001001.AuthorisationInitiationV04
         # AuthstnRspn  : ISO20022.Cain002001.AuthorisationResponseV04
         # FinInitn  : ISO20022.Cain003001.FinancialInitiationV04
@@ -30,33 +30,33 @@ classDiagram
         # ChrgBckInitn  : ISO20022.Cain027001.ChargeBackInitiationV03
         # ChrgBckRspn  : ISO20022.Cain028001.ChargeBackResponseV03
     }
-    ISO20022.Document --> ISO20022.Cain001001.AuthorisationInitiationV04
-    ISO20022.Document --> ISO20022.Cain002001.AuthorisationResponseV04
-    ISO20022.Document --> ISO20022.Cain003001.FinancialInitiationV04
-    ISO20022.Document --> ISO20022.Cain004001.FinancialResponseV04
-    ISO20022.Document --> ISO20022.Cain005001.ReversalInitiationV04
-    ISO20022.Document --> ISO20022.Cain006001.ReversalResponseV04
-    ISO20022.Document --> ISO20022.Cain014001.RetrievalFulfilmentInitiationV03
-    ISO20022.Document --> ISO20022.Cain015001.RetrievalFulfilmentResponseV03
-    ISO20022.Document --> ISO20022.Cain016001.InquiryInitiationV03
-    ISO20022.Document --> ISO20022.Cain017001.InquiryResponseV03
-    ISO20022.Document --> ISO20022.Cain018001.VerificationInitiationV03
-    ISO20022.Document --> ISO20022.Cain019001.VerificationResponseV03
-    ISO20022.Document --> ISO20022.Cain020001.AmendmentV03
-    ISO20022.Document --> ISO20022.Cain021001.RetrievalInitiationV03
-    ISO20022.Document --> ISO20022.Cain022001.RetrievalResponseV03
-    ISO20022.Document --> ISO20022.Cain023001.CardManagementInitiationV03
-    ISO20022.Document --> ISO20022.Cain024001.CardManagementResponseV03
-    ISO20022.Document --> ISO20022.Cain025001.AddendumInitiationV03
-    ISO20022.Document --> ISO20022.Cain026001.AddendumResponseV03
-    ISO20022.Document --> ISO20022.Cain027001.ChargeBackInitiationV03
-    ISO20022.Document --> ISO20022.Cain028001.ChargeBackResponseV03
+    ISO20022.Cain.Document --> ISO20022.Cain001001.AuthorisationInitiationV04
+    ISO20022.Cain.Document --> ISO20022.Cain002001.AuthorisationResponseV04
+    ISO20022.Cain.Document --> ISO20022.Cain003001.FinancialInitiationV04
+    ISO20022.Cain.Document --> ISO20022.Cain004001.FinancialResponseV04
+    ISO20022.Cain.Document --> ISO20022.Cain005001.ReversalInitiationV04
+    ISO20022.Cain.Document --> ISO20022.Cain006001.ReversalResponseV04
+    ISO20022.Cain.Document --> ISO20022.Cain014001.RetrievalFulfilmentInitiationV03
+    ISO20022.Cain.Document --> ISO20022.Cain015001.RetrievalFulfilmentResponseV03
+    ISO20022.Cain.Document --> ISO20022.Cain016001.InquiryInitiationV03
+    ISO20022.Cain.Document --> ISO20022.Cain017001.InquiryResponseV03
+    ISO20022.Cain.Document --> ISO20022.Cain018001.VerificationInitiationV03
+    ISO20022.Cain.Document --> ISO20022.Cain019001.VerificationResponseV03
+    ISO20022.Cain.Document --> ISO20022.Cain020001.AmendmentV03
+    ISO20022.Cain.Document --> ISO20022.Cain021001.RetrievalInitiationV03
+    ISO20022.Cain.Document --> ISO20022.Cain022001.RetrievalResponseV03
+    ISO20022.Cain.Document --> ISO20022.Cain023001.CardManagementInitiationV03
+    ISO20022.Cain.Document --> ISO20022.Cain024001.CardManagementResponseV03
+    ISO20022.Cain.Document --> ISO20022.Cain025001.AddendumInitiationV03
+    ISO20022.Cain.Document --> ISO20022.Cain026001.AddendumResponseV03
+    ISO20022.Cain.Document --> ISO20022.Cain027001.ChargeBackInitiationV03
+    ISO20022.Cain.Document --> ISO20022.Cain028001.ChargeBackResponseV03
     class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Hiperspace.Edge
-        + Tos (To = this) : Hiperspace.Edge
+        + Froms (From = ) : Hiperspace.Edge
+        + Tos (To = ) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -80,7 +80,7 @@ edge between nodes
 
 ---
 
-## Entity ISO20022.Document
+## Entity ISO20022.Cain.Document
 
 
 | |Name|Type|*|@|=|
@@ -118,6 +118,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Hiperspace.Edge|||From = this|
-||Tos|Hiperspace.Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = |
+||Tos|Hiperspace.Edge|||To = |
 

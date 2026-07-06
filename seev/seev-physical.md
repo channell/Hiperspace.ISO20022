@@ -1,7 +1,7 @@
 # seev-physical
 ```mermaid
 classDiagram
-    class ISO20022.Document {
+    class ISO20022.Seev.Document {
         # MtgNtfctn  : ISO20022.Seev001001.MeetingNotificationV12
         # MtgCxl  : ISO20022.Seev002001.MeetingCancellationV10
         # MtgEntitlmntNtfctn  : ISO20022.Seev003001.MeetingEntitlementNotificationV10
@@ -55,58 +55,58 @@ classDiagram
         # MktClmStsAdvc  : ISO20022.Seev052001.MarketClaimStatusAdviceV03
         # MktClmCxlReqStsAdvc  : ISO20022.Seev053001.MarketClaimCancellationRequestStatusAdviceV03
     }
-    ISO20022.Document --> ISO20022.Seev001001.MeetingNotificationV12
-    ISO20022.Document --> ISO20022.Seev002001.MeetingCancellationV10
-    ISO20022.Document --> ISO20022.Seev003001.MeetingEntitlementNotificationV10
-    ISO20022.Document --> ISO20022.Seev004001.MeetingInstructionV10
-    ISO20022.Document --> ISO20022.Seev005001.MeetingInstructionCancellationRequestV10
-    ISO20022.Document --> ISO20022.Seev006001.MeetingInstructionStatusV11
-    ISO20022.Document --> ISO20022.Seev007001.MeetingVoteExecutionConfirmationV11
-    ISO20022.Document --> ISO20022.Seev008001.MeetingResultDisseminationV10
-    ISO20022.Document --> ISO20022.Seev009001.AgentCANotificationAdviceV02
-    ISO20022.Document --> ISO20022.Seev010001.AgentCANotificationCancellationRequestV01
-    ISO20022.Document --> ISO20022.Seev011001.AgentCANotificationStatusAdviceV03
-    ISO20022.Document --> ISO20022.Seev012001.AgentCAElectionAdviceV01
-    ISO20022.Document --> ISO20022.Seev013001.AgentCAElectionAmendmentRequestV01
-    ISO20022.Document --> ISO20022.Seev014001.AgentCAElectionCancellationRequestV01
-    ISO20022.Document --> ISO20022.Seev015001.AgentCAElectionStatusAdviceV01
-    ISO20022.Document --> ISO20022.Seev016001.AgentCADistributionBreakdownAdviceV01
-    ISO20022.Document --> ISO20022.Seev017001.AgentCAGlobalDistributionAuthorisationRequestV01
-    ISO20022.Document --> ISO20022.Seev018001.AgentCAGlobalDistributionStatusAdviceV01
-    ISO20022.Document --> ISO20022.Seev019001.AgentCAMovementInstructionV01
-    ISO20022.Document --> ISO20022.Seev020001.AgentCAMovementCancellationRequestV01
-    ISO20022.Document --> ISO20022.Seev021001.AgentCAMovementConfirmationV01
-    ISO20022.Document --> ISO20022.Seev022001.AgentCAMovementStatusAdviceV01
-    ISO20022.Document --> ISO20022.Seev023001.AgentCAInformationAdviceV01
-    ISO20022.Document --> ISO20022.Seev024001.AgentCAInformationStatusAdviceV01
-    ISO20022.Document --> ISO20022.Seev025001.AgentCAStandingInstructionRequestV01
-    ISO20022.Document --> ISO20022.Seev026001.AgentCAStandingInstructionCancellationRequestV01
-    ISO20022.Document --> ISO20022.Seev027001.AgentCAStandingInstructionStatusAdviceV01
-    ISO20022.Document --> ISO20022.Seev028001.AgentCADeactivationInstructionV01
-    ISO20022.Document --> ISO20022.Seev029001.AgentCADeactivationCancellationRequestV01
-    ISO20022.Document --> ISO20022.Seev030001.AgentCADeactivationStatusAdviceV01
-    ISO20022.Document --> ISO20022.Seev031002.CorporateActionNotification002V15
-    ISO20022.Document --> ISO20022.Seev032002.CorporateActionEventProcessingStatusAdvice002V09
-    ISO20022.Document --> ISO20022.Seev033002.CorporateActionInstruction002V13
-    ISO20022.Document --> ISO20022.Seev034002.CorporateActionInstructionStatusAdvice002V15
-    ISO20022.Document --> ISO20022.Seev035002.CorporateActionMovementPreliminaryAdvice002V16
-    ISO20022.Document --> ISO20022.Seev036002.CorporateActionMovementConfirmation002V16
-    ISO20022.Document --> ISO20022.Seev037002.CorporateActionMovementReversalAdvice002V16
-    ISO20022.Document --> ISO20022.Seev038002.CorporateActionNarrative002V09
-    ISO20022.Document --> ISO20022.Seev039002.CorporateActionCancellationAdvice002V13
-    ISO20022.Document --> ISO20022.Seev040002.CorporateActionInstructionCancellationRequest002V13
-    ISO20022.Document --> ISO20022.Seev041002.CorporateActionInstructionCancellationRequestStatusAdvice002V14
-    ISO20022.Document --> ISO20022.Seev042002.CorporateActionInstructionStatementReport002V13
-    ISO20022.Document --> ISO20022.Seev044002.CorporateActionMovementPreliminaryAdviceCancellationAdvice002V13
-    ISO20022.Document --> ISO20022.Seev045001.ShareholdersIdentificationDisclosureRequestV04
-    ISO20022.Document --> ISO20022.Seev046001.ShareholdersIdentificationDisclosureRequestCancellationAdviceV01
-    ISO20022.Document --> ISO20022.Seev047001.ShareholdersIdentificationDisclosureResponseV03
-    ISO20022.Document --> ISO20022.Seev048001.ShareholderIdentificationDisclosureResponseCancellationAdviceV01
-    ISO20022.Document --> ISO20022.Seev049001.ShareholderIdentificationDisclosureResponseStatusAdviceV01
-    ISO20022.Document --> ISO20022.Seev050001.MarketClaimCreationV03
-    ISO20022.Document --> ISO20022.Seev051001.MarketClaimCancellationRequestV02
-    ISO20022.Document --> ISO20022.Seev052001.MarketClaimStatusAdviceV03
-    ISO20022.Document --> ISO20022.Seev053001.MarketClaimCancellationRequestStatusAdviceV03
+    ISO20022.Seev.Document --> ISO20022.Seev001001.MeetingNotificationV12
+    ISO20022.Seev.Document --> ISO20022.Seev002001.MeetingCancellationV10
+    ISO20022.Seev.Document --> ISO20022.Seev003001.MeetingEntitlementNotificationV10
+    ISO20022.Seev.Document --> ISO20022.Seev004001.MeetingInstructionV10
+    ISO20022.Seev.Document --> ISO20022.Seev005001.MeetingInstructionCancellationRequestV10
+    ISO20022.Seev.Document --> ISO20022.Seev006001.MeetingInstructionStatusV11
+    ISO20022.Seev.Document --> ISO20022.Seev007001.MeetingVoteExecutionConfirmationV11
+    ISO20022.Seev.Document --> ISO20022.Seev008001.MeetingResultDisseminationV10
+    ISO20022.Seev.Document --> ISO20022.Seev009001.AgentCANotificationAdviceV02
+    ISO20022.Seev.Document --> ISO20022.Seev010001.AgentCANotificationCancellationRequestV01
+    ISO20022.Seev.Document --> ISO20022.Seev011001.AgentCANotificationStatusAdviceV03
+    ISO20022.Seev.Document --> ISO20022.Seev012001.AgentCAElectionAdviceV01
+    ISO20022.Seev.Document --> ISO20022.Seev013001.AgentCAElectionAmendmentRequestV01
+    ISO20022.Seev.Document --> ISO20022.Seev014001.AgentCAElectionCancellationRequestV01
+    ISO20022.Seev.Document --> ISO20022.Seev015001.AgentCAElectionStatusAdviceV01
+    ISO20022.Seev.Document --> ISO20022.Seev016001.AgentCADistributionBreakdownAdviceV01
+    ISO20022.Seev.Document --> ISO20022.Seev017001.AgentCAGlobalDistributionAuthorisationRequestV01
+    ISO20022.Seev.Document --> ISO20022.Seev018001.AgentCAGlobalDistributionStatusAdviceV01
+    ISO20022.Seev.Document --> ISO20022.Seev019001.AgentCAMovementInstructionV01
+    ISO20022.Seev.Document --> ISO20022.Seev020001.AgentCAMovementCancellationRequestV01
+    ISO20022.Seev.Document --> ISO20022.Seev021001.AgentCAMovementConfirmationV01
+    ISO20022.Seev.Document --> ISO20022.Seev022001.AgentCAMovementStatusAdviceV01
+    ISO20022.Seev.Document --> ISO20022.Seev023001.AgentCAInformationAdviceV01
+    ISO20022.Seev.Document --> ISO20022.Seev024001.AgentCAInformationStatusAdviceV01
+    ISO20022.Seev.Document --> ISO20022.Seev025001.AgentCAStandingInstructionRequestV01
+    ISO20022.Seev.Document --> ISO20022.Seev026001.AgentCAStandingInstructionCancellationRequestV01
+    ISO20022.Seev.Document --> ISO20022.Seev027001.AgentCAStandingInstructionStatusAdviceV01
+    ISO20022.Seev.Document --> ISO20022.Seev028001.AgentCADeactivationInstructionV01
+    ISO20022.Seev.Document --> ISO20022.Seev029001.AgentCADeactivationCancellationRequestV01
+    ISO20022.Seev.Document --> ISO20022.Seev030001.AgentCADeactivationStatusAdviceV01
+    ISO20022.Seev.Document --> ISO20022.Seev031002.CorporateActionNotification002V15
+    ISO20022.Seev.Document --> ISO20022.Seev032002.CorporateActionEventProcessingStatusAdvice002V09
+    ISO20022.Seev.Document --> ISO20022.Seev033002.CorporateActionInstruction002V13
+    ISO20022.Seev.Document --> ISO20022.Seev034002.CorporateActionInstructionStatusAdvice002V15
+    ISO20022.Seev.Document --> ISO20022.Seev035002.CorporateActionMovementPreliminaryAdvice002V16
+    ISO20022.Seev.Document --> ISO20022.Seev036002.CorporateActionMovementConfirmation002V16
+    ISO20022.Seev.Document --> ISO20022.Seev037002.CorporateActionMovementReversalAdvice002V16
+    ISO20022.Seev.Document --> ISO20022.Seev038002.CorporateActionNarrative002V09
+    ISO20022.Seev.Document --> ISO20022.Seev039002.CorporateActionCancellationAdvice002V13
+    ISO20022.Seev.Document --> ISO20022.Seev040002.CorporateActionInstructionCancellationRequest002V13
+    ISO20022.Seev.Document --> ISO20022.Seev041002.CorporateActionInstructionCancellationRequestStatusAdvice002V14
+    ISO20022.Seev.Document --> ISO20022.Seev042002.CorporateActionInstructionStatementReport002V13
+    ISO20022.Seev.Document --> ISO20022.Seev044002.CorporateActionMovementPreliminaryAdviceCancellationAdvice002V13
+    ISO20022.Seev.Document --> ISO20022.Seev045001.ShareholdersIdentificationDisclosureRequestV04
+    ISO20022.Seev.Document --> ISO20022.Seev046001.ShareholdersIdentificationDisclosureRequestCancellationAdviceV01
+    ISO20022.Seev.Document --> ISO20022.Seev047001.ShareholdersIdentificationDisclosureResponseV03
+    ISO20022.Seev.Document --> ISO20022.Seev048001.ShareholderIdentificationDisclosureResponseCancellationAdviceV01
+    ISO20022.Seev.Document --> ISO20022.Seev049001.ShareholderIdentificationDisclosureResponseStatusAdviceV01
+    ISO20022.Seev.Document --> ISO20022.Seev050001.MarketClaimCreationV03
+    ISO20022.Seev.Document --> ISO20022.Seev051001.MarketClaimCancellationRequestV02
+    ISO20022.Seev.Document --> ISO20022.Seev052001.MarketClaimStatusAdviceV03
+    ISO20022.Seev.Document --> ISO20022.Seev053001.MarketClaimCancellationRequestStatusAdviceV03
 ```
 > The tables below contain descriptions of the members of each Element. 
 > The first column indicates the type of the member:
@@ -117,7 +117,7 @@ classDiagram
 
 ---
 
-## EntityImpl ISO20022.Document
+## EntityImpl ISO20022.Seev.Document
 
 
 | |Name|Type|*|@|=|

@@ -7,7 +7,7 @@ classDiagram
         # TypeName  : String
         + Name  : String
     }
-    class ISO20022.Document {
+    class ISO20022.Camt.Document {
         # GetAcct  : ISO20022.Camt003001.GetAccountV08
         # RtrAcct  : ISO20022.Camt004001.ReturnAccountV10
         # GetTx  : ISO20022.Camt005001.GetTransactionV11
@@ -103,106 +103,106 @@ classDiagram
         # InvstgtnReq  : ISO20022.Camt110001.InvestigationRequestV01
         # InvstgtnRspn  : ISO20022.Camt111001.InvestigationResponseV02
     }
-    ISO20022.Document --> ISO20022.Camt003001.GetAccountV08
-    ISO20022.Document --> ISO20022.Camt004001.ReturnAccountV10
-    ISO20022.Document --> ISO20022.Camt005001.GetTransactionV11
-    ISO20022.Document --> ISO20022.Camt006001.ReturnTransactionV11
-    ISO20022.Document --> ISO20022.Camt007001.ModifyTransactionV10
-    ISO20022.Document --> ISO20022.Camt008001.CancelTransactionV11
-    ISO20022.Document --> ISO20022.Camt009001.GetLimitV08
-    ISO20022.Document --> ISO20022.Camt010001.ReturnLimitV09
-    ISO20022.Document --> ISO20022.Camt011001.ModifyLimitV08
-    ISO20022.Document --> ISO20022.Camt012001.DeleteLimitV08
-    ISO20022.Document --> ISO20022.Camt013001.GetMemberV04
-    ISO20022.Document --> ISO20022.Camt014001.ReturnMemberV05
-    ISO20022.Document --> ISO20022.Camt015001.ModifyMemberV04
-    ISO20022.Document --> ISO20022.Camt016001.GetCurrencyExchangeRateV04
-    ISO20022.Document --> ISO20022.Camt017001.ReturnCurrencyExchangeRateV05
-    ISO20022.Document --> ISO20022.Camt018001.GetBusinessDayInformationV05
-    ISO20022.Document --> ISO20022.Camt019001.ReturnBusinessDayInformationV07
-    ISO20022.Document --> ISO20022.Camt020001.GetGeneralBusinessInformationV04
-    ISO20022.Document --> ISO20022.Camt021001.ReturnGeneralBusinessInformationV06
-    ISO20022.Document --> ISO20022.Camt023001.BackupPaymentV07
-    ISO20022.Document --> ISO20022.Camt024001.ModifyStandingOrderV08
-    ISO20022.Document --> ISO20022.Camt025001.ReceiptV09
-    ISO20022.Document --> ISO20022.Camt026001.UnableToApplyV10
-    ISO20022.Document --> ISO20022.Camt027001.ClaimNonReceiptV10
-    ISO20022.Document --> ISO20022.Camt028001.AdditionalPaymentInformationV12
-    ISO20022.Document --> ISO20022.Camt029001.ResolutionOfInvestigationV13
-    ISO20022.Document --> ISO20022.Camt030001.NotificationOfCaseAssignmentV06
-    ISO20022.Document --> ISO20022.Camt031001.RejectInvestigationV07
-    ISO20022.Document --> ISO20022.Camt032001.CancelCaseAssignmentV05
-    ISO20022.Document --> ISO20022.Camt033001.RequestForDuplicateV07
-    ISO20022.Document --> ISO20022.Camt034001.DuplicateV07
-    ISO20022.Document --> ISO20022.Camt035001.ProprietaryFormatInvestigationV06
-    ISO20022.Document --> ISO20022.Camt036001.DebitAuthorisationResponseV06
-    ISO20022.Document --> ISO20022.Camt037001.DebitAuthorisationRequestV10
-    ISO20022.Document --> ISO20022.Camt038001.CaseStatusReportRequestV05
-    ISO20022.Document --> ISO20022.Camt039001.CaseStatusReportV06
-    ISO20022.Document --> ISO20022.Camt040001.FundEstimatedCashForecastReportV04
-    ISO20022.Document --> ISO20022.Camt041001.FundConfirmedCashForecastReportV04
-    ISO20022.Document --> ISO20022.Camt042001.FundDetailedEstimatedCashForecastReportV04
-    ISO20022.Document --> ISO20022.Camt043001.FundDetailedConfirmedCashForecastReportV04
-    ISO20022.Document --> ISO20022.Camt044001.FundConfirmedCashForecastReportCancellationV03
-    ISO20022.Document --> ISO20022.Camt045001.FundDetailedConfirmedCashForecastReportCancellationV03
-    ISO20022.Document --> ISO20022.Camt046001.GetReservationV08
-    ISO20022.Document --> ISO20022.Camt047001.ReturnReservationV08
-    ISO20022.Document --> ISO20022.Camt048001.ModifyReservationV07
-    ISO20022.Document --> ISO20022.Camt049001.DeleteReservationV07
-    ISO20022.Document --> ISO20022.Camt050001.LiquidityCreditTransferV07
-    ISO20022.Document --> ISO20022.Camt051001.LiquidityDebitTransferV07
-    ISO20022.Document --> ISO20022.Camt052001.BankToCustomerAccountReportV13
-    ISO20022.Document --> ISO20022.Camt053001.BankToCustomerStatementV13
-    ISO20022.Document --> ISO20022.Camt054001.BankToCustomerDebitCreditNotificationV13
-    ISO20022.Document --> ISO20022.Camt055001.CustomerPaymentCancellationRequestV12
-    ISO20022.Document --> ISO20022.Camt056001.FIToFIPaymentCancellationRequestV11
-    ISO20022.Document --> ISO20022.Camt057001.NotificationToReceiveV08
-    ISO20022.Document --> ISO20022.Camt058001.NotificationToReceiveCancellationAdviceV09
-    ISO20022.Document --> ISO20022.Camt059001.NotificationToReceiveStatusReportV08
-    ISO20022.Document --> ISO20022.Camt060001.AccountReportingRequestV07
-    ISO20022.Document --> ISO20022.Camt061001.PayInCallV02
-    ISO20022.Document --> ISO20022.Camt062001.PayInScheduleV03
-    ISO20022.Document --> ISO20022.Camt063001.PayInEventAcknowledgementV02
-    ISO20022.Document --> ISO20022.Camt064001.LimitUtilisationJournalQueryV01
-    ISO20022.Document --> ISO20022.Camt065001.LimitUtilisationJournalReportV01
-    ISO20022.Document --> ISO20022.Camt066001.IntraBalanceMovementInstructionV02
-    ISO20022.Document --> ISO20022.Camt067001.IntraBalanceMovementStatusAdviceV02
-    ISO20022.Document --> ISO20022.Camt068001.IntraBalanceMovementConfirmationV02
-    ISO20022.Document --> ISO20022.Camt069001.GetStandingOrderV05
-    ISO20022.Document --> ISO20022.Camt070001.ReturnStandingOrderV06
-    ISO20022.Document --> ISO20022.Camt071001.DeleteStandingOrderV05
-    ISO20022.Document --> ISO20022.Camt072001.IntraBalanceMovementModificationRequestV02
-    ISO20022.Document --> ISO20022.Camt073001.IntraBalanceMovementModificationRequestStatusAdviceV02
-    ISO20022.Document --> ISO20022.Camt074001.IntraBalanceMovementCancellationRequestV02
-    ISO20022.Document --> ISO20022.Camt075001.IntraBalanceMovementCancellationRequestStatusAdviceV02
-    ISO20022.Document --> ISO20022.Camt078001.IntraBalanceMovementQueryV02
-    ISO20022.Document --> ISO20022.Camt079001.IntraBalanceMovementQueryResponseV02
-    ISO20022.Document --> ISO20022.Camt080001.IntraBalanceMovementModificationQueryV02
-    ISO20022.Document --> ISO20022.Camt081001.IntraBalanceMovementModificationReportV02
-    ISO20022.Document --> ISO20022.Camt082001.IntraBalanceMovementCancellationQueryV02
-    ISO20022.Document --> ISO20022.Camt083001.IntraBalanceMovementCancellationReportV02
-    ISO20022.Document --> ISO20022.Camt084001.IntraBalanceMovementPostingReportV02
-    ISO20022.Document --> ISO20022.Camt085001.IntraBalanceMovementPendingReportV02
-    ISO20022.Document --> ISO20022.Camt086001.BankServicesBillingStatementV05
-    ISO20022.Document --> ISO20022.Camt087001.RequestToModifyPaymentV09
-    ISO20022.Document --> ISO20022.Camt088001.NetReportV03
-    ISO20022.Document --> ISO20022.Camt101001.CreateLimitV02
-    ISO20022.Document --> ISO20022.Camt102001.CreateStandingOrderV03
-    ISO20022.Document --> ISO20022.Camt103001.CreateReservationV03
-    ISO20022.Document --> ISO20022.Camt104001.CreateMemberV01
-    ISO20022.Document --> ISO20022.Camt105001.ChargesPaymentNotificationV03
-    ISO20022.Document --> ISO20022.Camt106001.ChargesPaymentRequestV03
-    ISO20022.Document --> ISO20022.Camt107001.ChequePresentmentNotificationV02
-    ISO20022.Document --> ISO20022.Camt108001.ChequeCancellationOrStopRequestV02
-    ISO20022.Document --> ISO20022.Camt109001.ChequeCancellationOrStopReportV02
-    ISO20022.Document --> ISO20022.Camt110001.InvestigationRequestV01
-    ISO20022.Document --> ISO20022.Camt111001.InvestigationResponseV02
+    ISO20022.Camt.Document --> ISO20022.Camt003001.GetAccountV08
+    ISO20022.Camt.Document --> ISO20022.Camt004001.ReturnAccountV10
+    ISO20022.Camt.Document --> ISO20022.Camt005001.GetTransactionV11
+    ISO20022.Camt.Document --> ISO20022.Camt006001.ReturnTransactionV11
+    ISO20022.Camt.Document --> ISO20022.Camt007001.ModifyTransactionV10
+    ISO20022.Camt.Document --> ISO20022.Camt008001.CancelTransactionV11
+    ISO20022.Camt.Document --> ISO20022.Camt009001.GetLimitV08
+    ISO20022.Camt.Document --> ISO20022.Camt010001.ReturnLimitV09
+    ISO20022.Camt.Document --> ISO20022.Camt011001.ModifyLimitV08
+    ISO20022.Camt.Document --> ISO20022.Camt012001.DeleteLimitV08
+    ISO20022.Camt.Document --> ISO20022.Camt013001.GetMemberV04
+    ISO20022.Camt.Document --> ISO20022.Camt014001.ReturnMemberV05
+    ISO20022.Camt.Document --> ISO20022.Camt015001.ModifyMemberV04
+    ISO20022.Camt.Document --> ISO20022.Camt016001.GetCurrencyExchangeRateV04
+    ISO20022.Camt.Document --> ISO20022.Camt017001.ReturnCurrencyExchangeRateV05
+    ISO20022.Camt.Document --> ISO20022.Camt018001.GetBusinessDayInformationV05
+    ISO20022.Camt.Document --> ISO20022.Camt019001.ReturnBusinessDayInformationV07
+    ISO20022.Camt.Document --> ISO20022.Camt020001.GetGeneralBusinessInformationV04
+    ISO20022.Camt.Document --> ISO20022.Camt021001.ReturnGeneralBusinessInformationV06
+    ISO20022.Camt.Document --> ISO20022.Camt023001.BackupPaymentV07
+    ISO20022.Camt.Document --> ISO20022.Camt024001.ModifyStandingOrderV08
+    ISO20022.Camt.Document --> ISO20022.Camt025001.ReceiptV09
+    ISO20022.Camt.Document --> ISO20022.Camt026001.UnableToApplyV10
+    ISO20022.Camt.Document --> ISO20022.Camt027001.ClaimNonReceiptV10
+    ISO20022.Camt.Document --> ISO20022.Camt028001.AdditionalPaymentInformationV12
+    ISO20022.Camt.Document --> ISO20022.Camt029001.ResolutionOfInvestigationV13
+    ISO20022.Camt.Document --> ISO20022.Camt030001.NotificationOfCaseAssignmentV06
+    ISO20022.Camt.Document --> ISO20022.Camt031001.RejectInvestigationV07
+    ISO20022.Camt.Document --> ISO20022.Camt032001.CancelCaseAssignmentV05
+    ISO20022.Camt.Document --> ISO20022.Camt033001.RequestForDuplicateV07
+    ISO20022.Camt.Document --> ISO20022.Camt034001.DuplicateV07
+    ISO20022.Camt.Document --> ISO20022.Camt035001.ProprietaryFormatInvestigationV06
+    ISO20022.Camt.Document --> ISO20022.Camt036001.DebitAuthorisationResponseV06
+    ISO20022.Camt.Document --> ISO20022.Camt037001.DebitAuthorisationRequestV10
+    ISO20022.Camt.Document --> ISO20022.Camt038001.CaseStatusReportRequestV05
+    ISO20022.Camt.Document --> ISO20022.Camt039001.CaseStatusReportV06
+    ISO20022.Camt.Document --> ISO20022.Camt040001.FundEstimatedCashForecastReportV04
+    ISO20022.Camt.Document --> ISO20022.Camt041001.FundConfirmedCashForecastReportV04
+    ISO20022.Camt.Document --> ISO20022.Camt042001.FundDetailedEstimatedCashForecastReportV04
+    ISO20022.Camt.Document --> ISO20022.Camt043001.FundDetailedConfirmedCashForecastReportV04
+    ISO20022.Camt.Document --> ISO20022.Camt044001.FundConfirmedCashForecastReportCancellationV03
+    ISO20022.Camt.Document --> ISO20022.Camt045001.FundDetailedConfirmedCashForecastReportCancellationV03
+    ISO20022.Camt.Document --> ISO20022.Camt046001.GetReservationV08
+    ISO20022.Camt.Document --> ISO20022.Camt047001.ReturnReservationV08
+    ISO20022.Camt.Document --> ISO20022.Camt048001.ModifyReservationV07
+    ISO20022.Camt.Document --> ISO20022.Camt049001.DeleteReservationV07
+    ISO20022.Camt.Document --> ISO20022.Camt050001.LiquidityCreditTransferV07
+    ISO20022.Camt.Document --> ISO20022.Camt051001.LiquidityDebitTransferV07
+    ISO20022.Camt.Document --> ISO20022.Camt052001.BankToCustomerAccountReportV13
+    ISO20022.Camt.Document --> ISO20022.Camt053001.BankToCustomerStatementV13
+    ISO20022.Camt.Document --> ISO20022.Camt054001.BankToCustomerDebitCreditNotificationV13
+    ISO20022.Camt.Document --> ISO20022.Camt055001.CustomerPaymentCancellationRequestV12
+    ISO20022.Camt.Document --> ISO20022.Camt056001.FIToFIPaymentCancellationRequestV11
+    ISO20022.Camt.Document --> ISO20022.Camt057001.NotificationToReceiveV08
+    ISO20022.Camt.Document --> ISO20022.Camt058001.NotificationToReceiveCancellationAdviceV09
+    ISO20022.Camt.Document --> ISO20022.Camt059001.NotificationToReceiveStatusReportV08
+    ISO20022.Camt.Document --> ISO20022.Camt060001.AccountReportingRequestV07
+    ISO20022.Camt.Document --> ISO20022.Camt061001.PayInCallV02
+    ISO20022.Camt.Document --> ISO20022.Camt062001.PayInScheduleV03
+    ISO20022.Camt.Document --> ISO20022.Camt063001.PayInEventAcknowledgementV02
+    ISO20022.Camt.Document --> ISO20022.Camt064001.LimitUtilisationJournalQueryV01
+    ISO20022.Camt.Document --> ISO20022.Camt065001.LimitUtilisationJournalReportV01
+    ISO20022.Camt.Document --> ISO20022.Camt066001.IntraBalanceMovementInstructionV02
+    ISO20022.Camt.Document --> ISO20022.Camt067001.IntraBalanceMovementStatusAdviceV02
+    ISO20022.Camt.Document --> ISO20022.Camt068001.IntraBalanceMovementConfirmationV02
+    ISO20022.Camt.Document --> ISO20022.Camt069001.GetStandingOrderV05
+    ISO20022.Camt.Document --> ISO20022.Camt070001.ReturnStandingOrderV06
+    ISO20022.Camt.Document --> ISO20022.Camt071001.DeleteStandingOrderV05
+    ISO20022.Camt.Document --> ISO20022.Camt072001.IntraBalanceMovementModificationRequestV02
+    ISO20022.Camt.Document --> ISO20022.Camt073001.IntraBalanceMovementModificationRequestStatusAdviceV02
+    ISO20022.Camt.Document --> ISO20022.Camt074001.IntraBalanceMovementCancellationRequestV02
+    ISO20022.Camt.Document --> ISO20022.Camt075001.IntraBalanceMovementCancellationRequestStatusAdviceV02
+    ISO20022.Camt.Document --> ISO20022.Camt078001.IntraBalanceMovementQueryV02
+    ISO20022.Camt.Document --> ISO20022.Camt079001.IntraBalanceMovementQueryResponseV02
+    ISO20022.Camt.Document --> ISO20022.Camt080001.IntraBalanceMovementModificationQueryV02
+    ISO20022.Camt.Document --> ISO20022.Camt081001.IntraBalanceMovementModificationReportV02
+    ISO20022.Camt.Document --> ISO20022.Camt082001.IntraBalanceMovementCancellationQueryV02
+    ISO20022.Camt.Document --> ISO20022.Camt083001.IntraBalanceMovementCancellationReportV02
+    ISO20022.Camt.Document --> ISO20022.Camt084001.IntraBalanceMovementPostingReportV02
+    ISO20022.Camt.Document --> ISO20022.Camt085001.IntraBalanceMovementPendingReportV02
+    ISO20022.Camt.Document --> ISO20022.Camt086001.BankServicesBillingStatementV05
+    ISO20022.Camt.Document --> ISO20022.Camt087001.RequestToModifyPaymentV09
+    ISO20022.Camt.Document --> ISO20022.Camt088001.NetReportV03
+    ISO20022.Camt.Document --> ISO20022.Camt101001.CreateLimitV02
+    ISO20022.Camt.Document --> ISO20022.Camt102001.CreateStandingOrderV03
+    ISO20022.Camt.Document --> ISO20022.Camt103001.CreateReservationV03
+    ISO20022.Camt.Document --> ISO20022.Camt104001.CreateMemberV01
+    ISO20022.Camt.Document --> ISO20022.Camt105001.ChargesPaymentNotificationV03
+    ISO20022.Camt.Document --> ISO20022.Camt106001.ChargesPaymentRequestV03
+    ISO20022.Camt.Document --> ISO20022.Camt107001.ChequePresentmentNotificationV02
+    ISO20022.Camt.Document --> ISO20022.Camt108001.ChequeCancellationOrStopRequestV02
+    ISO20022.Camt.Document --> ISO20022.Camt109001.ChequeCancellationOrStopReportV02
+    ISO20022.Camt.Document --> ISO20022.Camt110001.InvestigationRequestV01
+    ISO20022.Camt.Document --> ISO20022.Camt111001.InvestigationResponseV02
     class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Hiperspace.Edge
-        + Tos (To = this) : Hiperspace.Edge
+        + Froms (From = ) : Hiperspace.Edge
+        + Tos (To = ) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -226,7 +226,7 @@ edge between nodes
 
 ---
 
-## Entity ISO20022.Document
+## Entity ISO20022.Camt.Document
 
 
 | |Name|Type|*|@|=|
@@ -337,6 +337,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Hiperspace.Edge|||From = this|
-||Tos|Hiperspace.Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = |
+||Tos|Hiperspace.Edge|||To = |
 

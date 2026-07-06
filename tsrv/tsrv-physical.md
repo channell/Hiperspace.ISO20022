@@ -1,7 +1,7 @@
 # tsrv-physical
 ```mermaid
 classDiagram
-    class ISO20022.Document {
+    class ISO20022.Tsrv.Document {
         # UdrtkgIssnc  : ISO20022.Tsrv001001.UndertakingIssuanceV01
         # UdrtkgIssncAdvc  : ISO20022.Tsrv002001.UndertakingIssuanceAdviceV01
         # UdrtkgIssncNtfctn  : ISO20022.Tsrv003001.UndertakingIssuanceNotificationV01
@@ -22,25 +22,25 @@ classDiagram
         # TradStsRpt  : ISO20022.Tsrv018001.TradeStatusReportV01
         # UdrtkgStsRpt  : ISO20022.Tsrv019001.UndertakingStatusReportV01
     }
-    ISO20022.Document --> ISO20022.Tsrv001001.UndertakingIssuanceV01
-    ISO20022.Document --> ISO20022.Tsrv002001.UndertakingIssuanceAdviceV01
-    ISO20022.Document --> ISO20022.Tsrv003001.UndertakingIssuanceNotificationV01
-    ISO20022.Document --> ISO20022.Tsrv004001.UndertakingAmendmentRequestV01
-    ISO20022.Document --> ISO20022.Tsrv005001.UndertakingAmendmentV01
-    ISO20022.Document --> ISO20022.Tsrv006001.UndertakingAmendmentAdviceV01
-    ISO20022.Document --> ISO20022.Tsrv007001.UndertakingAmendmentNotificationV01
-    ISO20022.Document --> ISO20022.Tsrv008001.UndertakingAmendmentResponseV01
-    ISO20022.Document --> ISO20022.Tsrv009001.UndertakingAmendmentResponseNotificationV01
-    ISO20022.Document --> ISO20022.Tsrv010001.UndertakingNonExtensionRequestV01
-    ISO20022.Document --> ISO20022.Tsrv011001.UndertakingNonExtensionNotificationV01
-    ISO20022.Document --> ISO20022.Tsrv012001.UndertakingTerminationNotificationV01
-    ISO20022.Document --> ISO20022.Tsrv013001.UndertakingDemandV01
-    ISO20022.Document --> ISO20022.Tsrv014001.ExtendOrPayRequestV01
-    ISO20022.Document --> ISO20022.Tsrv015001.ExtendOrPayResponseV01
-    ISO20022.Document --> ISO20022.Tsrv016001.DemandRefusalNotificationV01
-    ISO20022.Document --> ISO20022.Tsrv017001.DemandWithdrawalNotificationV01
-    ISO20022.Document --> ISO20022.Tsrv018001.TradeStatusReportV01
-    ISO20022.Document --> ISO20022.Tsrv019001.UndertakingStatusReportV01
+    ISO20022.Tsrv.Document --> ISO20022.Tsrv001001.UndertakingIssuanceV01
+    ISO20022.Tsrv.Document --> ISO20022.Tsrv002001.UndertakingIssuanceAdviceV01
+    ISO20022.Tsrv.Document --> ISO20022.Tsrv003001.UndertakingIssuanceNotificationV01
+    ISO20022.Tsrv.Document --> ISO20022.Tsrv004001.UndertakingAmendmentRequestV01
+    ISO20022.Tsrv.Document --> ISO20022.Tsrv005001.UndertakingAmendmentV01
+    ISO20022.Tsrv.Document --> ISO20022.Tsrv006001.UndertakingAmendmentAdviceV01
+    ISO20022.Tsrv.Document --> ISO20022.Tsrv007001.UndertakingAmendmentNotificationV01
+    ISO20022.Tsrv.Document --> ISO20022.Tsrv008001.UndertakingAmendmentResponseV01
+    ISO20022.Tsrv.Document --> ISO20022.Tsrv009001.UndertakingAmendmentResponseNotificationV01
+    ISO20022.Tsrv.Document --> ISO20022.Tsrv010001.UndertakingNonExtensionRequestV01
+    ISO20022.Tsrv.Document --> ISO20022.Tsrv011001.UndertakingNonExtensionNotificationV01
+    ISO20022.Tsrv.Document --> ISO20022.Tsrv012001.UndertakingTerminationNotificationV01
+    ISO20022.Tsrv.Document --> ISO20022.Tsrv013001.UndertakingDemandV01
+    ISO20022.Tsrv.Document --> ISO20022.Tsrv014001.ExtendOrPayRequestV01
+    ISO20022.Tsrv.Document --> ISO20022.Tsrv015001.ExtendOrPayResponseV01
+    ISO20022.Tsrv.Document --> ISO20022.Tsrv016001.DemandRefusalNotificationV01
+    ISO20022.Tsrv.Document --> ISO20022.Tsrv017001.DemandWithdrawalNotificationV01
+    ISO20022.Tsrv.Document --> ISO20022.Tsrv018001.TradeStatusReportV01
+    ISO20022.Tsrv.Document --> ISO20022.Tsrv019001.UndertakingStatusReportV01
 ```
 > The tables below contain descriptions of the members of each Element. 
 > The first column indicates the type of the member:
@@ -51,7 +51,7 @@ classDiagram
 
 ---
 
-## EntityImpl ISO20022.Document
+## EntityImpl ISO20022.Tsrv.Document
 
 
 | |Name|Type|*|@|=|

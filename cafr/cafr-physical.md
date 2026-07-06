@@ -1,16 +1,16 @@
 # cafr-physical
 ```mermaid
 classDiagram
-    class ISO20022.Document {
+    class ISO20022.Cafr.Document {
         # FrdRptgInitn  : ISO20022.Cafr001001.FraudReportingInitiationV03
         # FrdRptgRspn  : ISO20022.Cafr002001.FraudReportingResponseV03
         # FrdDspstnInitn  : ISO20022.Cafr003001.FraudDispositionInitiationV03
         # FrdDspstnRspn  : ISO20022.Cafr004001.FraudDispositionResponseV03
     }
-    ISO20022.Document --> ISO20022.Cafr001001.FraudReportingInitiationV03
-    ISO20022.Document --> ISO20022.Cafr002001.FraudReportingResponseV03
-    ISO20022.Document --> ISO20022.Cafr003001.FraudDispositionInitiationV03
-    ISO20022.Document --> ISO20022.Cafr004001.FraudDispositionResponseV03
+    ISO20022.Cafr.Document --> ISO20022.Cafr001001.FraudReportingInitiationV03
+    ISO20022.Cafr.Document --> ISO20022.Cafr002001.FraudReportingResponseV03
+    ISO20022.Cafr.Document --> ISO20022.Cafr003001.FraudDispositionInitiationV03
+    ISO20022.Cafr.Document --> ISO20022.Cafr004001.FraudDispositionResponseV03
 ```
 > The tables below contain descriptions of the members of each Element. 
 > The first column indicates the type of the member:
@@ -21,7 +21,7 @@ classDiagram
 
 ---
 
-## EntityImpl ISO20022.Document
+## EntityImpl ISO20022.Cafr.Document
 
 
 | |Name|Type|*|@|=|

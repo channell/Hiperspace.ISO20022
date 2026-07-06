@@ -7,7 +7,7 @@ classDiagram
         # TypeName  : String
         + Name  : String
     }
-    class ISO20022.Document {
+    class ISO20022.Fxtr.Document {
         # FXTradStsNtfctn  : ISO20022.Fxtr008001.ForeignExchangeTradeStatusNotificationV08
         # FXTradWdrwlNtfctn  : ISO20022.Fxtr013001.ForeignExchangeTradeWithdrawalNotificationV03
         # FXTradInstr  : ISO20022.Fxtr014001.ForeignExchangeTradeInstructionV06
@@ -24,27 +24,27 @@ classDiagram
         # FXTradConfStsAdvc  : ISO20022.Fxtr037001.ForeignExchangeTradeConfirmationStatusAdviceV02
         # FXTradConfStsAdvcAck  : ISO20022.Fxtr038001.ForeignExchangeTradeConfirmationStatusAdviceAcknowledgementV02
     }
-    ISO20022.Document --> ISO20022.Fxtr008001.ForeignExchangeTradeStatusNotificationV08
-    ISO20022.Document --> ISO20022.Fxtr013001.ForeignExchangeTradeWithdrawalNotificationV03
-    ISO20022.Document --> ISO20022.Fxtr014001.ForeignExchangeTradeInstructionV06
-    ISO20022.Document --> ISO20022.Fxtr015001.ForeignExchangeTradeInstructionAmendmentV06
-    ISO20022.Document --> ISO20022.Fxtr016001.ForeignExchangeTradeInstructionCancellationV06
-    ISO20022.Document --> ISO20022.Fxtr017001.ForeignExchangeTradeStatusAndDetailsNotificationV06
-    ISO20022.Document --> ISO20022.Fxtr030001.ForeignExchangeTradeBulkStatusNotificationV06
-    ISO20022.Document --> ISO20022.Fxtr031001.ForeignExchangeTradeCaptureReportV02
-    ISO20022.Document --> ISO20022.Fxtr032001.ForeignExchangeTradeCaptureReportRequestV02
-    ISO20022.Document --> ISO20022.Fxtr033001.ForeignExchangeTradeCaptureReportAcknowledgementV02
-    ISO20022.Document --> ISO20022.Fxtr034001.ForeignExchangeTradeConfirmationRequestV02
-    ISO20022.Document --> ISO20022.Fxtr035001.ForeignExchangeTradeConfirmationRequestAmendmentRequestV02
-    ISO20022.Document --> ISO20022.Fxtr036001.ForeignExchangeTradeConfirmationRequestCancellationRequestV02
-    ISO20022.Document --> ISO20022.Fxtr037001.ForeignExchangeTradeConfirmationStatusAdviceV02
-    ISO20022.Document --> ISO20022.Fxtr038001.ForeignExchangeTradeConfirmationStatusAdviceAcknowledgementV02
+    ISO20022.Fxtr.Document --> ISO20022.Fxtr008001.ForeignExchangeTradeStatusNotificationV08
+    ISO20022.Fxtr.Document --> ISO20022.Fxtr013001.ForeignExchangeTradeWithdrawalNotificationV03
+    ISO20022.Fxtr.Document --> ISO20022.Fxtr014001.ForeignExchangeTradeInstructionV06
+    ISO20022.Fxtr.Document --> ISO20022.Fxtr015001.ForeignExchangeTradeInstructionAmendmentV06
+    ISO20022.Fxtr.Document --> ISO20022.Fxtr016001.ForeignExchangeTradeInstructionCancellationV06
+    ISO20022.Fxtr.Document --> ISO20022.Fxtr017001.ForeignExchangeTradeStatusAndDetailsNotificationV06
+    ISO20022.Fxtr.Document --> ISO20022.Fxtr030001.ForeignExchangeTradeBulkStatusNotificationV06
+    ISO20022.Fxtr.Document --> ISO20022.Fxtr031001.ForeignExchangeTradeCaptureReportV02
+    ISO20022.Fxtr.Document --> ISO20022.Fxtr032001.ForeignExchangeTradeCaptureReportRequestV02
+    ISO20022.Fxtr.Document --> ISO20022.Fxtr033001.ForeignExchangeTradeCaptureReportAcknowledgementV02
+    ISO20022.Fxtr.Document --> ISO20022.Fxtr034001.ForeignExchangeTradeConfirmationRequestV02
+    ISO20022.Fxtr.Document --> ISO20022.Fxtr035001.ForeignExchangeTradeConfirmationRequestAmendmentRequestV02
+    ISO20022.Fxtr.Document --> ISO20022.Fxtr036001.ForeignExchangeTradeConfirmationRequestCancellationRequestV02
+    ISO20022.Fxtr.Document --> ISO20022.Fxtr037001.ForeignExchangeTradeConfirmationStatusAdviceV02
+    ISO20022.Fxtr.Document --> ISO20022.Fxtr038001.ForeignExchangeTradeConfirmationStatusAdviceAcknowledgementV02
     class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Hiperspace.Edge
-        + Tos (To = this) : Hiperspace.Edge
+        + Froms (From = ) : Hiperspace.Edge
+        + Tos (To = ) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -68,7 +68,7 @@ edge between nodes
 
 ---
 
-## Entity ISO20022.Document
+## Entity ISO20022.Fxtr.Document
 
 
 | |Name|Type|*|@|=|
@@ -100,6 +100,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Hiperspace.Edge|||From = this|
-||Tos|Hiperspace.Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = |
+||Tos|Hiperspace.Edge|||To = |
 

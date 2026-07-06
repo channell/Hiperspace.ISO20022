@@ -19,107 +19,10 @@ internal sealed class ISO20022TypeModel
     , ISerializer<global::ISO20022.PathMessage.KeyType>
     , ISerializer<global::ISO20022.PathMessage.ValueType>
     , ISerializer<global::ISO20022.PathMessage>
-    , ISerializer<global::ISO20022.Edge_.KeyType>
-    , ISerializer<global::ISO20022.Edge_.ValueType>
-    , ISerializer<KeyRef<global::ISO20022.Edge_.KeyType, global::ISO20022.Edge_>> 
-    , ISerializer<global::ISO20022.Edge_>
-    , ISerializer<global::ISO20022.Edges.KeyType>
-    , ISerializer<global::ISO20022.Edges.ValueType>
-    , ISerializer<KeyRef<global::ISO20022.Edges.KeyType, global::ISO20022.Edges>> 
-    , ISerializer<global::ISO20022.Edges>
-    , ISerializer<global::ISO20022.Edges2.KeyType>
-    , ISerializer<global::ISO20022.Edges2.ValueType>
-    , ISerializer<KeyRef<global::ISO20022.Edges2.KeyType, global::ISO20022.Edges2>> 
-    , ISerializer<global::ISO20022.Edges2>
     , ISerializer<global::ISO20022.Document.KeyType>
     , ISerializer<global::ISO20022.Document.ValueType>
     , ISerializer<KeyRef<global::ISO20022.Document.KeyType, global::ISO20022.Document>> 
     , ISerializer<global::ISO20022.Document>
-    , ISerializer<global::ISO20022.Cube.CreditTransferTransaction.KeyType>
-    , ISerializer<global::ISO20022.Cube.CreditTransferTransaction.ValueType>
-    , ISerializer<KeyRef<global::ISO20022.Cube.CreditTransferTransaction.KeyType, global::ISO20022.Cube.CreditTransferTransaction>> 
-    , ISerializer<global::ISO20022.Cube.CreditTransferTransaction>
-    , ISerializer<global::ISO20022.Cube.FX_Close.KeyType>
-    , ISerializer<global::ISO20022.Cube.FX_Close.ValueType>
-    , ISerializer<KeyRef<global::ISO20022.Cube.FX_Close.KeyType, global::ISO20022.Cube.FX_Close>> 
-    , ISerializer<global::ISO20022.Cube.FX_Close>
-    , ISerializer<global::ISO20022.Cube.CreditTransferTransaction_Cube.KeyType>
-    , ISerializer<global::ISO20022.Cube.CreditTransferTransaction_Cube.ValueType>
-    , ISerializer<KeyRef<global::ISO20022.Cube.CreditTransferTransaction_Cube.KeyType, global::ISO20022.Cube.CreditTransferTransaction_Cube>> 
-    , ISerializer<global::ISO20022.Cube.CreditTransferTransaction_Cube>
-    , ISerializer<global::ISO20022.Cube.CreditTransferTransaction_Fact.KeyType>
-    , ISerializer<global::ISO20022.Cube.CreditTransferTransaction_Fact.ValueType>
-    , ISerializer<KeyRef<global::ISO20022.Cube.CreditTransferTransaction_Fact.KeyType, global::ISO20022.Cube.CreditTransferTransaction_Fact>> 
-    , ISerializer<global::ISO20022.Cube.CreditTransferTransaction_Fact>
-    , ISerializer<global::ISO20022.Static.PersonIdentificationSchemeName>
-    , ISerializer<global::ISO20022.Static.GenericPersonIdentification>
-    , ISerializer<global::ISO20022.Static.DateAndPlaceOfBirth>
-    , ISerializer<global::ISO20022.Static.PersonIdentification>
-    , ISerializer<global::ISO20022.Static.OrganisationIdentificationSchemeName>
-    , ISerializer<global::ISO20022.Static.GenericOrganisationIdentification>
-    , ISerializer<global::ISO20022.Static.OrganisationIdentification>
-    , ISerializer<global::ISO20022.Static.OtherContact>
-    , ISerializer<global::ISO20022.Static.Contact>
-    , ISerializer<global::ISO20022.Static.GenericIdentification>
-    , ISerializer<global::ISO20022.Static.AddressType>
-    , ISerializer<global::ISO20022.Static.PostalAddress>
-    , ISerializer<global::ISO20022.Static.Bank.KeyType>
-    , ISerializer<global::ISO20022.Static.Bank.ValueType>
-    , ISerializer<KeyRef<global::ISO20022.Static.Bank.KeyType, global::ISO20022.Static.Bank>>  
-    , ISerializer<global::ISO20022.Internal.BankBranchesPath.Index>
-    , ISerializer<global::ISO20022.Static.Bank>
-    , ISerializer<global::ISO20022.Static.Party.KeyType>
-    , ISerializer<global::ISO20022.Static.Party.ValueType>
-    , ISerializer<KeyRef<global::ISO20022.Static.Party.KeyType, global::ISO20022.Static.Party>> 
-    , ISerializer<global::ISO20022.Static.Party>
-    , ISerializer<global::ISO20022.Static.PartyIdentification>
-    , ISerializer<global::ISO20022.Static.ProxyAccountType>
-    , ISerializer<global::ISO20022.Static.ProxyAccountIdentification>
-    , ISerializer<global::ISO20022.Static.CashAccountType>
-    , ISerializer<global::ISO20022.Static.AccountSchemeName>
-    , ISerializer<global::ISO20022.Static.GenericAccountIdentification>
-    , ISerializer<global::ISO20022.Static.AccountIdentification>
-    , ISerializer<global::ISO20022.Static.Account.KeyType>
-    , ISerializer<global::ISO20022.Static.Account.ValueType>
-    , ISerializer<KeyRef<global::ISO20022.Static.Account.KeyType, global::ISO20022.Static.Account>> 
-    , ISerializer<global::ISO20022.Static.Account>
-    , ISerializer<global::ISO20022.Static.LegalEntity.KeyType>
-    , ISerializer<global::ISO20022.Static.LegalEntity.ValueType>
-    , ISerializer<KeyRef<global::ISO20022.Static.LegalEntity.KeyType, global::ISO20022.Static.LegalEntity>>  
-    , ISerializer<global::ISO20022.Internal.LegalEntityPartsPath.Index>
-    , ISerializer<global::ISO20022.Static.LegalEntity>
-    , ISerializer<global::ISO20022.Static.Party_Dbtr.KeyType>
-    , ISerializer<global::ISO20022.Static.Party_Dbtr.ValueType>
-    , ISerializer<KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr>> 
-    , ISerializer<global::ISO20022.Static.Party_Dbtr>
-    , ISerializer<global::ISO20022.Static.Party_UltmtDbtr.KeyType>
-    , ISerializer<global::ISO20022.Static.Party_UltmtDbtr.ValueType>
-    , ISerializer<KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr>> 
-    , ISerializer<global::ISO20022.Static.Party_UltmtDbtr>
-    , ISerializer<global::ISO20022.Static.Party_Cdtr.KeyType>
-    , ISerializer<global::ISO20022.Static.Party_Cdtr.ValueType>
-    , ISerializer<KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr>> 
-    , ISerializer<global::ISO20022.Static.Party_Cdtr>
-    , ISerializer<global::ISO20022.Static.Party_UltmtCdtr.KeyType>
-    , ISerializer<global::ISO20022.Static.Party_UltmtCdtr.ValueType>
-    , ISerializer<KeyRef<global::ISO20022.Static.Party_UltmtCdtr.KeyType, global::ISO20022.Static.Party_UltmtCdtr>> 
-    , ISerializer<global::ISO20022.Static.Party_UltmtCdtr>
-    , ISerializer<global::ISO20022.Static.PartyIdentification_Dbtr>
-    , ISerializer<global::ISO20022.Static.PartyIdentification_UltmtDbtr>
-    , ISerializer<global::ISO20022.Static.PartyIdentification_Cdtr>
-    , ISerializer<global::ISO20022.Static.PartyIdentification_UltmtCdtr>
-    , ISerializer<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType>
-    , ISerializer<global::ISO20022.Static.CashAccount_ChrgsAcct.ValueType>
-    , ISerializer<KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct>> 
-    , ISerializer<global::ISO20022.Static.CashAccount_ChrgsAcct>
-    , ISerializer<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType>
-    , ISerializer<global::ISO20022.Static.CashAccount_CdtrAcct.ValueType>
-    , ISerializer<KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct>> 
-    , ISerializer<global::ISO20022.Static.CashAccount_CdtrAcct>
-    , ISerializer<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType>
-    , ISerializer<global::ISO20022.Static.CashAccount_DbtrAcct.ValueType>
-    , ISerializer<KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct>> 
-    , ISerializer<global::ISO20022.Static.CashAccount_DbtrAcct>
     , ISerializer<ISO20022.Internal.Space.Key>
     , ISerializer<ISO20022.Internal.Space.Value>
     , ISerializer<ISO20022.Any>
@@ -127,6 +30,7 @@ internal sealed class ISO20022TypeModel
 {
 
     internal ISO20022acmt.Internal.ISO20022acmtTypeModel ISO20022acmtDM = new ISO20022acmt.Internal.ISO20022acmtTypeModel();
+    internal ISO20022admi.Internal.ISO20022admiTypeModel ISO20022admiDM = new ISO20022admi.Internal.ISO20022admiTypeModel();
     internal ISO20022auth.Internal.ISO20022authTypeModel ISO20022authDM = new ISO20022auth.Internal.ISO20022authTypeModel();
     internal ISO20022caaa.Internal.ISO20022caaaTypeModel ISO20022caaaDM = new ISO20022caaa.Internal.ISO20022caaaTypeModel();
     internal ISO20022caad.Internal.ISO20022caadTypeModel ISO20022caadDM = new ISO20022caad.Internal.ISO20022caadTypeModel();
@@ -135,6 +39,7 @@ internal sealed class ISO20022TypeModel
     internal ISO20022cafm.Internal.ISO20022cafmTypeModel ISO20022cafmDM = new ISO20022cafm.Internal.ISO20022cafmTypeModel();
     internal ISO20022cafr.Internal.ISO20022cafrTypeModel ISO20022cafrDM = new ISO20022cafr.Internal.ISO20022cafrTypeModel();
     internal ISO20022cain.Internal.ISO20022cainTypeModel ISO20022cainDM = new ISO20022cain.Internal.ISO20022cainTypeModel();
+    internal ISO20022camt.Internal.ISO20022camtTypeModel ISO20022camtDM = new ISO20022camt.Internal.ISO20022camtTypeModel();
     internal ISO20022canm.Internal.ISO20022canmTypeModel ISO20022canmDM = new ISO20022canm.Internal.ISO20022canmTypeModel();
     internal ISO20022casp.Internal.ISO20022caspTypeModel ISO20022caspDM = new ISO20022casp.Internal.ISO20022caspTypeModel();
     internal ISO20022casr.Internal.ISO20022casrTypeModel ISO20022casrDM = new ISO20022casr.Internal.ISO20022casrTypeModel();
@@ -284,511 +189,6 @@ internal sealed class ISO20022TypeModel
     {
         ((ISerializer<global::ISO20022.PathMessage.KeyType>)this).Write(ref state, item._key);
         ((ISerializer<global::ISO20022.PathMessage.ValueType>)this).Write(ref state, item._value);
-    } 
-    ISO20022.Edge_.KeyType ISerializer<global::ISO20022.Edge_.KeyType>.Read(ref ProtoReader.State state, global::ISO20022.Edge_.KeyType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 2:
-                    {
-                        KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node> key = new();
-                        key = state.ReadMessage<KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.From = key;
-                    }
-                    break;
-                case 3:
-                    {
-                        KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node> key = new();
-                        key = state.ReadMessage<KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.To = key;
-                    }
-                    break;
-                case 4:
-                    value.TypeName = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Edge_.KeyType>.Write(ref ProtoWriter.State state, global::ISO20022.Edge_.KeyType value)
-    {
-
-        if (value.From is not null)
-        {
-            state.WriteMessage<KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node>>(2, SerializerFeatures.CategoryRepeated, value.From.Value, this);
-        }
-        if (value.To is not null)
-        {
-            state.WriteMessage<KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node>>(3, SerializerFeatures.CategoryRepeated, value.To.Value, this);
-        }
-        state.WriteString(4, value.TypeName);
-    }
-
-    ISO20022.Edge_.ValueType ISerializer<global::ISO20022.Edge_.ValueType>.Read(ref ProtoReader.State state, global::ISO20022.Edge_.ValueType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 5:
-                    value.Name = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Edge_.ValueType>.Write(ref ProtoWriter.State state, global::ISO20022.Edge_.ValueType value)
-    {
-
-        state.WriteString(5, value.Name);
-    }
-
-    KeyRef<global::ISO20022.Edge_.KeyType, global::ISO20022.Edge_> ISerializer<KeyRef<global::ISO20022.Edge_.KeyType, global::ISO20022.Edge_>>.Read(ref ProtoReader.State state, KeyRef<global::ISO20022.Edge_.KeyType, global::ISO20022.Edge_> item)
-    {
-        var value = item.Key;
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 2:
-                    {
-                        KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node> key = new();
-                        key = state.ReadMessage<KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.From = key;
-                    }
-                    break;
-                case 3:
-                    {
-                        KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node> key = new();
-                        key = state.ReadMessage<KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.To = key;
-                    }
-                    break;
-                case 4:
-                    value.TypeName = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return new KeyRef<global::ISO20022.Edge_.KeyType, global::ISO20022.Edge_>(value);
-    }
-
-    void ISerializer<KeyRef<global::ISO20022.Edge_.KeyType, global::ISO20022.Edge_>>.Write(ref ProtoWriter.State state, KeyRef<global::ISO20022.Edge_.KeyType, global::ISO20022.Edge_> item)
-    {
-        var value = item.Key;
-
-        if (value.From is not null)
-        {
-            state.WriteMessage<KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node>>(2, SerializerFeatures.CategoryRepeated, value.From.Value, this);
-        }
-        if (value.To is not null)
-        {
-            state.WriteMessage<KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node>>(3, SerializerFeatures.CategoryRepeated, value.To.Value, this);
-        }
-        state.WriteString(4, value.TypeName);
-    }
-    
-    global::ISO20022.Edge_ ISerializer<global::ISO20022.Edge_>.Read(ref ProtoReader.State state, global::ISO20022.Edge_ item)
-    {
-        item = item ?? new ();
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 2:
-                    {
-                        KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node> key = new();
-                        key = state.ReadMessage<KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node>>(SerializerFeatures.CategoryRepeated, key, this);
-                        item._key.From = key;
-                    }
-                    break;
-                case 3:
-                    {
-                        KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node> key = new();
-                        key = state.ReadMessage<KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node>>(SerializerFeatures.CategoryRepeated, key, this);
-                        item._key.To = key;
-                    }
-                    break;
-                case 4:
-                    item._key.TypeName = state.ReadString();
-                    break;
-
-                case 5:
-                    item._value.Name = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return item;
-    }
-    void ISerializer<global::ISO20022.Edge_>.Write(ref ProtoWriter.State state, global::ISO20022.Edge_ item)
-    {
-        ((ISerializer<global::ISO20022.Edge_.KeyType>)this).Write(ref state, item._key);
-        ((ISerializer<global::ISO20022.Edge_.ValueType>)this).Write(ref state, item._value);
-    } 
-    ISO20022.Edges.KeyType ISerializer<global::ISO20022.Edges.KeyType>.Read(ref ProtoReader.State state, global::ISO20022.Edges.KeyType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node> key = new();
-                        key = state.ReadMessage<KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.From = key;
-                    }
-                    break;
-                case 2:
-                    {
-                        KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node> key = new();
-                        key = state.ReadMessage<KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.To = key;
-                    }
-                    break;
-                case 3:
-                    value.FromTypeName = state.ReadString();
-                    break;
-                case 4:
-                    value.ToTypeName = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Edges.KeyType>.Write(ref ProtoWriter.State state, global::ISO20022.Edges.KeyType value)
-    {
-
-        if (value.From is not null)
-        {
-            state.WriteMessage<KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node>>(1, SerializerFeatures.CategoryRepeated, value.From.Value, this);
-        }
-        if (value.To is not null)
-        {
-            state.WriteMessage<KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node>>(2, SerializerFeatures.CategoryRepeated, value.To.Value, this);
-        }
-        state.WriteString(3, value.FromTypeName);
-        state.WriteString(4, value.ToTypeName);
-    }
-
-    ISO20022.Edges.ValueType ISerializer<global::ISO20022.Edges.ValueType>.Read(ref ProtoReader.State state, global::ISO20022.Edges.ValueType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 5:
-                    value.Name = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Edges.ValueType>.Write(ref ProtoWriter.State state, global::ISO20022.Edges.ValueType value)
-    {
-
-        state.WriteString(5, value.Name);
-    }
-
-    KeyRef<global::ISO20022.Edges.KeyType, global::ISO20022.Edges> ISerializer<KeyRef<global::ISO20022.Edges.KeyType, global::ISO20022.Edges>>.Read(ref ProtoReader.State state, KeyRef<global::ISO20022.Edges.KeyType, global::ISO20022.Edges> item)
-    {
-        var value = item.Key;
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node> key = new();
-                        key = state.ReadMessage<KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.From = key;
-                    }
-                    break;
-                case 2:
-                    {
-                        KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node> key = new();
-                        key = state.ReadMessage<KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.To = key;
-                    }
-                    break;
-                case 3:
-                    value.FromTypeName = state.ReadString();
-                    break;
-                case 4:
-                    value.ToTypeName = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return new KeyRef<global::ISO20022.Edges.KeyType, global::ISO20022.Edges>(value);
-    }
-
-    void ISerializer<KeyRef<global::ISO20022.Edges.KeyType, global::ISO20022.Edges>>.Write(ref ProtoWriter.State state, KeyRef<global::ISO20022.Edges.KeyType, global::ISO20022.Edges> item)
-    {
-        var value = item.Key;
-
-        if (value.From is not null)
-        {
-            state.WriteMessage<KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node>>(1, SerializerFeatures.CategoryRepeated, value.From.Value, this);
-        }
-        if (value.To is not null)
-        {
-            state.WriteMessage<KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node>>(2, SerializerFeatures.CategoryRepeated, value.To.Value, this);
-        }
-        state.WriteString(3, value.FromTypeName);
-        state.WriteString(4, value.ToTypeName);
-    }
-    
-    global::ISO20022.Edges ISerializer<global::ISO20022.Edges>.Read(ref ProtoReader.State state, global::ISO20022.Edges item)
-    {
-        item = item ?? new ();
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node> key = new();
-                        key = state.ReadMessage<KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node>>(SerializerFeatures.CategoryRepeated, key, this);
-                        item._key.From = key;
-                    }
-                    break;
-                case 2:
-                    {
-                        KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node> key = new();
-                        key = state.ReadMessage<KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node>>(SerializerFeatures.CategoryRepeated, key, this);
-                        item._key.To = key;
-                    }
-                    break;
-                case 3:
-                    item._key.FromTypeName = state.ReadString();
-                    break;
-                case 4:
-                    item._key.ToTypeName = state.ReadString();
-                    break;
-
-                case 5:
-                    item._value.Name = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return item;
-    }
-    void ISerializer<global::ISO20022.Edges>.Write(ref ProtoWriter.State state, global::ISO20022.Edges item)
-    {
-        ((ISerializer<global::ISO20022.Edges.KeyType>)this).Write(ref state, item._key);
-        ((ISerializer<global::ISO20022.Edges.ValueType>)this).Write(ref state, item._value);
-    } 
-    ISO20022.Edges2.KeyType ISerializer<global::ISO20022.Edges2.KeyType>.Read(ref ProtoReader.State state, global::ISO20022.Edges2.KeyType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node> key = new();
-                        key = state.ReadMessage<KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.From = key;
-                    }
-                    break;
-                case 2:
-                    {
-                        KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node> key = new();
-                        key = state.ReadMessage<KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.To = key;
-                    }
-                    break;
-                case 3:
-                    value.FromTypeName = state.ReadString();
-                    break;
-                case 4:
-                    value.ToTypeName = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Edges2.KeyType>.Write(ref ProtoWriter.State state, global::ISO20022.Edges2.KeyType value)
-    {
-
-        if (value.From is not null)
-        {
-            state.WriteMessage<KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node>>(1, SerializerFeatures.CategoryRepeated, value.From.Value, this);
-        }
-        if (value.To is not null)
-        {
-            state.WriteMessage<KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node>>(2, SerializerFeatures.CategoryRepeated, value.To.Value, this);
-        }
-        state.WriteString(3, value.FromTypeName);
-        state.WriteString(4, value.ToTypeName);
-    }
-
-    ISO20022.Edges2.ValueType ISerializer<global::ISO20022.Edges2.ValueType>.Read(ref ProtoReader.State state, global::ISO20022.Edges2.ValueType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 5:
-                    value.Name = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Edges2.ValueType>.Write(ref ProtoWriter.State state, global::ISO20022.Edges2.ValueType value)
-    {
-
-        state.WriteString(5, value.Name);
-    }
-
-    KeyRef<global::ISO20022.Edges2.KeyType, global::ISO20022.Edges2> ISerializer<KeyRef<global::ISO20022.Edges2.KeyType, global::ISO20022.Edges2>>.Read(ref ProtoReader.State state, KeyRef<global::ISO20022.Edges2.KeyType, global::ISO20022.Edges2> item)
-    {
-        var value = item.Key;
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node> key = new();
-                        key = state.ReadMessage<KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.From = key;
-                    }
-                    break;
-                case 2:
-                    {
-                        KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node> key = new();
-                        key = state.ReadMessage<KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.To = key;
-                    }
-                    break;
-                case 3:
-                    value.FromTypeName = state.ReadString();
-                    break;
-                case 4:
-                    value.ToTypeName = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return new KeyRef<global::ISO20022.Edges2.KeyType, global::ISO20022.Edges2>(value);
-    }
-
-    void ISerializer<KeyRef<global::ISO20022.Edges2.KeyType, global::ISO20022.Edges2>>.Write(ref ProtoWriter.State state, KeyRef<global::ISO20022.Edges2.KeyType, global::ISO20022.Edges2> item)
-    {
-        var value = item.Key;
-
-        if (value.From is not null)
-        {
-            state.WriteMessage<KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node>>(1, SerializerFeatures.CategoryRepeated, value.From.Value, this);
-        }
-        if (value.To is not null)
-        {
-            state.WriteMessage<KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node>>(2, SerializerFeatures.CategoryRepeated, value.To.Value, this);
-        }
-        state.WriteString(3, value.FromTypeName);
-        state.WriteString(4, value.ToTypeName);
-    }
-    
-    global::ISO20022.Edges2 ISerializer<global::ISO20022.Edges2>.Read(ref ProtoReader.State state, global::ISO20022.Edges2 item)
-    {
-        item = item ?? new ();
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node> key = new();
-                        key = state.ReadMessage<KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node>>(SerializerFeatures.CategoryRepeated, key, this);
-                        item._key.From = key;
-                    }
-                    break;
-                case 2:
-                    {
-                        KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node> key = new();
-                        key = state.ReadMessage<KeyRef<global::Hiperspace.Node.KeyType, global::Hiperspace.Node>>(SerializerFeatures.CategoryRepeated, key, this);
-                        item._key.To = key;
-                    }
-                    break;
-                case 3:
-                    item._key.FromTypeName = state.ReadString();
-                    break;
-                case 4:
-                    item._key.ToTypeName = state.ReadString();
-                    break;
-
-                case 5:
-                    item._value.Name = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return item;
-    }
-    void ISerializer<global::ISO20022.Edges2>.Write(ref ProtoWriter.State state, global::ISO20022.Edges2 item)
-    {
-        ((ISerializer<global::ISO20022.Edges2.KeyType>)this).Write(ref state, item._key);
-        ((ISerializer<global::ISO20022.Edges2.ValueType>)this).Write(ref state, item._value);
     } 
     ISO20022.Document.KeyType ISerializer<global::ISO20022.Document.KeyType>.Read(ref ProtoReader.State state, global::ISO20022.Document.KeyType value)
     {
@@ -1039,35 +439,35 @@ internal sealed class ISO20022TypeModel
                 case 76729:
                     {
                         KeyRef<global::ISO20022.Admi004001.SystemEventNotificationV02.KeyType, global::ISO20022.Admi004001.SystemEventNotificationV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Admi004001.SystemEventNotificationV02.KeyType, global::ISO20022.Admi004001.SystemEventNotificationV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022DM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Admi004001.SystemEventNotificationV02.KeyType, global::ISO20022.Admi004001.SystemEventNotificationV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022admiDM);
                         value.SysEvtNtfctn = key;
                     }
                     break;
                 case 76717:
                     {
                         KeyRef<global::ISO20022.Admi005001.ReportQueryRequestV02.KeyType, global::ISO20022.Admi005001.ReportQueryRequestV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Admi005001.ReportQueryRequestV02.KeyType, global::ISO20022.Admi005001.ReportQueryRequestV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022DM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Admi005001.ReportQueryRequestV02.KeyType, global::ISO20022.Admi005001.ReportQueryRequestV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022admiDM);
                         value.RptQryReq = key;
                     }
                     break;
                 case 76641:
                     {
                         KeyRef<global::ISO20022.Admi006001.ResendRequestV01.KeyType, global::ISO20022.Admi006001.ResendRequestV01> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Admi006001.ResendRequestV01.KeyType, global::ISO20022.Admi006001.ResendRequestV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022DM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Admi006001.ResendRequestV01.KeyType, global::ISO20022.Admi006001.ResendRequestV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022admiDM);
                         value.RsndReq = key;
                     }
                     break;
                 case 76615:
                     {
                         KeyRef<global::ISO20022.Admi007001.ReceiptAcknowledgementV01.KeyType, global::ISO20022.Admi007001.ReceiptAcknowledgementV01> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Admi007001.ReceiptAcknowledgementV01.KeyType, global::ISO20022.Admi007001.ReceiptAcknowledgementV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022DM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Admi007001.ReceiptAcknowledgementV01.KeyType, global::ISO20022.Admi007001.ReceiptAcknowledgementV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022admiDM);
                         value.RctAck = key;
                     }
                     break;
                 case 76565:
                     {
                         KeyRef<global::ISO20022.Admi024001.NotificationOfCorrespondenceV01.KeyType, global::ISO20022.Admi024001.NotificationOfCorrespondenceV01> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Admi024001.NotificationOfCorrespondenceV01.KeyType, global::ISO20022.Admi024001.NotificationOfCorrespondenceV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022DM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Admi024001.NotificationOfCorrespondenceV01.KeyType, global::ISO20022.Admi024001.NotificationOfCorrespondenceV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022admiDM);
                         value.NtfctnOfCrspdc = key;
                     }
                     break;
@@ -2243,658 +1643,658 @@ internal sealed class ISO20022TypeModel
                 case 56387:
                     {
                         KeyRef<global::ISO20022.Camt003001.GetAccountV08.KeyType, global::ISO20022.Camt003001.GetAccountV08> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt003001.GetAccountV08.KeyType, global::ISO20022.Camt003001.GetAccountV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt003001.GetAccountV08.KeyType, global::ISO20022.Camt003001.GetAccountV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.GetAcct = key;
                     }
                     break;
                 case 56309:
                     {
                         KeyRef<global::ISO20022.Camt004001.ReturnAccountV10.KeyType, global::ISO20022.Camt004001.ReturnAccountV10> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt004001.ReturnAccountV10.KeyType, global::ISO20022.Camt004001.ReturnAccountV10>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt004001.ReturnAccountV10.KeyType, global::ISO20022.Camt004001.ReturnAccountV10>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.RtrAcct = key;
                     }
                     break;
                 case 56133:
                     {
                         KeyRef<global::ISO20022.Camt005001.GetTransactionV11.KeyType, global::ISO20022.Camt005001.GetTransactionV11> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt005001.GetTransactionV11.KeyType, global::ISO20022.Camt005001.GetTransactionV11>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt005001.GetTransactionV11.KeyType, global::ISO20022.Camt005001.GetTransactionV11>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.GetTx = key;
                     }
                     break;
                 case 56047:
                     {
                         KeyRef<global::ISO20022.Camt006001.ReturnTransactionV11.KeyType, global::ISO20022.Camt006001.ReturnTransactionV11> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt006001.ReturnTransactionV11.KeyType, global::ISO20022.Camt006001.ReturnTransactionV11>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt006001.ReturnTransactionV11.KeyType, global::ISO20022.Camt006001.ReturnTransactionV11>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.RtrTx = key;
                     }
                     break;
                 case 55903:
                     {
                         KeyRef<global::ISO20022.Camt007001.ModifyTransactionV10.KeyType, global::ISO20022.Camt007001.ModifyTransactionV10> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt007001.ModifyTransactionV10.KeyType, global::ISO20022.Camt007001.ModifyTransactionV10>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt007001.ModifyTransactionV10.KeyType, global::ISO20022.Camt007001.ModifyTransactionV10>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.ModfyTx = key;
                     }
                     break;
                 case 55805:
                     {
                         KeyRef<global::ISO20022.Camt008001.CancelTransactionV11.KeyType, global::ISO20022.Camt008001.CancelTransactionV11> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt008001.CancelTransactionV11.KeyType, global::ISO20022.Camt008001.CancelTransactionV11>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt008001.CancelTransactionV11.KeyType, global::ISO20022.Camt008001.CancelTransactionV11>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.CclTx = key;
                     }
                     break;
                 case 55757:
                     {
                         KeyRef<global::ISO20022.Camt009001.GetLimitV08.KeyType, global::ISO20022.Camt009001.GetLimitV08> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt009001.GetLimitV08.KeyType, global::ISO20022.Camt009001.GetLimitV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt009001.GetLimitV08.KeyType, global::ISO20022.Camt009001.GetLimitV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.GetLmt = key;
                     }
                     break;
                 case 55711:
                     {
                         KeyRef<global::ISO20022.Camt010001.ReturnLimitV09.KeyType, global::ISO20022.Camt010001.ReturnLimitV09> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt010001.ReturnLimitV09.KeyType, global::ISO20022.Camt010001.ReturnLimitV09>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt010001.ReturnLimitV09.KeyType, global::ISO20022.Camt010001.ReturnLimitV09>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.RtrLmt = key;
                     }
                     break;
                 case 55641:
                     {
                         KeyRef<global::ISO20022.Camt011001.ModifyLimitV08.KeyType, global::ISO20022.Camt011001.ModifyLimitV08> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt011001.ModifyLimitV08.KeyType, global::ISO20022.Camt011001.ModifyLimitV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt011001.ModifyLimitV08.KeyType, global::ISO20022.Camt011001.ModifyLimitV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.ModfyLmt = key;
                     }
                     break;
                 case 55559:
                     {
                         KeyRef<global::ISO20022.Camt012001.DeleteLimitV08.KeyType, global::ISO20022.Camt012001.DeleteLimitV08> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt012001.DeleteLimitV08.KeyType, global::ISO20022.Camt012001.DeleteLimitV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt012001.DeleteLimitV08.KeyType, global::ISO20022.Camt012001.DeleteLimitV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.DelLmt = key;
                     }
                     break;
                 case 55519:
                     {
                         KeyRef<global::ISO20022.Camt013001.GetMemberV04.KeyType, global::ISO20022.Camt013001.GetMemberV04> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt013001.GetMemberV04.KeyType, global::ISO20022.Camt013001.GetMemberV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt013001.GetMemberV04.KeyType, global::ISO20022.Camt013001.GetMemberV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.GetMmb = key;
                     }
                     break;
                 case 55497:
                     {
                         KeyRef<global::ISO20022.Camt014001.ReturnMemberV05.KeyType, global::ISO20022.Camt014001.ReturnMemberV05> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt014001.ReturnMemberV05.KeyType, global::ISO20022.Camt014001.ReturnMemberV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt014001.ReturnMemberV05.KeyType, global::ISO20022.Camt014001.ReturnMemberV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.RtrMmb = key;
                     }
                     break;
                 case 55437:
                     {
                         KeyRef<global::ISO20022.Camt015001.ModifyMemberV04.KeyType, global::ISO20022.Camt015001.ModifyMemberV04> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt015001.ModifyMemberV04.KeyType, global::ISO20022.Camt015001.ModifyMemberV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt015001.ModifyMemberV04.KeyType, global::ISO20022.Camt015001.ModifyMemberV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.ModfyMmb = key;
                     }
                     break;
                 case 55409:
                     {
                         KeyRef<global::ISO20022.Camt016001.GetCurrencyExchangeRateV04.KeyType, global::ISO20022.Camt016001.GetCurrencyExchangeRateV04> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt016001.GetCurrencyExchangeRateV04.KeyType, global::ISO20022.Camt016001.GetCurrencyExchangeRateV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt016001.GetCurrencyExchangeRateV04.KeyType, global::ISO20022.Camt016001.GetCurrencyExchangeRateV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.GetCcyXchgRate = key;
                     }
                     break;
                 case 55395:
                     {
                         KeyRef<global::ISO20022.Camt017001.ReturnCurrencyExchangeRateV05.KeyType, global::ISO20022.Camt017001.ReturnCurrencyExchangeRateV05> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt017001.ReturnCurrencyExchangeRateV05.KeyType, global::ISO20022.Camt017001.ReturnCurrencyExchangeRateV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt017001.ReturnCurrencyExchangeRateV05.KeyType, global::ISO20022.Camt017001.ReturnCurrencyExchangeRateV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.RtrCcyXchgRate = key;
                     }
                     break;
                 case 55355:
                     {
                         KeyRef<global::ISO20022.Camt018001.GetBusinessDayInformationV05.KeyType, global::ISO20022.Camt018001.GetBusinessDayInformationV05> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt018001.GetBusinessDayInformationV05.KeyType, global::ISO20022.Camt018001.GetBusinessDayInformationV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt018001.GetBusinessDayInformationV05.KeyType, global::ISO20022.Camt018001.GetBusinessDayInformationV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.GetBizDayInf = key;
                     }
                     break;
                 case 55317:
                     {
                         KeyRef<global::ISO20022.Camt019001.ReturnBusinessDayInformationV07.KeyType, global::ISO20022.Camt019001.ReturnBusinessDayInformationV07> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt019001.ReturnBusinessDayInformationV07.KeyType, global::ISO20022.Camt019001.ReturnBusinessDayInformationV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt019001.ReturnBusinessDayInformationV07.KeyType, global::ISO20022.Camt019001.ReturnBusinessDayInformationV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.RtrBizDayInf = key;
                     }
                     break;
                 case 55277:
                     {
                         KeyRef<global::ISO20022.Camt020001.GetGeneralBusinessInformationV04.KeyType, global::ISO20022.Camt020001.GetGeneralBusinessInformationV04> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt020001.GetGeneralBusinessInformationV04.KeyType, global::ISO20022.Camt020001.GetGeneralBusinessInformationV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt020001.GetGeneralBusinessInformationV04.KeyType, global::ISO20022.Camt020001.GetGeneralBusinessInformationV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.GetGnlBizInf = key;
                     }
                     break;
                 case 55259:
                     {
                         KeyRef<global::ISO20022.Camt021001.ReturnGeneralBusinessInformationV06.KeyType, global::ISO20022.Camt021001.ReturnGeneralBusinessInformationV06> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt021001.ReturnGeneralBusinessInformationV06.KeyType, global::ISO20022.Camt021001.ReturnGeneralBusinessInformationV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt021001.ReturnGeneralBusinessInformationV06.KeyType, global::ISO20022.Camt021001.ReturnGeneralBusinessInformationV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.RtrGnlBizInf = key;
                     }
                     break;
                 case 55209:
                     {
                         KeyRef<global::ISO20022.Camt023001.BackupPaymentV07.KeyType, global::ISO20022.Camt023001.BackupPaymentV07> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt023001.BackupPaymentV07.KeyType, global::ISO20022.Camt023001.BackupPaymentV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt023001.BackupPaymentV07.KeyType, global::ISO20022.Camt023001.BackupPaymentV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.BckpPmt = key;
                     }
                     break;
                 case 55189:
                     {
                         KeyRef<global::ISO20022.Camt024001.ModifyStandingOrderV08.KeyType, global::ISO20022.Camt024001.ModifyStandingOrderV08> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt024001.ModifyStandingOrderV08.KeyType, global::ISO20022.Camt024001.ModifyStandingOrderV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt024001.ModifyStandingOrderV08.KeyType, global::ISO20022.Camt024001.ModifyStandingOrderV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.ModfyStgOrdr = key;
                     }
                     break;
                 case 55129:
                     {
                         KeyRef<global::ISO20022.Camt025001.ReceiptV09.KeyType, global::ISO20022.Camt025001.ReceiptV09> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt025001.ReceiptV09.KeyType, global::ISO20022.Camt025001.ReceiptV09>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt025001.ReceiptV09.KeyType, global::ISO20022.Camt025001.ReceiptV09>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.Rct = key;
                     }
                     break;
                 case 55059:
                     {
                         KeyRef<global::ISO20022.Camt026001.UnableToApplyV10.KeyType, global::ISO20022.Camt026001.UnableToApplyV10> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt026001.UnableToApplyV10.KeyType, global::ISO20022.Camt026001.UnableToApplyV10>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt026001.UnableToApplyV10.KeyType, global::ISO20022.Camt026001.UnableToApplyV10>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.UblToApply = key;
                     }
                     break;
                 case 54711:
                     {
                         KeyRef<global::ISO20022.Camt027001.ClaimNonReceiptV10.KeyType, global::ISO20022.Camt027001.ClaimNonReceiptV10> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt027001.ClaimNonReceiptV10.KeyType, global::ISO20022.Camt027001.ClaimNonReceiptV10>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt027001.ClaimNonReceiptV10.KeyType, global::ISO20022.Camt027001.ClaimNonReceiptV10>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.ClmNonRct = key;
                     }
                     break;
                 case 54495:
                     {
                         KeyRef<global::ISO20022.Camt028001.AdditionalPaymentInformationV12.KeyType, global::ISO20022.Camt028001.AdditionalPaymentInformationV12> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt028001.AdditionalPaymentInformationV12.KeyType, global::ISO20022.Camt028001.AdditionalPaymentInformationV12>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt028001.AdditionalPaymentInformationV12.KeyType, global::ISO20022.Camt028001.AdditionalPaymentInformationV12>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.AddtlPmtInf = key;
                     }
                     break;
                 case 54455:
                     {
                         KeyRef<global::ISO20022.Camt029001.ResolutionOfInvestigationV13.KeyType, global::ISO20022.Camt029001.ResolutionOfInvestigationV13> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt029001.ResolutionOfInvestigationV13.KeyType, global::ISO20022.Camt029001.ResolutionOfInvestigationV13>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt029001.ResolutionOfInvestigationV13.KeyType, global::ISO20022.Camt029001.ResolutionOfInvestigationV13>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.RsltnOfInvstgtn = key;
                     }
                     break;
                 case 54227:
                     {
                         KeyRef<global::ISO20022.Camt030001.NotificationOfCaseAssignmentV06.KeyType, global::ISO20022.Camt030001.NotificationOfCaseAssignmentV06> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt030001.NotificationOfCaseAssignmentV06.KeyType, global::ISO20022.Camt030001.NotificationOfCaseAssignmentV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt030001.NotificationOfCaseAssignmentV06.KeyType, global::ISO20022.Camt030001.NotificationOfCaseAssignmentV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.NtfctnOfCaseAssgnmt = key;
                     }
                     break;
                 case 54189:
                     {
                         KeyRef<global::ISO20022.Camt031001.RejectInvestigationV07.KeyType, global::ISO20022.Camt031001.RejectInvestigationV07> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt031001.RejectInvestigationV07.KeyType, global::ISO20022.Camt031001.RejectInvestigationV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt031001.RejectInvestigationV07.KeyType, global::ISO20022.Camt031001.RejectInvestigationV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.RjctInvstgtn = key;
                     }
                     break;
                 case 54091:
                     {
                         KeyRef<global::ISO20022.Camt032001.CancelCaseAssignmentV05.KeyType, global::ISO20022.Camt032001.CancelCaseAssignmentV05> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt032001.CancelCaseAssignmentV05.KeyType, global::ISO20022.Camt032001.CancelCaseAssignmentV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt032001.CancelCaseAssignmentV05.KeyType, global::ISO20022.Camt032001.CancelCaseAssignmentV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.CclCaseAssgnmt = key;
                     }
                     break;
                 case 54079:
                     {
                         KeyRef<global::ISO20022.Camt033001.RequestForDuplicateV07.KeyType, global::ISO20022.Camt033001.RequestForDuplicateV07> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt033001.RequestForDuplicateV07.KeyType, global::ISO20022.Camt033001.RequestForDuplicateV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt033001.RequestForDuplicateV07.KeyType, global::ISO20022.Camt033001.RequestForDuplicateV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.ReqForDplct = key;
                     }
                     break;
                 case 53989:
                     {
                         KeyRef<global::ISO20022.Camt034001.DuplicateV07.KeyType, global::ISO20022.Camt034001.DuplicateV07> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt034001.DuplicateV07.KeyType, global::ISO20022.Camt034001.DuplicateV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt034001.DuplicateV07.KeyType, global::ISO20022.Camt034001.DuplicateV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.Dplct = key;
                     }
                     break;
                 case 53963:
                     {
                         KeyRef<global::ISO20022.Camt035001.ProprietaryFormatInvestigationV06.KeyType, global::ISO20022.Camt035001.ProprietaryFormatInvestigationV06> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt035001.ProprietaryFormatInvestigationV06.KeyType, global::ISO20022.Camt035001.ProprietaryFormatInvestigationV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt035001.ProprietaryFormatInvestigationV06.KeyType, global::ISO20022.Camt035001.ProprietaryFormatInvestigationV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.PrtryFrmtInvstgtn = key;
                     }
                     break;
                 case 53875:
                     {
                         KeyRef<global::ISO20022.Camt036001.DebitAuthorisationResponseV06.KeyType, global::ISO20022.Camt036001.DebitAuthorisationResponseV06> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt036001.DebitAuthorisationResponseV06.KeyType, global::ISO20022.Camt036001.DebitAuthorisationResponseV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt036001.DebitAuthorisationResponseV06.KeyType, global::ISO20022.Camt036001.DebitAuthorisationResponseV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.DbtAuthstnRspn = key;
                     }
                     break;
                 case 53721:
                     {
                         KeyRef<global::ISO20022.Camt037001.DebitAuthorisationRequestV10.KeyType, global::ISO20022.Camt037001.DebitAuthorisationRequestV10> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt037001.DebitAuthorisationRequestV10.KeyType, global::ISO20022.Camt037001.DebitAuthorisationRequestV10>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt037001.DebitAuthorisationRequestV10.KeyType, global::ISO20022.Camt037001.DebitAuthorisationRequestV10>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.DbtAuthstnReq = key;
                     }
                     break;
                 case 53619:
                     {
                         KeyRef<global::ISO20022.Camt038001.CaseStatusReportRequestV05.KeyType, global::ISO20022.Camt038001.CaseStatusReportRequestV05> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt038001.CaseStatusReportRequestV05.KeyType, global::ISO20022.Camt038001.CaseStatusReportRequestV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt038001.CaseStatusReportRequestV05.KeyType, global::ISO20022.Camt038001.CaseStatusReportRequestV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.CaseStsRptReq = key;
                     }
                     break;
                 case 53565:
                     {
                         KeyRef<global::ISO20022.Camt039001.CaseStatusReportV06.KeyType, global::ISO20022.Camt039001.CaseStatusReportV06> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt039001.CaseStatusReportV06.KeyType, global::ISO20022.Camt039001.CaseStatusReportV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt039001.CaseStatusReportV06.KeyType, global::ISO20022.Camt039001.CaseStatusReportV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.CaseStsRpt = key;
                     }
                     break;
                 case 53519:
                     {
                         KeyRef<global::ISO20022.Camt040001.FundEstimatedCashForecastReportV04.KeyType, global::ISO20022.Camt040001.FundEstimatedCashForecastReportV04> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt040001.FundEstimatedCashForecastReportV04.KeyType, global::ISO20022.Camt040001.FundEstimatedCashForecastReportV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt040001.FundEstimatedCashForecastReportV04.KeyType, global::ISO20022.Camt040001.FundEstimatedCashForecastReportV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.FndEstmtdCshFcstRpt = key;
                     }
                     break;
                 case 53453:
                     {
                         KeyRef<global::ISO20022.Camt041001.FundConfirmedCashForecastReportV04.KeyType, global::ISO20022.Camt041001.FundConfirmedCashForecastReportV04> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt041001.FundConfirmedCashForecastReportV04.KeyType, global::ISO20022.Camt041001.FundConfirmedCashForecastReportV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt041001.FundConfirmedCashForecastReportV04.KeyType, global::ISO20022.Camt041001.FundConfirmedCashForecastReportV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.FndConfdCshFcstRpt = key;
                     }
                     break;
                 case 53379:
                     {
                         KeyRef<global::ISO20022.Camt042001.FundDetailedEstimatedCashForecastReportV04.KeyType, global::ISO20022.Camt042001.FundDetailedEstimatedCashForecastReportV04> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt042001.FundDetailedEstimatedCashForecastReportV04.KeyType, global::ISO20022.Camt042001.FundDetailedEstimatedCashForecastReportV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt042001.FundDetailedEstimatedCashForecastReportV04.KeyType, global::ISO20022.Camt042001.FundDetailedEstimatedCashForecastReportV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.FndDtldEstmtdCshFcstRpt = key;
                     }
                     break;
                 case 53279:
                     {
                         KeyRef<global::ISO20022.Camt043001.FundDetailedConfirmedCashForecastReportV04.KeyType, global::ISO20022.Camt043001.FundDetailedConfirmedCashForecastReportV04> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt043001.FundDetailedConfirmedCashForecastReportV04.KeyType, global::ISO20022.Camt043001.FundDetailedConfirmedCashForecastReportV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt043001.FundDetailedConfirmedCashForecastReportV04.KeyType, global::ISO20022.Camt043001.FundDetailedConfirmedCashForecastReportV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.FndDtldConfdCshFcstRpt = key;
                     }
                     break;
                 case 53187:
                     {
                         KeyRef<global::ISO20022.Camt044001.FundConfirmedCashForecastReportCancellationV03.KeyType, global::ISO20022.Camt044001.FundConfirmedCashForecastReportCancellationV03> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt044001.FundConfirmedCashForecastReportCancellationV03.KeyType, global::ISO20022.Camt044001.FundConfirmedCashForecastReportCancellationV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt044001.FundConfirmedCashForecastReportCancellationV03.KeyType, global::ISO20022.Camt044001.FundConfirmedCashForecastReportCancellationV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.FndConfdCshFcstRptCxl = key;
                     }
                     break;
                 case 53111:
                     {
                         KeyRef<global::ISO20022.Camt045001.FundDetailedConfirmedCashForecastReportCancellationV03.KeyType, global::ISO20022.Camt045001.FundDetailedConfirmedCashForecastReportCancellationV03> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt045001.FundDetailedConfirmedCashForecastReportCancellationV03.KeyType, global::ISO20022.Camt045001.FundDetailedConfirmedCashForecastReportCancellationV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt045001.FundDetailedConfirmedCashForecastReportCancellationV03.KeyType, global::ISO20022.Camt045001.FundDetailedConfirmedCashForecastReportCancellationV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.FndDtldConfdCshFcstRptCxl = key;
                     }
                     break;
                 case 53023:
                     {
                         KeyRef<global::ISO20022.Camt046001.GetReservationV08.KeyType, global::ISO20022.Camt046001.GetReservationV08> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt046001.GetReservationV08.KeyType, global::ISO20022.Camt046001.GetReservationV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt046001.GetReservationV08.KeyType, global::ISO20022.Camt046001.GetReservationV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.GetRsvatn = key;
                     }
                     break;
                 case 52985:
                     {
                         KeyRef<global::ISO20022.Camt047001.ReturnReservationV08.KeyType, global::ISO20022.Camt047001.ReturnReservationV08> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt047001.ReturnReservationV08.KeyType, global::ISO20022.Camt047001.ReturnReservationV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt047001.ReturnReservationV08.KeyType, global::ISO20022.Camt047001.ReturnReservationV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.RtrRsvatn = key;
                     }
                     break;
                 case 52907:
                     {
                         KeyRef<global::ISO20022.Camt048001.ModifyReservationV07.KeyType, global::ISO20022.Camt048001.ModifyReservationV07> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt048001.ModifyReservationV07.KeyType, global::ISO20022.Camt048001.ModifyReservationV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt048001.ModifyReservationV07.KeyType, global::ISO20022.Camt048001.ModifyReservationV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.ModfyRsvatn = key;
                     }
                     break;
                 case 52843:
                     {
                         KeyRef<global::ISO20022.Camt049001.DeleteReservationV07.KeyType, global::ISO20022.Camt049001.DeleteReservationV07> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt049001.DeleteReservationV07.KeyType, global::ISO20022.Camt049001.DeleteReservationV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt049001.DeleteReservationV07.KeyType, global::ISO20022.Camt049001.DeleteReservationV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.DelRsvatn = key;
                     }
                     break;
                 case 52813:
                     {
                         KeyRef<global::ISO20022.Camt050001.LiquidityCreditTransferV07.KeyType, global::ISO20022.Camt050001.LiquidityCreditTransferV07> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt050001.LiquidityCreditTransferV07.KeyType, global::ISO20022.Camt050001.LiquidityCreditTransferV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt050001.LiquidityCreditTransferV07.KeyType, global::ISO20022.Camt050001.LiquidityCreditTransferV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.LqdtyCdtTrf = key;
                     }
                     break;
                 case 52763:
                     {
                         KeyRef<global::ISO20022.Camt051001.LiquidityDebitTransferV07.KeyType, global::ISO20022.Camt051001.LiquidityDebitTransferV07> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt051001.LiquidityDebitTransferV07.KeyType, global::ISO20022.Camt051001.LiquidityDebitTransferV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt051001.LiquidityDebitTransferV07.KeyType, global::ISO20022.Camt051001.LiquidityDebitTransferV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.LqdtyDbtTrf = key;
                     }
                     break;
                 case 52413:
                     {
                         KeyRef<global::ISO20022.Camt052001.BankToCustomerAccountReportV13.KeyType, global::ISO20022.Camt052001.BankToCustomerAccountReportV13> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt052001.BankToCustomerAccountReportV13.KeyType, global::ISO20022.Camt052001.BankToCustomerAccountReportV13>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt052001.BankToCustomerAccountReportV13.KeyType, global::ISO20022.Camt052001.BankToCustomerAccountReportV13>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.BkToCstmrAcctRpt = key;
                     }
                     break;
                 case 52063:
                     {
                         KeyRef<global::ISO20022.Camt053001.BankToCustomerStatementV13.KeyType, global::ISO20022.Camt053001.BankToCustomerStatementV13> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt053001.BankToCustomerStatementV13.KeyType, global::ISO20022.Camt053001.BankToCustomerStatementV13>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt053001.BankToCustomerStatementV13.KeyType, global::ISO20022.Camt053001.BankToCustomerStatementV13>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.BkToCstmrStmt = key;
                     }
                     break;
                 case 51719:
                     {
                         KeyRef<global::ISO20022.Camt054001.BankToCustomerDebitCreditNotificationV13.KeyType, global::ISO20022.Camt054001.BankToCustomerDebitCreditNotificationV13> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt054001.BankToCustomerDebitCreditNotificationV13.KeyType, global::ISO20022.Camt054001.BankToCustomerDebitCreditNotificationV13>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt054001.BankToCustomerDebitCreditNotificationV13.KeyType, global::ISO20022.Camt054001.BankToCustomerDebitCreditNotificationV13>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.BkToCstmrDbtCdtNtfctn = key;
                     }
                     break;
                 case 51549:
                     {
                         KeyRef<global::ISO20022.Camt055001.CustomerPaymentCancellationRequestV12.KeyType, global::ISO20022.Camt055001.CustomerPaymentCancellationRequestV12> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt055001.CustomerPaymentCancellationRequestV12.KeyType, global::ISO20022.Camt055001.CustomerPaymentCancellationRequestV12>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt055001.CustomerPaymentCancellationRequestV12.KeyType, global::ISO20022.Camt055001.CustomerPaymentCancellationRequestV12>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.CstmrPmtCxlReq = key;
                     }
                     break;
                 case 51393:
                     {
                         KeyRef<global::ISO20022.Camt056001.FIToFIPaymentCancellationRequestV11.KeyType, global::ISO20022.Camt056001.FIToFIPaymentCancellationRequestV11> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt056001.FIToFIPaymentCancellationRequestV11.KeyType, global::ISO20022.Camt056001.FIToFIPaymentCancellationRequestV11>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt056001.FIToFIPaymentCancellationRequestV11.KeyType, global::ISO20022.Camt056001.FIToFIPaymentCancellationRequestV11>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.FIToFIPmtCxlReq = key;
                     }
                     break;
                 case 51255:
                     {
                         KeyRef<global::ISO20022.Camt057001.NotificationToReceiveV08.KeyType, global::ISO20022.Camt057001.NotificationToReceiveV08> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt057001.NotificationToReceiveV08.KeyType, global::ISO20022.Camt057001.NotificationToReceiveV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt057001.NotificationToReceiveV08.KeyType, global::ISO20022.Camt057001.NotificationToReceiveV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.NtfctnToRcv = key;
                     }
                     break;
                 case 51107:
                     {
                         KeyRef<global::ISO20022.Camt058001.NotificationToReceiveCancellationAdviceV09.KeyType, global::ISO20022.Camt058001.NotificationToReceiveCancellationAdviceV09> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt058001.NotificationToReceiveCancellationAdviceV09.KeyType, global::ISO20022.Camt058001.NotificationToReceiveCancellationAdviceV09>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt058001.NotificationToReceiveCancellationAdviceV09.KeyType, global::ISO20022.Camt058001.NotificationToReceiveCancellationAdviceV09>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.NtfctnToRcvCxlAdvc = key;
                     }
                     break;
                 case 50959:
                     {
                         KeyRef<global::ISO20022.Camt059001.NotificationToReceiveStatusReportV08.KeyType, global::ISO20022.Camt059001.NotificationToReceiveStatusReportV08> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt059001.NotificationToReceiveStatusReportV08.KeyType, global::ISO20022.Camt059001.NotificationToReceiveStatusReportV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt059001.NotificationToReceiveStatusReportV08.KeyType, global::ISO20022.Camt059001.NotificationToReceiveStatusReportV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.NtfctnToRcvStsRpt = key;
                     }
                     break;
                 case 50791:
                     {
                         KeyRef<global::ISO20022.Camt060001.AccountReportingRequestV07.KeyType, global::ISO20022.Camt060001.AccountReportingRequestV07> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt060001.AccountReportingRequestV07.KeyType, global::ISO20022.Camt060001.AccountReportingRequestV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt060001.AccountReportingRequestV07.KeyType, global::ISO20022.Camt060001.AccountReportingRequestV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.AcctRptgReq = key;
                     }
                     break;
                 case 50777:
                     {
                         KeyRef<global::ISO20022.Camt061001.PayInCallV02.KeyType, global::ISO20022.Camt061001.PayInCallV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt061001.PayInCallV02.KeyType, global::ISO20022.Camt061001.PayInCallV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt061001.PayInCallV02.KeyType, global::ISO20022.Camt061001.PayInCallV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.PayInCall = key;
                     }
                     break;
                 case 50753:
                     {
                         KeyRef<global::ISO20022.Camt062001.PayInScheduleV03.KeyType, global::ISO20022.Camt062001.PayInScheduleV03> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt062001.PayInScheduleV03.KeyType, global::ISO20022.Camt062001.PayInScheduleV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt062001.PayInScheduleV03.KeyType, global::ISO20022.Camt062001.PayInScheduleV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.PayInSchdl = key;
                     }
                     break;
                 case 50725:
                     {
                         KeyRef<global::ISO20022.Camt063001.PayInEventAcknowledgementV02.KeyType, global::ISO20022.Camt063001.PayInEventAcknowledgementV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt063001.PayInEventAcknowledgementV02.KeyType, global::ISO20022.Camt063001.PayInEventAcknowledgementV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt063001.PayInEventAcknowledgementV02.KeyType, global::ISO20022.Camt063001.PayInEventAcknowledgementV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.PayInEvtAck = key;
                     }
                     break;
                 case 50703:
                     {
                         KeyRef<global::ISO20022.Camt064001.LimitUtilisationJournalQueryV01.KeyType, global::ISO20022.Camt064001.LimitUtilisationJournalQueryV01> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt064001.LimitUtilisationJournalQueryV01.KeyType, global::ISO20022.Camt064001.LimitUtilisationJournalQueryV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt064001.LimitUtilisationJournalQueryV01.KeyType, global::ISO20022.Camt064001.LimitUtilisationJournalQueryV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.LmtUtlstnJrnlQry = key;
                     }
                     break;
                 case 50673:
                     {
                         KeyRef<global::ISO20022.Camt065001.LimitUtilisationJournalReportV01.KeyType, global::ISO20022.Camt065001.LimitUtilisationJournalReportV01> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt065001.LimitUtilisationJournalReportV01.KeyType, global::ISO20022.Camt065001.LimitUtilisationJournalReportV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt065001.LimitUtilisationJournalReportV01.KeyType, global::ISO20022.Camt065001.LimitUtilisationJournalReportV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.LmtUtlstnJrnlRpt = key;
                     }
                     break;
                 case 50601:
                     {
                         KeyRef<global::ISO20022.Camt066001.IntraBalanceMovementInstructionV02.KeyType, global::ISO20022.Camt066001.IntraBalanceMovementInstructionV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt066001.IntraBalanceMovementInstructionV02.KeyType, global::ISO20022.Camt066001.IntraBalanceMovementInstructionV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt066001.IntraBalanceMovementInstructionV02.KeyType, global::ISO20022.Camt066001.IntraBalanceMovementInstructionV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.IntraBalMvmntInstr = key;
                     }
                     break;
                 case 50503:
                     {
                         KeyRef<global::ISO20022.Camt067001.IntraBalanceMovementStatusAdviceV02.KeyType, global::ISO20022.Camt067001.IntraBalanceMovementStatusAdviceV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt067001.IntraBalanceMovementStatusAdviceV02.KeyType, global::ISO20022.Camt067001.IntraBalanceMovementStatusAdviceV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt067001.IntraBalanceMovementStatusAdviceV02.KeyType, global::ISO20022.Camt067001.IntraBalanceMovementStatusAdviceV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.IntraBalMvmntStsAdvc = key;
                     }
                     break;
                 case 50411:
                     {
                         KeyRef<global::ISO20022.Camt068001.IntraBalanceMovementConfirmationV02.KeyType, global::ISO20022.Camt068001.IntraBalanceMovementConfirmationV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt068001.IntraBalanceMovementConfirmationV02.KeyType, global::ISO20022.Camt068001.IntraBalanceMovementConfirmationV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt068001.IntraBalanceMovementConfirmationV02.KeyType, global::ISO20022.Camt068001.IntraBalanceMovementConfirmationV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.IntraBalMvmntConf = key;
                     }
                     break;
                 case 50329:
                     {
                         KeyRef<global::ISO20022.Camt069001.GetStandingOrderV05.KeyType, global::ISO20022.Camt069001.GetStandingOrderV05> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt069001.GetStandingOrderV05.KeyType, global::ISO20022.Camt069001.GetStandingOrderV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt069001.GetStandingOrderV05.KeyType, global::ISO20022.Camt069001.GetStandingOrderV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.GetStgOrdr = key;
                     }
                     break;
                 case 50273:
                     {
                         KeyRef<global::ISO20022.Camt070001.ReturnStandingOrderV06.KeyType, global::ISO20022.Camt070001.ReturnStandingOrderV06> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt070001.ReturnStandingOrderV06.KeyType, global::ISO20022.Camt070001.ReturnStandingOrderV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt070001.ReturnStandingOrderV06.KeyType, global::ISO20022.Camt070001.ReturnStandingOrderV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.RtrStgOrdr = key;
                     }
                     break;
                 case 50187:
                     {
                         KeyRef<global::ISO20022.Camt071001.DeleteStandingOrderV05.KeyType, global::ISO20022.Camt071001.DeleteStandingOrderV05> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt071001.DeleteStandingOrderV05.KeyType, global::ISO20022.Camt071001.DeleteStandingOrderV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt071001.DeleteStandingOrderV05.KeyType, global::ISO20022.Camt071001.DeleteStandingOrderV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.DelStgOrdr = key;
                     }
                     break;
                 case 50131:
                     {
                         KeyRef<global::ISO20022.Camt072001.IntraBalanceMovementModificationRequestV02.KeyType, global::ISO20022.Camt072001.IntraBalanceMovementModificationRequestV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt072001.IntraBalanceMovementModificationRequestV02.KeyType, global::ISO20022.Camt072001.IntraBalanceMovementModificationRequestV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt072001.IntraBalanceMovementModificationRequestV02.KeyType, global::ISO20022.Camt072001.IntraBalanceMovementModificationRequestV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.IntraBalMvmntModReq = key;
                     }
                     break;
                 case 50015:
                     {
                         KeyRef<global::ISO20022.Camt073001.IntraBalanceMovementModificationRequestStatusAdviceV02.KeyType, global::ISO20022.Camt073001.IntraBalanceMovementModificationRequestStatusAdviceV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt073001.IntraBalanceMovementModificationRequestStatusAdviceV02.KeyType, global::ISO20022.Camt073001.IntraBalanceMovementModificationRequestStatusAdviceV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt073001.IntraBalanceMovementModificationRequestStatusAdviceV02.KeyType, global::ISO20022.Camt073001.IntraBalanceMovementModificationRequestStatusAdviceV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.IntraBalMvmntModReqStsAdvc = key;
                     }
                     break;
                 case 49923:
                     {
                         KeyRef<global::ISO20022.Camt074001.IntraBalanceMovementCancellationRequestV02.KeyType, global::ISO20022.Camt074001.IntraBalanceMovementCancellationRequestV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt074001.IntraBalanceMovementCancellationRequestV02.KeyType, global::ISO20022.Camt074001.IntraBalanceMovementCancellationRequestV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt074001.IntraBalanceMovementCancellationRequestV02.KeyType, global::ISO20022.Camt074001.IntraBalanceMovementCancellationRequestV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.IntraBalMvmntCxlReq = key;
                     }
                     break;
                 case 49827:
                     {
                         KeyRef<global::ISO20022.Camt075001.IntraBalanceMovementCancellationRequestStatusAdviceV02.KeyType, global::ISO20022.Camt075001.IntraBalanceMovementCancellationRequestStatusAdviceV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt075001.IntraBalanceMovementCancellationRequestStatusAdviceV02.KeyType, global::ISO20022.Camt075001.IntraBalanceMovementCancellationRequestStatusAdviceV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt075001.IntraBalanceMovementCancellationRequestStatusAdviceV02.KeyType, global::ISO20022.Camt075001.IntraBalanceMovementCancellationRequestStatusAdviceV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.IntraBalMvmntCxlReqStsAdvc = key;
                     }
                     break;
                 case 49719:
                     {
                         KeyRef<global::ISO20022.Camt078001.IntraBalanceMovementQueryV02.KeyType, global::ISO20022.Camt078001.IntraBalanceMovementQueryV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt078001.IntraBalanceMovementQueryV02.KeyType, global::ISO20022.Camt078001.IntraBalanceMovementQueryV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt078001.IntraBalanceMovementQueryV02.KeyType, global::ISO20022.Camt078001.IntraBalanceMovementQueryV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.IntraBalMvmntQry = key;
                     }
                     break;
                 case 49595:
                     {
                         KeyRef<global::ISO20022.Camt079001.IntraBalanceMovementQueryResponseV02.KeyType, global::ISO20022.Camt079001.IntraBalanceMovementQueryResponseV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt079001.IntraBalanceMovementQueryResponseV02.KeyType, global::ISO20022.Camt079001.IntraBalanceMovementQueryResponseV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt079001.IntraBalanceMovementQueryResponseV02.KeyType, global::ISO20022.Camt079001.IntraBalanceMovementQueryResponseV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.IntraBalMvmntQryRspn = key;
                     }
                     break;
                 case 49493:
                     {
                         KeyRef<global::ISO20022.Camt080001.IntraBalanceMovementModificationQueryV02.KeyType, global::ISO20022.Camt080001.IntraBalanceMovementModificationQueryV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt080001.IntraBalanceMovementModificationQueryV02.KeyType, global::ISO20022.Camt080001.IntraBalanceMovementModificationQueryV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt080001.IntraBalanceMovementModificationQueryV02.KeyType, global::ISO20022.Camt080001.IntraBalanceMovementModificationQueryV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.IntraBalMvmntModQry = key;
                     }
                     break;
                 case 49375:
                     {
                         KeyRef<global::ISO20022.Camt081001.IntraBalanceMovementModificationReportV02.KeyType, global::ISO20022.Camt081001.IntraBalanceMovementModificationReportV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt081001.IntraBalanceMovementModificationReportV02.KeyType, global::ISO20022.Camt081001.IntraBalanceMovementModificationReportV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt081001.IntraBalanceMovementModificationReportV02.KeyType, global::ISO20022.Camt081001.IntraBalanceMovementModificationReportV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.IntraBalMvmntModRpt = key;
                     }
                     break;
                 case 49275:
                     {
                         KeyRef<global::ISO20022.Camt082001.IntraBalanceMovementCancellationQueryV02.KeyType, global::ISO20022.Camt082001.IntraBalanceMovementCancellationQueryV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt082001.IntraBalanceMovementCancellationQueryV02.KeyType, global::ISO20022.Camt082001.IntraBalanceMovementCancellationQueryV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt082001.IntraBalanceMovementCancellationQueryV02.KeyType, global::ISO20022.Camt082001.IntraBalanceMovementCancellationQueryV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.IntraBalMvmntCxlQry = key;
                     }
                     break;
                 case 49173:
                     {
                         KeyRef<global::ISO20022.Camt083001.IntraBalanceMovementCancellationReportV02.KeyType, global::ISO20022.Camt083001.IntraBalanceMovementCancellationReportV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt083001.IntraBalanceMovementCancellationReportV02.KeyType, global::ISO20022.Camt083001.IntraBalanceMovementCancellationReportV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt083001.IntraBalanceMovementCancellationReportV02.KeyType, global::ISO20022.Camt083001.IntraBalanceMovementCancellationReportV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.IntraBalMvmntCxlRpt = key;
                     }
                     break;
                 case 49043:
                     {
                         KeyRef<global::ISO20022.Camt084001.IntraBalanceMovementPostingReportV02.KeyType, global::ISO20022.Camt084001.IntraBalanceMovementPostingReportV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt084001.IntraBalanceMovementPostingReportV02.KeyType, global::ISO20022.Camt084001.IntraBalanceMovementPostingReportV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt084001.IntraBalanceMovementPostingReportV02.KeyType, global::ISO20022.Camt084001.IntraBalanceMovementPostingReportV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.IntraBalMvmntPstngRpt = key;
                     }
                     break;
                 case 48917:
                     {
                         KeyRef<global::ISO20022.Camt085001.IntraBalanceMovementPendingReportV02.KeyType, global::ISO20022.Camt085001.IntraBalanceMovementPendingReportV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt085001.IntraBalanceMovementPendingReportV02.KeyType, global::ISO20022.Camt085001.IntraBalanceMovementPendingReportV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt085001.IntraBalanceMovementPendingReportV02.KeyType, global::ISO20022.Camt085001.IntraBalanceMovementPendingReportV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.IntraBalMvmntPdgRpt = key;
                     }
                     break;
                 case 48707:
                     {
                         KeyRef<global::ISO20022.Camt086001.BankServicesBillingStatementV05.KeyType, global::ISO20022.Camt086001.BankServicesBillingStatementV05> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt086001.BankServicesBillingStatementV05.KeyType, global::ISO20022.Camt086001.BankServicesBillingStatementV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt086001.BankServicesBillingStatementV05.KeyType, global::ISO20022.Camt086001.BankServicesBillingStatementV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.BkSvcsBllgStmt = key;
                     }
                     break;
                 case 48649:
                     {
                         KeyRef<global::ISO20022.Camt087001.RequestToModifyPaymentV09.KeyType, global::ISO20022.Camt087001.RequestToModifyPaymentV09> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt087001.RequestToModifyPaymentV09.KeyType, global::ISO20022.Camt087001.RequestToModifyPaymentV09>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt087001.RequestToModifyPaymentV09.KeyType, global::ISO20022.Camt087001.RequestToModifyPaymentV09>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.ReqToModfyPmt = key;
                     }
                     break;
                 case 48471:
                     {
                         KeyRef<global::ISO20022.Camt088001.NetReportV03.KeyType, global::ISO20022.Camt088001.NetReportV03> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt088001.NetReportV03.KeyType, global::ISO20022.Camt088001.NetReportV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt088001.NetReportV03.KeyType, global::ISO20022.Camt088001.NetReportV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.NetRpt = key;
                     }
                     break;
                 case 48429:
                     {
                         KeyRef<global::ISO20022.Camt101001.CreateLimitV02.KeyType, global::ISO20022.Camt101001.CreateLimitV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt101001.CreateLimitV02.KeyType, global::ISO20022.Camt101001.CreateLimitV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt101001.CreateLimitV02.KeyType, global::ISO20022.Camt101001.CreateLimitV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.CretLmt = key;
                     }
                     break;
                 case 48375:
                     {
                         KeyRef<global::ISO20022.Camt102001.CreateStandingOrderV03.KeyType, global::ISO20022.Camt102001.CreateStandingOrderV03> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt102001.CreateStandingOrderV03.KeyType, global::ISO20022.Camt102001.CreateStandingOrderV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt102001.CreateStandingOrderV03.KeyType, global::ISO20022.Camt102001.CreateStandingOrderV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.CretStgOrdr = key;
                     }
                     break;
                 case 48321:
                     {
                         KeyRef<global::ISO20022.Camt103001.CreateReservationV03.KeyType, global::ISO20022.Camt103001.CreateReservationV03> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt103001.CreateReservationV03.KeyType, global::ISO20022.Camt103001.CreateReservationV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt103001.CreateReservationV03.KeyType, global::ISO20022.Camt103001.CreateReservationV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.CretRsvatn = key;
                     }
                     break;
                 case 48283:
                     {
                         KeyRef<global::ISO20022.Camt104001.CreateMemberV01.KeyType, global::ISO20022.Camt104001.CreateMemberV01> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt104001.CreateMemberV01.KeyType, global::ISO20022.Camt104001.CreateMemberV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt104001.CreateMemberV01.KeyType, global::ISO20022.Camt104001.CreateMemberV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.CretMmb = key;
                     }
                     break;
                 case 48201:
                     {
                         KeyRef<global::ISO20022.Camt105001.ChargesPaymentNotificationV03.KeyType, global::ISO20022.Camt105001.ChargesPaymentNotificationV03> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt105001.ChargesPaymentNotificationV03.KeyType, global::ISO20022.Camt105001.ChargesPaymentNotificationV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt105001.ChargesPaymentNotificationV03.KeyType, global::ISO20022.Camt105001.ChargesPaymentNotificationV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.ChrgsPmtNtfctn = key;
                     }
                     break;
                 case 48103:
                     {
                         KeyRef<global::ISO20022.Camt106001.ChargesPaymentRequestV03.KeyType, global::ISO20022.Camt106001.ChargesPaymentRequestV03> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt106001.ChargesPaymentRequestV03.KeyType, global::ISO20022.Camt106001.ChargesPaymentRequestV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt106001.ChargesPaymentRequestV03.KeyType, global::ISO20022.Camt106001.ChargesPaymentRequestV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.ChrgsPmtReq = key;
                     }
                     break;
                 case 48027:
                     {
                         KeyRef<global::ISO20022.Camt107001.ChequePresentmentNotificationV02.KeyType, global::ISO20022.Camt107001.ChequePresentmentNotificationV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt107001.ChequePresentmentNotificationV02.KeyType, global::ISO20022.Camt107001.ChequePresentmentNotificationV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt107001.ChequePresentmentNotificationV02.KeyType, global::ISO20022.Camt107001.ChequePresentmentNotificationV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.ChqPresntmntNtfctn = key;
                     }
                     break;
                 case 47953:
                     {
                         KeyRef<global::ISO20022.Camt108001.ChequeCancellationOrStopRequestV02.KeyType, global::ISO20022.Camt108001.ChequeCancellationOrStopRequestV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt108001.ChequeCancellationOrStopRequestV02.KeyType, global::ISO20022.Camt108001.ChequeCancellationOrStopRequestV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt108001.ChequeCancellationOrStopRequestV02.KeyType, global::ISO20022.Camt108001.ChequeCancellationOrStopRequestV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.ChqCxlOrStopReq = key;
                     }
                     break;
                 case 47879:
                     {
                         KeyRef<global::ISO20022.Camt109001.ChequeCancellationOrStopReportV02.KeyType, global::ISO20022.Camt109001.ChequeCancellationOrStopReportV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt109001.ChequeCancellationOrStopReportV02.KeyType, global::ISO20022.Camt109001.ChequeCancellationOrStopReportV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt109001.ChequeCancellationOrStopReportV02.KeyType, global::ISO20022.Camt109001.ChequeCancellationOrStopReportV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.ChqCxlOrStopRpt = key;
                     }
                     break;
                 case 47749:
                     {
                         KeyRef<global::ISO20022.Camt110001.InvestigationRequestV01.KeyType, global::ISO20022.Camt110001.InvestigationRequestV01> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt110001.InvestigationRequestV01.KeyType, global::ISO20022.Camt110001.InvestigationRequestV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt110001.InvestigationRequestV01.KeyType, global::ISO20022.Camt110001.InvestigationRequestV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.InvstgtnReq = key;
                     }
                     break;
                 case 47469:
                     {
                         KeyRef<global::ISO20022.Camt111001.InvestigationResponseV02.KeyType, global::ISO20022.Camt111001.InvestigationResponseV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt111001.InvestigationResponseV02.KeyType, global::ISO20022.Camt111001.InvestigationResponseV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt111001.InvestigationResponseV02.KeyType, global::ISO20022.Camt111001.InvestigationResponseV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.InvstgtnRspn = key;
                     }
                     break;
@@ -5916,23 +5316,23 @@ internal sealed class ISO20022TypeModel
         }
         if (value.SysEvtNtfctn is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Admi004001.SystemEventNotificationV02.KeyType, global::ISO20022.Admi004001.SystemEventNotificationV02>>(76729, SerializerFeatures.CategoryRepeated, value.SysEvtNtfctn.Value, ISO20022DM);
+            state.WriteMessage<KeyRef<global::ISO20022.Admi004001.SystemEventNotificationV02.KeyType, global::ISO20022.Admi004001.SystemEventNotificationV02>>(76729, SerializerFeatures.CategoryRepeated, value.SysEvtNtfctn.Value, ISO20022admiDM);
         }
         if (value.RptQryReq is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Admi005001.ReportQueryRequestV02.KeyType, global::ISO20022.Admi005001.ReportQueryRequestV02>>(76717, SerializerFeatures.CategoryRepeated, value.RptQryReq.Value, ISO20022DM);
+            state.WriteMessage<KeyRef<global::ISO20022.Admi005001.ReportQueryRequestV02.KeyType, global::ISO20022.Admi005001.ReportQueryRequestV02>>(76717, SerializerFeatures.CategoryRepeated, value.RptQryReq.Value, ISO20022admiDM);
         }
         if (value.RsndReq is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Admi006001.ResendRequestV01.KeyType, global::ISO20022.Admi006001.ResendRequestV01>>(76641, SerializerFeatures.CategoryRepeated, value.RsndReq.Value, ISO20022DM);
+            state.WriteMessage<KeyRef<global::ISO20022.Admi006001.ResendRequestV01.KeyType, global::ISO20022.Admi006001.ResendRequestV01>>(76641, SerializerFeatures.CategoryRepeated, value.RsndReq.Value, ISO20022admiDM);
         }
         if (value.RctAck is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Admi007001.ReceiptAcknowledgementV01.KeyType, global::ISO20022.Admi007001.ReceiptAcknowledgementV01>>(76615, SerializerFeatures.CategoryRepeated, value.RctAck.Value, ISO20022DM);
+            state.WriteMessage<KeyRef<global::ISO20022.Admi007001.ReceiptAcknowledgementV01.KeyType, global::ISO20022.Admi007001.ReceiptAcknowledgementV01>>(76615, SerializerFeatures.CategoryRepeated, value.RctAck.Value, ISO20022admiDM);
         }
         if (value.NtfctnOfCrspdc is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Admi024001.NotificationOfCorrespondenceV01.KeyType, global::ISO20022.Admi024001.NotificationOfCorrespondenceV01>>(76565, SerializerFeatures.CategoryRepeated, value.NtfctnOfCrspdc.Value, ISO20022DM);
+            state.WriteMessage<KeyRef<global::ISO20022.Admi024001.NotificationOfCorrespondenceV01.KeyType, global::ISO20022.Admi024001.NotificationOfCorrespondenceV01>>(76565, SerializerFeatures.CategoryRepeated, value.NtfctnOfCrspdc.Value, ISO20022admiDM);
         }
         if (value.InfReqOpng is not null)
         {
@@ -6604,379 +6004,379 @@ internal sealed class ISO20022TypeModel
         }
         if (value.GetAcct is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt003001.GetAccountV08.KeyType, global::ISO20022.Camt003001.GetAccountV08>>(56387, SerializerFeatures.CategoryRepeated, value.GetAcct.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt003001.GetAccountV08.KeyType, global::ISO20022.Camt003001.GetAccountV08>>(56387, SerializerFeatures.CategoryRepeated, value.GetAcct.Value, ISO20022camtDM);
         }
         if (value.RtrAcct is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt004001.ReturnAccountV10.KeyType, global::ISO20022.Camt004001.ReturnAccountV10>>(56309, SerializerFeatures.CategoryRepeated, value.RtrAcct.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt004001.ReturnAccountV10.KeyType, global::ISO20022.Camt004001.ReturnAccountV10>>(56309, SerializerFeatures.CategoryRepeated, value.RtrAcct.Value, ISO20022camtDM);
         }
         if (value.GetTx is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt005001.GetTransactionV11.KeyType, global::ISO20022.Camt005001.GetTransactionV11>>(56133, SerializerFeatures.CategoryRepeated, value.GetTx.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt005001.GetTransactionV11.KeyType, global::ISO20022.Camt005001.GetTransactionV11>>(56133, SerializerFeatures.CategoryRepeated, value.GetTx.Value, ISO20022camtDM);
         }
         if (value.RtrTx is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt006001.ReturnTransactionV11.KeyType, global::ISO20022.Camt006001.ReturnTransactionV11>>(56047, SerializerFeatures.CategoryRepeated, value.RtrTx.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt006001.ReturnTransactionV11.KeyType, global::ISO20022.Camt006001.ReturnTransactionV11>>(56047, SerializerFeatures.CategoryRepeated, value.RtrTx.Value, ISO20022camtDM);
         }
         if (value.ModfyTx is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt007001.ModifyTransactionV10.KeyType, global::ISO20022.Camt007001.ModifyTransactionV10>>(55903, SerializerFeatures.CategoryRepeated, value.ModfyTx.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt007001.ModifyTransactionV10.KeyType, global::ISO20022.Camt007001.ModifyTransactionV10>>(55903, SerializerFeatures.CategoryRepeated, value.ModfyTx.Value, ISO20022camtDM);
         }
         if (value.CclTx is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt008001.CancelTransactionV11.KeyType, global::ISO20022.Camt008001.CancelTransactionV11>>(55805, SerializerFeatures.CategoryRepeated, value.CclTx.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt008001.CancelTransactionV11.KeyType, global::ISO20022.Camt008001.CancelTransactionV11>>(55805, SerializerFeatures.CategoryRepeated, value.CclTx.Value, ISO20022camtDM);
         }
         if (value.GetLmt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt009001.GetLimitV08.KeyType, global::ISO20022.Camt009001.GetLimitV08>>(55757, SerializerFeatures.CategoryRepeated, value.GetLmt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt009001.GetLimitV08.KeyType, global::ISO20022.Camt009001.GetLimitV08>>(55757, SerializerFeatures.CategoryRepeated, value.GetLmt.Value, ISO20022camtDM);
         }
         if (value.RtrLmt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt010001.ReturnLimitV09.KeyType, global::ISO20022.Camt010001.ReturnLimitV09>>(55711, SerializerFeatures.CategoryRepeated, value.RtrLmt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt010001.ReturnLimitV09.KeyType, global::ISO20022.Camt010001.ReturnLimitV09>>(55711, SerializerFeatures.CategoryRepeated, value.RtrLmt.Value, ISO20022camtDM);
         }
         if (value.ModfyLmt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt011001.ModifyLimitV08.KeyType, global::ISO20022.Camt011001.ModifyLimitV08>>(55641, SerializerFeatures.CategoryRepeated, value.ModfyLmt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt011001.ModifyLimitV08.KeyType, global::ISO20022.Camt011001.ModifyLimitV08>>(55641, SerializerFeatures.CategoryRepeated, value.ModfyLmt.Value, ISO20022camtDM);
         }
         if (value.DelLmt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt012001.DeleteLimitV08.KeyType, global::ISO20022.Camt012001.DeleteLimitV08>>(55559, SerializerFeatures.CategoryRepeated, value.DelLmt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt012001.DeleteLimitV08.KeyType, global::ISO20022.Camt012001.DeleteLimitV08>>(55559, SerializerFeatures.CategoryRepeated, value.DelLmt.Value, ISO20022camtDM);
         }
         if (value.GetMmb is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt013001.GetMemberV04.KeyType, global::ISO20022.Camt013001.GetMemberV04>>(55519, SerializerFeatures.CategoryRepeated, value.GetMmb.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt013001.GetMemberV04.KeyType, global::ISO20022.Camt013001.GetMemberV04>>(55519, SerializerFeatures.CategoryRepeated, value.GetMmb.Value, ISO20022camtDM);
         }
         if (value.RtrMmb is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt014001.ReturnMemberV05.KeyType, global::ISO20022.Camt014001.ReturnMemberV05>>(55497, SerializerFeatures.CategoryRepeated, value.RtrMmb.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt014001.ReturnMemberV05.KeyType, global::ISO20022.Camt014001.ReturnMemberV05>>(55497, SerializerFeatures.CategoryRepeated, value.RtrMmb.Value, ISO20022camtDM);
         }
         if (value.ModfyMmb is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt015001.ModifyMemberV04.KeyType, global::ISO20022.Camt015001.ModifyMemberV04>>(55437, SerializerFeatures.CategoryRepeated, value.ModfyMmb.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt015001.ModifyMemberV04.KeyType, global::ISO20022.Camt015001.ModifyMemberV04>>(55437, SerializerFeatures.CategoryRepeated, value.ModfyMmb.Value, ISO20022camtDM);
         }
         if (value.GetCcyXchgRate is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt016001.GetCurrencyExchangeRateV04.KeyType, global::ISO20022.Camt016001.GetCurrencyExchangeRateV04>>(55409, SerializerFeatures.CategoryRepeated, value.GetCcyXchgRate.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt016001.GetCurrencyExchangeRateV04.KeyType, global::ISO20022.Camt016001.GetCurrencyExchangeRateV04>>(55409, SerializerFeatures.CategoryRepeated, value.GetCcyXchgRate.Value, ISO20022camtDM);
         }
         if (value.RtrCcyXchgRate is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt017001.ReturnCurrencyExchangeRateV05.KeyType, global::ISO20022.Camt017001.ReturnCurrencyExchangeRateV05>>(55395, SerializerFeatures.CategoryRepeated, value.RtrCcyXchgRate.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt017001.ReturnCurrencyExchangeRateV05.KeyType, global::ISO20022.Camt017001.ReturnCurrencyExchangeRateV05>>(55395, SerializerFeatures.CategoryRepeated, value.RtrCcyXchgRate.Value, ISO20022camtDM);
         }
         if (value.GetBizDayInf is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt018001.GetBusinessDayInformationV05.KeyType, global::ISO20022.Camt018001.GetBusinessDayInformationV05>>(55355, SerializerFeatures.CategoryRepeated, value.GetBizDayInf.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt018001.GetBusinessDayInformationV05.KeyType, global::ISO20022.Camt018001.GetBusinessDayInformationV05>>(55355, SerializerFeatures.CategoryRepeated, value.GetBizDayInf.Value, ISO20022camtDM);
         }
         if (value.RtrBizDayInf is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt019001.ReturnBusinessDayInformationV07.KeyType, global::ISO20022.Camt019001.ReturnBusinessDayInformationV07>>(55317, SerializerFeatures.CategoryRepeated, value.RtrBizDayInf.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt019001.ReturnBusinessDayInformationV07.KeyType, global::ISO20022.Camt019001.ReturnBusinessDayInformationV07>>(55317, SerializerFeatures.CategoryRepeated, value.RtrBizDayInf.Value, ISO20022camtDM);
         }
         if (value.GetGnlBizInf is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt020001.GetGeneralBusinessInformationV04.KeyType, global::ISO20022.Camt020001.GetGeneralBusinessInformationV04>>(55277, SerializerFeatures.CategoryRepeated, value.GetGnlBizInf.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt020001.GetGeneralBusinessInformationV04.KeyType, global::ISO20022.Camt020001.GetGeneralBusinessInformationV04>>(55277, SerializerFeatures.CategoryRepeated, value.GetGnlBizInf.Value, ISO20022camtDM);
         }
         if (value.RtrGnlBizInf is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt021001.ReturnGeneralBusinessInformationV06.KeyType, global::ISO20022.Camt021001.ReturnGeneralBusinessInformationV06>>(55259, SerializerFeatures.CategoryRepeated, value.RtrGnlBizInf.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt021001.ReturnGeneralBusinessInformationV06.KeyType, global::ISO20022.Camt021001.ReturnGeneralBusinessInformationV06>>(55259, SerializerFeatures.CategoryRepeated, value.RtrGnlBizInf.Value, ISO20022camtDM);
         }
         if (value.BckpPmt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt023001.BackupPaymentV07.KeyType, global::ISO20022.Camt023001.BackupPaymentV07>>(55209, SerializerFeatures.CategoryRepeated, value.BckpPmt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt023001.BackupPaymentV07.KeyType, global::ISO20022.Camt023001.BackupPaymentV07>>(55209, SerializerFeatures.CategoryRepeated, value.BckpPmt.Value, ISO20022camtDM);
         }
         if (value.ModfyStgOrdr is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt024001.ModifyStandingOrderV08.KeyType, global::ISO20022.Camt024001.ModifyStandingOrderV08>>(55189, SerializerFeatures.CategoryRepeated, value.ModfyStgOrdr.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt024001.ModifyStandingOrderV08.KeyType, global::ISO20022.Camt024001.ModifyStandingOrderV08>>(55189, SerializerFeatures.CategoryRepeated, value.ModfyStgOrdr.Value, ISO20022camtDM);
         }
         if (value.Rct is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt025001.ReceiptV09.KeyType, global::ISO20022.Camt025001.ReceiptV09>>(55129, SerializerFeatures.CategoryRepeated, value.Rct.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt025001.ReceiptV09.KeyType, global::ISO20022.Camt025001.ReceiptV09>>(55129, SerializerFeatures.CategoryRepeated, value.Rct.Value, ISO20022camtDM);
         }
         if (value.UblToApply is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt026001.UnableToApplyV10.KeyType, global::ISO20022.Camt026001.UnableToApplyV10>>(55059, SerializerFeatures.CategoryRepeated, value.UblToApply.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt026001.UnableToApplyV10.KeyType, global::ISO20022.Camt026001.UnableToApplyV10>>(55059, SerializerFeatures.CategoryRepeated, value.UblToApply.Value, ISO20022camtDM);
         }
         if (value.ClmNonRct is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt027001.ClaimNonReceiptV10.KeyType, global::ISO20022.Camt027001.ClaimNonReceiptV10>>(54711, SerializerFeatures.CategoryRepeated, value.ClmNonRct.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt027001.ClaimNonReceiptV10.KeyType, global::ISO20022.Camt027001.ClaimNonReceiptV10>>(54711, SerializerFeatures.CategoryRepeated, value.ClmNonRct.Value, ISO20022camtDM);
         }
         if (value.AddtlPmtInf is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt028001.AdditionalPaymentInformationV12.KeyType, global::ISO20022.Camt028001.AdditionalPaymentInformationV12>>(54495, SerializerFeatures.CategoryRepeated, value.AddtlPmtInf.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt028001.AdditionalPaymentInformationV12.KeyType, global::ISO20022.Camt028001.AdditionalPaymentInformationV12>>(54495, SerializerFeatures.CategoryRepeated, value.AddtlPmtInf.Value, ISO20022camtDM);
         }
         if (value.RsltnOfInvstgtn is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt029001.ResolutionOfInvestigationV13.KeyType, global::ISO20022.Camt029001.ResolutionOfInvestigationV13>>(54455, SerializerFeatures.CategoryRepeated, value.RsltnOfInvstgtn.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt029001.ResolutionOfInvestigationV13.KeyType, global::ISO20022.Camt029001.ResolutionOfInvestigationV13>>(54455, SerializerFeatures.CategoryRepeated, value.RsltnOfInvstgtn.Value, ISO20022camtDM);
         }
         if (value.NtfctnOfCaseAssgnmt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt030001.NotificationOfCaseAssignmentV06.KeyType, global::ISO20022.Camt030001.NotificationOfCaseAssignmentV06>>(54227, SerializerFeatures.CategoryRepeated, value.NtfctnOfCaseAssgnmt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt030001.NotificationOfCaseAssignmentV06.KeyType, global::ISO20022.Camt030001.NotificationOfCaseAssignmentV06>>(54227, SerializerFeatures.CategoryRepeated, value.NtfctnOfCaseAssgnmt.Value, ISO20022camtDM);
         }
         if (value.RjctInvstgtn is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt031001.RejectInvestigationV07.KeyType, global::ISO20022.Camt031001.RejectInvestigationV07>>(54189, SerializerFeatures.CategoryRepeated, value.RjctInvstgtn.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt031001.RejectInvestigationV07.KeyType, global::ISO20022.Camt031001.RejectInvestigationV07>>(54189, SerializerFeatures.CategoryRepeated, value.RjctInvstgtn.Value, ISO20022camtDM);
         }
         if (value.CclCaseAssgnmt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt032001.CancelCaseAssignmentV05.KeyType, global::ISO20022.Camt032001.CancelCaseAssignmentV05>>(54091, SerializerFeatures.CategoryRepeated, value.CclCaseAssgnmt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt032001.CancelCaseAssignmentV05.KeyType, global::ISO20022.Camt032001.CancelCaseAssignmentV05>>(54091, SerializerFeatures.CategoryRepeated, value.CclCaseAssgnmt.Value, ISO20022camtDM);
         }
         if (value.ReqForDplct is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt033001.RequestForDuplicateV07.KeyType, global::ISO20022.Camt033001.RequestForDuplicateV07>>(54079, SerializerFeatures.CategoryRepeated, value.ReqForDplct.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt033001.RequestForDuplicateV07.KeyType, global::ISO20022.Camt033001.RequestForDuplicateV07>>(54079, SerializerFeatures.CategoryRepeated, value.ReqForDplct.Value, ISO20022camtDM);
         }
         if (value.Dplct is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt034001.DuplicateV07.KeyType, global::ISO20022.Camt034001.DuplicateV07>>(53989, SerializerFeatures.CategoryRepeated, value.Dplct.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt034001.DuplicateV07.KeyType, global::ISO20022.Camt034001.DuplicateV07>>(53989, SerializerFeatures.CategoryRepeated, value.Dplct.Value, ISO20022camtDM);
         }
         if (value.PrtryFrmtInvstgtn is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt035001.ProprietaryFormatInvestigationV06.KeyType, global::ISO20022.Camt035001.ProprietaryFormatInvestigationV06>>(53963, SerializerFeatures.CategoryRepeated, value.PrtryFrmtInvstgtn.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt035001.ProprietaryFormatInvestigationV06.KeyType, global::ISO20022.Camt035001.ProprietaryFormatInvestigationV06>>(53963, SerializerFeatures.CategoryRepeated, value.PrtryFrmtInvstgtn.Value, ISO20022camtDM);
         }
         if (value.DbtAuthstnRspn is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt036001.DebitAuthorisationResponseV06.KeyType, global::ISO20022.Camt036001.DebitAuthorisationResponseV06>>(53875, SerializerFeatures.CategoryRepeated, value.DbtAuthstnRspn.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt036001.DebitAuthorisationResponseV06.KeyType, global::ISO20022.Camt036001.DebitAuthorisationResponseV06>>(53875, SerializerFeatures.CategoryRepeated, value.DbtAuthstnRspn.Value, ISO20022camtDM);
         }
         if (value.DbtAuthstnReq is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt037001.DebitAuthorisationRequestV10.KeyType, global::ISO20022.Camt037001.DebitAuthorisationRequestV10>>(53721, SerializerFeatures.CategoryRepeated, value.DbtAuthstnReq.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt037001.DebitAuthorisationRequestV10.KeyType, global::ISO20022.Camt037001.DebitAuthorisationRequestV10>>(53721, SerializerFeatures.CategoryRepeated, value.DbtAuthstnReq.Value, ISO20022camtDM);
         }
         if (value.CaseStsRptReq is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt038001.CaseStatusReportRequestV05.KeyType, global::ISO20022.Camt038001.CaseStatusReportRequestV05>>(53619, SerializerFeatures.CategoryRepeated, value.CaseStsRptReq.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt038001.CaseStatusReportRequestV05.KeyType, global::ISO20022.Camt038001.CaseStatusReportRequestV05>>(53619, SerializerFeatures.CategoryRepeated, value.CaseStsRptReq.Value, ISO20022camtDM);
         }
         if (value.CaseStsRpt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt039001.CaseStatusReportV06.KeyType, global::ISO20022.Camt039001.CaseStatusReportV06>>(53565, SerializerFeatures.CategoryRepeated, value.CaseStsRpt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt039001.CaseStatusReportV06.KeyType, global::ISO20022.Camt039001.CaseStatusReportV06>>(53565, SerializerFeatures.CategoryRepeated, value.CaseStsRpt.Value, ISO20022camtDM);
         }
         if (value.FndEstmtdCshFcstRpt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt040001.FundEstimatedCashForecastReportV04.KeyType, global::ISO20022.Camt040001.FundEstimatedCashForecastReportV04>>(53519, SerializerFeatures.CategoryRepeated, value.FndEstmtdCshFcstRpt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt040001.FundEstimatedCashForecastReportV04.KeyType, global::ISO20022.Camt040001.FundEstimatedCashForecastReportV04>>(53519, SerializerFeatures.CategoryRepeated, value.FndEstmtdCshFcstRpt.Value, ISO20022camtDM);
         }
         if (value.FndConfdCshFcstRpt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt041001.FundConfirmedCashForecastReportV04.KeyType, global::ISO20022.Camt041001.FundConfirmedCashForecastReportV04>>(53453, SerializerFeatures.CategoryRepeated, value.FndConfdCshFcstRpt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt041001.FundConfirmedCashForecastReportV04.KeyType, global::ISO20022.Camt041001.FundConfirmedCashForecastReportV04>>(53453, SerializerFeatures.CategoryRepeated, value.FndConfdCshFcstRpt.Value, ISO20022camtDM);
         }
         if (value.FndDtldEstmtdCshFcstRpt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt042001.FundDetailedEstimatedCashForecastReportV04.KeyType, global::ISO20022.Camt042001.FundDetailedEstimatedCashForecastReportV04>>(53379, SerializerFeatures.CategoryRepeated, value.FndDtldEstmtdCshFcstRpt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt042001.FundDetailedEstimatedCashForecastReportV04.KeyType, global::ISO20022.Camt042001.FundDetailedEstimatedCashForecastReportV04>>(53379, SerializerFeatures.CategoryRepeated, value.FndDtldEstmtdCshFcstRpt.Value, ISO20022camtDM);
         }
         if (value.FndDtldConfdCshFcstRpt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt043001.FundDetailedConfirmedCashForecastReportV04.KeyType, global::ISO20022.Camt043001.FundDetailedConfirmedCashForecastReportV04>>(53279, SerializerFeatures.CategoryRepeated, value.FndDtldConfdCshFcstRpt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt043001.FundDetailedConfirmedCashForecastReportV04.KeyType, global::ISO20022.Camt043001.FundDetailedConfirmedCashForecastReportV04>>(53279, SerializerFeatures.CategoryRepeated, value.FndDtldConfdCshFcstRpt.Value, ISO20022camtDM);
         }
         if (value.FndConfdCshFcstRptCxl is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt044001.FundConfirmedCashForecastReportCancellationV03.KeyType, global::ISO20022.Camt044001.FundConfirmedCashForecastReportCancellationV03>>(53187, SerializerFeatures.CategoryRepeated, value.FndConfdCshFcstRptCxl.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt044001.FundConfirmedCashForecastReportCancellationV03.KeyType, global::ISO20022.Camt044001.FundConfirmedCashForecastReportCancellationV03>>(53187, SerializerFeatures.CategoryRepeated, value.FndConfdCshFcstRptCxl.Value, ISO20022camtDM);
         }
         if (value.FndDtldConfdCshFcstRptCxl is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt045001.FundDetailedConfirmedCashForecastReportCancellationV03.KeyType, global::ISO20022.Camt045001.FundDetailedConfirmedCashForecastReportCancellationV03>>(53111, SerializerFeatures.CategoryRepeated, value.FndDtldConfdCshFcstRptCxl.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt045001.FundDetailedConfirmedCashForecastReportCancellationV03.KeyType, global::ISO20022.Camt045001.FundDetailedConfirmedCashForecastReportCancellationV03>>(53111, SerializerFeatures.CategoryRepeated, value.FndDtldConfdCshFcstRptCxl.Value, ISO20022camtDM);
         }
         if (value.GetRsvatn is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt046001.GetReservationV08.KeyType, global::ISO20022.Camt046001.GetReservationV08>>(53023, SerializerFeatures.CategoryRepeated, value.GetRsvatn.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt046001.GetReservationV08.KeyType, global::ISO20022.Camt046001.GetReservationV08>>(53023, SerializerFeatures.CategoryRepeated, value.GetRsvatn.Value, ISO20022camtDM);
         }
         if (value.RtrRsvatn is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt047001.ReturnReservationV08.KeyType, global::ISO20022.Camt047001.ReturnReservationV08>>(52985, SerializerFeatures.CategoryRepeated, value.RtrRsvatn.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt047001.ReturnReservationV08.KeyType, global::ISO20022.Camt047001.ReturnReservationV08>>(52985, SerializerFeatures.CategoryRepeated, value.RtrRsvatn.Value, ISO20022camtDM);
         }
         if (value.ModfyRsvatn is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt048001.ModifyReservationV07.KeyType, global::ISO20022.Camt048001.ModifyReservationV07>>(52907, SerializerFeatures.CategoryRepeated, value.ModfyRsvatn.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt048001.ModifyReservationV07.KeyType, global::ISO20022.Camt048001.ModifyReservationV07>>(52907, SerializerFeatures.CategoryRepeated, value.ModfyRsvatn.Value, ISO20022camtDM);
         }
         if (value.DelRsvatn is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt049001.DeleteReservationV07.KeyType, global::ISO20022.Camt049001.DeleteReservationV07>>(52843, SerializerFeatures.CategoryRepeated, value.DelRsvatn.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt049001.DeleteReservationV07.KeyType, global::ISO20022.Camt049001.DeleteReservationV07>>(52843, SerializerFeatures.CategoryRepeated, value.DelRsvatn.Value, ISO20022camtDM);
         }
         if (value.LqdtyCdtTrf is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt050001.LiquidityCreditTransferV07.KeyType, global::ISO20022.Camt050001.LiquidityCreditTransferV07>>(52813, SerializerFeatures.CategoryRepeated, value.LqdtyCdtTrf.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt050001.LiquidityCreditTransferV07.KeyType, global::ISO20022.Camt050001.LiquidityCreditTransferV07>>(52813, SerializerFeatures.CategoryRepeated, value.LqdtyCdtTrf.Value, ISO20022camtDM);
         }
         if (value.LqdtyDbtTrf is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt051001.LiquidityDebitTransferV07.KeyType, global::ISO20022.Camt051001.LiquidityDebitTransferV07>>(52763, SerializerFeatures.CategoryRepeated, value.LqdtyDbtTrf.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt051001.LiquidityDebitTransferV07.KeyType, global::ISO20022.Camt051001.LiquidityDebitTransferV07>>(52763, SerializerFeatures.CategoryRepeated, value.LqdtyDbtTrf.Value, ISO20022camtDM);
         }
         if (value.BkToCstmrAcctRpt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt052001.BankToCustomerAccountReportV13.KeyType, global::ISO20022.Camt052001.BankToCustomerAccountReportV13>>(52413, SerializerFeatures.CategoryRepeated, value.BkToCstmrAcctRpt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt052001.BankToCustomerAccountReportV13.KeyType, global::ISO20022.Camt052001.BankToCustomerAccountReportV13>>(52413, SerializerFeatures.CategoryRepeated, value.BkToCstmrAcctRpt.Value, ISO20022camtDM);
         }
         if (value.BkToCstmrStmt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt053001.BankToCustomerStatementV13.KeyType, global::ISO20022.Camt053001.BankToCustomerStatementV13>>(52063, SerializerFeatures.CategoryRepeated, value.BkToCstmrStmt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt053001.BankToCustomerStatementV13.KeyType, global::ISO20022.Camt053001.BankToCustomerStatementV13>>(52063, SerializerFeatures.CategoryRepeated, value.BkToCstmrStmt.Value, ISO20022camtDM);
         }
         if (value.BkToCstmrDbtCdtNtfctn is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt054001.BankToCustomerDebitCreditNotificationV13.KeyType, global::ISO20022.Camt054001.BankToCustomerDebitCreditNotificationV13>>(51719, SerializerFeatures.CategoryRepeated, value.BkToCstmrDbtCdtNtfctn.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt054001.BankToCustomerDebitCreditNotificationV13.KeyType, global::ISO20022.Camt054001.BankToCustomerDebitCreditNotificationV13>>(51719, SerializerFeatures.CategoryRepeated, value.BkToCstmrDbtCdtNtfctn.Value, ISO20022camtDM);
         }
         if (value.CstmrPmtCxlReq is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt055001.CustomerPaymentCancellationRequestV12.KeyType, global::ISO20022.Camt055001.CustomerPaymentCancellationRequestV12>>(51549, SerializerFeatures.CategoryRepeated, value.CstmrPmtCxlReq.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt055001.CustomerPaymentCancellationRequestV12.KeyType, global::ISO20022.Camt055001.CustomerPaymentCancellationRequestV12>>(51549, SerializerFeatures.CategoryRepeated, value.CstmrPmtCxlReq.Value, ISO20022camtDM);
         }
         if (value.FIToFIPmtCxlReq is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt056001.FIToFIPaymentCancellationRequestV11.KeyType, global::ISO20022.Camt056001.FIToFIPaymentCancellationRequestV11>>(51393, SerializerFeatures.CategoryRepeated, value.FIToFIPmtCxlReq.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt056001.FIToFIPaymentCancellationRequestV11.KeyType, global::ISO20022.Camt056001.FIToFIPaymentCancellationRequestV11>>(51393, SerializerFeatures.CategoryRepeated, value.FIToFIPmtCxlReq.Value, ISO20022camtDM);
         }
         if (value.NtfctnToRcv is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt057001.NotificationToReceiveV08.KeyType, global::ISO20022.Camt057001.NotificationToReceiveV08>>(51255, SerializerFeatures.CategoryRepeated, value.NtfctnToRcv.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt057001.NotificationToReceiveV08.KeyType, global::ISO20022.Camt057001.NotificationToReceiveV08>>(51255, SerializerFeatures.CategoryRepeated, value.NtfctnToRcv.Value, ISO20022camtDM);
         }
         if (value.NtfctnToRcvCxlAdvc is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt058001.NotificationToReceiveCancellationAdviceV09.KeyType, global::ISO20022.Camt058001.NotificationToReceiveCancellationAdviceV09>>(51107, SerializerFeatures.CategoryRepeated, value.NtfctnToRcvCxlAdvc.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt058001.NotificationToReceiveCancellationAdviceV09.KeyType, global::ISO20022.Camt058001.NotificationToReceiveCancellationAdviceV09>>(51107, SerializerFeatures.CategoryRepeated, value.NtfctnToRcvCxlAdvc.Value, ISO20022camtDM);
         }
         if (value.NtfctnToRcvStsRpt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt059001.NotificationToReceiveStatusReportV08.KeyType, global::ISO20022.Camt059001.NotificationToReceiveStatusReportV08>>(50959, SerializerFeatures.CategoryRepeated, value.NtfctnToRcvStsRpt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt059001.NotificationToReceiveStatusReportV08.KeyType, global::ISO20022.Camt059001.NotificationToReceiveStatusReportV08>>(50959, SerializerFeatures.CategoryRepeated, value.NtfctnToRcvStsRpt.Value, ISO20022camtDM);
         }
         if (value.AcctRptgReq is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt060001.AccountReportingRequestV07.KeyType, global::ISO20022.Camt060001.AccountReportingRequestV07>>(50791, SerializerFeatures.CategoryRepeated, value.AcctRptgReq.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt060001.AccountReportingRequestV07.KeyType, global::ISO20022.Camt060001.AccountReportingRequestV07>>(50791, SerializerFeatures.CategoryRepeated, value.AcctRptgReq.Value, ISO20022camtDM);
         }
         if (value.PayInCall is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt061001.PayInCallV02.KeyType, global::ISO20022.Camt061001.PayInCallV02>>(50777, SerializerFeatures.CategoryRepeated, value.PayInCall.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt061001.PayInCallV02.KeyType, global::ISO20022.Camt061001.PayInCallV02>>(50777, SerializerFeatures.CategoryRepeated, value.PayInCall.Value, ISO20022camtDM);
         }
         if (value.PayInSchdl is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt062001.PayInScheduleV03.KeyType, global::ISO20022.Camt062001.PayInScheduleV03>>(50753, SerializerFeatures.CategoryRepeated, value.PayInSchdl.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt062001.PayInScheduleV03.KeyType, global::ISO20022.Camt062001.PayInScheduleV03>>(50753, SerializerFeatures.CategoryRepeated, value.PayInSchdl.Value, ISO20022camtDM);
         }
         if (value.PayInEvtAck is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt063001.PayInEventAcknowledgementV02.KeyType, global::ISO20022.Camt063001.PayInEventAcknowledgementV02>>(50725, SerializerFeatures.CategoryRepeated, value.PayInEvtAck.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt063001.PayInEventAcknowledgementV02.KeyType, global::ISO20022.Camt063001.PayInEventAcknowledgementV02>>(50725, SerializerFeatures.CategoryRepeated, value.PayInEvtAck.Value, ISO20022camtDM);
         }
         if (value.LmtUtlstnJrnlQry is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt064001.LimitUtilisationJournalQueryV01.KeyType, global::ISO20022.Camt064001.LimitUtilisationJournalQueryV01>>(50703, SerializerFeatures.CategoryRepeated, value.LmtUtlstnJrnlQry.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt064001.LimitUtilisationJournalQueryV01.KeyType, global::ISO20022.Camt064001.LimitUtilisationJournalQueryV01>>(50703, SerializerFeatures.CategoryRepeated, value.LmtUtlstnJrnlQry.Value, ISO20022camtDM);
         }
         if (value.LmtUtlstnJrnlRpt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt065001.LimitUtilisationJournalReportV01.KeyType, global::ISO20022.Camt065001.LimitUtilisationJournalReportV01>>(50673, SerializerFeatures.CategoryRepeated, value.LmtUtlstnJrnlRpt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt065001.LimitUtilisationJournalReportV01.KeyType, global::ISO20022.Camt065001.LimitUtilisationJournalReportV01>>(50673, SerializerFeatures.CategoryRepeated, value.LmtUtlstnJrnlRpt.Value, ISO20022camtDM);
         }
         if (value.IntraBalMvmntInstr is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt066001.IntraBalanceMovementInstructionV02.KeyType, global::ISO20022.Camt066001.IntraBalanceMovementInstructionV02>>(50601, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntInstr.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt066001.IntraBalanceMovementInstructionV02.KeyType, global::ISO20022.Camt066001.IntraBalanceMovementInstructionV02>>(50601, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntInstr.Value, ISO20022camtDM);
         }
         if (value.IntraBalMvmntStsAdvc is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt067001.IntraBalanceMovementStatusAdviceV02.KeyType, global::ISO20022.Camt067001.IntraBalanceMovementStatusAdviceV02>>(50503, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntStsAdvc.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt067001.IntraBalanceMovementStatusAdviceV02.KeyType, global::ISO20022.Camt067001.IntraBalanceMovementStatusAdviceV02>>(50503, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntStsAdvc.Value, ISO20022camtDM);
         }
         if (value.IntraBalMvmntConf is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt068001.IntraBalanceMovementConfirmationV02.KeyType, global::ISO20022.Camt068001.IntraBalanceMovementConfirmationV02>>(50411, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntConf.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt068001.IntraBalanceMovementConfirmationV02.KeyType, global::ISO20022.Camt068001.IntraBalanceMovementConfirmationV02>>(50411, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntConf.Value, ISO20022camtDM);
         }
         if (value.GetStgOrdr is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt069001.GetStandingOrderV05.KeyType, global::ISO20022.Camt069001.GetStandingOrderV05>>(50329, SerializerFeatures.CategoryRepeated, value.GetStgOrdr.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt069001.GetStandingOrderV05.KeyType, global::ISO20022.Camt069001.GetStandingOrderV05>>(50329, SerializerFeatures.CategoryRepeated, value.GetStgOrdr.Value, ISO20022camtDM);
         }
         if (value.RtrStgOrdr is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt070001.ReturnStandingOrderV06.KeyType, global::ISO20022.Camt070001.ReturnStandingOrderV06>>(50273, SerializerFeatures.CategoryRepeated, value.RtrStgOrdr.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt070001.ReturnStandingOrderV06.KeyType, global::ISO20022.Camt070001.ReturnStandingOrderV06>>(50273, SerializerFeatures.CategoryRepeated, value.RtrStgOrdr.Value, ISO20022camtDM);
         }
         if (value.DelStgOrdr is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt071001.DeleteStandingOrderV05.KeyType, global::ISO20022.Camt071001.DeleteStandingOrderV05>>(50187, SerializerFeatures.CategoryRepeated, value.DelStgOrdr.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt071001.DeleteStandingOrderV05.KeyType, global::ISO20022.Camt071001.DeleteStandingOrderV05>>(50187, SerializerFeatures.CategoryRepeated, value.DelStgOrdr.Value, ISO20022camtDM);
         }
         if (value.IntraBalMvmntModReq is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt072001.IntraBalanceMovementModificationRequestV02.KeyType, global::ISO20022.Camt072001.IntraBalanceMovementModificationRequestV02>>(50131, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntModReq.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt072001.IntraBalanceMovementModificationRequestV02.KeyType, global::ISO20022.Camt072001.IntraBalanceMovementModificationRequestV02>>(50131, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntModReq.Value, ISO20022camtDM);
         }
         if (value.IntraBalMvmntModReqStsAdvc is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt073001.IntraBalanceMovementModificationRequestStatusAdviceV02.KeyType, global::ISO20022.Camt073001.IntraBalanceMovementModificationRequestStatusAdviceV02>>(50015, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntModReqStsAdvc.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt073001.IntraBalanceMovementModificationRequestStatusAdviceV02.KeyType, global::ISO20022.Camt073001.IntraBalanceMovementModificationRequestStatusAdviceV02>>(50015, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntModReqStsAdvc.Value, ISO20022camtDM);
         }
         if (value.IntraBalMvmntCxlReq is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt074001.IntraBalanceMovementCancellationRequestV02.KeyType, global::ISO20022.Camt074001.IntraBalanceMovementCancellationRequestV02>>(49923, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntCxlReq.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt074001.IntraBalanceMovementCancellationRequestV02.KeyType, global::ISO20022.Camt074001.IntraBalanceMovementCancellationRequestV02>>(49923, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntCxlReq.Value, ISO20022camtDM);
         }
         if (value.IntraBalMvmntCxlReqStsAdvc is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt075001.IntraBalanceMovementCancellationRequestStatusAdviceV02.KeyType, global::ISO20022.Camt075001.IntraBalanceMovementCancellationRequestStatusAdviceV02>>(49827, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntCxlReqStsAdvc.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt075001.IntraBalanceMovementCancellationRequestStatusAdviceV02.KeyType, global::ISO20022.Camt075001.IntraBalanceMovementCancellationRequestStatusAdviceV02>>(49827, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntCxlReqStsAdvc.Value, ISO20022camtDM);
         }
         if (value.IntraBalMvmntQry is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt078001.IntraBalanceMovementQueryV02.KeyType, global::ISO20022.Camt078001.IntraBalanceMovementQueryV02>>(49719, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntQry.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt078001.IntraBalanceMovementQueryV02.KeyType, global::ISO20022.Camt078001.IntraBalanceMovementQueryV02>>(49719, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntQry.Value, ISO20022camtDM);
         }
         if (value.IntraBalMvmntQryRspn is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt079001.IntraBalanceMovementQueryResponseV02.KeyType, global::ISO20022.Camt079001.IntraBalanceMovementQueryResponseV02>>(49595, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntQryRspn.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt079001.IntraBalanceMovementQueryResponseV02.KeyType, global::ISO20022.Camt079001.IntraBalanceMovementQueryResponseV02>>(49595, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntQryRspn.Value, ISO20022camtDM);
         }
         if (value.IntraBalMvmntModQry is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt080001.IntraBalanceMovementModificationQueryV02.KeyType, global::ISO20022.Camt080001.IntraBalanceMovementModificationQueryV02>>(49493, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntModQry.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt080001.IntraBalanceMovementModificationQueryV02.KeyType, global::ISO20022.Camt080001.IntraBalanceMovementModificationQueryV02>>(49493, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntModQry.Value, ISO20022camtDM);
         }
         if (value.IntraBalMvmntModRpt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt081001.IntraBalanceMovementModificationReportV02.KeyType, global::ISO20022.Camt081001.IntraBalanceMovementModificationReportV02>>(49375, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntModRpt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt081001.IntraBalanceMovementModificationReportV02.KeyType, global::ISO20022.Camt081001.IntraBalanceMovementModificationReportV02>>(49375, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntModRpt.Value, ISO20022camtDM);
         }
         if (value.IntraBalMvmntCxlQry is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt082001.IntraBalanceMovementCancellationQueryV02.KeyType, global::ISO20022.Camt082001.IntraBalanceMovementCancellationQueryV02>>(49275, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntCxlQry.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt082001.IntraBalanceMovementCancellationQueryV02.KeyType, global::ISO20022.Camt082001.IntraBalanceMovementCancellationQueryV02>>(49275, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntCxlQry.Value, ISO20022camtDM);
         }
         if (value.IntraBalMvmntCxlRpt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt083001.IntraBalanceMovementCancellationReportV02.KeyType, global::ISO20022.Camt083001.IntraBalanceMovementCancellationReportV02>>(49173, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntCxlRpt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt083001.IntraBalanceMovementCancellationReportV02.KeyType, global::ISO20022.Camt083001.IntraBalanceMovementCancellationReportV02>>(49173, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntCxlRpt.Value, ISO20022camtDM);
         }
         if (value.IntraBalMvmntPstngRpt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt084001.IntraBalanceMovementPostingReportV02.KeyType, global::ISO20022.Camt084001.IntraBalanceMovementPostingReportV02>>(49043, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntPstngRpt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt084001.IntraBalanceMovementPostingReportV02.KeyType, global::ISO20022.Camt084001.IntraBalanceMovementPostingReportV02>>(49043, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntPstngRpt.Value, ISO20022camtDM);
         }
         if (value.IntraBalMvmntPdgRpt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt085001.IntraBalanceMovementPendingReportV02.KeyType, global::ISO20022.Camt085001.IntraBalanceMovementPendingReportV02>>(48917, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntPdgRpt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt085001.IntraBalanceMovementPendingReportV02.KeyType, global::ISO20022.Camt085001.IntraBalanceMovementPendingReportV02>>(48917, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntPdgRpt.Value, ISO20022camtDM);
         }
         if (value.BkSvcsBllgStmt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt086001.BankServicesBillingStatementV05.KeyType, global::ISO20022.Camt086001.BankServicesBillingStatementV05>>(48707, SerializerFeatures.CategoryRepeated, value.BkSvcsBllgStmt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt086001.BankServicesBillingStatementV05.KeyType, global::ISO20022.Camt086001.BankServicesBillingStatementV05>>(48707, SerializerFeatures.CategoryRepeated, value.BkSvcsBllgStmt.Value, ISO20022camtDM);
         }
         if (value.ReqToModfyPmt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt087001.RequestToModifyPaymentV09.KeyType, global::ISO20022.Camt087001.RequestToModifyPaymentV09>>(48649, SerializerFeatures.CategoryRepeated, value.ReqToModfyPmt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt087001.RequestToModifyPaymentV09.KeyType, global::ISO20022.Camt087001.RequestToModifyPaymentV09>>(48649, SerializerFeatures.CategoryRepeated, value.ReqToModfyPmt.Value, ISO20022camtDM);
         }
         if (value.NetRpt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt088001.NetReportV03.KeyType, global::ISO20022.Camt088001.NetReportV03>>(48471, SerializerFeatures.CategoryRepeated, value.NetRpt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt088001.NetReportV03.KeyType, global::ISO20022.Camt088001.NetReportV03>>(48471, SerializerFeatures.CategoryRepeated, value.NetRpt.Value, ISO20022camtDM);
         }
         if (value.CretLmt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt101001.CreateLimitV02.KeyType, global::ISO20022.Camt101001.CreateLimitV02>>(48429, SerializerFeatures.CategoryRepeated, value.CretLmt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt101001.CreateLimitV02.KeyType, global::ISO20022.Camt101001.CreateLimitV02>>(48429, SerializerFeatures.CategoryRepeated, value.CretLmt.Value, ISO20022camtDM);
         }
         if (value.CretStgOrdr is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt102001.CreateStandingOrderV03.KeyType, global::ISO20022.Camt102001.CreateStandingOrderV03>>(48375, SerializerFeatures.CategoryRepeated, value.CretStgOrdr.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt102001.CreateStandingOrderV03.KeyType, global::ISO20022.Camt102001.CreateStandingOrderV03>>(48375, SerializerFeatures.CategoryRepeated, value.CretStgOrdr.Value, ISO20022camtDM);
         }
         if (value.CretRsvatn is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt103001.CreateReservationV03.KeyType, global::ISO20022.Camt103001.CreateReservationV03>>(48321, SerializerFeatures.CategoryRepeated, value.CretRsvatn.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt103001.CreateReservationV03.KeyType, global::ISO20022.Camt103001.CreateReservationV03>>(48321, SerializerFeatures.CategoryRepeated, value.CretRsvatn.Value, ISO20022camtDM);
         }
         if (value.CretMmb is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt104001.CreateMemberV01.KeyType, global::ISO20022.Camt104001.CreateMemberV01>>(48283, SerializerFeatures.CategoryRepeated, value.CretMmb.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt104001.CreateMemberV01.KeyType, global::ISO20022.Camt104001.CreateMemberV01>>(48283, SerializerFeatures.CategoryRepeated, value.CretMmb.Value, ISO20022camtDM);
         }
         if (value.ChrgsPmtNtfctn is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt105001.ChargesPaymentNotificationV03.KeyType, global::ISO20022.Camt105001.ChargesPaymentNotificationV03>>(48201, SerializerFeatures.CategoryRepeated, value.ChrgsPmtNtfctn.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt105001.ChargesPaymentNotificationV03.KeyType, global::ISO20022.Camt105001.ChargesPaymentNotificationV03>>(48201, SerializerFeatures.CategoryRepeated, value.ChrgsPmtNtfctn.Value, ISO20022camtDM);
         }
         if (value.ChrgsPmtReq is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt106001.ChargesPaymentRequestV03.KeyType, global::ISO20022.Camt106001.ChargesPaymentRequestV03>>(48103, SerializerFeatures.CategoryRepeated, value.ChrgsPmtReq.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt106001.ChargesPaymentRequestV03.KeyType, global::ISO20022.Camt106001.ChargesPaymentRequestV03>>(48103, SerializerFeatures.CategoryRepeated, value.ChrgsPmtReq.Value, ISO20022camtDM);
         }
         if (value.ChqPresntmntNtfctn is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt107001.ChequePresentmentNotificationV02.KeyType, global::ISO20022.Camt107001.ChequePresentmentNotificationV02>>(48027, SerializerFeatures.CategoryRepeated, value.ChqPresntmntNtfctn.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt107001.ChequePresentmentNotificationV02.KeyType, global::ISO20022.Camt107001.ChequePresentmentNotificationV02>>(48027, SerializerFeatures.CategoryRepeated, value.ChqPresntmntNtfctn.Value, ISO20022camtDM);
         }
         if (value.ChqCxlOrStopReq is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt108001.ChequeCancellationOrStopRequestV02.KeyType, global::ISO20022.Camt108001.ChequeCancellationOrStopRequestV02>>(47953, SerializerFeatures.CategoryRepeated, value.ChqCxlOrStopReq.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt108001.ChequeCancellationOrStopRequestV02.KeyType, global::ISO20022.Camt108001.ChequeCancellationOrStopRequestV02>>(47953, SerializerFeatures.CategoryRepeated, value.ChqCxlOrStopReq.Value, ISO20022camtDM);
         }
         if (value.ChqCxlOrStopRpt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt109001.ChequeCancellationOrStopReportV02.KeyType, global::ISO20022.Camt109001.ChequeCancellationOrStopReportV02>>(47879, SerializerFeatures.CategoryRepeated, value.ChqCxlOrStopRpt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt109001.ChequeCancellationOrStopReportV02.KeyType, global::ISO20022.Camt109001.ChequeCancellationOrStopReportV02>>(47879, SerializerFeatures.CategoryRepeated, value.ChqCxlOrStopRpt.Value, ISO20022camtDM);
         }
         if (value.InvstgtnReq is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt110001.InvestigationRequestV01.KeyType, global::ISO20022.Camt110001.InvestigationRequestV01>>(47749, SerializerFeatures.CategoryRepeated, value.InvstgtnReq.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt110001.InvestigationRequestV01.KeyType, global::ISO20022.Camt110001.InvestigationRequestV01>>(47749, SerializerFeatures.CategoryRepeated, value.InvstgtnReq.Value, ISO20022camtDM);
         }
         if (value.InvstgtnRspn is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt111001.InvestigationResponseV02.KeyType, global::ISO20022.Camt111001.InvestigationResponseV02>>(47469, SerializerFeatures.CategoryRepeated, value.InvstgtnRspn.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt111001.InvestigationResponseV02.KeyType, global::ISO20022.Camt111001.InvestigationResponseV02>>(47469, SerializerFeatures.CategoryRepeated, value.InvstgtnRspn.Value, ISO20022camtDM);
         }
         if (value.NtwkMgmtInitn is not null)
         {
@@ -8890,35 +8290,35 @@ internal sealed class ISO20022TypeModel
                 case 76729:
                     {
                         KeyRef<global::ISO20022.Admi004001.SystemEventNotificationV02.KeyType, global::ISO20022.Admi004001.SystemEventNotificationV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Admi004001.SystemEventNotificationV02.KeyType, global::ISO20022.Admi004001.SystemEventNotificationV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022DM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Admi004001.SystemEventNotificationV02.KeyType, global::ISO20022.Admi004001.SystemEventNotificationV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022admiDM);
                         value.SysEvtNtfctn = key;
                     }
                     break;
                 case 76717:
                     {
                         KeyRef<global::ISO20022.Admi005001.ReportQueryRequestV02.KeyType, global::ISO20022.Admi005001.ReportQueryRequestV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Admi005001.ReportQueryRequestV02.KeyType, global::ISO20022.Admi005001.ReportQueryRequestV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022DM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Admi005001.ReportQueryRequestV02.KeyType, global::ISO20022.Admi005001.ReportQueryRequestV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022admiDM);
                         value.RptQryReq = key;
                     }
                     break;
                 case 76641:
                     {
                         KeyRef<global::ISO20022.Admi006001.ResendRequestV01.KeyType, global::ISO20022.Admi006001.ResendRequestV01> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Admi006001.ResendRequestV01.KeyType, global::ISO20022.Admi006001.ResendRequestV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022DM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Admi006001.ResendRequestV01.KeyType, global::ISO20022.Admi006001.ResendRequestV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022admiDM);
                         value.RsndReq = key;
                     }
                     break;
                 case 76615:
                     {
                         KeyRef<global::ISO20022.Admi007001.ReceiptAcknowledgementV01.KeyType, global::ISO20022.Admi007001.ReceiptAcknowledgementV01> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Admi007001.ReceiptAcknowledgementV01.KeyType, global::ISO20022.Admi007001.ReceiptAcknowledgementV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022DM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Admi007001.ReceiptAcknowledgementV01.KeyType, global::ISO20022.Admi007001.ReceiptAcknowledgementV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022admiDM);
                         value.RctAck = key;
                     }
                     break;
                 case 76565:
                     {
                         KeyRef<global::ISO20022.Admi024001.NotificationOfCorrespondenceV01.KeyType, global::ISO20022.Admi024001.NotificationOfCorrespondenceV01> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Admi024001.NotificationOfCorrespondenceV01.KeyType, global::ISO20022.Admi024001.NotificationOfCorrespondenceV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022DM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Admi024001.NotificationOfCorrespondenceV01.KeyType, global::ISO20022.Admi024001.NotificationOfCorrespondenceV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022admiDM);
                         value.NtfctnOfCrspdc = key;
                     }
                     break;
@@ -10094,658 +9494,658 @@ internal sealed class ISO20022TypeModel
                 case 56387:
                     {
                         KeyRef<global::ISO20022.Camt003001.GetAccountV08.KeyType, global::ISO20022.Camt003001.GetAccountV08> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt003001.GetAccountV08.KeyType, global::ISO20022.Camt003001.GetAccountV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt003001.GetAccountV08.KeyType, global::ISO20022.Camt003001.GetAccountV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.GetAcct = key;
                     }
                     break;
                 case 56309:
                     {
                         KeyRef<global::ISO20022.Camt004001.ReturnAccountV10.KeyType, global::ISO20022.Camt004001.ReturnAccountV10> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt004001.ReturnAccountV10.KeyType, global::ISO20022.Camt004001.ReturnAccountV10>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt004001.ReturnAccountV10.KeyType, global::ISO20022.Camt004001.ReturnAccountV10>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.RtrAcct = key;
                     }
                     break;
                 case 56133:
                     {
                         KeyRef<global::ISO20022.Camt005001.GetTransactionV11.KeyType, global::ISO20022.Camt005001.GetTransactionV11> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt005001.GetTransactionV11.KeyType, global::ISO20022.Camt005001.GetTransactionV11>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt005001.GetTransactionV11.KeyType, global::ISO20022.Camt005001.GetTransactionV11>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.GetTx = key;
                     }
                     break;
                 case 56047:
                     {
                         KeyRef<global::ISO20022.Camt006001.ReturnTransactionV11.KeyType, global::ISO20022.Camt006001.ReturnTransactionV11> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt006001.ReturnTransactionV11.KeyType, global::ISO20022.Camt006001.ReturnTransactionV11>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt006001.ReturnTransactionV11.KeyType, global::ISO20022.Camt006001.ReturnTransactionV11>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.RtrTx = key;
                     }
                     break;
                 case 55903:
                     {
                         KeyRef<global::ISO20022.Camt007001.ModifyTransactionV10.KeyType, global::ISO20022.Camt007001.ModifyTransactionV10> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt007001.ModifyTransactionV10.KeyType, global::ISO20022.Camt007001.ModifyTransactionV10>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt007001.ModifyTransactionV10.KeyType, global::ISO20022.Camt007001.ModifyTransactionV10>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.ModfyTx = key;
                     }
                     break;
                 case 55805:
                     {
                         KeyRef<global::ISO20022.Camt008001.CancelTransactionV11.KeyType, global::ISO20022.Camt008001.CancelTransactionV11> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt008001.CancelTransactionV11.KeyType, global::ISO20022.Camt008001.CancelTransactionV11>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt008001.CancelTransactionV11.KeyType, global::ISO20022.Camt008001.CancelTransactionV11>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.CclTx = key;
                     }
                     break;
                 case 55757:
                     {
                         KeyRef<global::ISO20022.Camt009001.GetLimitV08.KeyType, global::ISO20022.Camt009001.GetLimitV08> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt009001.GetLimitV08.KeyType, global::ISO20022.Camt009001.GetLimitV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt009001.GetLimitV08.KeyType, global::ISO20022.Camt009001.GetLimitV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.GetLmt = key;
                     }
                     break;
                 case 55711:
                     {
                         KeyRef<global::ISO20022.Camt010001.ReturnLimitV09.KeyType, global::ISO20022.Camt010001.ReturnLimitV09> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt010001.ReturnLimitV09.KeyType, global::ISO20022.Camt010001.ReturnLimitV09>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt010001.ReturnLimitV09.KeyType, global::ISO20022.Camt010001.ReturnLimitV09>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.RtrLmt = key;
                     }
                     break;
                 case 55641:
                     {
                         KeyRef<global::ISO20022.Camt011001.ModifyLimitV08.KeyType, global::ISO20022.Camt011001.ModifyLimitV08> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt011001.ModifyLimitV08.KeyType, global::ISO20022.Camt011001.ModifyLimitV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt011001.ModifyLimitV08.KeyType, global::ISO20022.Camt011001.ModifyLimitV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.ModfyLmt = key;
                     }
                     break;
                 case 55559:
                     {
                         KeyRef<global::ISO20022.Camt012001.DeleteLimitV08.KeyType, global::ISO20022.Camt012001.DeleteLimitV08> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt012001.DeleteLimitV08.KeyType, global::ISO20022.Camt012001.DeleteLimitV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt012001.DeleteLimitV08.KeyType, global::ISO20022.Camt012001.DeleteLimitV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.DelLmt = key;
                     }
                     break;
                 case 55519:
                     {
                         KeyRef<global::ISO20022.Camt013001.GetMemberV04.KeyType, global::ISO20022.Camt013001.GetMemberV04> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt013001.GetMemberV04.KeyType, global::ISO20022.Camt013001.GetMemberV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt013001.GetMemberV04.KeyType, global::ISO20022.Camt013001.GetMemberV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.GetMmb = key;
                     }
                     break;
                 case 55497:
                     {
                         KeyRef<global::ISO20022.Camt014001.ReturnMemberV05.KeyType, global::ISO20022.Camt014001.ReturnMemberV05> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt014001.ReturnMemberV05.KeyType, global::ISO20022.Camt014001.ReturnMemberV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt014001.ReturnMemberV05.KeyType, global::ISO20022.Camt014001.ReturnMemberV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.RtrMmb = key;
                     }
                     break;
                 case 55437:
                     {
                         KeyRef<global::ISO20022.Camt015001.ModifyMemberV04.KeyType, global::ISO20022.Camt015001.ModifyMemberV04> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt015001.ModifyMemberV04.KeyType, global::ISO20022.Camt015001.ModifyMemberV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt015001.ModifyMemberV04.KeyType, global::ISO20022.Camt015001.ModifyMemberV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.ModfyMmb = key;
                     }
                     break;
                 case 55409:
                     {
                         KeyRef<global::ISO20022.Camt016001.GetCurrencyExchangeRateV04.KeyType, global::ISO20022.Camt016001.GetCurrencyExchangeRateV04> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt016001.GetCurrencyExchangeRateV04.KeyType, global::ISO20022.Camt016001.GetCurrencyExchangeRateV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt016001.GetCurrencyExchangeRateV04.KeyType, global::ISO20022.Camt016001.GetCurrencyExchangeRateV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.GetCcyXchgRate = key;
                     }
                     break;
                 case 55395:
                     {
                         KeyRef<global::ISO20022.Camt017001.ReturnCurrencyExchangeRateV05.KeyType, global::ISO20022.Camt017001.ReturnCurrencyExchangeRateV05> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt017001.ReturnCurrencyExchangeRateV05.KeyType, global::ISO20022.Camt017001.ReturnCurrencyExchangeRateV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt017001.ReturnCurrencyExchangeRateV05.KeyType, global::ISO20022.Camt017001.ReturnCurrencyExchangeRateV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.RtrCcyXchgRate = key;
                     }
                     break;
                 case 55355:
                     {
                         KeyRef<global::ISO20022.Camt018001.GetBusinessDayInformationV05.KeyType, global::ISO20022.Camt018001.GetBusinessDayInformationV05> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt018001.GetBusinessDayInformationV05.KeyType, global::ISO20022.Camt018001.GetBusinessDayInformationV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt018001.GetBusinessDayInformationV05.KeyType, global::ISO20022.Camt018001.GetBusinessDayInformationV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.GetBizDayInf = key;
                     }
                     break;
                 case 55317:
                     {
                         KeyRef<global::ISO20022.Camt019001.ReturnBusinessDayInformationV07.KeyType, global::ISO20022.Camt019001.ReturnBusinessDayInformationV07> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt019001.ReturnBusinessDayInformationV07.KeyType, global::ISO20022.Camt019001.ReturnBusinessDayInformationV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt019001.ReturnBusinessDayInformationV07.KeyType, global::ISO20022.Camt019001.ReturnBusinessDayInformationV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.RtrBizDayInf = key;
                     }
                     break;
                 case 55277:
                     {
                         KeyRef<global::ISO20022.Camt020001.GetGeneralBusinessInformationV04.KeyType, global::ISO20022.Camt020001.GetGeneralBusinessInformationV04> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt020001.GetGeneralBusinessInformationV04.KeyType, global::ISO20022.Camt020001.GetGeneralBusinessInformationV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt020001.GetGeneralBusinessInformationV04.KeyType, global::ISO20022.Camt020001.GetGeneralBusinessInformationV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.GetGnlBizInf = key;
                     }
                     break;
                 case 55259:
                     {
                         KeyRef<global::ISO20022.Camt021001.ReturnGeneralBusinessInformationV06.KeyType, global::ISO20022.Camt021001.ReturnGeneralBusinessInformationV06> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt021001.ReturnGeneralBusinessInformationV06.KeyType, global::ISO20022.Camt021001.ReturnGeneralBusinessInformationV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt021001.ReturnGeneralBusinessInformationV06.KeyType, global::ISO20022.Camt021001.ReturnGeneralBusinessInformationV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.RtrGnlBizInf = key;
                     }
                     break;
                 case 55209:
                     {
                         KeyRef<global::ISO20022.Camt023001.BackupPaymentV07.KeyType, global::ISO20022.Camt023001.BackupPaymentV07> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt023001.BackupPaymentV07.KeyType, global::ISO20022.Camt023001.BackupPaymentV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt023001.BackupPaymentV07.KeyType, global::ISO20022.Camt023001.BackupPaymentV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.BckpPmt = key;
                     }
                     break;
                 case 55189:
                     {
                         KeyRef<global::ISO20022.Camt024001.ModifyStandingOrderV08.KeyType, global::ISO20022.Camt024001.ModifyStandingOrderV08> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt024001.ModifyStandingOrderV08.KeyType, global::ISO20022.Camt024001.ModifyStandingOrderV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt024001.ModifyStandingOrderV08.KeyType, global::ISO20022.Camt024001.ModifyStandingOrderV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.ModfyStgOrdr = key;
                     }
                     break;
                 case 55129:
                     {
                         KeyRef<global::ISO20022.Camt025001.ReceiptV09.KeyType, global::ISO20022.Camt025001.ReceiptV09> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt025001.ReceiptV09.KeyType, global::ISO20022.Camt025001.ReceiptV09>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt025001.ReceiptV09.KeyType, global::ISO20022.Camt025001.ReceiptV09>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.Rct = key;
                     }
                     break;
                 case 55059:
                     {
                         KeyRef<global::ISO20022.Camt026001.UnableToApplyV10.KeyType, global::ISO20022.Camt026001.UnableToApplyV10> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt026001.UnableToApplyV10.KeyType, global::ISO20022.Camt026001.UnableToApplyV10>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt026001.UnableToApplyV10.KeyType, global::ISO20022.Camt026001.UnableToApplyV10>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.UblToApply = key;
                     }
                     break;
                 case 54711:
                     {
                         KeyRef<global::ISO20022.Camt027001.ClaimNonReceiptV10.KeyType, global::ISO20022.Camt027001.ClaimNonReceiptV10> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt027001.ClaimNonReceiptV10.KeyType, global::ISO20022.Camt027001.ClaimNonReceiptV10>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt027001.ClaimNonReceiptV10.KeyType, global::ISO20022.Camt027001.ClaimNonReceiptV10>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.ClmNonRct = key;
                     }
                     break;
                 case 54495:
                     {
                         KeyRef<global::ISO20022.Camt028001.AdditionalPaymentInformationV12.KeyType, global::ISO20022.Camt028001.AdditionalPaymentInformationV12> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt028001.AdditionalPaymentInformationV12.KeyType, global::ISO20022.Camt028001.AdditionalPaymentInformationV12>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt028001.AdditionalPaymentInformationV12.KeyType, global::ISO20022.Camt028001.AdditionalPaymentInformationV12>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.AddtlPmtInf = key;
                     }
                     break;
                 case 54455:
                     {
                         KeyRef<global::ISO20022.Camt029001.ResolutionOfInvestigationV13.KeyType, global::ISO20022.Camt029001.ResolutionOfInvestigationV13> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt029001.ResolutionOfInvestigationV13.KeyType, global::ISO20022.Camt029001.ResolutionOfInvestigationV13>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt029001.ResolutionOfInvestigationV13.KeyType, global::ISO20022.Camt029001.ResolutionOfInvestigationV13>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.RsltnOfInvstgtn = key;
                     }
                     break;
                 case 54227:
                     {
                         KeyRef<global::ISO20022.Camt030001.NotificationOfCaseAssignmentV06.KeyType, global::ISO20022.Camt030001.NotificationOfCaseAssignmentV06> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt030001.NotificationOfCaseAssignmentV06.KeyType, global::ISO20022.Camt030001.NotificationOfCaseAssignmentV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt030001.NotificationOfCaseAssignmentV06.KeyType, global::ISO20022.Camt030001.NotificationOfCaseAssignmentV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.NtfctnOfCaseAssgnmt = key;
                     }
                     break;
                 case 54189:
                     {
                         KeyRef<global::ISO20022.Camt031001.RejectInvestigationV07.KeyType, global::ISO20022.Camt031001.RejectInvestigationV07> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt031001.RejectInvestigationV07.KeyType, global::ISO20022.Camt031001.RejectInvestigationV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt031001.RejectInvestigationV07.KeyType, global::ISO20022.Camt031001.RejectInvestigationV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.RjctInvstgtn = key;
                     }
                     break;
                 case 54091:
                     {
                         KeyRef<global::ISO20022.Camt032001.CancelCaseAssignmentV05.KeyType, global::ISO20022.Camt032001.CancelCaseAssignmentV05> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt032001.CancelCaseAssignmentV05.KeyType, global::ISO20022.Camt032001.CancelCaseAssignmentV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt032001.CancelCaseAssignmentV05.KeyType, global::ISO20022.Camt032001.CancelCaseAssignmentV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.CclCaseAssgnmt = key;
                     }
                     break;
                 case 54079:
                     {
                         KeyRef<global::ISO20022.Camt033001.RequestForDuplicateV07.KeyType, global::ISO20022.Camt033001.RequestForDuplicateV07> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt033001.RequestForDuplicateV07.KeyType, global::ISO20022.Camt033001.RequestForDuplicateV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt033001.RequestForDuplicateV07.KeyType, global::ISO20022.Camt033001.RequestForDuplicateV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.ReqForDplct = key;
                     }
                     break;
                 case 53989:
                     {
                         KeyRef<global::ISO20022.Camt034001.DuplicateV07.KeyType, global::ISO20022.Camt034001.DuplicateV07> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt034001.DuplicateV07.KeyType, global::ISO20022.Camt034001.DuplicateV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt034001.DuplicateV07.KeyType, global::ISO20022.Camt034001.DuplicateV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.Dplct = key;
                     }
                     break;
                 case 53963:
                     {
                         KeyRef<global::ISO20022.Camt035001.ProprietaryFormatInvestigationV06.KeyType, global::ISO20022.Camt035001.ProprietaryFormatInvestigationV06> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt035001.ProprietaryFormatInvestigationV06.KeyType, global::ISO20022.Camt035001.ProprietaryFormatInvestigationV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt035001.ProprietaryFormatInvestigationV06.KeyType, global::ISO20022.Camt035001.ProprietaryFormatInvestigationV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.PrtryFrmtInvstgtn = key;
                     }
                     break;
                 case 53875:
                     {
                         KeyRef<global::ISO20022.Camt036001.DebitAuthorisationResponseV06.KeyType, global::ISO20022.Camt036001.DebitAuthorisationResponseV06> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt036001.DebitAuthorisationResponseV06.KeyType, global::ISO20022.Camt036001.DebitAuthorisationResponseV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt036001.DebitAuthorisationResponseV06.KeyType, global::ISO20022.Camt036001.DebitAuthorisationResponseV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.DbtAuthstnRspn = key;
                     }
                     break;
                 case 53721:
                     {
                         KeyRef<global::ISO20022.Camt037001.DebitAuthorisationRequestV10.KeyType, global::ISO20022.Camt037001.DebitAuthorisationRequestV10> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt037001.DebitAuthorisationRequestV10.KeyType, global::ISO20022.Camt037001.DebitAuthorisationRequestV10>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt037001.DebitAuthorisationRequestV10.KeyType, global::ISO20022.Camt037001.DebitAuthorisationRequestV10>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.DbtAuthstnReq = key;
                     }
                     break;
                 case 53619:
                     {
                         KeyRef<global::ISO20022.Camt038001.CaseStatusReportRequestV05.KeyType, global::ISO20022.Camt038001.CaseStatusReportRequestV05> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt038001.CaseStatusReportRequestV05.KeyType, global::ISO20022.Camt038001.CaseStatusReportRequestV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt038001.CaseStatusReportRequestV05.KeyType, global::ISO20022.Camt038001.CaseStatusReportRequestV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.CaseStsRptReq = key;
                     }
                     break;
                 case 53565:
                     {
                         KeyRef<global::ISO20022.Camt039001.CaseStatusReportV06.KeyType, global::ISO20022.Camt039001.CaseStatusReportV06> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt039001.CaseStatusReportV06.KeyType, global::ISO20022.Camt039001.CaseStatusReportV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt039001.CaseStatusReportV06.KeyType, global::ISO20022.Camt039001.CaseStatusReportV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.CaseStsRpt = key;
                     }
                     break;
                 case 53519:
                     {
                         KeyRef<global::ISO20022.Camt040001.FundEstimatedCashForecastReportV04.KeyType, global::ISO20022.Camt040001.FundEstimatedCashForecastReportV04> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt040001.FundEstimatedCashForecastReportV04.KeyType, global::ISO20022.Camt040001.FundEstimatedCashForecastReportV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt040001.FundEstimatedCashForecastReportV04.KeyType, global::ISO20022.Camt040001.FundEstimatedCashForecastReportV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.FndEstmtdCshFcstRpt = key;
                     }
                     break;
                 case 53453:
                     {
                         KeyRef<global::ISO20022.Camt041001.FundConfirmedCashForecastReportV04.KeyType, global::ISO20022.Camt041001.FundConfirmedCashForecastReportV04> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt041001.FundConfirmedCashForecastReportV04.KeyType, global::ISO20022.Camt041001.FundConfirmedCashForecastReportV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt041001.FundConfirmedCashForecastReportV04.KeyType, global::ISO20022.Camt041001.FundConfirmedCashForecastReportV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.FndConfdCshFcstRpt = key;
                     }
                     break;
                 case 53379:
                     {
                         KeyRef<global::ISO20022.Camt042001.FundDetailedEstimatedCashForecastReportV04.KeyType, global::ISO20022.Camt042001.FundDetailedEstimatedCashForecastReportV04> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt042001.FundDetailedEstimatedCashForecastReportV04.KeyType, global::ISO20022.Camt042001.FundDetailedEstimatedCashForecastReportV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt042001.FundDetailedEstimatedCashForecastReportV04.KeyType, global::ISO20022.Camt042001.FundDetailedEstimatedCashForecastReportV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.FndDtldEstmtdCshFcstRpt = key;
                     }
                     break;
                 case 53279:
                     {
                         KeyRef<global::ISO20022.Camt043001.FundDetailedConfirmedCashForecastReportV04.KeyType, global::ISO20022.Camt043001.FundDetailedConfirmedCashForecastReportV04> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt043001.FundDetailedConfirmedCashForecastReportV04.KeyType, global::ISO20022.Camt043001.FundDetailedConfirmedCashForecastReportV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt043001.FundDetailedConfirmedCashForecastReportV04.KeyType, global::ISO20022.Camt043001.FundDetailedConfirmedCashForecastReportV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.FndDtldConfdCshFcstRpt = key;
                     }
                     break;
                 case 53187:
                     {
                         KeyRef<global::ISO20022.Camt044001.FundConfirmedCashForecastReportCancellationV03.KeyType, global::ISO20022.Camt044001.FundConfirmedCashForecastReportCancellationV03> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt044001.FundConfirmedCashForecastReportCancellationV03.KeyType, global::ISO20022.Camt044001.FundConfirmedCashForecastReportCancellationV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt044001.FundConfirmedCashForecastReportCancellationV03.KeyType, global::ISO20022.Camt044001.FundConfirmedCashForecastReportCancellationV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.FndConfdCshFcstRptCxl = key;
                     }
                     break;
                 case 53111:
                     {
                         KeyRef<global::ISO20022.Camt045001.FundDetailedConfirmedCashForecastReportCancellationV03.KeyType, global::ISO20022.Camt045001.FundDetailedConfirmedCashForecastReportCancellationV03> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt045001.FundDetailedConfirmedCashForecastReportCancellationV03.KeyType, global::ISO20022.Camt045001.FundDetailedConfirmedCashForecastReportCancellationV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt045001.FundDetailedConfirmedCashForecastReportCancellationV03.KeyType, global::ISO20022.Camt045001.FundDetailedConfirmedCashForecastReportCancellationV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.FndDtldConfdCshFcstRptCxl = key;
                     }
                     break;
                 case 53023:
                     {
                         KeyRef<global::ISO20022.Camt046001.GetReservationV08.KeyType, global::ISO20022.Camt046001.GetReservationV08> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt046001.GetReservationV08.KeyType, global::ISO20022.Camt046001.GetReservationV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt046001.GetReservationV08.KeyType, global::ISO20022.Camt046001.GetReservationV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.GetRsvatn = key;
                     }
                     break;
                 case 52985:
                     {
                         KeyRef<global::ISO20022.Camt047001.ReturnReservationV08.KeyType, global::ISO20022.Camt047001.ReturnReservationV08> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt047001.ReturnReservationV08.KeyType, global::ISO20022.Camt047001.ReturnReservationV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt047001.ReturnReservationV08.KeyType, global::ISO20022.Camt047001.ReturnReservationV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.RtrRsvatn = key;
                     }
                     break;
                 case 52907:
                     {
                         KeyRef<global::ISO20022.Camt048001.ModifyReservationV07.KeyType, global::ISO20022.Camt048001.ModifyReservationV07> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt048001.ModifyReservationV07.KeyType, global::ISO20022.Camt048001.ModifyReservationV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt048001.ModifyReservationV07.KeyType, global::ISO20022.Camt048001.ModifyReservationV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.ModfyRsvatn = key;
                     }
                     break;
                 case 52843:
                     {
                         KeyRef<global::ISO20022.Camt049001.DeleteReservationV07.KeyType, global::ISO20022.Camt049001.DeleteReservationV07> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt049001.DeleteReservationV07.KeyType, global::ISO20022.Camt049001.DeleteReservationV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt049001.DeleteReservationV07.KeyType, global::ISO20022.Camt049001.DeleteReservationV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.DelRsvatn = key;
                     }
                     break;
                 case 52813:
                     {
                         KeyRef<global::ISO20022.Camt050001.LiquidityCreditTransferV07.KeyType, global::ISO20022.Camt050001.LiquidityCreditTransferV07> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt050001.LiquidityCreditTransferV07.KeyType, global::ISO20022.Camt050001.LiquidityCreditTransferV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt050001.LiquidityCreditTransferV07.KeyType, global::ISO20022.Camt050001.LiquidityCreditTransferV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.LqdtyCdtTrf = key;
                     }
                     break;
                 case 52763:
                     {
                         KeyRef<global::ISO20022.Camt051001.LiquidityDebitTransferV07.KeyType, global::ISO20022.Camt051001.LiquidityDebitTransferV07> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt051001.LiquidityDebitTransferV07.KeyType, global::ISO20022.Camt051001.LiquidityDebitTransferV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt051001.LiquidityDebitTransferV07.KeyType, global::ISO20022.Camt051001.LiquidityDebitTransferV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.LqdtyDbtTrf = key;
                     }
                     break;
                 case 52413:
                     {
                         KeyRef<global::ISO20022.Camt052001.BankToCustomerAccountReportV13.KeyType, global::ISO20022.Camt052001.BankToCustomerAccountReportV13> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt052001.BankToCustomerAccountReportV13.KeyType, global::ISO20022.Camt052001.BankToCustomerAccountReportV13>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt052001.BankToCustomerAccountReportV13.KeyType, global::ISO20022.Camt052001.BankToCustomerAccountReportV13>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.BkToCstmrAcctRpt = key;
                     }
                     break;
                 case 52063:
                     {
                         KeyRef<global::ISO20022.Camt053001.BankToCustomerStatementV13.KeyType, global::ISO20022.Camt053001.BankToCustomerStatementV13> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt053001.BankToCustomerStatementV13.KeyType, global::ISO20022.Camt053001.BankToCustomerStatementV13>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt053001.BankToCustomerStatementV13.KeyType, global::ISO20022.Camt053001.BankToCustomerStatementV13>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.BkToCstmrStmt = key;
                     }
                     break;
                 case 51719:
                     {
                         KeyRef<global::ISO20022.Camt054001.BankToCustomerDebitCreditNotificationV13.KeyType, global::ISO20022.Camt054001.BankToCustomerDebitCreditNotificationV13> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt054001.BankToCustomerDebitCreditNotificationV13.KeyType, global::ISO20022.Camt054001.BankToCustomerDebitCreditNotificationV13>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt054001.BankToCustomerDebitCreditNotificationV13.KeyType, global::ISO20022.Camt054001.BankToCustomerDebitCreditNotificationV13>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.BkToCstmrDbtCdtNtfctn = key;
                     }
                     break;
                 case 51549:
                     {
                         KeyRef<global::ISO20022.Camt055001.CustomerPaymentCancellationRequestV12.KeyType, global::ISO20022.Camt055001.CustomerPaymentCancellationRequestV12> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt055001.CustomerPaymentCancellationRequestV12.KeyType, global::ISO20022.Camt055001.CustomerPaymentCancellationRequestV12>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt055001.CustomerPaymentCancellationRequestV12.KeyType, global::ISO20022.Camt055001.CustomerPaymentCancellationRequestV12>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.CstmrPmtCxlReq = key;
                     }
                     break;
                 case 51393:
                     {
                         KeyRef<global::ISO20022.Camt056001.FIToFIPaymentCancellationRequestV11.KeyType, global::ISO20022.Camt056001.FIToFIPaymentCancellationRequestV11> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt056001.FIToFIPaymentCancellationRequestV11.KeyType, global::ISO20022.Camt056001.FIToFIPaymentCancellationRequestV11>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt056001.FIToFIPaymentCancellationRequestV11.KeyType, global::ISO20022.Camt056001.FIToFIPaymentCancellationRequestV11>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.FIToFIPmtCxlReq = key;
                     }
                     break;
                 case 51255:
                     {
                         KeyRef<global::ISO20022.Camt057001.NotificationToReceiveV08.KeyType, global::ISO20022.Camt057001.NotificationToReceiveV08> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt057001.NotificationToReceiveV08.KeyType, global::ISO20022.Camt057001.NotificationToReceiveV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt057001.NotificationToReceiveV08.KeyType, global::ISO20022.Camt057001.NotificationToReceiveV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.NtfctnToRcv = key;
                     }
                     break;
                 case 51107:
                     {
                         KeyRef<global::ISO20022.Camt058001.NotificationToReceiveCancellationAdviceV09.KeyType, global::ISO20022.Camt058001.NotificationToReceiveCancellationAdviceV09> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt058001.NotificationToReceiveCancellationAdviceV09.KeyType, global::ISO20022.Camt058001.NotificationToReceiveCancellationAdviceV09>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt058001.NotificationToReceiveCancellationAdviceV09.KeyType, global::ISO20022.Camt058001.NotificationToReceiveCancellationAdviceV09>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.NtfctnToRcvCxlAdvc = key;
                     }
                     break;
                 case 50959:
                     {
                         KeyRef<global::ISO20022.Camt059001.NotificationToReceiveStatusReportV08.KeyType, global::ISO20022.Camt059001.NotificationToReceiveStatusReportV08> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt059001.NotificationToReceiveStatusReportV08.KeyType, global::ISO20022.Camt059001.NotificationToReceiveStatusReportV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt059001.NotificationToReceiveStatusReportV08.KeyType, global::ISO20022.Camt059001.NotificationToReceiveStatusReportV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.NtfctnToRcvStsRpt = key;
                     }
                     break;
                 case 50791:
                     {
                         KeyRef<global::ISO20022.Camt060001.AccountReportingRequestV07.KeyType, global::ISO20022.Camt060001.AccountReportingRequestV07> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt060001.AccountReportingRequestV07.KeyType, global::ISO20022.Camt060001.AccountReportingRequestV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt060001.AccountReportingRequestV07.KeyType, global::ISO20022.Camt060001.AccountReportingRequestV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.AcctRptgReq = key;
                     }
                     break;
                 case 50777:
                     {
                         KeyRef<global::ISO20022.Camt061001.PayInCallV02.KeyType, global::ISO20022.Camt061001.PayInCallV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt061001.PayInCallV02.KeyType, global::ISO20022.Camt061001.PayInCallV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt061001.PayInCallV02.KeyType, global::ISO20022.Camt061001.PayInCallV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.PayInCall = key;
                     }
                     break;
                 case 50753:
                     {
                         KeyRef<global::ISO20022.Camt062001.PayInScheduleV03.KeyType, global::ISO20022.Camt062001.PayInScheduleV03> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt062001.PayInScheduleV03.KeyType, global::ISO20022.Camt062001.PayInScheduleV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt062001.PayInScheduleV03.KeyType, global::ISO20022.Camt062001.PayInScheduleV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.PayInSchdl = key;
                     }
                     break;
                 case 50725:
                     {
                         KeyRef<global::ISO20022.Camt063001.PayInEventAcknowledgementV02.KeyType, global::ISO20022.Camt063001.PayInEventAcknowledgementV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt063001.PayInEventAcknowledgementV02.KeyType, global::ISO20022.Camt063001.PayInEventAcknowledgementV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt063001.PayInEventAcknowledgementV02.KeyType, global::ISO20022.Camt063001.PayInEventAcknowledgementV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.PayInEvtAck = key;
                     }
                     break;
                 case 50703:
                     {
                         KeyRef<global::ISO20022.Camt064001.LimitUtilisationJournalQueryV01.KeyType, global::ISO20022.Camt064001.LimitUtilisationJournalQueryV01> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt064001.LimitUtilisationJournalQueryV01.KeyType, global::ISO20022.Camt064001.LimitUtilisationJournalQueryV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt064001.LimitUtilisationJournalQueryV01.KeyType, global::ISO20022.Camt064001.LimitUtilisationJournalQueryV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.LmtUtlstnJrnlQry = key;
                     }
                     break;
                 case 50673:
                     {
                         KeyRef<global::ISO20022.Camt065001.LimitUtilisationJournalReportV01.KeyType, global::ISO20022.Camt065001.LimitUtilisationJournalReportV01> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt065001.LimitUtilisationJournalReportV01.KeyType, global::ISO20022.Camt065001.LimitUtilisationJournalReportV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt065001.LimitUtilisationJournalReportV01.KeyType, global::ISO20022.Camt065001.LimitUtilisationJournalReportV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.LmtUtlstnJrnlRpt = key;
                     }
                     break;
                 case 50601:
                     {
                         KeyRef<global::ISO20022.Camt066001.IntraBalanceMovementInstructionV02.KeyType, global::ISO20022.Camt066001.IntraBalanceMovementInstructionV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt066001.IntraBalanceMovementInstructionV02.KeyType, global::ISO20022.Camt066001.IntraBalanceMovementInstructionV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt066001.IntraBalanceMovementInstructionV02.KeyType, global::ISO20022.Camt066001.IntraBalanceMovementInstructionV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.IntraBalMvmntInstr = key;
                     }
                     break;
                 case 50503:
                     {
                         KeyRef<global::ISO20022.Camt067001.IntraBalanceMovementStatusAdviceV02.KeyType, global::ISO20022.Camt067001.IntraBalanceMovementStatusAdviceV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt067001.IntraBalanceMovementStatusAdviceV02.KeyType, global::ISO20022.Camt067001.IntraBalanceMovementStatusAdviceV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt067001.IntraBalanceMovementStatusAdviceV02.KeyType, global::ISO20022.Camt067001.IntraBalanceMovementStatusAdviceV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.IntraBalMvmntStsAdvc = key;
                     }
                     break;
                 case 50411:
                     {
                         KeyRef<global::ISO20022.Camt068001.IntraBalanceMovementConfirmationV02.KeyType, global::ISO20022.Camt068001.IntraBalanceMovementConfirmationV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt068001.IntraBalanceMovementConfirmationV02.KeyType, global::ISO20022.Camt068001.IntraBalanceMovementConfirmationV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt068001.IntraBalanceMovementConfirmationV02.KeyType, global::ISO20022.Camt068001.IntraBalanceMovementConfirmationV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.IntraBalMvmntConf = key;
                     }
                     break;
                 case 50329:
                     {
                         KeyRef<global::ISO20022.Camt069001.GetStandingOrderV05.KeyType, global::ISO20022.Camt069001.GetStandingOrderV05> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt069001.GetStandingOrderV05.KeyType, global::ISO20022.Camt069001.GetStandingOrderV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt069001.GetStandingOrderV05.KeyType, global::ISO20022.Camt069001.GetStandingOrderV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.GetStgOrdr = key;
                     }
                     break;
                 case 50273:
                     {
                         KeyRef<global::ISO20022.Camt070001.ReturnStandingOrderV06.KeyType, global::ISO20022.Camt070001.ReturnStandingOrderV06> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt070001.ReturnStandingOrderV06.KeyType, global::ISO20022.Camt070001.ReturnStandingOrderV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt070001.ReturnStandingOrderV06.KeyType, global::ISO20022.Camt070001.ReturnStandingOrderV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.RtrStgOrdr = key;
                     }
                     break;
                 case 50187:
                     {
                         KeyRef<global::ISO20022.Camt071001.DeleteStandingOrderV05.KeyType, global::ISO20022.Camt071001.DeleteStandingOrderV05> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt071001.DeleteStandingOrderV05.KeyType, global::ISO20022.Camt071001.DeleteStandingOrderV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt071001.DeleteStandingOrderV05.KeyType, global::ISO20022.Camt071001.DeleteStandingOrderV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.DelStgOrdr = key;
                     }
                     break;
                 case 50131:
                     {
                         KeyRef<global::ISO20022.Camt072001.IntraBalanceMovementModificationRequestV02.KeyType, global::ISO20022.Camt072001.IntraBalanceMovementModificationRequestV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt072001.IntraBalanceMovementModificationRequestV02.KeyType, global::ISO20022.Camt072001.IntraBalanceMovementModificationRequestV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt072001.IntraBalanceMovementModificationRequestV02.KeyType, global::ISO20022.Camt072001.IntraBalanceMovementModificationRequestV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.IntraBalMvmntModReq = key;
                     }
                     break;
                 case 50015:
                     {
                         KeyRef<global::ISO20022.Camt073001.IntraBalanceMovementModificationRequestStatusAdviceV02.KeyType, global::ISO20022.Camt073001.IntraBalanceMovementModificationRequestStatusAdviceV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt073001.IntraBalanceMovementModificationRequestStatusAdviceV02.KeyType, global::ISO20022.Camt073001.IntraBalanceMovementModificationRequestStatusAdviceV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt073001.IntraBalanceMovementModificationRequestStatusAdviceV02.KeyType, global::ISO20022.Camt073001.IntraBalanceMovementModificationRequestStatusAdviceV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.IntraBalMvmntModReqStsAdvc = key;
                     }
                     break;
                 case 49923:
                     {
                         KeyRef<global::ISO20022.Camt074001.IntraBalanceMovementCancellationRequestV02.KeyType, global::ISO20022.Camt074001.IntraBalanceMovementCancellationRequestV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt074001.IntraBalanceMovementCancellationRequestV02.KeyType, global::ISO20022.Camt074001.IntraBalanceMovementCancellationRequestV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt074001.IntraBalanceMovementCancellationRequestV02.KeyType, global::ISO20022.Camt074001.IntraBalanceMovementCancellationRequestV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.IntraBalMvmntCxlReq = key;
                     }
                     break;
                 case 49827:
                     {
                         KeyRef<global::ISO20022.Camt075001.IntraBalanceMovementCancellationRequestStatusAdviceV02.KeyType, global::ISO20022.Camt075001.IntraBalanceMovementCancellationRequestStatusAdviceV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt075001.IntraBalanceMovementCancellationRequestStatusAdviceV02.KeyType, global::ISO20022.Camt075001.IntraBalanceMovementCancellationRequestStatusAdviceV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt075001.IntraBalanceMovementCancellationRequestStatusAdviceV02.KeyType, global::ISO20022.Camt075001.IntraBalanceMovementCancellationRequestStatusAdviceV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.IntraBalMvmntCxlReqStsAdvc = key;
                     }
                     break;
                 case 49719:
                     {
                         KeyRef<global::ISO20022.Camt078001.IntraBalanceMovementQueryV02.KeyType, global::ISO20022.Camt078001.IntraBalanceMovementQueryV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt078001.IntraBalanceMovementQueryV02.KeyType, global::ISO20022.Camt078001.IntraBalanceMovementQueryV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt078001.IntraBalanceMovementQueryV02.KeyType, global::ISO20022.Camt078001.IntraBalanceMovementQueryV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.IntraBalMvmntQry = key;
                     }
                     break;
                 case 49595:
                     {
                         KeyRef<global::ISO20022.Camt079001.IntraBalanceMovementQueryResponseV02.KeyType, global::ISO20022.Camt079001.IntraBalanceMovementQueryResponseV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt079001.IntraBalanceMovementQueryResponseV02.KeyType, global::ISO20022.Camt079001.IntraBalanceMovementQueryResponseV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt079001.IntraBalanceMovementQueryResponseV02.KeyType, global::ISO20022.Camt079001.IntraBalanceMovementQueryResponseV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.IntraBalMvmntQryRspn = key;
                     }
                     break;
                 case 49493:
                     {
                         KeyRef<global::ISO20022.Camt080001.IntraBalanceMovementModificationQueryV02.KeyType, global::ISO20022.Camt080001.IntraBalanceMovementModificationQueryV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt080001.IntraBalanceMovementModificationQueryV02.KeyType, global::ISO20022.Camt080001.IntraBalanceMovementModificationQueryV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt080001.IntraBalanceMovementModificationQueryV02.KeyType, global::ISO20022.Camt080001.IntraBalanceMovementModificationQueryV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.IntraBalMvmntModQry = key;
                     }
                     break;
                 case 49375:
                     {
                         KeyRef<global::ISO20022.Camt081001.IntraBalanceMovementModificationReportV02.KeyType, global::ISO20022.Camt081001.IntraBalanceMovementModificationReportV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt081001.IntraBalanceMovementModificationReportV02.KeyType, global::ISO20022.Camt081001.IntraBalanceMovementModificationReportV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt081001.IntraBalanceMovementModificationReportV02.KeyType, global::ISO20022.Camt081001.IntraBalanceMovementModificationReportV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.IntraBalMvmntModRpt = key;
                     }
                     break;
                 case 49275:
                     {
                         KeyRef<global::ISO20022.Camt082001.IntraBalanceMovementCancellationQueryV02.KeyType, global::ISO20022.Camt082001.IntraBalanceMovementCancellationQueryV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt082001.IntraBalanceMovementCancellationQueryV02.KeyType, global::ISO20022.Camt082001.IntraBalanceMovementCancellationQueryV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt082001.IntraBalanceMovementCancellationQueryV02.KeyType, global::ISO20022.Camt082001.IntraBalanceMovementCancellationQueryV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.IntraBalMvmntCxlQry = key;
                     }
                     break;
                 case 49173:
                     {
                         KeyRef<global::ISO20022.Camt083001.IntraBalanceMovementCancellationReportV02.KeyType, global::ISO20022.Camt083001.IntraBalanceMovementCancellationReportV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt083001.IntraBalanceMovementCancellationReportV02.KeyType, global::ISO20022.Camt083001.IntraBalanceMovementCancellationReportV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt083001.IntraBalanceMovementCancellationReportV02.KeyType, global::ISO20022.Camt083001.IntraBalanceMovementCancellationReportV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.IntraBalMvmntCxlRpt = key;
                     }
                     break;
                 case 49043:
                     {
                         KeyRef<global::ISO20022.Camt084001.IntraBalanceMovementPostingReportV02.KeyType, global::ISO20022.Camt084001.IntraBalanceMovementPostingReportV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt084001.IntraBalanceMovementPostingReportV02.KeyType, global::ISO20022.Camt084001.IntraBalanceMovementPostingReportV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt084001.IntraBalanceMovementPostingReportV02.KeyType, global::ISO20022.Camt084001.IntraBalanceMovementPostingReportV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.IntraBalMvmntPstngRpt = key;
                     }
                     break;
                 case 48917:
                     {
                         KeyRef<global::ISO20022.Camt085001.IntraBalanceMovementPendingReportV02.KeyType, global::ISO20022.Camt085001.IntraBalanceMovementPendingReportV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt085001.IntraBalanceMovementPendingReportV02.KeyType, global::ISO20022.Camt085001.IntraBalanceMovementPendingReportV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt085001.IntraBalanceMovementPendingReportV02.KeyType, global::ISO20022.Camt085001.IntraBalanceMovementPendingReportV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.IntraBalMvmntPdgRpt = key;
                     }
                     break;
                 case 48707:
                     {
                         KeyRef<global::ISO20022.Camt086001.BankServicesBillingStatementV05.KeyType, global::ISO20022.Camt086001.BankServicesBillingStatementV05> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt086001.BankServicesBillingStatementV05.KeyType, global::ISO20022.Camt086001.BankServicesBillingStatementV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt086001.BankServicesBillingStatementV05.KeyType, global::ISO20022.Camt086001.BankServicesBillingStatementV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.BkSvcsBllgStmt = key;
                     }
                     break;
                 case 48649:
                     {
                         KeyRef<global::ISO20022.Camt087001.RequestToModifyPaymentV09.KeyType, global::ISO20022.Camt087001.RequestToModifyPaymentV09> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt087001.RequestToModifyPaymentV09.KeyType, global::ISO20022.Camt087001.RequestToModifyPaymentV09>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt087001.RequestToModifyPaymentV09.KeyType, global::ISO20022.Camt087001.RequestToModifyPaymentV09>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.ReqToModfyPmt = key;
                     }
                     break;
                 case 48471:
                     {
                         KeyRef<global::ISO20022.Camt088001.NetReportV03.KeyType, global::ISO20022.Camt088001.NetReportV03> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt088001.NetReportV03.KeyType, global::ISO20022.Camt088001.NetReportV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt088001.NetReportV03.KeyType, global::ISO20022.Camt088001.NetReportV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.NetRpt = key;
                     }
                     break;
                 case 48429:
                     {
                         KeyRef<global::ISO20022.Camt101001.CreateLimitV02.KeyType, global::ISO20022.Camt101001.CreateLimitV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt101001.CreateLimitV02.KeyType, global::ISO20022.Camt101001.CreateLimitV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt101001.CreateLimitV02.KeyType, global::ISO20022.Camt101001.CreateLimitV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.CretLmt = key;
                     }
                     break;
                 case 48375:
                     {
                         KeyRef<global::ISO20022.Camt102001.CreateStandingOrderV03.KeyType, global::ISO20022.Camt102001.CreateStandingOrderV03> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt102001.CreateStandingOrderV03.KeyType, global::ISO20022.Camt102001.CreateStandingOrderV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt102001.CreateStandingOrderV03.KeyType, global::ISO20022.Camt102001.CreateStandingOrderV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.CretStgOrdr = key;
                     }
                     break;
                 case 48321:
                     {
                         KeyRef<global::ISO20022.Camt103001.CreateReservationV03.KeyType, global::ISO20022.Camt103001.CreateReservationV03> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt103001.CreateReservationV03.KeyType, global::ISO20022.Camt103001.CreateReservationV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt103001.CreateReservationV03.KeyType, global::ISO20022.Camt103001.CreateReservationV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.CretRsvatn = key;
                     }
                     break;
                 case 48283:
                     {
                         KeyRef<global::ISO20022.Camt104001.CreateMemberV01.KeyType, global::ISO20022.Camt104001.CreateMemberV01> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt104001.CreateMemberV01.KeyType, global::ISO20022.Camt104001.CreateMemberV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt104001.CreateMemberV01.KeyType, global::ISO20022.Camt104001.CreateMemberV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.CretMmb = key;
                     }
                     break;
                 case 48201:
                     {
                         KeyRef<global::ISO20022.Camt105001.ChargesPaymentNotificationV03.KeyType, global::ISO20022.Camt105001.ChargesPaymentNotificationV03> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt105001.ChargesPaymentNotificationV03.KeyType, global::ISO20022.Camt105001.ChargesPaymentNotificationV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt105001.ChargesPaymentNotificationV03.KeyType, global::ISO20022.Camt105001.ChargesPaymentNotificationV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.ChrgsPmtNtfctn = key;
                     }
                     break;
                 case 48103:
                     {
                         KeyRef<global::ISO20022.Camt106001.ChargesPaymentRequestV03.KeyType, global::ISO20022.Camt106001.ChargesPaymentRequestV03> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt106001.ChargesPaymentRequestV03.KeyType, global::ISO20022.Camt106001.ChargesPaymentRequestV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt106001.ChargesPaymentRequestV03.KeyType, global::ISO20022.Camt106001.ChargesPaymentRequestV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.ChrgsPmtReq = key;
                     }
                     break;
                 case 48027:
                     {
                         KeyRef<global::ISO20022.Camt107001.ChequePresentmentNotificationV02.KeyType, global::ISO20022.Camt107001.ChequePresentmentNotificationV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt107001.ChequePresentmentNotificationV02.KeyType, global::ISO20022.Camt107001.ChequePresentmentNotificationV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt107001.ChequePresentmentNotificationV02.KeyType, global::ISO20022.Camt107001.ChequePresentmentNotificationV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.ChqPresntmntNtfctn = key;
                     }
                     break;
                 case 47953:
                     {
                         KeyRef<global::ISO20022.Camt108001.ChequeCancellationOrStopRequestV02.KeyType, global::ISO20022.Camt108001.ChequeCancellationOrStopRequestV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt108001.ChequeCancellationOrStopRequestV02.KeyType, global::ISO20022.Camt108001.ChequeCancellationOrStopRequestV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt108001.ChequeCancellationOrStopRequestV02.KeyType, global::ISO20022.Camt108001.ChequeCancellationOrStopRequestV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.ChqCxlOrStopReq = key;
                     }
                     break;
                 case 47879:
                     {
                         KeyRef<global::ISO20022.Camt109001.ChequeCancellationOrStopReportV02.KeyType, global::ISO20022.Camt109001.ChequeCancellationOrStopReportV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt109001.ChequeCancellationOrStopReportV02.KeyType, global::ISO20022.Camt109001.ChequeCancellationOrStopReportV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt109001.ChequeCancellationOrStopReportV02.KeyType, global::ISO20022.Camt109001.ChequeCancellationOrStopReportV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.ChqCxlOrStopRpt = key;
                     }
                     break;
                 case 47749:
                     {
                         KeyRef<global::ISO20022.Camt110001.InvestigationRequestV01.KeyType, global::ISO20022.Camt110001.InvestigationRequestV01> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt110001.InvestigationRequestV01.KeyType, global::ISO20022.Camt110001.InvestigationRequestV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt110001.InvestigationRequestV01.KeyType, global::ISO20022.Camt110001.InvestigationRequestV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.InvstgtnReq = key;
                     }
                     break;
                 case 47469:
                     {
                         KeyRef<global::ISO20022.Camt111001.InvestigationResponseV02.KeyType, global::ISO20022.Camt111001.InvestigationResponseV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt111001.InvestigationResponseV02.KeyType, global::ISO20022.Camt111001.InvestigationResponseV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt111001.InvestigationResponseV02.KeyType, global::ISO20022.Camt111001.InvestigationResponseV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         value.InvstgtnRspn = key;
                     }
                     break;
@@ -13769,23 +13169,23 @@ internal sealed class ISO20022TypeModel
         }
         if (value.SysEvtNtfctn is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Admi004001.SystemEventNotificationV02.KeyType, global::ISO20022.Admi004001.SystemEventNotificationV02>>(76729, SerializerFeatures.CategoryRepeated, value.SysEvtNtfctn.Value, ISO20022DM);
+            state.WriteMessage<KeyRef<global::ISO20022.Admi004001.SystemEventNotificationV02.KeyType, global::ISO20022.Admi004001.SystemEventNotificationV02>>(76729, SerializerFeatures.CategoryRepeated, value.SysEvtNtfctn.Value, ISO20022admiDM);
         }
         if (value.RptQryReq is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Admi005001.ReportQueryRequestV02.KeyType, global::ISO20022.Admi005001.ReportQueryRequestV02>>(76717, SerializerFeatures.CategoryRepeated, value.RptQryReq.Value, ISO20022DM);
+            state.WriteMessage<KeyRef<global::ISO20022.Admi005001.ReportQueryRequestV02.KeyType, global::ISO20022.Admi005001.ReportQueryRequestV02>>(76717, SerializerFeatures.CategoryRepeated, value.RptQryReq.Value, ISO20022admiDM);
         }
         if (value.RsndReq is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Admi006001.ResendRequestV01.KeyType, global::ISO20022.Admi006001.ResendRequestV01>>(76641, SerializerFeatures.CategoryRepeated, value.RsndReq.Value, ISO20022DM);
+            state.WriteMessage<KeyRef<global::ISO20022.Admi006001.ResendRequestV01.KeyType, global::ISO20022.Admi006001.ResendRequestV01>>(76641, SerializerFeatures.CategoryRepeated, value.RsndReq.Value, ISO20022admiDM);
         }
         if (value.RctAck is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Admi007001.ReceiptAcknowledgementV01.KeyType, global::ISO20022.Admi007001.ReceiptAcknowledgementV01>>(76615, SerializerFeatures.CategoryRepeated, value.RctAck.Value, ISO20022DM);
+            state.WriteMessage<KeyRef<global::ISO20022.Admi007001.ReceiptAcknowledgementV01.KeyType, global::ISO20022.Admi007001.ReceiptAcknowledgementV01>>(76615, SerializerFeatures.CategoryRepeated, value.RctAck.Value, ISO20022admiDM);
         }
         if (value.NtfctnOfCrspdc is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Admi024001.NotificationOfCorrespondenceV01.KeyType, global::ISO20022.Admi024001.NotificationOfCorrespondenceV01>>(76565, SerializerFeatures.CategoryRepeated, value.NtfctnOfCrspdc.Value, ISO20022DM);
+            state.WriteMessage<KeyRef<global::ISO20022.Admi024001.NotificationOfCorrespondenceV01.KeyType, global::ISO20022.Admi024001.NotificationOfCorrespondenceV01>>(76565, SerializerFeatures.CategoryRepeated, value.NtfctnOfCrspdc.Value, ISO20022admiDM);
         }
         if (value.InfReqOpng is not null)
         {
@@ -14457,379 +13857,379 @@ internal sealed class ISO20022TypeModel
         }
         if (value.GetAcct is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt003001.GetAccountV08.KeyType, global::ISO20022.Camt003001.GetAccountV08>>(56387, SerializerFeatures.CategoryRepeated, value.GetAcct.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt003001.GetAccountV08.KeyType, global::ISO20022.Camt003001.GetAccountV08>>(56387, SerializerFeatures.CategoryRepeated, value.GetAcct.Value, ISO20022camtDM);
         }
         if (value.RtrAcct is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt004001.ReturnAccountV10.KeyType, global::ISO20022.Camt004001.ReturnAccountV10>>(56309, SerializerFeatures.CategoryRepeated, value.RtrAcct.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt004001.ReturnAccountV10.KeyType, global::ISO20022.Camt004001.ReturnAccountV10>>(56309, SerializerFeatures.CategoryRepeated, value.RtrAcct.Value, ISO20022camtDM);
         }
         if (value.GetTx is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt005001.GetTransactionV11.KeyType, global::ISO20022.Camt005001.GetTransactionV11>>(56133, SerializerFeatures.CategoryRepeated, value.GetTx.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt005001.GetTransactionV11.KeyType, global::ISO20022.Camt005001.GetTransactionV11>>(56133, SerializerFeatures.CategoryRepeated, value.GetTx.Value, ISO20022camtDM);
         }
         if (value.RtrTx is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt006001.ReturnTransactionV11.KeyType, global::ISO20022.Camt006001.ReturnTransactionV11>>(56047, SerializerFeatures.CategoryRepeated, value.RtrTx.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt006001.ReturnTransactionV11.KeyType, global::ISO20022.Camt006001.ReturnTransactionV11>>(56047, SerializerFeatures.CategoryRepeated, value.RtrTx.Value, ISO20022camtDM);
         }
         if (value.ModfyTx is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt007001.ModifyTransactionV10.KeyType, global::ISO20022.Camt007001.ModifyTransactionV10>>(55903, SerializerFeatures.CategoryRepeated, value.ModfyTx.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt007001.ModifyTransactionV10.KeyType, global::ISO20022.Camt007001.ModifyTransactionV10>>(55903, SerializerFeatures.CategoryRepeated, value.ModfyTx.Value, ISO20022camtDM);
         }
         if (value.CclTx is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt008001.CancelTransactionV11.KeyType, global::ISO20022.Camt008001.CancelTransactionV11>>(55805, SerializerFeatures.CategoryRepeated, value.CclTx.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt008001.CancelTransactionV11.KeyType, global::ISO20022.Camt008001.CancelTransactionV11>>(55805, SerializerFeatures.CategoryRepeated, value.CclTx.Value, ISO20022camtDM);
         }
         if (value.GetLmt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt009001.GetLimitV08.KeyType, global::ISO20022.Camt009001.GetLimitV08>>(55757, SerializerFeatures.CategoryRepeated, value.GetLmt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt009001.GetLimitV08.KeyType, global::ISO20022.Camt009001.GetLimitV08>>(55757, SerializerFeatures.CategoryRepeated, value.GetLmt.Value, ISO20022camtDM);
         }
         if (value.RtrLmt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt010001.ReturnLimitV09.KeyType, global::ISO20022.Camt010001.ReturnLimitV09>>(55711, SerializerFeatures.CategoryRepeated, value.RtrLmt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt010001.ReturnLimitV09.KeyType, global::ISO20022.Camt010001.ReturnLimitV09>>(55711, SerializerFeatures.CategoryRepeated, value.RtrLmt.Value, ISO20022camtDM);
         }
         if (value.ModfyLmt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt011001.ModifyLimitV08.KeyType, global::ISO20022.Camt011001.ModifyLimitV08>>(55641, SerializerFeatures.CategoryRepeated, value.ModfyLmt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt011001.ModifyLimitV08.KeyType, global::ISO20022.Camt011001.ModifyLimitV08>>(55641, SerializerFeatures.CategoryRepeated, value.ModfyLmt.Value, ISO20022camtDM);
         }
         if (value.DelLmt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt012001.DeleteLimitV08.KeyType, global::ISO20022.Camt012001.DeleteLimitV08>>(55559, SerializerFeatures.CategoryRepeated, value.DelLmt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt012001.DeleteLimitV08.KeyType, global::ISO20022.Camt012001.DeleteLimitV08>>(55559, SerializerFeatures.CategoryRepeated, value.DelLmt.Value, ISO20022camtDM);
         }
         if (value.GetMmb is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt013001.GetMemberV04.KeyType, global::ISO20022.Camt013001.GetMemberV04>>(55519, SerializerFeatures.CategoryRepeated, value.GetMmb.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt013001.GetMemberV04.KeyType, global::ISO20022.Camt013001.GetMemberV04>>(55519, SerializerFeatures.CategoryRepeated, value.GetMmb.Value, ISO20022camtDM);
         }
         if (value.RtrMmb is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt014001.ReturnMemberV05.KeyType, global::ISO20022.Camt014001.ReturnMemberV05>>(55497, SerializerFeatures.CategoryRepeated, value.RtrMmb.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt014001.ReturnMemberV05.KeyType, global::ISO20022.Camt014001.ReturnMemberV05>>(55497, SerializerFeatures.CategoryRepeated, value.RtrMmb.Value, ISO20022camtDM);
         }
         if (value.ModfyMmb is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt015001.ModifyMemberV04.KeyType, global::ISO20022.Camt015001.ModifyMemberV04>>(55437, SerializerFeatures.CategoryRepeated, value.ModfyMmb.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt015001.ModifyMemberV04.KeyType, global::ISO20022.Camt015001.ModifyMemberV04>>(55437, SerializerFeatures.CategoryRepeated, value.ModfyMmb.Value, ISO20022camtDM);
         }
         if (value.GetCcyXchgRate is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt016001.GetCurrencyExchangeRateV04.KeyType, global::ISO20022.Camt016001.GetCurrencyExchangeRateV04>>(55409, SerializerFeatures.CategoryRepeated, value.GetCcyXchgRate.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt016001.GetCurrencyExchangeRateV04.KeyType, global::ISO20022.Camt016001.GetCurrencyExchangeRateV04>>(55409, SerializerFeatures.CategoryRepeated, value.GetCcyXchgRate.Value, ISO20022camtDM);
         }
         if (value.RtrCcyXchgRate is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt017001.ReturnCurrencyExchangeRateV05.KeyType, global::ISO20022.Camt017001.ReturnCurrencyExchangeRateV05>>(55395, SerializerFeatures.CategoryRepeated, value.RtrCcyXchgRate.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt017001.ReturnCurrencyExchangeRateV05.KeyType, global::ISO20022.Camt017001.ReturnCurrencyExchangeRateV05>>(55395, SerializerFeatures.CategoryRepeated, value.RtrCcyXchgRate.Value, ISO20022camtDM);
         }
         if (value.GetBizDayInf is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt018001.GetBusinessDayInformationV05.KeyType, global::ISO20022.Camt018001.GetBusinessDayInformationV05>>(55355, SerializerFeatures.CategoryRepeated, value.GetBizDayInf.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt018001.GetBusinessDayInformationV05.KeyType, global::ISO20022.Camt018001.GetBusinessDayInformationV05>>(55355, SerializerFeatures.CategoryRepeated, value.GetBizDayInf.Value, ISO20022camtDM);
         }
         if (value.RtrBizDayInf is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt019001.ReturnBusinessDayInformationV07.KeyType, global::ISO20022.Camt019001.ReturnBusinessDayInformationV07>>(55317, SerializerFeatures.CategoryRepeated, value.RtrBizDayInf.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt019001.ReturnBusinessDayInformationV07.KeyType, global::ISO20022.Camt019001.ReturnBusinessDayInformationV07>>(55317, SerializerFeatures.CategoryRepeated, value.RtrBizDayInf.Value, ISO20022camtDM);
         }
         if (value.GetGnlBizInf is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt020001.GetGeneralBusinessInformationV04.KeyType, global::ISO20022.Camt020001.GetGeneralBusinessInformationV04>>(55277, SerializerFeatures.CategoryRepeated, value.GetGnlBizInf.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt020001.GetGeneralBusinessInformationV04.KeyType, global::ISO20022.Camt020001.GetGeneralBusinessInformationV04>>(55277, SerializerFeatures.CategoryRepeated, value.GetGnlBizInf.Value, ISO20022camtDM);
         }
         if (value.RtrGnlBizInf is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt021001.ReturnGeneralBusinessInformationV06.KeyType, global::ISO20022.Camt021001.ReturnGeneralBusinessInformationV06>>(55259, SerializerFeatures.CategoryRepeated, value.RtrGnlBizInf.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt021001.ReturnGeneralBusinessInformationV06.KeyType, global::ISO20022.Camt021001.ReturnGeneralBusinessInformationV06>>(55259, SerializerFeatures.CategoryRepeated, value.RtrGnlBizInf.Value, ISO20022camtDM);
         }
         if (value.BckpPmt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt023001.BackupPaymentV07.KeyType, global::ISO20022.Camt023001.BackupPaymentV07>>(55209, SerializerFeatures.CategoryRepeated, value.BckpPmt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt023001.BackupPaymentV07.KeyType, global::ISO20022.Camt023001.BackupPaymentV07>>(55209, SerializerFeatures.CategoryRepeated, value.BckpPmt.Value, ISO20022camtDM);
         }
         if (value.ModfyStgOrdr is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt024001.ModifyStandingOrderV08.KeyType, global::ISO20022.Camt024001.ModifyStandingOrderV08>>(55189, SerializerFeatures.CategoryRepeated, value.ModfyStgOrdr.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt024001.ModifyStandingOrderV08.KeyType, global::ISO20022.Camt024001.ModifyStandingOrderV08>>(55189, SerializerFeatures.CategoryRepeated, value.ModfyStgOrdr.Value, ISO20022camtDM);
         }
         if (value.Rct is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt025001.ReceiptV09.KeyType, global::ISO20022.Camt025001.ReceiptV09>>(55129, SerializerFeatures.CategoryRepeated, value.Rct.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt025001.ReceiptV09.KeyType, global::ISO20022.Camt025001.ReceiptV09>>(55129, SerializerFeatures.CategoryRepeated, value.Rct.Value, ISO20022camtDM);
         }
         if (value.UblToApply is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt026001.UnableToApplyV10.KeyType, global::ISO20022.Camt026001.UnableToApplyV10>>(55059, SerializerFeatures.CategoryRepeated, value.UblToApply.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt026001.UnableToApplyV10.KeyType, global::ISO20022.Camt026001.UnableToApplyV10>>(55059, SerializerFeatures.CategoryRepeated, value.UblToApply.Value, ISO20022camtDM);
         }
         if (value.ClmNonRct is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt027001.ClaimNonReceiptV10.KeyType, global::ISO20022.Camt027001.ClaimNonReceiptV10>>(54711, SerializerFeatures.CategoryRepeated, value.ClmNonRct.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt027001.ClaimNonReceiptV10.KeyType, global::ISO20022.Camt027001.ClaimNonReceiptV10>>(54711, SerializerFeatures.CategoryRepeated, value.ClmNonRct.Value, ISO20022camtDM);
         }
         if (value.AddtlPmtInf is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt028001.AdditionalPaymentInformationV12.KeyType, global::ISO20022.Camt028001.AdditionalPaymentInformationV12>>(54495, SerializerFeatures.CategoryRepeated, value.AddtlPmtInf.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt028001.AdditionalPaymentInformationV12.KeyType, global::ISO20022.Camt028001.AdditionalPaymentInformationV12>>(54495, SerializerFeatures.CategoryRepeated, value.AddtlPmtInf.Value, ISO20022camtDM);
         }
         if (value.RsltnOfInvstgtn is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt029001.ResolutionOfInvestigationV13.KeyType, global::ISO20022.Camt029001.ResolutionOfInvestigationV13>>(54455, SerializerFeatures.CategoryRepeated, value.RsltnOfInvstgtn.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt029001.ResolutionOfInvestigationV13.KeyType, global::ISO20022.Camt029001.ResolutionOfInvestigationV13>>(54455, SerializerFeatures.CategoryRepeated, value.RsltnOfInvstgtn.Value, ISO20022camtDM);
         }
         if (value.NtfctnOfCaseAssgnmt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt030001.NotificationOfCaseAssignmentV06.KeyType, global::ISO20022.Camt030001.NotificationOfCaseAssignmentV06>>(54227, SerializerFeatures.CategoryRepeated, value.NtfctnOfCaseAssgnmt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt030001.NotificationOfCaseAssignmentV06.KeyType, global::ISO20022.Camt030001.NotificationOfCaseAssignmentV06>>(54227, SerializerFeatures.CategoryRepeated, value.NtfctnOfCaseAssgnmt.Value, ISO20022camtDM);
         }
         if (value.RjctInvstgtn is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt031001.RejectInvestigationV07.KeyType, global::ISO20022.Camt031001.RejectInvestigationV07>>(54189, SerializerFeatures.CategoryRepeated, value.RjctInvstgtn.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt031001.RejectInvestigationV07.KeyType, global::ISO20022.Camt031001.RejectInvestigationV07>>(54189, SerializerFeatures.CategoryRepeated, value.RjctInvstgtn.Value, ISO20022camtDM);
         }
         if (value.CclCaseAssgnmt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt032001.CancelCaseAssignmentV05.KeyType, global::ISO20022.Camt032001.CancelCaseAssignmentV05>>(54091, SerializerFeatures.CategoryRepeated, value.CclCaseAssgnmt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt032001.CancelCaseAssignmentV05.KeyType, global::ISO20022.Camt032001.CancelCaseAssignmentV05>>(54091, SerializerFeatures.CategoryRepeated, value.CclCaseAssgnmt.Value, ISO20022camtDM);
         }
         if (value.ReqForDplct is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt033001.RequestForDuplicateV07.KeyType, global::ISO20022.Camt033001.RequestForDuplicateV07>>(54079, SerializerFeatures.CategoryRepeated, value.ReqForDplct.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt033001.RequestForDuplicateV07.KeyType, global::ISO20022.Camt033001.RequestForDuplicateV07>>(54079, SerializerFeatures.CategoryRepeated, value.ReqForDplct.Value, ISO20022camtDM);
         }
         if (value.Dplct is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt034001.DuplicateV07.KeyType, global::ISO20022.Camt034001.DuplicateV07>>(53989, SerializerFeatures.CategoryRepeated, value.Dplct.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt034001.DuplicateV07.KeyType, global::ISO20022.Camt034001.DuplicateV07>>(53989, SerializerFeatures.CategoryRepeated, value.Dplct.Value, ISO20022camtDM);
         }
         if (value.PrtryFrmtInvstgtn is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt035001.ProprietaryFormatInvestigationV06.KeyType, global::ISO20022.Camt035001.ProprietaryFormatInvestigationV06>>(53963, SerializerFeatures.CategoryRepeated, value.PrtryFrmtInvstgtn.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt035001.ProprietaryFormatInvestigationV06.KeyType, global::ISO20022.Camt035001.ProprietaryFormatInvestigationV06>>(53963, SerializerFeatures.CategoryRepeated, value.PrtryFrmtInvstgtn.Value, ISO20022camtDM);
         }
         if (value.DbtAuthstnRspn is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt036001.DebitAuthorisationResponseV06.KeyType, global::ISO20022.Camt036001.DebitAuthorisationResponseV06>>(53875, SerializerFeatures.CategoryRepeated, value.DbtAuthstnRspn.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt036001.DebitAuthorisationResponseV06.KeyType, global::ISO20022.Camt036001.DebitAuthorisationResponseV06>>(53875, SerializerFeatures.CategoryRepeated, value.DbtAuthstnRspn.Value, ISO20022camtDM);
         }
         if (value.DbtAuthstnReq is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt037001.DebitAuthorisationRequestV10.KeyType, global::ISO20022.Camt037001.DebitAuthorisationRequestV10>>(53721, SerializerFeatures.CategoryRepeated, value.DbtAuthstnReq.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt037001.DebitAuthorisationRequestV10.KeyType, global::ISO20022.Camt037001.DebitAuthorisationRequestV10>>(53721, SerializerFeatures.CategoryRepeated, value.DbtAuthstnReq.Value, ISO20022camtDM);
         }
         if (value.CaseStsRptReq is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt038001.CaseStatusReportRequestV05.KeyType, global::ISO20022.Camt038001.CaseStatusReportRequestV05>>(53619, SerializerFeatures.CategoryRepeated, value.CaseStsRptReq.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt038001.CaseStatusReportRequestV05.KeyType, global::ISO20022.Camt038001.CaseStatusReportRequestV05>>(53619, SerializerFeatures.CategoryRepeated, value.CaseStsRptReq.Value, ISO20022camtDM);
         }
         if (value.CaseStsRpt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt039001.CaseStatusReportV06.KeyType, global::ISO20022.Camt039001.CaseStatusReportV06>>(53565, SerializerFeatures.CategoryRepeated, value.CaseStsRpt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt039001.CaseStatusReportV06.KeyType, global::ISO20022.Camt039001.CaseStatusReportV06>>(53565, SerializerFeatures.CategoryRepeated, value.CaseStsRpt.Value, ISO20022camtDM);
         }
         if (value.FndEstmtdCshFcstRpt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt040001.FundEstimatedCashForecastReportV04.KeyType, global::ISO20022.Camt040001.FundEstimatedCashForecastReportV04>>(53519, SerializerFeatures.CategoryRepeated, value.FndEstmtdCshFcstRpt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt040001.FundEstimatedCashForecastReportV04.KeyType, global::ISO20022.Camt040001.FundEstimatedCashForecastReportV04>>(53519, SerializerFeatures.CategoryRepeated, value.FndEstmtdCshFcstRpt.Value, ISO20022camtDM);
         }
         if (value.FndConfdCshFcstRpt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt041001.FundConfirmedCashForecastReportV04.KeyType, global::ISO20022.Camt041001.FundConfirmedCashForecastReportV04>>(53453, SerializerFeatures.CategoryRepeated, value.FndConfdCshFcstRpt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt041001.FundConfirmedCashForecastReportV04.KeyType, global::ISO20022.Camt041001.FundConfirmedCashForecastReportV04>>(53453, SerializerFeatures.CategoryRepeated, value.FndConfdCshFcstRpt.Value, ISO20022camtDM);
         }
         if (value.FndDtldEstmtdCshFcstRpt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt042001.FundDetailedEstimatedCashForecastReportV04.KeyType, global::ISO20022.Camt042001.FundDetailedEstimatedCashForecastReportV04>>(53379, SerializerFeatures.CategoryRepeated, value.FndDtldEstmtdCshFcstRpt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt042001.FundDetailedEstimatedCashForecastReportV04.KeyType, global::ISO20022.Camt042001.FundDetailedEstimatedCashForecastReportV04>>(53379, SerializerFeatures.CategoryRepeated, value.FndDtldEstmtdCshFcstRpt.Value, ISO20022camtDM);
         }
         if (value.FndDtldConfdCshFcstRpt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt043001.FundDetailedConfirmedCashForecastReportV04.KeyType, global::ISO20022.Camt043001.FundDetailedConfirmedCashForecastReportV04>>(53279, SerializerFeatures.CategoryRepeated, value.FndDtldConfdCshFcstRpt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt043001.FundDetailedConfirmedCashForecastReportV04.KeyType, global::ISO20022.Camt043001.FundDetailedConfirmedCashForecastReportV04>>(53279, SerializerFeatures.CategoryRepeated, value.FndDtldConfdCshFcstRpt.Value, ISO20022camtDM);
         }
         if (value.FndConfdCshFcstRptCxl is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt044001.FundConfirmedCashForecastReportCancellationV03.KeyType, global::ISO20022.Camt044001.FundConfirmedCashForecastReportCancellationV03>>(53187, SerializerFeatures.CategoryRepeated, value.FndConfdCshFcstRptCxl.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt044001.FundConfirmedCashForecastReportCancellationV03.KeyType, global::ISO20022.Camt044001.FundConfirmedCashForecastReportCancellationV03>>(53187, SerializerFeatures.CategoryRepeated, value.FndConfdCshFcstRptCxl.Value, ISO20022camtDM);
         }
         if (value.FndDtldConfdCshFcstRptCxl is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt045001.FundDetailedConfirmedCashForecastReportCancellationV03.KeyType, global::ISO20022.Camt045001.FundDetailedConfirmedCashForecastReportCancellationV03>>(53111, SerializerFeatures.CategoryRepeated, value.FndDtldConfdCshFcstRptCxl.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt045001.FundDetailedConfirmedCashForecastReportCancellationV03.KeyType, global::ISO20022.Camt045001.FundDetailedConfirmedCashForecastReportCancellationV03>>(53111, SerializerFeatures.CategoryRepeated, value.FndDtldConfdCshFcstRptCxl.Value, ISO20022camtDM);
         }
         if (value.GetRsvatn is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt046001.GetReservationV08.KeyType, global::ISO20022.Camt046001.GetReservationV08>>(53023, SerializerFeatures.CategoryRepeated, value.GetRsvatn.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt046001.GetReservationV08.KeyType, global::ISO20022.Camt046001.GetReservationV08>>(53023, SerializerFeatures.CategoryRepeated, value.GetRsvatn.Value, ISO20022camtDM);
         }
         if (value.RtrRsvatn is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt047001.ReturnReservationV08.KeyType, global::ISO20022.Camt047001.ReturnReservationV08>>(52985, SerializerFeatures.CategoryRepeated, value.RtrRsvatn.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt047001.ReturnReservationV08.KeyType, global::ISO20022.Camt047001.ReturnReservationV08>>(52985, SerializerFeatures.CategoryRepeated, value.RtrRsvatn.Value, ISO20022camtDM);
         }
         if (value.ModfyRsvatn is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt048001.ModifyReservationV07.KeyType, global::ISO20022.Camt048001.ModifyReservationV07>>(52907, SerializerFeatures.CategoryRepeated, value.ModfyRsvatn.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt048001.ModifyReservationV07.KeyType, global::ISO20022.Camt048001.ModifyReservationV07>>(52907, SerializerFeatures.CategoryRepeated, value.ModfyRsvatn.Value, ISO20022camtDM);
         }
         if (value.DelRsvatn is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt049001.DeleteReservationV07.KeyType, global::ISO20022.Camt049001.DeleteReservationV07>>(52843, SerializerFeatures.CategoryRepeated, value.DelRsvatn.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt049001.DeleteReservationV07.KeyType, global::ISO20022.Camt049001.DeleteReservationV07>>(52843, SerializerFeatures.CategoryRepeated, value.DelRsvatn.Value, ISO20022camtDM);
         }
         if (value.LqdtyCdtTrf is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt050001.LiquidityCreditTransferV07.KeyType, global::ISO20022.Camt050001.LiquidityCreditTransferV07>>(52813, SerializerFeatures.CategoryRepeated, value.LqdtyCdtTrf.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt050001.LiquidityCreditTransferV07.KeyType, global::ISO20022.Camt050001.LiquidityCreditTransferV07>>(52813, SerializerFeatures.CategoryRepeated, value.LqdtyCdtTrf.Value, ISO20022camtDM);
         }
         if (value.LqdtyDbtTrf is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt051001.LiquidityDebitTransferV07.KeyType, global::ISO20022.Camt051001.LiquidityDebitTransferV07>>(52763, SerializerFeatures.CategoryRepeated, value.LqdtyDbtTrf.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt051001.LiquidityDebitTransferV07.KeyType, global::ISO20022.Camt051001.LiquidityDebitTransferV07>>(52763, SerializerFeatures.CategoryRepeated, value.LqdtyDbtTrf.Value, ISO20022camtDM);
         }
         if (value.BkToCstmrAcctRpt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt052001.BankToCustomerAccountReportV13.KeyType, global::ISO20022.Camt052001.BankToCustomerAccountReportV13>>(52413, SerializerFeatures.CategoryRepeated, value.BkToCstmrAcctRpt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt052001.BankToCustomerAccountReportV13.KeyType, global::ISO20022.Camt052001.BankToCustomerAccountReportV13>>(52413, SerializerFeatures.CategoryRepeated, value.BkToCstmrAcctRpt.Value, ISO20022camtDM);
         }
         if (value.BkToCstmrStmt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt053001.BankToCustomerStatementV13.KeyType, global::ISO20022.Camt053001.BankToCustomerStatementV13>>(52063, SerializerFeatures.CategoryRepeated, value.BkToCstmrStmt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt053001.BankToCustomerStatementV13.KeyType, global::ISO20022.Camt053001.BankToCustomerStatementV13>>(52063, SerializerFeatures.CategoryRepeated, value.BkToCstmrStmt.Value, ISO20022camtDM);
         }
         if (value.BkToCstmrDbtCdtNtfctn is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt054001.BankToCustomerDebitCreditNotificationV13.KeyType, global::ISO20022.Camt054001.BankToCustomerDebitCreditNotificationV13>>(51719, SerializerFeatures.CategoryRepeated, value.BkToCstmrDbtCdtNtfctn.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt054001.BankToCustomerDebitCreditNotificationV13.KeyType, global::ISO20022.Camt054001.BankToCustomerDebitCreditNotificationV13>>(51719, SerializerFeatures.CategoryRepeated, value.BkToCstmrDbtCdtNtfctn.Value, ISO20022camtDM);
         }
         if (value.CstmrPmtCxlReq is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt055001.CustomerPaymentCancellationRequestV12.KeyType, global::ISO20022.Camt055001.CustomerPaymentCancellationRequestV12>>(51549, SerializerFeatures.CategoryRepeated, value.CstmrPmtCxlReq.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt055001.CustomerPaymentCancellationRequestV12.KeyType, global::ISO20022.Camt055001.CustomerPaymentCancellationRequestV12>>(51549, SerializerFeatures.CategoryRepeated, value.CstmrPmtCxlReq.Value, ISO20022camtDM);
         }
         if (value.FIToFIPmtCxlReq is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt056001.FIToFIPaymentCancellationRequestV11.KeyType, global::ISO20022.Camt056001.FIToFIPaymentCancellationRequestV11>>(51393, SerializerFeatures.CategoryRepeated, value.FIToFIPmtCxlReq.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt056001.FIToFIPaymentCancellationRequestV11.KeyType, global::ISO20022.Camt056001.FIToFIPaymentCancellationRequestV11>>(51393, SerializerFeatures.CategoryRepeated, value.FIToFIPmtCxlReq.Value, ISO20022camtDM);
         }
         if (value.NtfctnToRcv is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt057001.NotificationToReceiveV08.KeyType, global::ISO20022.Camt057001.NotificationToReceiveV08>>(51255, SerializerFeatures.CategoryRepeated, value.NtfctnToRcv.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt057001.NotificationToReceiveV08.KeyType, global::ISO20022.Camt057001.NotificationToReceiveV08>>(51255, SerializerFeatures.CategoryRepeated, value.NtfctnToRcv.Value, ISO20022camtDM);
         }
         if (value.NtfctnToRcvCxlAdvc is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt058001.NotificationToReceiveCancellationAdviceV09.KeyType, global::ISO20022.Camt058001.NotificationToReceiveCancellationAdviceV09>>(51107, SerializerFeatures.CategoryRepeated, value.NtfctnToRcvCxlAdvc.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt058001.NotificationToReceiveCancellationAdviceV09.KeyType, global::ISO20022.Camt058001.NotificationToReceiveCancellationAdviceV09>>(51107, SerializerFeatures.CategoryRepeated, value.NtfctnToRcvCxlAdvc.Value, ISO20022camtDM);
         }
         if (value.NtfctnToRcvStsRpt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt059001.NotificationToReceiveStatusReportV08.KeyType, global::ISO20022.Camt059001.NotificationToReceiveStatusReportV08>>(50959, SerializerFeatures.CategoryRepeated, value.NtfctnToRcvStsRpt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt059001.NotificationToReceiveStatusReportV08.KeyType, global::ISO20022.Camt059001.NotificationToReceiveStatusReportV08>>(50959, SerializerFeatures.CategoryRepeated, value.NtfctnToRcvStsRpt.Value, ISO20022camtDM);
         }
         if (value.AcctRptgReq is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt060001.AccountReportingRequestV07.KeyType, global::ISO20022.Camt060001.AccountReportingRequestV07>>(50791, SerializerFeatures.CategoryRepeated, value.AcctRptgReq.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt060001.AccountReportingRequestV07.KeyType, global::ISO20022.Camt060001.AccountReportingRequestV07>>(50791, SerializerFeatures.CategoryRepeated, value.AcctRptgReq.Value, ISO20022camtDM);
         }
         if (value.PayInCall is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt061001.PayInCallV02.KeyType, global::ISO20022.Camt061001.PayInCallV02>>(50777, SerializerFeatures.CategoryRepeated, value.PayInCall.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt061001.PayInCallV02.KeyType, global::ISO20022.Camt061001.PayInCallV02>>(50777, SerializerFeatures.CategoryRepeated, value.PayInCall.Value, ISO20022camtDM);
         }
         if (value.PayInSchdl is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt062001.PayInScheduleV03.KeyType, global::ISO20022.Camt062001.PayInScheduleV03>>(50753, SerializerFeatures.CategoryRepeated, value.PayInSchdl.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt062001.PayInScheduleV03.KeyType, global::ISO20022.Camt062001.PayInScheduleV03>>(50753, SerializerFeatures.CategoryRepeated, value.PayInSchdl.Value, ISO20022camtDM);
         }
         if (value.PayInEvtAck is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt063001.PayInEventAcknowledgementV02.KeyType, global::ISO20022.Camt063001.PayInEventAcknowledgementV02>>(50725, SerializerFeatures.CategoryRepeated, value.PayInEvtAck.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt063001.PayInEventAcknowledgementV02.KeyType, global::ISO20022.Camt063001.PayInEventAcknowledgementV02>>(50725, SerializerFeatures.CategoryRepeated, value.PayInEvtAck.Value, ISO20022camtDM);
         }
         if (value.LmtUtlstnJrnlQry is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt064001.LimitUtilisationJournalQueryV01.KeyType, global::ISO20022.Camt064001.LimitUtilisationJournalQueryV01>>(50703, SerializerFeatures.CategoryRepeated, value.LmtUtlstnJrnlQry.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt064001.LimitUtilisationJournalQueryV01.KeyType, global::ISO20022.Camt064001.LimitUtilisationJournalQueryV01>>(50703, SerializerFeatures.CategoryRepeated, value.LmtUtlstnJrnlQry.Value, ISO20022camtDM);
         }
         if (value.LmtUtlstnJrnlRpt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt065001.LimitUtilisationJournalReportV01.KeyType, global::ISO20022.Camt065001.LimitUtilisationJournalReportV01>>(50673, SerializerFeatures.CategoryRepeated, value.LmtUtlstnJrnlRpt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt065001.LimitUtilisationJournalReportV01.KeyType, global::ISO20022.Camt065001.LimitUtilisationJournalReportV01>>(50673, SerializerFeatures.CategoryRepeated, value.LmtUtlstnJrnlRpt.Value, ISO20022camtDM);
         }
         if (value.IntraBalMvmntInstr is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt066001.IntraBalanceMovementInstructionV02.KeyType, global::ISO20022.Camt066001.IntraBalanceMovementInstructionV02>>(50601, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntInstr.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt066001.IntraBalanceMovementInstructionV02.KeyType, global::ISO20022.Camt066001.IntraBalanceMovementInstructionV02>>(50601, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntInstr.Value, ISO20022camtDM);
         }
         if (value.IntraBalMvmntStsAdvc is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt067001.IntraBalanceMovementStatusAdviceV02.KeyType, global::ISO20022.Camt067001.IntraBalanceMovementStatusAdviceV02>>(50503, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntStsAdvc.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt067001.IntraBalanceMovementStatusAdviceV02.KeyType, global::ISO20022.Camt067001.IntraBalanceMovementStatusAdviceV02>>(50503, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntStsAdvc.Value, ISO20022camtDM);
         }
         if (value.IntraBalMvmntConf is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt068001.IntraBalanceMovementConfirmationV02.KeyType, global::ISO20022.Camt068001.IntraBalanceMovementConfirmationV02>>(50411, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntConf.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt068001.IntraBalanceMovementConfirmationV02.KeyType, global::ISO20022.Camt068001.IntraBalanceMovementConfirmationV02>>(50411, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntConf.Value, ISO20022camtDM);
         }
         if (value.GetStgOrdr is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt069001.GetStandingOrderV05.KeyType, global::ISO20022.Camt069001.GetStandingOrderV05>>(50329, SerializerFeatures.CategoryRepeated, value.GetStgOrdr.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt069001.GetStandingOrderV05.KeyType, global::ISO20022.Camt069001.GetStandingOrderV05>>(50329, SerializerFeatures.CategoryRepeated, value.GetStgOrdr.Value, ISO20022camtDM);
         }
         if (value.RtrStgOrdr is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt070001.ReturnStandingOrderV06.KeyType, global::ISO20022.Camt070001.ReturnStandingOrderV06>>(50273, SerializerFeatures.CategoryRepeated, value.RtrStgOrdr.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt070001.ReturnStandingOrderV06.KeyType, global::ISO20022.Camt070001.ReturnStandingOrderV06>>(50273, SerializerFeatures.CategoryRepeated, value.RtrStgOrdr.Value, ISO20022camtDM);
         }
         if (value.DelStgOrdr is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt071001.DeleteStandingOrderV05.KeyType, global::ISO20022.Camt071001.DeleteStandingOrderV05>>(50187, SerializerFeatures.CategoryRepeated, value.DelStgOrdr.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt071001.DeleteStandingOrderV05.KeyType, global::ISO20022.Camt071001.DeleteStandingOrderV05>>(50187, SerializerFeatures.CategoryRepeated, value.DelStgOrdr.Value, ISO20022camtDM);
         }
         if (value.IntraBalMvmntModReq is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt072001.IntraBalanceMovementModificationRequestV02.KeyType, global::ISO20022.Camt072001.IntraBalanceMovementModificationRequestV02>>(50131, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntModReq.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt072001.IntraBalanceMovementModificationRequestV02.KeyType, global::ISO20022.Camt072001.IntraBalanceMovementModificationRequestV02>>(50131, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntModReq.Value, ISO20022camtDM);
         }
         if (value.IntraBalMvmntModReqStsAdvc is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt073001.IntraBalanceMovementModificationRequestStatusAdviceV02.KeyType, global::ISO20022.Camt073001.IntraBalanceMovementModificationRequestStatusAdviceV02>>(50015, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntModReqStsAdvc.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt073001.IntraBalanceMovementModificationRequestStatusAdviceV02.KeyType, global::ISO20022.Camt073001.IntraBalanceMovementModificationRequestStatusAdviceV02>>(50015, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntModReqStsAdvc.Value, ISO20022camtDM);
         }
         if (value.IntraBalMvmntCxlReq is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt074001.IntraBalanceMovementCancellationRequestV02.KeyType, global::ISO20022.Camt074001.IntraBalanceMovementCancellationRequestV02>>(49923, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntCxlReq.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt074001.IntraBalanceMovementCancellationRequestV02.KeyType, global::ISO20022.Camt074001.IntraBalanceMovementCancellationRequestV02>>(49923, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntCxlReq.Value, ISO20022camtDM);
         }
         if (value.IntraBalMvmntCxlReqStsAdvc is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt075001.IntraBalanceMovementCancellationRequestStatusAdviceV02.KeyType, global::ISO20022.Camt075001.IntraBalanceMovementCancellationRequestStatusAdviceV02>>(49827, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntCxlReqStsAdvc.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt075001.IntraBalanceMovementCancellationRequestStatusAdviceV02.KeyType, global::ISO20022.Camt075001.IntraBalanceMovementCancellationRequestStatusAdviceV02>>(49827, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntCxlReqStsAdvc.Value, ISO20022camtDM);
         }
         if (value.IntraBalMvmntQry is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt078001.IntraBalanceMovementQueryV02.KeyType, global::ISO20022.Camt078001.IntraBalanceMovementQueryV02>>(49719, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntQry.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt078001.IntraBalanceMovementQueryV02.KeyType, global::ISO20022.Camt078001.IntraBalanceMovementQueryV02>>(49719, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntQry.Value, ISO20022camtDM);
         }
         if (value.IntraBalMvmntQryRspn is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt079001.IntraBalanceMovementQueryResponseV02.KeyType, global::ISO20022.Camt079001.IntraBalanceMovementQueryResponseV02>>(49595, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntQryRspn.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt079001.IntraBalanceMovementQueryResponseV02.KeyType, global::ISO20022.Camt079001.IntraBalanceMovementQueryResponseV02>>(49595, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntQryRspn.Value, ISO20022camtDM);
         }
         if (value.IntraBalMvmntModQry is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt080001.IntraBalanceMovementModificationQueryV02.KeyType, global::ISO20022.Camt080001.IntraBalanceMovementModificationQueryV02>>(49493, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntModQry.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt080001.IntraBalanceMovementModificationQueryV02.KeyType, global::ISO20022.Camt080001.IntraBalanceMovementModificationQueryV02>>(49493, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntModQry.Value, ISO20022camtDM);
         }
         if (value.IntraBalMvmntModRpt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt081001.IntraBalanceMovementModificationReportV02.KeyType, global::ISO20022.Camt081001.IntraBalanceMovementModificationReportV02>>(49375, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntModRpt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt081001.IntraBalanceMovementModificationReportV02.KeyType, global::ISO20022.Camt081001.IntraBalanceMovementModificationReportV02>>(49375, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntModRpt.Value, ISO20022camtDM);
         }
         if (value.IntraBalMvmntCxlQry is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt082001.IntraBalanceMovementCancellationQueryV02.KeyType, global::ISO20022.Camt082001.IntraBalanceMovementCancellationQueryV02>>(49275, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntCxlQry.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt082001.IntraBalanceMovementCancellationQueryV02.KeyType, global::ISO20022.Camt082001.IntraBalanceMovementCancellationQueryV02>>(49275, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntCxlQry.Value, ISO20022camtDM);
         }
         if (value.IntraBalMvmntCxlRpt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt083001.IntraBalanceMovementCancellationReportV02.KeyType, global::ISO20022.Camt083001.IntraBalanceMovementCancellationReportV02>>(49173, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntCxlRpt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt083001.IntraBalanceMovementCancellationReportV02.KeyType, global::ISO20022.Camt083001.IntraBalanceMovementCancellationReportV02>>(49173, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntCxlRpt.Value, ISO20022camtDM);
         }
         if (value.IntraBalMvmntPstngRpt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt084001.IntraBalanceMovementPostingReportV02.KeyType, global::ISO20022.Camt084001.IntraBalanceMovementPostingReportV02>>(49043, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntPstngRpt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt084001.IntraBalanceMovementPostingReportV02.KeyType, global::ISO20022.Camt084001.IntraBalanceMovementPostingReportV02>>(49043, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntPstngRpt.Value, ISO20022camtDM);
         }
         if (value.IntraBalMvmntPdgRpt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt085001.IntraBalanceMovementPendingReportV02.KeyType, global::ISO20022.Camt085001.IntraBalanceMovementPendingReportV02>>(48917, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntPdgRpt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt085001.IntraBalanceMovementPendingReportV02.KeyType, global::ISO20022.Camt085001.IntraBalanceMovementPendingReportV02>>(48917, SerializerFeatures.CategoryRepeated, value.IntraBalMvmntPdgRpt.Value, ISO20022camtDM);
         }
         if (value.BkSvcsBllgStmt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt086001.BankServicesBillingStatementV05.KeyType, global::ISO20022.Camt086001.BankServicesBillingStatementV05>>(48707, SerializerFeatures.CategoryRepeated, value.BkSvcsBllgStmt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt086001.BankServicesBillingStatementV05.KeyType, global::ISO20022.Camt086001.BankServicesBillingStatementV05>>(48707, SerializerFeatures.CategoryRepeated, value.BkSvcsBllgStmt.Value, ISO20022camtDM);
         }
         if (value.ReqToModfyPmt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt087001.RequestToModifyPaymentV09.KeyType, global::ISO20022.Camt087001.RequestToModifyPaymentV09>>(48649, SerializerFeatures.CategoryRepeated, value.ReqToModfyPmt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt087001.RequestToModifyPaymentV09.KeyType, global::ISO20022.Camt087001.RequestToModifyPaymentV09>>(48649, SerializerFeatures.CategoryRepeated, value.ReqToModfyPmt.Value, ISO20022camtDM);
         }
         if (value.NetRpt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt088001.NetReportV03.KeyType, global::ISO20022.Camt088001.NetReportV03>>(48471, SerializerFeatures.CategoryRepeated, value.NetRpt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt088001.NetReportV03.KeyType, global::ISO20022.Camt088001.NetReportV03>>(48471, SerializerFeatures.CategoryRepeated, value.NetRpt.Value, ISO20022camtDM);
         }
         if (value.CretLmt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt101001.CreateLimitV02.KeyType, global::ISO20022.Camt101001.CreateLimitV02>>(48429, SerializerFeatures.CategoryRepeated, value.CretLmt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt101001.CreateLimitV02.KeyType, global::ISO20022.Camt101001.CreateLimitV02>>(48429, SerializerFeatures.CategoryRepeated, value.CretLmt.Value, ISO20022camtDM);
         }
         if (value.CretStgOrdr is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt102001.CreateStandingOrderV03.KeyType, global::ISO20022.Camt102001.CreateStandingOrderV03>>(48375, SerializerFeatures.CategoryRepeated, value.CretStgOrdr.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt102001.CreateStandingOrderV03.KeyType, global::ISO20022.Camt102001.CreateStandingOrderV03>>(48375, SerializerFeatures.CategoryRepeated, value.CretStgOrdr.Value, ISO20022camtDM);
         }
         if (value.CretRsvatn is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt103001.CreateReservationV03.KeyType, global::ISO20022.Camt103001.CreateReservationV03>>(48321, SerializerFeatures.CategoryRepeated, value.CretRsvatn.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt103001.CreateReservationV03.KeyType, global::ISO20022.Camt103001.CreateReservationV03>>(48321, SerializerFeatures.CategoryRepeated, value.CretRsvatn.Value, ISO20022camtDM);
         }
         if (value.CretMmb is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt104001.CreateMemberV01.KeyType, global::ISO20022.Camt104001.CreateMemberV01>>(48283, SerializerFeatures.CategoryRepeated, value.CretMmb.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt104001.CreateMemberV01.KeyType, global::ISO20022.Camt104001.CreateMemberV01>>(48283, SerializerFeatures.CategoryRepeated, value.CretMmb.Value, ISO20022camtDM);
         }
         if (value.ChrgsPmtNtfctn is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt105001.ChargesPaymentNotificationV03.KeyType, global::ISO20022.Camt105001.ChargesPaymentNotificationV03>>(48201, SerializerFeatures.CategoryRepeated, value.ChrgsPmtNtfctn.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt105001.ChargesPaymentNotificationV03.KeyType, global::ISO20022.Camt105001.ChargesPaymentNotificationV03>>(48201, SerializerFeatures.CategoryRepeated, value.ChrgsPmtNtfctn.Value, ISO20022camtDM);
         }
         if (value.ChrgsPmtReq is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt106001.ChargesPaymentRequestV03.KeyType, global::ISO20022.Camt106001.ChargesPaymentRequestV03>>(48103, SerializerFeatures.CategoryRepeated, value.ChrgsPmtReq.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt106001.ChargesPaymentRequestV03.KeyType, global::ISO20022.Camt106001.ChargesPaymentRequestV03>>(48103, SerializerFeatures.CategoryRepeated, value.ChrgsPmtReq.Value, ISO20022camtDM);
         }
         if (value.ChqPresntmntNtfctn is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt107001.ChequePresentmentNotificationV02.KeyType, global::ISO20022.Camt107001.ChequePresentmentNotificationV02>>(48027, SerializerFeatures.CategoryRepeated, value.ChqPresntmntNtfctn.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt107001.ChequePresentmentNotificationV02.KeyType, global::ISO20022.Camt107001.ChequePresentmentNotificationV02>>(48027, SerializerFeatures.CategoryRepeated, value.ChqPresntmntNtfctn.Value, ISO20022camtDM);
         }
         if (value.ChqCxlOrStopReq is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt108001.ChequeCancellationOrStopRequestV02.KeyType, global::ISO20022.Camt108001.ChequeCancellationOrStopRequestV02>>(47953, SerializerFeatures.CategoryRepeated, value.ChqCxlOrStopReq.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt108001.ChequeCancellationOrStopRequestV02.KeyType, global::ISO20022.Camt108001.ChequeCancellationOrStopRequestV02>>(47953, SerializerFeatures.CategoryRepeated, value.ChqCxlOrStopReq.Value, ISO20022camtDM);
         }
         if (value.ChqCxlOrStopRpt is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt109001.ChequeCancellationOrStopReportV02.KeyType, global::ISO20022.Camt109001.ChequeCancellationOrStopReportV02>>(47879, SerializerFeatures.CategoryRepeated, value.ChqCxlOrStopRpt.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt109001.ChequeCancellationOrStopReportV02.KeyType, global::ISO20022.Camt109001.ChequeCancellationOrStopReportV02>>(47879, SerializerFeatures.CategoryRepeated, value.ChqCxlOrStopRpt.Value, ISO20022camtDM);
         }
         if (value.InvstgtnReq is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt110001.InvestigationRequestV01.KeyType, global::ISO20022.Camt110001.InvestigationRequestV01>>(47749, SerializerFeatures.CategoryRepeated, value.InvstgtnReq.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt110001.InvestigationRequestV01.KeyType, global::ISO20022.Camt110001.InvestigationRequestV01>>(47749, SerializerFeatures.CategoryRepeated, value.InvstgtnReq.Value, ISO20022camtDM);
         }
         if (value.InvstgtnRspn is not null)
         {
-            state.WriteMessage<KeyRef<global::ISO20022.Camt111001.InvestigationResponseV02.KeyType, global::ISO20022.Camt111001.InvestigationResponseV02>>(47469, SerializerFeatures.CategoryRepeated, value.InvstgtnRspn.Value, ISO20022cainDM);
+            state.WriteMessage<KeyRef<global::ISO20022.Camt111001.InvestigationResponseV02.KeyType, global::ISO20022.Camt111001.InvestigationResponseV02>>(47469, SerializerFeatures.CategoryRepeated, value.InvstgtnRspn.Value, ISO20022camtDM);
         }
         if (value.NtwkMgmtInitn is not null)
         {
@@ -16723,35 +16123,35 @@ internal sealed class ISO20022TypeModel
                 case 76729:
                     {
                         KeyRef<global::ISO20022.Admi004001.SystemEventNotificationV02.KeyType, global::ISO20022.Admi004001.SystemEventNotificationV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Admi004001.SystemEventNotificationV02.KeyType, global::ISO20022.Admi004001.SystemEventNotificationV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022DM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Admi004001.SystemEventNotificationV02.KeyType, global::ISO20022.Admi004001.SystemEventNotificationV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022admiDM);
                         item._key.SysEvtNtfctn = key;
                     }
                     break;
                 case 76717:
                     {
                         KeyRef<global::ISO20022.Admi005001.ReportQueryRequestV02.KeyType, global::ISO20022.Admi005001.ReportQueryRequestV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Admi005001.ReportQueryRequestV02.KeyType, global::ISO20022.Admi005001.ReportQueryRequestV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022DM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Admi005001.ReportQueryRequestV02.KeyType, global::ISO20022.Admi005001.ReportQueryRequestV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022admiDM);
                         item._key.RptQryReq = key;
                     }
                     break;
                 case 76641:
                     {
                         KeyRef<global::ISO20022.Admi006001.ResendRequestV01.KeyType, global::ISO20022.Admi006001.ResendRequestV01> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Admi006001.ResendRequestV01.KeyType, global::ISO20022.Admi006001.ResendRequestV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022DM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Admi006001.ResendRequestV01.KeyType, global::ISO20022.Admi006001.ResendRequestV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022admiDM);
                         item._key.RsndReq = key;
                     }
                     break;
                 case 76615:
                     {
                         KeyRef<global::ISO20022.Admi007001.ReceiptAcknowledgementV01.KeyType, global::ISO20022.Admi007001.ReceiptAcknowledgementV01> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Admi007001.ReceiptAcknowledgementV01.KeyType, global::ISO20022.Admi007001.ReceiptAcknowledgementV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022DM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Admi007001.ReceiptAcknowledgementV01.KeyType, global::ISO20022.Admi007001.ReceiptAcknowledgementV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022admiDM);
                         item._key.RctAck = key;
                     }
                     break;
                 case 76565:
                     {
                         KeyRef<global::ISO20022.Admi024001.NotificationOfCorrespondenceV01.KeyType, global::ISO20022.Admi024001.NotificationOfCorrespondenceV01> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Admi024001.NotificationOfCorrespondenceV01.KeyType, global::ISO20022.Admi024001.NotificationOfCorrespondenceV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022DM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Admi024001.NotificationOfCorrespondenceV01.KeyType, global::ISO20022.Admi024001.NotificationOfCorrespondenceV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022admiDM);
                         item._key.NtfctnOfCrspdc = key;
                     }
                     break;
@@ -17927,658 +17327,658 @@ internal sealed class ISO20022TypeModel
                 case 56387:
                     {
                         KeyRef<global::ISO20022.Camt003001.GetAccountV08.KeyType, global::ISO20022.Camt003001.GetAccountV08> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt003001.GetAccountV08.KeyType, global::ISO20022.Camt003001.GetAccountV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt003001.GetAccountV08.KeyType, global::ISO20022.Camt003001.GetAccountV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.GetAcct = key;
                     }
                     break;
                 case 56309:
                     {
                         KeyRef<global::ISO20022.Camt004001.ReturnAccountV10.KeyType, global::ISO20022.Camt004001.ReturnAccountV10> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt004001.ReturnAccountV10.KeyType, global::ISO20022.Camt004001.ReturnAccountV10>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt004001.ReturnAccountV10.KeyType, global::ISO20022.Camt004001.ReturnAccountV10>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.RtrAcct = key;
                     }
                     break;
                 case 56133:
                     {
                         KeyRef<global::ISO20022.Camt005001.GetTransactionV11.KeyType, global::ISO20022.Camt005001.GetTransactionV11> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt005001.GetTransactionV11.KeyType, global::ISO20022.Camt005001.GetTransactionV11>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt005001.GetTransactionV11.KeyType, global::ISO20022.Camt005001.GetTransactionV11>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.GetTx = key;
                     }
                     break;
                 case 56047:
                     {
                         KeyRef<global::ISO20022.Camt006001.ReturnTransactionV11.KeyType, global::ISO20022.Camt006001.ReturnTransactionV11> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt006001.ReturnTransactionV11.KeyType, global::ISO20022.Camt006001.ReturnTransactionV11>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt006001.ReturnTransactionV11.KeyType, global::ISO20022.Camt006001.ReturnTransactionV11>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.RtrTx = key;
                     }
                     break;
                 case 55903:
                     {
                         KeyRef<global::ISO20022.Camt007001.ModifyTransactionV10.KeyType, global::ISO20022.Camt007001.ModifyTransactionV10> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt007001.ModifyTransactionV10.KeyType, global::ISO20022.Camt007001.ModifyTransactionV10>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt007001.ModifyTransactionV10.KeyType, global::ISO20022.Camt007001.ModifyTransactionV10>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.ModfyTx = key;
                     }
                     break;
                 case 55805:
                     {
                         KeyRef<global::ISO20022.Camt008001.CancelTransactionV11.KeyType, global::ISO20022.Camt008001.CancelTransactionV11> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt008001.CancelTransactionV11.KeyType, global::ISO20022.Camt008001.CancelTransactionV11>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt008001.CancelTransactionV11.KeyType, global::ISO20022.Camt008001.CancelTransactionV11>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.CclTx = key;
                     }
                     break;
                 case 55757:
                     {
                         KeyRef<global::ISO20022.Camt009001.GetLimitV08.KeyType, global::ISO20022.Camt009001.GetLimitV08> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt009001.GetLimitV08.KeyType, global::ISO20022.Camt009001.GetLimitV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt009001.GetLimitV08.KeyType, global::ISO20022.Camt009001.GetLimitV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.GetLmt = key;
                     }
                     break;
                 case 55711:
                     {
                         KeyRef<global::ISO20022.Camt010001.ReturnLimitV09.KeyType, global::ISO20022.Camt010001.ReturnLimitV09> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt010001.ReturnLimitV09.KeyType, global::ISO20022.Camt010001.ReturnLimitV09>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt010001.ReturnLimitV09.KeyType, global::ISO20022.Camt010001.ReturnLimitV09>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.RtrLmt = key;
                     }
                     break;
                 case 55641:
                     {
                         KeyRef<global::ISO20022.Camt011001.ModifyLimitV08.KeyType, global::ISO20022.Camt011001.ModifyLimitV08> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt011001.ModifyLimitV08.KeyType, global::ISO20022.Camt011001.ModifyLimitV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt011001.ModifyLimitV08.KeyType, global::ISO20022.Camt011001.ModifyLimitV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.ModfyLmt = key;
                     }
                     break;
                 case 55559:
                     {
                         KeyRef<global::ISO20022.Camt012001.DeleteLimitV08.KeyType, global::ISO20022.Camt012001.DeleteLimitV08> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt012001.DeleteLimitV08.KeyType, global::ISO20022.Camt012001.DeleteLimitV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt012001.DeleteLimitV08.KeyType, global::ISO20022.Camt012001.DeleteLimitV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.DelLmt = key;
                     }
                     break;
                 case 55519:
                     {
                         KeyRef<global::ISO20022.Camt013001.GetMemberV04.KeyType, global::ISO20022.Camt013001.GetMemberV04> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt013001.GetMemberV04.KeyType, global::ISO20022.Camt013001.GetMemberV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt013001.GetMemberV04.KeyType, global::ISO20022.Camt013001.GetMemberV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.GetMmb = key;
                     }
                     break;
                 case 55497:
                     {
                         KeyRef<global::ISO20022.Camt014001.ReturnMemberV05.KeyType, global::ISO20022.Camt014001.ReturnMemberV05> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt014001.ReturnMemberV05.KeyType, global::ISO20022.Camt014001.ReturnMemberV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt014001.ReturnMemberV05.KeyType, global::ISO20022.Camt014001.ReturnMemberV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.RtrMmb = key;
                     }
                     break;
                 case 55437:
                     {
                         KeyRef<global::ISO20022.Camt015001.ModifyMemberV04.KeyType, global::ISO20022.Camt015001.ModifyMemberV04> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt015001.ModifyMemberV04.KeyType, global::ISO20022.Camt015001.ModifyMemberV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt015001.ModifyMemberV04.KeyType, global::ISO20022.Camt015001.ModifyMemberV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.ModfyMmb = key;
                     }
                     break;
                 case 55409:
                     {
                         KeyRef<global::ISO20022.Camt016001.GetCurrencyExchangeRateV04.KeyType, global::ISO20022.Camt016001.GetCurrencyExchangeRateV04> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt016001.GetCurrencyExchangeRateV04.KeyType, global::ISO20022.Camt016001.GetCurrencyExchangeRateV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt016001.GetCurrencyExchangeRateV04.KeyType, global::ISO20022.Camt016001.GetCurrencyExchangeRateV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.GetCcyXchgRate = key;
                     }
                     break;
                 case 55395:
                     {
                         KeyRef<global::ISO20022.Camt017001.ReturnCurrencyExchangeRateV05.KeyType, global::ISO20022.Camt017001.ReturnCurrencyExchangeRateV05> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt017001.ReturnCurrencyExchangeRateV05.KeyType, global::ISO20022.Camt017001.ReturnCurrencyExchangeRateV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt017001.ReturnCurrencyExchangeRateV05.KeyType, global::ISO20022.Camt017001.ReturnCurrencyExchangeRateV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.RtrCcyXchgRate = key;
                     }
                     break;
                 case 55355:
                     {
                         KeyRef<global::ISO20022.Camt018001.GetBusinessDayInformationV05.KeyType, global::ISO20022.Camt018001.GetBusinessDayInformationV05> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt018001.GetBusinessDayInformationV05.KeyType, global::ISO20022.Camt018001.GetBusinessDayInformationV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt018001.GetBusinessDayInformationV05.KeyType, global::ISO20022.Camt018001.GetBusinessDayInformationV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.GetBizDayInf = key;
                     }
                     break;
                 case 55317:
                     {
                         KeyRef<global::ISO20022.Camt019001.ReturnBusinessDayInformationV07.KeyType, global::ISO20022.Camt019001.ReturnBusinessDayInformationV07> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt019001.ReturnBusinessDayInformationV07.KeyType, global::ISO20022.Camt019001.ReturnBusinessDayInformationV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt019001.ReturnBusinessDayInformationV07.KeyType, global::ISO20022.Camt019001.ReturnBusinessDayInformationV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.RtrBizDayInf = key;
                     }
                     break;
                 case 55277:
                     {
                         KeyRef<global::ISO20022.Camt020001.GetGeneralBusinessInformationV04.KeyType, global::ISO20022.Camt020001.GetGeneralBusinessInformationV04> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt020001.GetGeneralBusinessInformationV04.KeyType, global::ISO20022.Camt020001.GetGeneralBusinessInformationV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt020001.GetGeneralBusinessInformationV04.KeyType, global::ISO20022.Camt020001.GetGeneralBusinessInformationV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.GetGnlBizInf = key;
                     }
                     break;
                 case 55259:
                     {
                         KeyRef<global::ISO20022.Camt021001.ReturnGeneralBusinessInformationV06.KeyType, global::ISO20022.Camt021001.ReturnGeneralBusinessInformationV06> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt021001.ReturnGeneralBusinessInformationV06.KeyType, global::ISO20022.Camt021001.ReturnGeneralBusinessInformationV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt021001.ReturnGeneralBusinessInformationV06.KeyType, global::ISO20022.Camt021001.ReturnGeneralBusinessInformationV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.RtrGnlBizInf = key;
                     }
                     break;
                 case 55209:
                     {
                         KeyRef<global::ISO20022.Camt023001.BackupPaymentV07.KeyType, global::ISO20022.Camt023001.BackupPaymentV07> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt023001.BackupPaymentV07.KeyType, global::ISO20022.Camt023001.BackupPaymentV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt023001.BackupPaymentV07.KeyType, global::ISO20022.Camt023001.BackupPaymentV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.BckpPmt = key;
                     }
                     break;
                 case 55189:
                     {
                         KeyRef<global::ISO20022.Camt024001.ModifyStandingOrderV08.KeyType, global::ISO20022.Camt024001.ModifyStandingOrderV08> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt024001.ModifyStandingOrderV08.KeyType, global::ISO20022.Camt024001.ModifyStandingOrderV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt024001.ModifyStandingOrderV08.KeyType, global::ISO20022.Camt024001.ModifyStandingOrderV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.ModfyStgOrdr = key;
                     }
                     break;
                 case 55129:
                     {
                         KeyRef<global::ISO20022.Camt025001.ReceiptV09.KeyType, global::ISO20022.Camt025001.ReceiptV09> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt025001.ReceiptV09.KeyType, global::ISO20022.Camt025001.ReceiptV09>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt025001.ReceiptV09.KeyType, global::ISO20022.Camt025001.ReceiptV09>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.Rct = key;
                     }
                     break;
                 case 55059:
                     {
                         KeyRef<global::ISO20022.Camt026001.UnableToApplyV10.KeyType, global::ISO20022.Camt026001.UnableToApplyV10> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt026001.UnableToApplyV10.KeyType, global::ISO20022.Camt026001.UnableToApplyV10>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt026001.UnableToApplyV10.KeyType, global::ISO20022.Camt026001.UnableToApplyV10>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.UblToApply = key;
                     }
                     break;
                 case 54711:
                     {
                         KeyRef<global::ISO20022.Camt027001.ClaimNonReceiptV10.KeyType, global::ISO20022.Camt027001.ClaimNonReceiptV10> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt027001.ClaimNonReceiptV10.KeyType, global::ISO20022.Camt027001.ClaimNonReceiptV10>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt027001.ClaimNonReceiptV10.KeyType, global::ISO20022.Camt027001.ClaimNonReceiptV10>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.ClmNonRct = key;
                     }
                     break;
                 case 54495:
                     {
                         KeyRef<global::ISO20022.Camt028001.AdditionalPaymentInformationV12.KeyType, global::ISO20022.Camt028001.AdditionalPaymentInformationV12> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt028001.AdditionalPaymentInformationV12.KeyType, global::ISO20022.Camt028001.AdditionalPaymentInformationV12>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt028001.AdditionalPaymentInformationV12.KeyType, global::ISO20022.Camt028001.AdditionalPaymentInformationV12>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.AddtlPmtInf = key;
                     }
                     break;
                 case 54455:
                     {
                         KeyRef<global::ISO20022.Camt029001.ResolutionOfInvestigationV13.KeyType, global::ISO20022.Camt029001.ResolutionOfInvestigationV13> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt029001.ResolutionOfInvestigationV13.KeyType, global::ISO20022.Camt029001.ResolutionOfInvestigationV13>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt029001.ResolutionOfInvestigationV13.KeyType, global::ISO20022.Camt029001.ResolutionOfInvestigationV13>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.RsltnOfInvstgtn = key;
                     }
                     break;
                 case 54227:
                     {
                         KeyRef<global::ISO20022.Camt030001.NotificationOfCaseAssignmentV06.KeyType, global::ISO20022.Camt030001.NotificationOfCaseAssignmentV06> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt030001.NotificationOfCaseAssignmentV06.KeyType, global::ISO20022.Camt030001.NotificationOfCaseAssignmentV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt030001.NotificationOfCaseAssignmentV06.KeyType, global::ISO20022.Camt030001.NotificationOfCaseAssignmentV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.NtfctnOfCaseAssgnmt = key;
                     }
                     break;
                 case 54189:
                     {
                         KeyRef<global::ISO20022.Camt031001.RejectInvestigationV07.KeyType, global::ISO20022.Camt031001.RejectInvestigationV07> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt031001.RejectInvestigationV07.KeyType, global::ISO20022.Camt031001.RejectInvestigationV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt031001.RejectInvestigationV07.KeyType, global::ISO20022.Camt031001.RejectInvestigationV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.RjctInvstgtn = key;
                     }
                     break;
                 case 54091:
                     {
                         KeyRef<global::ISO20022.Camt032001.CancelCaseAssignmentV05.KeyType, global::ISO20022.Camt032001.CancelCaseAssignmentV05> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt032001.CancelCaseAssignmentV05.KeyType, global::ISO20022.Camt032001.CancelCaseAssignmentV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt032001.CancelCaseAssignmentV05.KeyType, global::ISO20022.Camt032001.CancelCaseAssignmentV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.CclCaseAssgnmt = key;
                     }
                     break;
                 case 54079:
                     {
                         KeyRef<global::ISO20022.Camt033001.RequestForDuplicateV07.KeyType, global::ISO20022.Camt033001.RequestForDuplicateV07> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt033001.RequestForDuplicateV07.KeyType, global::ISO20022.Camt033001.RequestForDuplicateV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt033001.RequestForDuplicateV07.KeyType, global::ISO20022.Camt033001.RequestForDuplicateV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.ReqForDplct = key;
                     }
                     break;
                 case 53989:
                     {
                         KeyRef<global::ISO20022.Camt034001.DuplicateV07.KeyType, global::ISO20022.Camt034001.DuplicateV07> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt034001.DuplicateV07.KeyType, global::ISO20022.Camt034001.DuplicateV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt034001.DuplicateV07.KeyType, global::ISO20022.Camt034001.DuplicateV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.Dplct = key;
                     }
                     break;
                 case 53963:
                     {
                         KeyRef<global::ISO20022.Camt035001.ProprietaryFormatInvestigationV06.KeyType, global::ISO20022.Camt035001.ProprietaryFormatInvestigationV06> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt035001.ProprietaryFormatInvestigationV06.KeyType, global::ISO20022.Camt035001.ProprietaryFormatInvestigationV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt035001.ProprietaryFormatInvestigationV06.KeyType, global::ISO20022.Camt035001.ProprietaryFormatInvestigationV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.PrtryFrmtInvstgtn = key;
                     }
                     break;
                 case 53875:
                     {
                         KeyRef<global::ISO20022.Camt036001.DebitAuthorisationResponseV06.KeyType, global::ISO20022.Camt036001.DebitAuthorisationResponseV06> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt036001.DebitAuthorisationResponseV06.KeyType, global::ISO20022.Camt036001.DebitAuthorisationResponseV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt036001.DebitAuthorisationResponseV06.KeyType, global::ISO20022.Camt036001.DebitAuthorisationResponseV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.DbtAuthstnRspn = key;
                     }
                     break;
                 case 53721:
                     {
                         KeyRef<global::ISO20022.Camt037001.DebitAuthorisationRequestV10.KeyType, global::ISO20022.Camt037001.DebitAuthorisationRequestV10> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt037001.DebitAuthorisationRequestV10.KeyType, global::ISO20022.Camt037001.DebitAuthorisationRequestV10>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt037001.DebitAuthorisationRequestV10.KeyType, global::ISO20022.Camt037001.DebitAuthorisationRequestV10>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.DbtAuthstnReq = key;
                     }
                     break;
                 case 53619:
                     {
                         KeyRef<global::ISO20022.Camt038001.CaseStatusReportRequestV05.KeyType, global::ISO20022.Camt038001.CaseStatusReportRequestV05> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt038001.CaseStatusReportRequestV05.KeyType, global::ISO20022.Camt038001.CaseStatusReportRequestV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt038001.CaseStatusReportRequestV05.KeyType, global::ISO20022.Camt038001.CaseStatusReportRequestV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.CaseStsRptReq = key;
                     }
                     break;
                 case 53565:
                     {
                         KeyRef<global::ISO20022.Camt039001.CaseStatusReportV06.KeyType, global::ISO20022.Camt039001.CaseStatusReportV06> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt039001.CaseStatusReportV06.KeyType, global::ISO20022.Camt039001.CaseStatusReportV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt039001.CaseStatusReportV06.KeyType, global::ISO20022.Camt039001.CaseStatusReportV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.CaseStsRpt = key;
                     }
                     break;
                 case 53519:
                     {
                         KeyRef<global::ISO20022.Camt040001.FundEstimatedCashForecastReportV04.KeyType, global::ISO20022.Camt040001.FundEstimatedCashForecastReportV04> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt040001.FundEstimatedCashForecastReportV04.KeyType, global::ISO20022.Camt040001.FundEstimatedCashForecastReportV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt040001.FundEstimatedCashForecastReportV04.KeyType, global::ISO20022.Camt040001.FundEstimatedCashForecastReportV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.FndEstmtdCshFcstRpt = key;
                     }
                     break;
                 case 53453:
                     {
                         KeyRef<global::ISO20022.Camt041001.FundConfirmedCashForecastReportV04.KeyType, global::ISO20022.Camt041001.FundConfirmedCashForecastReportV04> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt041001.FundConfirmedCashForecastReportV04.KeyType, global::ISO20022.Camt041001.FundConfirmedCashForecastReportV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt041001.FundConfirmedCashForecastReportV04.KeyType, global::ISO20022.Camt041001.FundConfirmedCashForecastReportV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.FndConfdCshFcstRpt = key;
                     }
                     break;
                 case 53379:
                     {
                         KeyRef<global::ISO20022.Camt042001.FundDetailedEstimatedCashForecastReportV04.KeyType, global::ISO20022.Camt042001.FundDetailedEstimatedCashForecastReportV04> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt042001.FundDetailedEstimatedCashForecastReportV04.KeyType, global::ISO20022.Camt042001.FundDetailedEstimatedCashForecastReportV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt042001.FundDetailedEstimatedCashForecastReportV04.KeyType, global::ISO20022.Camt042001.FundDetailedEstimatedCashForecastReportV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.FndDtldEstmtdCshFcstRpt = key;
                     }
                     break;
                 case 53279:
                     {
                         KeyRef<global::ISO20022.Camt043001.FundDetailedConfirmedCashForecastReportV04.KeyType, global::ISO20022.Camt043001.FundDetailedConfirmedCashForecastReportV04> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt043001.FundDetailedConfirmedCashForecastReportV04.KeyType, global::ISO20022.Camt043001.FundDetailedConfirmedCashForecastReportV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt043001.FundDetailedConfirmedCashForecastReportV04.KeyType, global::ISO20022.Camt043001.FundDetailedConfirmedCashForecastReportV04>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.FndDtldConfdCshFcstRpt = key;
                     }
                     break;
                 case 53187:
                     {
                         KeyRef<global::ISO20022.Camt044001.FundConfirmedCashForecastReportCancellationV03.KeyType, global::ISO20022.Camt044001.FundConfirmedCashForecastReportCancellationV03> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt044001.FundConfirmedCashForecastReportCancellationV03.KeyType, global::ISO20022.Camt044001.FundConfirmedCashForecastReportCancellationV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt044001.FundConfirmedCashForecastReportCancellationV03.KeyType, global::ISO20022.Camt044001.FundConfirmedCashForecastReportCancellationV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.FndConfdCshFcstRptCxl = key;
                     }
                     break;
                 case 53111:
                     {
                         KeyRef<global::ISO20022.Camt045001.FundDetailedConfirmedCashForecastReportCancellationV03.KeyType, global::ISO20022.Camt045001.FundDetailedConfirmedCashForecastReportCancellationV03> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt045001.FundDetailedConfirmedCashForecastReportCancellationV03.KeyType, global::ISO20022.Camt045001.FundDetailedConfirmedCashForecastReportCancellationV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt045001.FundDetailedConfirmedCashForecastReportCancellationV03.KeyType, global::ISO20022.Camt045001.FundDetailedConfirmedCashForecastReportCancellationV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.FndDtldConfdCshFcstRptCxl = key;
                     }
                     break;
                 case 53023:
                     {
                         KeyRef<global::ISO20022.Camt046001.GetReservationV08.KeyType, global::ISO20022.Camt046001.GetReservationV08> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt046001.GetReservationV08.KeyType, global::ISO20022.Camt046001.GetReservationV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt046001.GetReservationV08.KeyType, global::ISO20022.Camt046001.GetReservationV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.GetRsvatn = key;
                     }
                     break;
                 case 52985:
                     {
                         KeyRef<global::ISO20022.Camt047001.ReturnReservationV08.KeyType, global::ISO20022.Camt047001.ReturnReservationV08> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt047001.ReturnReservationV08.KeyType, global::ISO20022.Camt047001.ReturnReservationV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt047001.ReturnReservationV08.KeyType, global::ISO20022.Camt047001.ReturnReservationV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.RtrRsvatn = key;
                     }
                     break;
                 case 52907:
                     {
                         KeyRef<global::ISO20022.Camt048001.ModifyReservationV07.KeyType, global::ISO20022.Camt048001.ModifyReservationV07> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt048001.ModifyReservationV07.KeyType, global::ISO20022.Camt048001.ModifyReservationV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt048001.ModifyReservationV07.KeyType, global::ISO20022.Camt048001.ModifyReservationV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.ModfyRsvatn = key;
                     }
                     break;
                 case 52843:
                     {
                         KeyRef<global::ISO20022.Camt049001.DeleteReservationV07.KeyType, global::ISO20022.Camt049001.DeleteReservationV07> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt049001.DeleteReservationV07.KeyType, global::ISO20022.Camt049001.DeleteReservationV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt049001.DeleteReservationV07.KeyType, global::ISO20022.Camt049001.DeleteReservationV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.DelRsvatn = key;
                     }
                     break;
                 case 52813:
                     {
                         KeyRef<global::ISO20022.Camt050001.LiquidityCreditTransferV07.KeyType, global::ISO20022.Camt050001.LiquidityCreditTransferV07> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt050001.LiquidityCreditTransferV07.KeyType, global::ISO20022.Camt050001.LiquidityCreditTransferV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt050001.LiquidityCreditTransferV07.KeyType, global::ISO20022.Camt050001.LiquidityCreditTransferV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.LqdtyCdtTrf = key;
                     }
                     break;
                 case 52763:
                     {
                         KeyRef<global::ISO20022.Camt051001.LiquidityDebitTransferV07.KeyType, global::ISO20022.Camt051001.LiquidityDebitTransferV07> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt051001.LiquidityDebitTransferV07.KeyType, global::ISO20022.Camt051001.LiquidityDebitTransferV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt051001.LiquidityDebitTransferV07.KeyType, global::ISO20022.Camt051001.LiquidityDebitTransferV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.LqdtyDbtTrf = key;
                     }
                     break;
                 case 52413:
                     {
                         KeyRef<global::ISO20022.Camt052001.BankToCustomerAccountReportV13.KeyType, global::ISO20022.Camt052001.BankToCustomerAccountReportV13> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt052001.BankToCustomerAccountReportV13.KeyType, global::ISO20022.Camt052001.BankToCustomerAccountReportV13>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt052001.BankToCustomerAccountReportV13.KeyType, global::ISO20022.Camt052001.BankToCustomerAccountReportV13>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.BkToCstmrAcctRpt = key;
                     }
                     break;
                 case 52063:
                     {
                         KeyRef<global::ISO20022.Camt053001.BankToCustomerStatementV13.KeyType, global::ISO20022.Camt053001.BankToCustomerStatementV13> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt053001.BankToCustomerStatementV13.KeyType, global::ISO20022.Camt053001.BankToCustomerStatementV13>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt053001.BankToCustomerStatementV13.KeyType, global::ISO20022.Camt053001.BankToCustomerStatementV13>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.BkToCstmrStmt = key;
                     }
                     break;
                 case 51719:
                     {
                         KeyRef<global::ISO20022.Camt054001.BankToCustomerDebitCreditNotificationV13.KeyType, global::ISO20022.Camt054001.BankToCustomerDebitCreditNotificationV13> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt054001.BankToCustomerDebitCreditNotificationV13.KeyType, global::ISO20022.Camt054001.BankToCustomerDebitCreditNotificationV13>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt054001.BankToCustomerDebitCreditNotificationV13.KeyType, global::ISO20022.Camt054001.BankToCustomerDebitCreditNotificationV13>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.BkToCstmrDbtCdtNtfctn = key;
                     }
                     break;
                 case 51549:
                     {
                         KeyRef<global::ISO20022.Camt055001.CustomerPaymentCancellationRequestV12.KeyType, global::ISO20022.Camt055001.CustomerPaymentCancellationRequestV12> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt055001.CustomerPaymentCancellationRequestV12.KeyType, global::ISO20022.Camt055001.CustomerPaymentCancellationRequestV12>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt055001.CustomerPaymentCancellationRequestV12.KeyType, global::ISO20022.Camt055001.CustomerPaymentCancellationRequestV12>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.CstmrPmtCxlReq = key;
                     }
                     break;
                 case 51393:
                     {
                         KeyRef<global::ISO20022.Camt056001.FIToFIPaymentCancellationRequestV11.KeyType, global::ISO20022.Camt056001.FIToFIPaymentCancellationRequestV11> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt056001.FIToFIPaymentCancellationRequestV11.KeyType, global::ISO20022.Camt056001.FIToFIPaymentCancellationRequestV11>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt056001.FIToFIPaymentCancellationRequestV11.KeyType, global::ISO20022.Camt056001.FIToFIPaymentCancellationRequestV11>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.FIToFIPmtCxlReq = key;
                     }
                     break;
                 case 51255:
                     {
                         KeyRef<global::ISO20022.Camt057001.NotificationToReceiveV08.KeyType, global::ISO20022.Camt057001.NotificationToReceiveV08> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt057001.NotificationToReceiveV08.KeyType, global::ISO20022.Camt057001.NotificationToReceiveV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt057001.NotificationToReceiveV08.KeyType, global::ISO20022.Camt057001.NotificationToReceiveV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.NtfctnToRcv = key;
                     }
                     break;
                 case 51107:
                     {
                         KeyRef<global::ISO20022.Camt058001.NotificationToReceiveCancellationAdviceV09.KeyType, global::ISO20022.Camt058001.NotificationToReceiveCancellationAdviceV09> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt058001.NotificationToReceiveCancellationAdviceV09.KeyType, global::ISO20022.Camt058001.NotificationToReceiveCancellationAdviceV09>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt058001.NotificationToReceiveCancellationAdviceV09.KeyType, global::ISO20022.Camt058001.NotificationToReceiveCancellationAdviceV09>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.NtfctnToRcvCxlAdvc = key;
                     }
                     break;
                 case 50959:
                     {
                         KeyRef<global::ISO20022.Camt059001.NotificationToReceiveStatusReportV08.KeyType, global::ISO20022.Camt059001.NotificationToReceiveStatusReportV08> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt059001.NotificationToReceiveStatusReportV08.KeyType, global::ISO20022.Camt059001.NotificationToReceiveStatusReportV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt059001.NotificationToReceiveStatusReportV08.KeyType, global::ISO20022.Camt059001.NotificationToReceiveStatusReportV08>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.NtfctnToRcvStsRpt = key;
                     }
                     break;
                 case 50791:
                     {
                         KeyRef<global::ISO20022.Camt060001.AccountReportingRequestV07.KeyType, global::ISO20022.Camt060001.AccountReportingRequestV07> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt060001.AccountReportingRequestV07.KeyType, global::ISO20022.Camt060001.AccountReportingRequestV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt060001.AccountReportingRequestV07.KeyType, global::ISO20022.Camt060001.AccountReportingRequestV07>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.AcctRptgReq = key;
                     }
                     break;
                 case 50777:
                     {
                         KeyRef<global::ISO20022.Camt061001.PayInCallV02.KeyType, global::ISO20022.Camt061001.PayInCallV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt061001.PayInCallV02.KeyType, global::ISO20022.Camt061001.PayInCallV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt061001.PayInCallV02.KeyType, global::ISO20022.Camt061001.PayInCallV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.PayInCall = key;
                     }
                     break;
                 case 50753:
                     {
                         KeyRef<global::ISO20022.Camt062001.PayInScheduleV03.KeyType, global::ISO20022.Camt062001.PayInScheduleV03> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt062001.PayInScheduleV03.KeyType, global::ISO20022.Camt062001.PayInScheduleV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt062001.PayInScheduleV03.KeyType, global::ISO20022.Camt062001.PayInScheduleV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.PayInSchdl = key;
                     }
                     break;
                 case 50725:
                     {
                         KeyRef<global::ISO20022.Camt063001.PayInEventAcknowledgementV02.KeyType, global::ISO20022.Camt063001.PayInEventAcknowledgementV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt063001.PayInEventAcknowledgementV02.KeyType, global::ISO20022.Camt063001.PayInEventAcknowledgementV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt063001.PayInEventAcknowledgementV02.KeyType, global::ISO20022.Camt063001.PayInEventAcknowledgementV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.PayInEvtAck = key;
                     }
                     break;
                 case 50703:
                     {
                         KeyRef<global::ISO20022.Camt064001.LimitUtilisationJournalQueryV01.KeyType, global::ISO20022.Camt064001.LimitUtilisationJournalQueryV01> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt064001.LimitUtilisationJournalQueryV01.KeyType, global::ISO20022.Camt064001.LimitUtilisationJournalQueryV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt064001.LimitUtilisationJournalQueryV01.KeyType, global::ISO20022.Camt064001.LimitUtilisationJournalQueryV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.LmtUtlstnJrnlQry = key;
                     }
                     break;
                 case 50673:
                     {
                         KeyRef<global::ISO20022.Camt065001.LimitUtilisationJournalReportV01.KeyType, global::ISO20022.Camt065001.LimitUtilisationJournalReportV01> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt065001.LimitUtilisationJournalReportV01.KeyType, global::ISO20022.Camt065001.LimitUtilisationJournalReportV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt065001.LimitUtilisationJournalReportV01.KeyType, global::ISO20022.Camt065001.LimitUtilisationJournalReportV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.LmtUtlstnJrnlRpt = key;
                     }
                     break;
                 case 50601:
                     {
                         KeyRef<global::ISO20022.Camt066001.IntraBalanceMovementInstructionV02.KeyType, global::ISO20022.Camt066001.IntraBalanceMovementInstructionV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt066001.IntraBalanceMovementInstructionV02.KeyType, global::ISO20022.Camt066001.IntraBalanceMovementInstructionV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt066001.IntraBalanceMovementInstructionV02.KeyType, global::ISO20022.Camt066001.IntraBalanceMovementInstructionV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.IntraBalMvmntInstr = key;
                     }
                     break;
                 case 50503:
                     {
                         KeyRef<global::ISO20022.Camt067001.IntraBalanceMovementStatusAdviceV02.KeyType, global::ISO20022.Camt067001.IntraBalanceMovementStatusAdviceV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt067001.IntraBalanceMovementStatusAdviceV02.KeyType, global::ISO20022.Camt067001.IntraBalanceMovementStatusAdviceV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt067001.IntraBalanceMovementStatusAdviceV02.KeyType, global::ISO20022.Camt067001.IntraBalanceMovementStatusAdviceV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.IntraBalMvmntStsAdvc = key;
                     }
                     break;
                 case 50411:
                     {
                         KeyRef<global::ISO20022.Camt068001.IntraBalanceMovementConfirmationV02.KeyType, global::ISO20022.Camt068001.IntraBalanceMovementConfirmationV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt068001.IntraBalanceMovementConfirmationV02.KeyType, global::ISO20022.Camt068001.IntraBalanceMovementConfirmationV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt068001.IntraBalanceMovementConfirmationV02.KeyType, global::ISO20022.Camt068001.IntraBalanceMovementConfirmationV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.IntraBalMvmntConf = key;
                     }
                     break;
                 case 50329:
                     {
                         KeyRef<global::ISO20022.Camt069001.GetStandingOrderV05.KeyType, global::ISO20022.Camt069001.GetStandingOrderV05> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt069001.GetStandingOrderV05.KeyType, global::ISO20022.Camt069001.GetStandingOrderV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt069001.GetStandingOrderV05.KeyType, global::ISO20022.Camt069001.GetStandingOrderV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.GetStgOrdr = key;
                     }
                     break;
                 case 50273:
                     {
                         KeyRef<global::ISO20022.Camt070001.ReturnStandingOrderV06.KeyType, global::ISO20022.Camt070001.ReturnStandingOrderV06> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt070001.ReturnStandingOrderV06.KeyType, global::ISO20022.Camt070001.ReturnStandingOrderV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt070001.ReturnStandingOrderV06.KeyType, global::ISO20022.Camt070001.ReturnStandingOrderV06>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.RtrStgOrdr = key;
                     }
                     break;
                 case 50187:
                     {
                         KeyRef<global::ISO20022.Camt071001.DeleteStandingOrderV05.KeyType, global::ISO20022.Camt071001.DeleteStandingOrderV05> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt071001.DeleteStandingOrderV05.KeyType, global::ISO20022.Camt071001.DeleteStandingOrderV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt071001.DeleteStandingOrderV05.KeyType, global::ISO20022.Camt071001.DeleteStandingOrderV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.DelStgOrdr = key;
                     }
                     break;
                 case 50131:
                     {
                         KeyRef<global::ISO20022.Camt072001.IntraBalanceMovementModificationRequestV02.KeyType, global::ISO20022.Camt072001.IntraBalanceMovementModificationRequestV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt072001.IntraBalanceMovementModificationRequestV02.KeyType, global::ISO20022.Camt072001.IntraBalanceMovementModificationRequestV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt072001.IntraBalanceMovementModificationRequestV02.KeyType, global::ISO20022.Camt072001.IntraBalanceMovementModificationRequestV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.IntraBalMvmntModReq = key;
                     }
                     break;
                 case 50015:
                     {
                         KeyRef<global::ISO20022.Camt073001.IntraBalanceMovementModificationRequestStatusAdviceV02.KeyType, global::ISO20022.Camt073001.IntraBalanceMovementModificationRequestStatusAdviceV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt073001.IntraBalanceMovementModificationRequestStatusAdviceV02.KeyType, global::ISO20022.Camt073001.IntraBalanceMovementModificationRequestStatusAdviceV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt073001.IntraBalanceMovementModificationRequestStatusAdviceV02.KeyType, global::ISO20022.Camt073001.IntraBalanceMovementModificationRequestStatusAdviceV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.IntraBalMvmntModReqStsAdvc = key;
                     }
                     break;
                 case 49923:
                     {
                         KeyRef<global::ISO20022.Camt074001.IntraBalanceMovementCancellationRequestV02.KeyType, global::ISO20022.Camt074001.IntraBalanceMovementCancellationRequestV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt074001.IntraBalanceMovementCancellationRequestV02.KeyType, global::ISO20022.Camt074001.IntraBalanceMovementCancellationRequestV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt074001.IntraBalanceMovementCancellationRequestV02.KeyType, global::ISO20022.Camt074001.IntraBalanceMovementCancellationRequestV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.IntraBalMvmntCxlReq = key;
                     }
                     break;
                 case 49827:
                     {
                         KeyRef<global::ISO20022.Camt075001.IntraBalanceMovementCancellationRequestStatusAdviceV02.KeyType, global::ISO20022.Camt075001.IntraBalanceMovementCancellationRequestStatusAdviceV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt075001.IntraBalanceMovementCancellationRequestStatusAdviceV02.KeyType, global::ISO20022.Camt075001.IntraBalanceMovementCancellationRequestStatusAdviceV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt075001.IntraBalanceMovementCancellationRequestStatusAdviceV02.KeyType, global::ISO20022.Camt075001.IntraBalanceMovementCancellationRequestStatusAdviceV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.IntraBalMvmntCxlReqStsAdvc = key;
                     }
                     break;
                 case 49719:
                     {
                         KeyRef<global::ISO20022.Camt078001.IntraBalanceMovementQueryV02.KeyType, global::ISO20022.Camt078001.IntraBalanceMovementQueryV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt078001.IntraBalanceMovementQueryV02.KeyType, global::ISO20022.Camt078001.IntraBalanceMovementQueryV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt078001.IntraBalanceMovementQueryV02.KeyType, global::ISO20022.Camt078001.IntraBalanceMovementQueryV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.IntraBalMvmntQry = key;
                     }
                     break;
                 case 49595:
                     {
                         KeyRef<global::ISO20022.Camt079001.IntraBalanceMovementQueryResponseV02.KeyType, global::ISO20022.Camt079001.IntraBalanceMovementQueryResponseV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt079001.IntraBalanceMovementQueryResponseV02.KeyType, global::ISO20022.Camt079001.IntraBalanceMovementQueryResponseV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt079001.IntraBalanceMovementQueryResponseV02.KeyType, global::ISO20022.Camt079001.IntraBalanceMovementQueryResponseV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.IntraBalMvmntQryRspn = key;
                     }
                     break;
                 case 49493:
                     {
                         KeyRef<global::ISO20022.Camt080001.IntraBalanceMovementModificationQueryV02.KeyType, global::ISO20022.Camt080001.IntraBalanceMovementModificationQueryV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt080001.IntraBalanceMovementModificationQueryV02.KeyType, global::ISO20022.Camt080001.IntraBalanceMovementModificationQueryV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt080001.IntraBalanceMovementModificationQueryV02.KeyType, global::ISO20022.Camt080001.IntraBalanceMovementModificationQueryV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.IntraBalMvmntModQry = key;
                     }
                     break;
                 case 49375:
                     {
                         KeyRef<global::ISO20022.Camt081001.IntraBalanceMovementModificationReportV02.KeyType, global::ISO20022.Camt081001.IntraBalanceMovementModificationReportV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt081001.IntraBalanceMovementModificationReportV02.KeyType, global::ISO20022.Camt081001.IntraBalanceMovementModificationReportV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt081001.IntraBalanceMovementModificationReportV02.KeyType, global::ISO20022.Camt081001.IntraBalanceMovementModificationReportV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.IntraBalMvmntModRpt = key;
                     }
                     break;
                 case 49275:
                     {
                         KeyRef<global::ISO20022.Camt082001.IntraBalanceMovementCancellationQueryV02.KeyType, global::ISO20022.Camt082001.IntraBalanceMovementCancellationQueryV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt082001.IntraBalanceMovementCancellationQueryV02.KeyType, global::ISO20022.Camt082001.IntraBalanceMovementCancellationQueryV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt082001.IntraBalanceMovementCancellationQueryV02.KeyType, global::ISO20022.Camt082001.IntraBalanceMovementCancellationQueryV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.IntraBalMvmntCxlQry = key;
                     }
                     break;
                 case 49173:
                     {
                         KeyRef<global::ISO20022.Camt083001.IntraBalanceMovementCancellationReportV02.KeyType, global::ISO20022.Camt083001.IntraBalanceMovementCancellationReportV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt083001.IntraBalanceMovementCancellationReportV02.KeyType, global::ISO20022.Camt083001.IntraBalanceMovementCancellationReportV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt083001.IntraBalanceMovementCancellationReportV02.KeyType, global::ISO20022.Camt083001.IntraBalanceMovementCancellationReportV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.IntraBalMvmntCxlRpt = key;
                     }
                     break;
                 case 49043:
                     {
                         KeyRef<global::ISO20022.Camt084001.IntraBalanceMovementPostingReportV02.KeyType, global::ISO20022.Camt084001.IntraBalanceMovementPostingReportV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt084001.IntraBalanceMovementPostingReportV02.KeyType, global::ISO20022.Camt084001.IntraBalanceMovementPostingReportV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt084001.IntraBalanceMovementPostingReportV02.KeyType, global::ISO20022.Camt084001.IntraBalanceMovementPostingReportV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.IntraBalMvmntPstngRpt = key;
                     }
                     break;
                 case 48917:
                     {
                         KeyRef<global::ISO20022.Camt085001.IntraBalanceMovementPendingReportV02.KeyType, global::ISO20022.Camt085001.IntraBalanceMovementPendingReportV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt085001.IntraBalanceMovementPendingReportV02.KeyType, global::ISO20022.Camt085001.IntraBalanceMovementPendingReportV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt085001.IntraBalanceMovementPendingReportV02.KeyType, global::ISO20022.Camt085001.IntraBalanceMovementPendingReportV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.IntraBalMvmntPdgRpt = key;
                     }
                     break;
                 case 48707:
                     {
                         KeyRef<global::ISO20022.Camt086001.BankServicesBillingStatementV05.KeyType, global::ISO20022.Camt086001.BankServicesBillingStatementV05> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt086001.BankServicesBillingStatementV05.KeyType, global::ISO20022.Camt086001.BankServicesBillingStatementV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt086001.BankServicesBillingStatementV05.KeyType, global::ISO20022.Camt086001.BankServicesBillingStatementV05>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.BkSvcsBllgStmt = key;
                     }
                     break;
                 case 48649:
                     {
                         KeyRef<global::ISO20022.Camt087001.RequestToModifyPaymentV09.KeyType, global::ISO20022.Camt087001.RequestToModifyPaymentV09> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt087001.RequestToModifyPaymentV09.KeyType, global::ISO20022.Camt087001.RequestToModifyPaymentV09>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt087001.RequestToModifyPaymentV09.KeyType, global::ISO20022.Camt087001.RequestToModifyPaymentV09>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.ReqToModfyPmt = key;
                     }
                     break;
                 case 48471:
                     {
                         KeyRef<global::ISO20022.Camt088001.NetReportV03.KeyType, global::ISO20022.Camt088001.NetReportV03> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt088001.NetReportV03.KeyType, global::ISO20022.Camt088001.NetReportV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt088001.NetReportV03.KeyType, global::ISO20022.Camt088001.NetReportV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.NetRpt = key;
                     }
                     break;
                 case 48429:
                     {
                         KeyRef<global::ISO20022.Camt101001.CreateLimitV02.KeyType, global::ISO20022.Camt101001.CreateLimitV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt101001.CreateLimitV02.KeyType, global::ISO20022.Camt101001.CreateLimitV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt101001.CreateLimitV02.KeyType, global::ISO20022.Camt101001.CreateLimitV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.CretLmt = key;
                     }
                     break;
                 case 48375:
                     {
                         KeyRef<global::ISO20022.Camt102001.CreateStandingOrderV03.KeyType, global::ISO20022.Camt102001.CreateStandingOrderV03> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt102001.CreateStandingOrderV03.KeyType, global::ISO20022.Camt102001.CreateStandingOrderV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt102001.CreateStandingOrderV03.KeyType, global::ISO20022.Camt102001.CreateStandingOrderV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.CretStgOrdr = key;
                     }
                     break;
                 case 48321:
                     {
                         KeyRef<global::ISO20022.Camt103001.CreateReservationV03.KeyType, global::ISO20022.Camt103001.CreateReservationV03> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt103001.CreateReservationV03.KeyType, global::ISO20022.Camt103001.CreateReservationV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt103001.CreateReservationV03.KeyType, global::ISO20022.Camt103001.CreateReservationV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.CretRsvatn = key;
                     }
                     break;
                 case 48283:
                     {
                         KeyRef<global::ISO20022.Camt104001.CreateMemberV01.KeyType, global::ISO20022.Camt104001.CreateMemberV01> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt104001.CreateMemberV01.KeyType, global::ISO20022.Camt104001.CreateMemberV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt104001.CreateMemberV01.KeyType, global::ISO20022.Camt104001.CreateMemberV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.CretMmb = key;
                     }
                     break;
                 case 48201:
                     {
                         KeyRef<global::ISO20022.Camt105001.ChargesPaymentNotificationV03.KeyType, global::ISO20022.Camt105001.ChargesPaymentNotificationV03> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt105001.ChargesPaymentNotificationV03.KeyType, global::ISO20022.Camt105001.ChargesPaymentNotificationV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt105001.ChargesPaymentNotificationV03.KeyType, global::ISO20022.Camt105001.ChargesPaymentNotificationV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.ChrgsPmtNtfctn = key;
                     }
                     break;
                 case 48103:
                     {
                         KeyRef<global::ISO20022.Camt106001.ChargesPaymentRequestV03.KeyType, global::ISO20022.Camt106001.ChargesPaymentRequestV03> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt106001.ChargesPaymentRequestV03.KeyType, global::ISO20022.Camt106001.ChargesPaymentRequestV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt106001.ChargesPaymentRequestV03.KeyType, global::ISO20022.Camt106001.ChargesPaymentRequestV03>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.ChrgsPmtReq = key;
                     }
                     break;
                 case 48027:
                     {
                         KeyRef<global::ISO20022.Camt107001.ChequePresentmentNotificationV02.KeyType, global::ISO20022.Camt107001.ChequePresentmentNotificationV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt107001.ChequePresentmentNotificationV02.KeyType, global::ISO20022.Camt107001.ChequePresentmentNotificationV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt107001.ChequePresentmentNotificationV02.KeyType, global::ISO20022.Camt107001.ChequePresentmentNotificationV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.ChqPresntmntNtfctn = key;
                     }
                     break;
                 case 47953:
                     {
                         KeyRef<global::ISO20022.Camt108001.ChequeCancellationOrStopRequestV02.KeyType, global::ISO20022.Camt108001.ChequeCancellationOrStopRequestV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt108001.ChequeCancellationOrStopRequestV02.KeyType, global::ISO20022.Camt108001.ChequeCancellationOrStopRequestV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt108001.ChequeCancellationOrStopRequestV02.KeyType, global::ISO20022.Camt108001.ChequeCancellationOrStopRequestV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.ChqCxlOrStopReq = key;
                     }
                     break;
                 case 47879:
                     {
                         KeyRef<global::ISO20022.Camt109001.ChequeCancellationOrStopReportV02.KeyType, global::ISO20022.Camt109001.ChequeCancellationOrStopReportV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt109001.ChequeCancellationOrStopReportV02.KeyType, global::ISO20022.Camt109001.ChequeCancellationOrStopReportV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt109001.ChequeCancellationOrStopReportV02.KeyType, global::ISO20022.Camt109001.ChequeCancellationOrStopReportV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.ChqCxlOrStopRpt = key;
                     }
                     break;
                 case 47749:
                     {
                         KeyRef<global::ISO20022.Camt110001.InvestigationRequestV01.KeyType, global::ISO20022.Camt110001.InvestigationRequestV01> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt110001.InvestigationRequestV01.KeyType, global::ISO20022.Camt110001.InvestigationRequestV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt110001.InvestigationRequestV01.KeyType, global::ISO20022.Camt110001.InvestigationRequestV01>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.InvstgtnReq = key;
                     }
                     break;
                 case 47469:
                     {
                         KeyRef<global::ISO20022.Camt111001.InvestigationResponseV02.KeyType, global::ISO20022.Camt111001.InvestigationResponseV02> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt111001.InvestigationResponseV02.KeyType, global::ISO20022.Camt111001.InvestigationResponseV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022cainDM);
+                        key = state.ReadMessage<KeyRef<global::ISO20022.Camt111001.InvestigationResponseV02.KeyType, global::ISO20022.Camt111001.InvestigationResponseV02>>(SerializerFeatures.CategoryRepeated, key, ISO20022camtDM);
                         item._key.InvstgtnRspn = key;
                     }
                     break;
@@ -21464,3887 +20864,11 @@ internal sealed class ISO20022TypeModel
     {
         ((ISerializer<global::ISO20022.Document.KeyType>)this).Write(ref state, item._key);
         ((ISerializer<global::ISO20022.Document.ValueType>)this).Write(ref state, item._value);
-    } 
-    ISO20022.Cube.CreditTransferTransaction.KeyType ISerializer<global::ISO20022.Cube.CreditTransferTransaction.KeyType>.Read(ref ProtoReader.State state, global::ISO20022.Cube.CreditTransferTransaction.KeyType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.Dbtr = key;
-                    }
-                    break;
-                case 2:
-                    {
-                        KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.UltmtDbtr = key;
-                    }
-                    break;
-                case 3:
-                    {
-                        KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.Cdtr = key;
-                    }
-                    break;
-                case 4:
-                    {
-                        KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.ChrgsAcct = key;
-                    }
-                    break;
-                case 5:
-                    {
-                        KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.CdtrAcct = key;
-                    }
-                    break;
-                case 6:
-                    {
-                        KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.DbtrAcct = key;
-                    }
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Cube.CreditTransferTransaction.KeyType>.Write(ref ProtoWriter.State state, global::ISO20022.Cube.CreditTransferTransaction.KeyType value)
-    {
-
-        if (value.Dbtr is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr>>(1, SerializerFeatures.CategoryRepeated, value.Dbtr.Value, this);
-        }
-        if (value.UltmtDbtr is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr>>(2, SerializerFeatures.CategoryRepeated, value.UltmtDbtr.Value, this);
-        }
-        if (value.Cdtr is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr>>(3, SerializerFeatures.CategoryRepeated, value.Cdtr.Value, this);
-        }
-        if (value.ChrgsAcct is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct>>(4, SerializerFeatures.CategoryRepeated, value.ChrgsAcct.Value, this);
-        }
-        if (value.CdtrAcct is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct>>(5, SerializerFeatures.CategoryRepeated, value.CdtrAcct.Value, this);
-        }
-        if (value.DbtrAcct is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct>>(6, SerializerFeatures.CategoryRepeated, value.DbtrAcct.Value, this);
-        }
-    }
-
-    ISO20022.Cube.CreditTransferTransaction.ValueType ISerializer<global::ISO20022.Cube.CreditTransferTransaction.ValueType>.Read(ref ProtoReader.State state, global::ISO20022.Cube.CreditTransferTransaction.ValueType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 7:
-                    value.XchgRate = BclHelpers.ReadDecimal(ref state);
-                    break;
-                case 8:
-                    value.EqvtAmt_Ccy = state.ReadString();
-                    break;
-                case 9:
-                    value.EqvtAmt = BclHelpers.ReadDecimal(ref state);
-                    break;
-                case 10:
-                    value.InstdAmt_Ccy = state.ReadString();
-                    break;
-                case 11:
-                    value.InstdAmt = BclHelpers.ReadDecimal(ref state);
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Cube.CreditTransferTransaction.ValueType>.Write(ref ProtoWriter.State state, global::ISO20022.Cube.CreditTransferTransaction.ValueType value)
-    {
-
-        if (value.XchgRate is not null)
-        {
-		    state.WriteFieldHeader(7, WireType.String);
-		    BclHelpers.WriteDecimal(ref state, value.XchgRate.Value);
-        }
-        state.WriteString(8, value.EqvtAmt_Ccy);
-        if (value.EqvtAmt is not null)
-        {
-		    state.WriteFieldHeader(9, WireType.String);
-		    BclHelpers.WriteDecimal(ref state, value.EqvtAmt.Value);
-        }
-        state.WriteString(10, value.InstdAmt_Ccy);
-        if (value.InstdAmt is not null)
-        {
-		    state.WriteFieldHeader(11, WireType.String);
-		    BclHelpers.WriteDecimal(ref state, value.InstdAmt.Value);
-        }
-    }
-
-    KeyRef<global::ISO20022.Cube.CreditTransferTransaction.KeyType, global::ISO20022.Cube.CreditTransferTransaction> ISerializer<KeyRef<global::ISO20022.Cube.CreditTransferTransaction.KeyType, global::ISO20022.Cube.CreditTransferTransaction>>.Read(ref ProtoReader.State state, KeyRef<global::ISO20022.Cube.CreditTransferTransaction.KeyType, global::ISO20022.Cube.CreditTransferTransaction> item)
-    {
-        var value = item.Key;
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.Dbtr = key;
-                    }
-                    break;
-                case 2:
-                    {
-                        KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.UltmtDbtr = key;
-                    }
-                    break;
-                case 3:
-                    {
-                        KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.Cdtr = key;
-                    }
-                    break;
-                case 4:
-                    {
-                        KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.ChrgsAcct = key;
-                    }
-                    break;
-                case 5:
-                    {
-                        KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.CdtrAcct = key;
-                    }
-                    break;
-                case 6:
-                    {
-                        KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.DbtrAcct = key;
-                    }
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return new KeyRef<global::ISO20022.Cube.CreditTransferTransaction.KeyType, global::ISO20022.Cube.CreditTransferTransaction>(value);
-    }
-
-    void ISerializer<KeyRef<global::ISO20022.Cube.CreditTransferTransaction.KeyType, global::ISO20022.Cube.CreditTransferTransaction>>.Write(ref ProtoWriter.State state, KeyRef<global::ISO20022.Cube.CreditTransferTransaction.KeyType, global::ISO20022.Cube.CreditTransferTransaction> item)
-    {
-        var value = item.Key;
-
-        if (value.Dbtr is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr>>(1, SerializerFeatures.CategoryRepeated, value.Dbtr.Value, this);
-        }
-        if (value.UltmtDbtr is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr>>(2, SerializerFeatures.CategoryRepeated, value.UltmtDbtr.Value, this);
-        }
-        if (value.Cdtr is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr>>(3, SerializerFeatures.CategoryRepeated, value.Cdtr.Value, this);
-        }
-        if (value.ChrgsAcct is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct>>(4, SerializerFeatures.CategoryRepeated, value.ChrgsAcct.Value, this);
-        }
-        if (value.CdtrAcct is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct>>(5, SerializerFeatures.CategoryRepeated, value.CdtrAcct.Value, this);
-        }
-        if (value.DbtrAcct is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct>>(6, SerializerFeatures.CategoryRepeated, value.DbtrAcct.Value, this);
-        }
-    }
-    
-    global::ISO20022.Cube.CreditTransferTransaction ISerializer<global::ISO20022.Cube.CreditTransferTransaction>.Read(ref ProtoReader.State state, global::ISO20022.Cube.CreditTransferTransaction item)
-    {
-        item = item ?? new ();
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr>>(SerializerFeatures.CategoryRepeated, key, this);
-                        item._key.Dbtr = key;
-                    }
-                    break;
-                case 2:
-                    {
-                        KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr>>(SerializerFeatures.CategoryRepeated, key, this);
-                        item._key.UltmtDbtr = key;
-                    }
-                    break;
-                case 3:
-                    {
-                        KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr>>(SerializerFeatures.CategoryRepeated, key, this);
-                        item._key.Cdtr = key;
-                    }
-                    break;
-                case 4:
-                    {
-                        KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct>>(SerializerFeatures.CategoryRepeated, key, this);
-                        item._key.ChrgsAcct = key;
-                    }
-                    break;
-                case 5:
-                    {
-                        KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct>>(SerializerFeatures.CategoryRepeated, key, this);
-                        item._key.CdtrAcct = key;
-                    }
-                    break;
-                case 6:
-                    {
-                        KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct>>(SerializerFeatures.CategoryRepeated, key, this);
-                        item._key.DbtrAcct = key;
-                    }
-                    break;
-
-                case 7:
-                    item._value.XchgRate = BclHelpers.ReadDecimal(ref state);
-                    break;
-                case 8:
-                    item._value.EqvtAmt_Ccy = state.ReadString();
-                    break;
-                case 9:
-                    item._value.EqvtAmt = BclHelpers.ReadDecimal(ref state);
-                    break;
-                case 10:
-                    item._value.InstdAmt_Ccy = state.ReadString();
-                    break;
-                case 11:
-                    item._value.InstdAmt = BclHelpers.ReadDecimal(ref state);
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return item;
-    }
-    void ISerializer<global::ISO20022.Cube.CreditTransferTransaction>.Write(ref ProtoWriter.State state, global::ISO20022.Cube.CreditTransferTransaction item)
-    {
-        ((ISerializer<global::ISO20022.Cube.CreditTransferTransaction.KeyType>)this).Write(ref state, item._key);
-        ((ISerializer<global::ISO20022.Cube.CreditTransferTransaction.ValueType>)this).Write(ref state, item._value);
-    } 
-    ISO20022.Cube.FX_Close.KeyType ISerializer<global::ISO20022.Cube.FX_Close.KeyType>.Read(ref ProtoReader.State state, global::ISO20022.Cube.FX_Close.KeyType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    value.Ccy = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Cube.FX_Close.KeyType>.Write(ref ProtoWriter.State state, global::ISO20022.Cube.FX_Close.KeyType value)
-    {
-
-        state.WriteString(1, value.Ccy);
-    }
-
-    ISO20022.Cube.FX_Close.ValueType ISerializer<global::ISO20022.Cube.FX_Close.ValueType>.Read(ref ProtoReader.State state, global::ISO20022.Cube.FX_Close.ValueType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 2:
-                    value.Rate = BclHelpers.ReadDecimal(ref state);
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Cube.FX_Close.ValueType>.Write(ref ProtoWriter.State state, global::ISO20022.Cube.FX_Close.ValueType value)
-    {
-
-        if (value.Rate is not null)
-        {
-		    state.WriteFieldHeader(2, WireType.String);
-		    BclHelpers.WriteDecimal(ref state, value.Rate.Value);
-        }
-    }
-
-    KeyRef<global::ISO20022.Cube.FX_Close.KeyType, global::ISO20022.Cube.FX_Close> ISerializer<KeyRef<global::ISO20022.Cube.FX_Close.KeyType, global::ISO20022.Cube.FX_Close>>.Read(ref ProtoReader.State state, KeyRef<global::ISO20022.Cube.FX_Close.KeyType, global::ISO20022.Cube.FX_Close> item)
-    {
-        var value = item.Key;
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    value.Ccy = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return new KeyRef<global::ISO20022.Cube.FX_Close.KeyType, global::ISO20022.Cube.FX_Close>(value);
-    }
-
-    void ISerializer<KeyRef<global::ISO20022.Cube.FX_Close.KeyType, global::ISO20022.Cube.FX_Close>>.Write(ref ProtoWriter.State state, KeyRef<global::ISO20022.Cube.FX_Close.KeyType, global::ISO20022.Cube.FX_Close> item)
-    {
-        var value = item.Key;
-
-        state.WriteString(1, value.Ccy);
-    }
-    
-    global::ISO20022.Cube.FX_Close ISerializer<global::ISO20022.Cube.FX_Close>.Read(ref ProtoReader.State state, global::ISO20022.Cube.FX_Close item)
-    {
-        item = item ?? new ();
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    item._key.Ccy = state.ReadString();
-                    break;
-
-                case 2:
-                    item._value.Rate = BclHelpers.ReadDecimal(ref state);
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return item;
-    }
-    void ISerializer<global::ISO20022.Cube.FX_Close>.Write(ref ProtoWriter.State state, global::ISO20022.Cube.FX_Close item)
-    {
-        ((ISerializer<global::ISO20022.Cube.FX_Close.KeyType>)this).Write(ref state, item._key);
-        ((ISerializer<global::ISO20022.Cube.FX_Close.ValueType>)this).Write(ref state, item._value);
-    } 
-    ISO20022.Cube.CreditTransferTransaction_Cube.KeyType ISerializer<global::ISO20022.Cube.CreditTransferTransaction_Cube.KeyType>.Read(ref ProtoReader.State state, global::ISO20022.Cube.CreditTransferTransaction_Cube.KeyType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    value.CubeSlice = state.ReadString();
-                    break;
-                case 2:
-                    value.ContextLabel = state.ReadString();
-                    break;
-                case 80659:
-                    {
-                        KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.Party_Cdtr = key;
-                    }
-                    break;
-                case 80643:
-                    {
-                        KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.Party_Dbtr = key;
-                    }
-                    break;
-                case 80651:
-                    {
-                        KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.Party_UltmtDbtr = key;
-                    }
-                    break;
-                case 80681:
-                    {
-                        KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.CashAccount_CdtrAcct = key;
-                    }
-                    break;
-                case 80684:
-                    {
-                        KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.CashAccount_DbtrAcct = key;
-                    }
-                    break;
-                case 80678:
-                    {
-                        KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.CashAccount_ChrgsAcct = key;
-                    }
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Cube.CreditTransferTransaction_Cube.KeyType>.Write(ref ProtoWriter.State state, global::ISO20022.Cube.CreditTransferTransaction_Cube.KeyType value)
-    {
-
-        state.WriteString(1, value.CubeSlice);
-        state.WriteString(2, value.ContextLabel);
-        if (value.Party_Cdtr is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr>>(80659, SerializerFeatures.CategoryRepeated, value.Party_Cdtr.Value, this);
-        }
-        if (value.Party_Dbtr is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr>>(80643, SerializerFeatures.CategoryRepeated, value.Party_Dbtr.Value, this);
-        }
-        if (value.Party_UltmtDbtr is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr>>(80651, SerializerFeatures.CategoryRepeated, value.Party_UltmtDbtr.Value, this);
-        }
-        if (value.CashAccount_CdtrAcct is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct>>(80681, SerializerFeatures.CategoryRepeated, value.CashAccount_CdtrAcct.Value, this);
-        }
-        if (value.CashAccount_DbtrAcct is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct>>(80684, SerializerFeatures.CategoryRepeated, value.CashAccount_DbtrAcct.Value, this);
-        }
-        if (value.CashAccount_ChrgsAcct is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct>>(80678, SerializerFeatures.CategoryRepeated, value.CashAccount_ChrgsAcct.Value, this);
-        }
-    }
-
-    ISO20022.Cube.CreditTransferTransaction_Cube.ValueType ISerializer<global::ISO20022.Cube.CreditTransferTransaction_Cube.ValueType>.Read(ref ProtoReader.State state, global::ISO20022.Cube.CreditTransferTransaction_Cube.ValueType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 80741:
-                    value.InstdAmt_Close = BclHelpers.ReadDecimal(ref state);
-                    break;
-                case 80742:
-                    value.InstdAmt_Spot = BclHelpers.ReadDecimal(ref state);
-                    break;
-                case 80743:
-                    value.EqvtAmt_Close = BclHelpers.ReadDecimal(ref state);
-                    break;
-                case 80744:
-                    value.EqvtAmt_Spot = BclHelpers.ReadDecimal(ref state);
-                    break;
-                case 9996:
-                    value.Deleted = state.ReadBoolean();
-                    break;
-                case 9997:
-                    value.Facts = state.ReadInt64();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Cube.CreditTransferTransaction_Cube.ValueType>.Write(ref ProtoWriter.State state, global::ISO20022.Cube.CreditTransferTransaction_Cube.ValueType value)
-    {
-
-        if (value.InstdAmt_Close is not null)
-        {
-		    state.WriteFieldHeader(80741, WireType.String);
-		    BclHelpers.WriteDecimal(ref state, value.InstdAmt_Close.Value);
-        }
-        if (value.InstdAmt_Spot is not null)
-        {
-		    state.WriteFieldHeader(80742, WireType.String);
-		    BclHelpers.WriteDecimal(ref state, value.InstdAmt_Spot.Value);
-        }
-        if (value.EqvtAmt_Close is not null)
-        {
-		    state.WriteFieldHeader(80743, WireType.String);
-		    BclHelpers.WriteDecimal(ref state, value.EqvtAmt_Close.Value);
-        }
-        if (value.EqvtAmt_Spot is not null)
-        {
-		    state.WriteFieldHeader(80744, WireType.String);
-		    BclHelpers.WriteDecimal(ref state, value.EqvtAmt_Spot.Value);
-        }
-        if (value.Deleted is not null)
-        {
-		    state.WriteFieldHeader(9996, WireType.Varint);
-		    state.WriteBoolean(value.Deleted.Value);
-        }
-        if (value.Facts is not null)
-        {
-		    state.WriteFieldHeader(9997, WireType.Varint);
-		    state.WriteInt64(value.Facts.Value);
-        }
-    }
-
-    KeyRef<global::ISO20022.Cube.CreditTransferTransaction_Cube.KeyType, global::ISO20022.Cube.CreditTransferTransaction_Cube> ISerializer<KeyRef<global::ISO20022.Cube.CreditTransferTransaction_Cube.KeyType, global::ISO20022.Cube.CreditTransferTransaction_Cube>>.Read(ref ProtoReader.State state, KeyRef<global::ISO20022.Cube.CreditTransferTransaction_Cube.KeyType, global::ISO20022.Cube.CreditTransferTransaction_Cube> item)
-    {
-        var value = item.Key;
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    value.CubeSlice = state.ReadString();
-                    break;
-                case 2:
-                    value.ContextLabel = state.ReadString();
-                    break;
-                case 80659:
-                    {
-                        KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.Party_Cdtr = key;
-                    }
-                    break;
-                case 80643:
-                    {
-                        KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.Party_Dbtr = key;
-                    }
-                    break;
-                case 80651:
-                    {
-                        KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.Party_UltmtDbtr = key;
-                    }
-                    break;
-                case 80681:
-                    {
-                        KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.CashAccount_CdtrAcct = key;
-                    }
-                    break;
-                case 80684:
-                    {
-                        KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.CashAccount_DbtrAcct = key;
-                    }
-                    break;
-                case 80678:
-                    {
-                        KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.CashAccount_ChrgsAcct = key;
-                    }
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return new KeyRef<global::ISO20022.Cube.CreditTransferTransaction_Cube.KeyType, global::ISO20022.Cube.CreditTransferTransaction_Cube>(value);
-    }
-
-    void ISerializer<KeyRef<global::ISO20022.Cube.CreditTransferTransaction_Cube.KeyType, global::ISO20022.Cube.CreditTransferTransaction_Cube>>.Write(ref ProtoWriter.State state, KeyRef<global::ISO20022.Cube.CreditTransferTransaction_Cube.KeyType, global::ISO20022.Cube.CreditTransferTransaction_Cube> item)
-    {
-        var value = item.Key;
-
-        state.WriteString(1, value.CubeSlice);
-        state.WriteString(2, value.ContextLabel);
-        if (value.Party_Cdtr is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr>>(80659, SerializerFeatures.CategoryRepeated, value.Party_Cdtr.Value, this);
-        }
-        if (value.Party_Dbtr is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr>>(80643, SerializerFeatures.CategoryRepeated, value.Party_Dbtr.Value, this);
-        }
-        if (value.Party_UltmtDbtr is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr>>(80651, SerializerFeatures.CategoryRepeated, value.Party_UltmtDbtr.Value, this);
-        }
-        if (value.CashAccount_CdtrAcct is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct>>(80681, SerializerFeatures.CategoryRepeated, value.CashAccount_CdtrAcct.Value, this);
-        }
-        if (value.CashAccount_DbtrAcct is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct>>(80684, SerializerFeatures.CategoryRepeated, value.CashAccount_DbtrAcct.Value, this);
-        }
-        if (value.CashAccount_ChrgsAcct is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct>>(80678, SerializerFeatures.CategoryRepeated, value.CashAccount_ChrgsAcct.Value, this);
-        }
-    }
-    
-    global::ISO20022.Cube.CreditTransferTransaction_Cube ISerializer<global::ISO20022.Cube.CreditTransferTransaction_Cube>.Read(ref ProtoReader.State state, global::ISO20022.Cube.CreditTransferTransaction_Cube item)
-    {
-        item = item ?? new ();
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    item._key.CubeSlice = state.ReadString();
-                    break;
-                case 2:
-                    item._key.ContextLabel = state.ReadString();
-                    break;
-                case 80659:
-                    {
-                        KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr>>(SerializerFeatures.CategoryRepeated, key, this);
-                        item._key.Party_Cdtr = key;
-                    }
-                    break;
-                case 80643:
-                    {
-                        KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr>>(SerializerFeatures.CategoryRepeated, key, this);
-                        item._key.Party_Dbtr = key;
-                    }
-                    break;
-                case 80651:
-                    {
-                        KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr>>(SerializerFeatures.CategoryRepeated, key, this);
-                        item._key.Party_UltmtDbtr = key;
-                    }
-                    break;
-                case 80681:
-                    {
-                        KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct>>(SerializerFeatures.CategoryRepeated, key, this);
-                        item._key.CashAccount_CdtrAcct = key;
-                    }
-                    break;
-                case 80684:
-                    {
-                        KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct>>(SerializerFeatures.CategoryRepeated, key, this);
-                        item._key.CashAccount_DbtrAcct = key;
-                    }
-                    break;
-                case 80678:
-                    {
-                        KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct>>(SerializerFeatures.CategoryRepeated, key, this);
-                        item._key.CashAccount_ChrgsAcct = key;
-                    }
-                    break;
-
-                case 80741:
-                    item._value.InstdAmt_Close = BclHelpers.ReadDecimal(ref state);
-                    break;
-                case 80742:
-                    item._value.InstdAmt_Spot = BclHelpers.ReadDecimal(ref state);
-                    break;
-                case 80743:
-                    item._value.EqvtAmt_Close = BclHelpers.ReadDecimal(ref state);
-                    break;
-                case 80744:
-                    item._value.EqvtAmt_Spot = BclHelpers.ReadDecimal(ref state);
-                    break;
-                case 9996:
-                    item._value.Deleted = state.ReadBoolean();
-                    break;
-                case 9997:
-                    item._value.Facts = state.ReadInt64();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return item;
-    }
-    void ISerializer<global::ISO20022.Cube.CreditTransferTransaction_Cube>.Write(ref ProtoWriter.State state, global::ISO20022.Cube.CreditTransferTransaction_Cube item)
-    {
-        ((ISerializer<global::ISO20022.Cube.CreditTransferTransaction_Cube.KeyType>)this).Write(ref state, item._key);
-        ((ISerializer<global::ISO20022.Cube.CreditTransferTransaction_Cube.ValueType>)this).Write(ref state, item._value);
-    } 
-    ISO20022.Cube.CreditTransferTransaction_Fact.KeyType ISerializer<global::ISO20022.Cube.CreditTransferTransaction_Fact.KeyType>.Read(ref ProtoReader.State state, global::ISO20022.Cube.CreditTransferTransaction_Fact.KeyType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 2:
-                    value.ContextLabel = state.ReadString();
-                    break;
-                case 80659:
-                    {
-                        KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.Party_Cdtr = key;
-                    }
-                    break;
-                case 80643:
-                    {
-                        KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.Party_Dbtr = key;
-                    }
-                    break;
-                case 80651:
-                    {
-                        KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.Party_UltmtDbtr = key;
-                    }
-                    break;
-                case 80681:
-                    {
-                        KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.CashAccount_CdtrAcct = key;
-                    }
-                    break;
-                case 80684:
-                    {
-                        KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.CashAccount_DbtrAcct = key;
-                    }
-                    break;
-                case 80678:
-                    {
-                        KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.CashAccount_ChrgsAcct = key;
-                    }
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Cube.CreditTransferTransaction_Fact.KeyType>.Write(ref ProtoWriter.State state, global::ISO20022.Cube.CreditTransferTransaction_Fact.KeyType value)
-    {
-
-        state.WriteString(2, value.ContextLabel);
-        if (value.Party_Cdtr is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr>>(80659, SerializerFeatures.CategoryRepeated, value.Party_Cdtr.Value, this);
-        }
-        if (value.Party_Dbtr is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr>>(80643, SerializerFeatures.CategoryRepeated, value.Party_Dbtr.Value, this);
-        }
-        if (value.Party_UltmtDbtr is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr>>(80651, SerializerFeatures.CategoryRepeated, value.Party_UltmtDbtr.Value, this);
-        }
-        if (value.CashAccount_CdtrAcct is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct>>(80681, SerializerFeatures.CategoryRepeated, value.CashAccount_CdtrAcct.Value, this);
-        }
-        if (value.CashAccount_DbtrAcct is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct>>(80684, SerializerFeatures.CategoryRepeated, value.CashAccount_DbtrAcct.Value, this);
-        }
-        if (value.CashAccount_ChrgsAcct is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct>>(80678, SerializerFeatures.CategoryRepeated, value.CashAccount_ChrgsAcct.Value, this);
-        }
-    }
-
-    ISO20022.Cube.CreditTransferTransaction_Fact.ValueType ISerializer<global::ISO20022.Cube.CreditTransferTransaction_Fact.ValueType>.Read(ref ProtoReader.State state, global::ISO20022.Cube.CreditTransferTransaction_Fact.ValueType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 80741:
-                    value.InstdAmt_Close = BclHelpers.ReadDecimal(ref state);
-                    break;
-                case 80742:
-                    value.InstdAmt_Spot = BclHelpers.ReadDecimal(ref state);
-                    break;
-                case 80743:
-                    value.EqvtAmt_Close = BclHelpers.ReadDecimal(ref state);
-                    break;
-                case 80744:
-                    value.EqvtAmt_Spot = BclHelpers.ReadDecimal(ref state);
-                    break;
-                case 9996:
-                    value.Deleted = state.ReadBoolean();
-                    break;
-                case 9997:
-                    value.Facts = state.ReadInt64();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Cube.CreditTransferTransaction_Fact.ValueType>.Write(ref ProtoWriter.State state, global::ISO20022.Cube.CreditTransferTransaction_Fact.ValueType value)
-    {
-
-        if (value.InstdAmt_Close is not null)
-        {
-		    state.WriteFieldHeader(80741, WireType.String);
-		    BclHelpers.WriteDecimal(ref state, value.InstdAmt_Close.Value);
-        }
-        if (value.InstdAmt_Spot is not null)
-        {
-		    state.WriteFieldHeader(80742, WireType.String);
-		    BclHelpers.WriteDecimal(ref state, value.InstdAmt_Spot.Value);
-        }
-        if (value.EqvtAmt_Close is not null)
-        {
-		    state.WriteFieldHeader(80743, WireType.String);
-		    BclHelpers.WriteDecimal(ref state, value.EqvtAmt_Close.Value);
-        }
-        if (value.EqvtAmt_Spot is not null)
-        {
-		    state.WriteFieldHeader(80744, WireType.String);
-		    BclHelpers.WriteDecimal(ref state, value.EqvtAmt_Spot.Value);
-        }
-        if (value.Deleted is not null)
-        {
-		    state.WriteFieldHeader(9996, WireType.Varint);
-		    state.WriteBoolean(value.Deleted.Value);
-        }
-        if (value.Facts is not null)
-        {
-		    state.WriteFieldHeader(9997, WireType.Varint);
-		    state.WriteInt64(value.Facts.Value);
-        }
-    }
-
-    KeyRef<global::ISO20022.Cube.CreditTransferTransaction_Fact.KeyType, global::ISO20022.Cube.CreditTransferTransaction_Fact> ISerializer<KeyRef<global::ISO20022.Cube.CreditTransferTransaction_Fact.KeyType, global::ISO20022.Cube.CreditTransferTransaction_Fact>>.Read(ref ProtoReader.State state, KeyRef<global::ISO20022.Cube.CreditTransferTransaction_Fact.KeyType, global::ISO20022.Cube.CreditTransferTransaction_Fact> item)
-    {
-        var value = item.Key;
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 2:
-                    value.ContextLabel = state.ReadString();
-                    break;
-                case 80659:
-                    {
-                        KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.Party_Cdtr = key;
-                    }
-                    break;
-                case 80643:
-                    {
-                        KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.Party_Dbtr = key;
-                    }
-                    break;
-                case 80651:
-                    {
-                        KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.Party_UltmtDbtr = key;
-                    }
-                    break;
-                case 80681:
-                    {
-                        KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.CashAccount_CdtrAcct = key;
-                    }
-                    break;
-                case 80684:
-                    {
-                        KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.CashAccount_DbtrAcct = key;
-                    }
-                    break;
-                case 80678:
-                    {
-                        KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.CashAccount_ChrgsAcct = key;
-                    }
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return new KeyRef<global::ISO20022.Cube.CreditTransferTransaction_Fact.KeyType, global::ISO20022.Cube.CreditTransferTransaction_Fact>(value);
-    }
-
-    void ISerializer<KeyRef<global::ISO20022.Cube.CreditTransferTransaction_Fact.KeyType, global::ISO20022.Cube.CreditTransferTransaction_Fact>>.Write(ref ProtoWriter.State state, KeyRef<global::ISO20022.Cube.CreditTransferTransaction_Fact.KeyType, global::ISO20022.Cube.CreditTransferTransaction_Fact> item)
-    {
-        var value = item.Key;
-
-        state.WriteString(2, value.ContextLabel);
-        if (value.Party_Cdtr is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr>>(80659, SerializerFeatures.CategoryRepeated, value.Party_Cdtr.Value, this);
-        }
-        if (value.Party_Dbtr is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr>>(80643, SerializerFeatures.CategoryRepeated, value.Party_Dbtr.Value, this);
-        }
-        if (value.Party_UltmtDbtr is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr>>(80651, SerializerFeatures.CategoryRepeated, value.Party_UltmtDbtr.Value, this);
-        }
-        if (value.CashAccount_CdtrAcct is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct>>(80681, SerializerFeatures.CategoryRepeated, value.CashAccount_CdtrAcct.Value, this);
-        }
-        if (value.CashAccount_DbtrAcct is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct>>(80684, SerializerFeatures.CategoryRepeated, value.CashAccount_DbtrAcct.Value, this);
-        }
-        if (value.CashAccount_ChrgsAcct is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct>>(80678, SerializerFeatures.CategoryRepeated, value.CashAccount_ChrgsAcct.Value, this);
-        }
-    }
-    
-    global::ISO20022.Cube.CreditTransferTransaction_Fact ISerializer<global::ISO20022.Cube.CreditTransferTransaction_Fact>.Read(ref ProtoReader.State state, global::ISO20022.Cube.CreditTransferTransaction_Fact item)
-    {
-        item = item ?? new ();
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 2:
-                    item._key.ContextLabel = state.ReadString();
-                    break;
-                case 80659:
-                    {
-                        KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr>>(SerializerFeatures.CategoryRepeated, key, this);
-                        item._key.Party_Cdtr = key;
-                    }
-                    break;
-                case 80643:
-                    {
-                        KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr>>(SerializerFeatures.CategoryRepeated, key, this);
-                        item._key.Party_Dbtr = key;
-                    }
-                    break;
-                case 80651:
-                    {
-                        KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr>>(SerializerFeatures.CategoryRepeated, key, this);
-                        item._key.Party_UltmtDbtr = key;
-                    }
-                    break;
-                case 80681:
-                    {
-                        KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct>>(SerializerFeatures.CategoryRepeated, key, this);
-                        item._key.CashAccount_CdtrAcct = key;
-                    }
-                    break;
-                case 80684:
-                    {
-                        KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct>>(SerializerFeatures.CategoryRepeated, key, this);
-                        item._key.CashAccount_DbtrAcct = key;
-                    }
-                    break;
-                case 80678:
-                    {
-                        KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct>>(SerializerFeatures.CategoryRepeated, key, this);
-                        item._key.CashAccount_ChrgsAcct = key;
-                    }
-                    break;
-
-                case 80741:
-                    item._value.InstdAmt_Close = BclHelpers.ReadDecimal(ref state);
-                    break;
-                case 80742:
-                    item._value.InstdAmt_Spot = BclHelpers.ReadDecimal(ref state);
-                    break;
-                case 80743:
-                    item._value.EqvtAmt_Close = BclHelpers.ReadDecimal(ref state);
-                    break;
-                case 80744:
-                    item._value.EqvtAmt_Spot = BclHelpers.ReadDecimal(ref state);
-                    break;
-                case 9996:
-                    item._value.Deleted = state.ReadBoolean();
-                    break;
-                case 9997:
-                    item._value.Facts = state.ReadInt64();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return item;
-    }
-    void ISerializer<global::ISO20022.Cube.CreditTransferTransaction_Fact>.Write(ref ProtoWriter.State state, global::ISO20022.Cube.CreditTransferTransaction_Fact item)
-    {
-        ((ISerializer<global::ISO20022.Cube.CreditTransferTransaction_Fact.KeyType>)this).Write(ref state, item._key);
-        ((ISerializer<global::ISO20022.Cube.CreditTransferTransaction_Fact.ValueType>)this).Write(ref state, item._value);
-    } 
-    ISO20022.Static.PersonIdentificationSchemeName ISerializer<ISO20022.Static.PersonIdentificationSchemeName>.Read(ref ProtoReader.State state, ISO20022.Static.PersonIdentificationSchemeName value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-
-                case 1:
-                    value._value.Prtry = state.ReadString();
-                    break;
-                case 2:
-                    value._value.Cd = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.PersonIdentificationSchemeName>.Write(ref ProtoWriter.State state, global::ISO20022.Static.PersonIdentificationSchemeName value)
-    {
-
-
-        state.WriteString(1, value.Prtry);
-        state.WriteString(2, value.Cd);
-    } 
-    ISO20022.Static.GenericPersonIdentification ISerializer<ISO20022.Static.GenericPersonIdentification>.Read(ref ProtoReader.State state, ISO20022.Static.GenericPersonIdentification value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-
-                case 1:
-                    value._value.Issr = state.ReadString();
-                    break;
-                case 2:
-                    {
-                        global::ISO20022.Static.PersonIdentificationSchemeName o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.PersonIdentificationSchemeName>(SerializerFeatures.CategoryRepeated, o, this);
-                        value._value.SchmeNm = o;
-                    }
-                    break;
-                case 3:
-                    value._value.Id = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.GenericPersonIdentification>.Write(ref ProtoWriter.State state, global::ISO20022.Static.GenericPersonIdentification value)
-    {
-
-
-        state.WriteString(1, value.Issr);     
-        if (value._value.SchmeNm is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.PersonIdentificationSchemeName>(2, SerializerFeatures.CategoryRepeated, value._value.SchmeNm.Value, this);
-        }
-        state.WriteString(3, value.Id);
-    } 
-    ISO20022.Static.DateAndPlaceOfBirth ISerializer<ISO20022.Static.DateAndPlaceOfBirth>.Read(ref ProtoReader.State state, ISO20022.Static.DateAndPlaceOfBirth value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-
-                case 1:
-                    value._value.CtryOfBirth = state.ReadString();
-                    break;
-                case 2:
-                    value._value.CityOfBirth = state.ReadString();
-                    break;
-                case 3:
-                    value._value.PrvcOfBirth = state.ReadString();
-                    break;
-                case 4:
-                    value._value.BirthDt = BclHelpers.ReadDateTime(ref state);
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.DateAndPlaceOfBirth>.Write(ref ProtoWriter.State state, global::ISO20022.Static.DateAndPlaceOfBirth value)
-    {
-
-
-        state.WriteString(1, value.CtryOfBirth);
-        state.WriteString(2, value.CityOfBirth);
-        state.WriteString(3, value.PrvcOfBirth);
-        if (value._value.BirthDt is not null)
-        {
-		    state.WriteFieldHeader(4, WireType.String);
-		    BclHelpers.WriteDateTime(ref state, value._value.BirthDt.Value);
-        }
-    } 
-    ISO20022.Static.PersonIdentification ISerializer<ISO20022.Static.PersonIdentification>.Read(ref ProtoReader.State state, ISO20022.Static.PersonIdentification value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-
-                case 1:
-                    value._value.Othr = RepeatedSerializer.CreateList<global::System.Collections.Generic.List<ISO20022.Static.GenericPersonIdentification>, global::ISO20022.Static.GenericPersonIdentification>().ReadRepeated(ref state, SerializerFeatures.WireTypeString | SerializerFeatures.OptionPackedDisabled, value._value.Othr!, this);
-                    break;
-                case 2:
-                    {
-                        global::ISO20022.Static.DateAndPlaceOfBirth o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.DateAndPlaceOfBirth>(SerializerFeatures.CategoryRepeated, o, this);
-                        value._value.DtAndPlcOfBirth = o;
-                    }
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.PersonIdentification>.Write(ref ProtoWriter.State state, global::ISO20022.Static.PersonIdentification value)
-    {
-
-
-        if (value.Othr is not null)
-        {
-		    RepeatedSerializer.CreateList<global::System.Collections.Generic.List<ISO20022.Static.GenericPersonIdentification>, global::ISO20022.Static.GenericPersonIdentification>().WriteRepeated(ref state, 1, SerializerFeatures.WireTypeString | SerializerFeatures.OptionPackedDisabled, value.Othr, this);
-        }     
-        if (value._value.DtAndPlcOfBirth is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.DateAndPlaceOfBirth>(2, SerializerFeatures.CategoryRepeated, value._value.DtAndPlcOfBirth.Value, this);
-        }
-    } 
-    ISO20022.Static.OrganisationIdentificationSchemeName ISerializer<ISO20022.Static.OrganisationIdentificationSchemeName>.Read(ref ProtoReader.State state, ISO20022.Static.OrganisationIdentificationSchemeName value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-
-                case 1:
-                    value._value.Prtry = state.ReadString();
-                    break;
-                case 2:
-                    value._value.Cd = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.OrganisationIdentificationSchemeName>.Write(ref ProtoWriter.State state, global::ISO20022.Static.OrganisationIdentificationSchemeName value)
-    {
-
-
-        state.WriteString(1, value.Prtry);
-        state.WriteString(2, value.Cd);
-    } 
-    ISO20022.Static.GenericOrganisationIdentification ISerializer<ISO20022.Static.GenericOrganisationIdentification>.Read(ref ProtoReader.State state, ISO20022.Static.GenericOrganisationIdentification value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-
-                case 1:
-                    value._value.Issr = state.ReadString();
-                    break;
-                case 2:
-                    {
-                        global::ISO20022.Static.OrganisationIdentificationSchemeName o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.OrganisationIdentificationSchemeName>(SerializerFeatures.CategoryRepeated, o, this);
-                        value._value.SchmeNm = o;
-                    }
-                    break;
-                case 3:
-                    value._value.Id = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.GenericOrganisationIdentification>.Write(ref ProtoWriter.State state, global::ISO20022.Static.GenericOrganisationIdentification value)
-    {
-
-
-        state.WriteString(1, value.Issr);     
-        if (value._value.SchmeNm is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.OrganisationIdentificationSchemeName>(2, SerializerFeatures.CategoryRepeated, value._value.SchmeNm.Value, this);
-        }
-        state.WriteString(3, value.Id);
-    } 
-    ISO20022.Static.OrganisationIdentification ISerializer<ISO20022.Static.OrganisationIdentification>.Read(ref ProtoReader.State state, ISO20022.Static.OrganisationIdentification value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-
-                case 1:
-                    value._value.Othr = RepeatedSerializer.CreateList<global::System.Collections.Generic.List<ISO20022.Static.GenericOrganisationIdentification>, global::ISO20022.Static.GenericOrganisationIdentification>().ReadRepeated(ref state, SerializerFeatures.WireTypeString | SerializerFeatures.OptionPackedDisabled, value._value.Othr!, this);
-                    break;
-                case 2:
-                    value._value.LEI = state.ReadString();
-                    break;
-                case 3:
-                    value._value.AnyBIC = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.OrganisationIdentification>.Write(ref ProtoWriter.State state, global::ISO20022.Static.OrganisationIdentification value)
-    {
-
-
-        if (value.Othr is not null)
-        {
-		    RepeatedSerializer.CreateList<global::System.Collections.Generic.List<ISO20022.Static.GenericOrganisationIdentification>, global::ISO20022.Static.GenericOrganisationIdentification>().WriteRepeated(ref state, 1, SerializerFeatures.WireTypeString | SerializerFeatures.OptionPackedDisabled, value.Othr, this);
-        }
-        state.WriteString(2, value.LEI);
-        state.WriteString(3, value.AnyBIC);
-    } 
-    ISO20022.Static.OtherContact ISerializer<ISO20022.Static.OtherContact>.Read(ref ProtoReader.State state, ISO20022.Static.OtherContact value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-
-                case 1:
-                    value._value.Id = state.ReadString();
-                    break;
-                case 2:
-                    value._value.ChanlTp = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.OtherContact>.Write(ref ProtoWriter.State state, global::ISO20022.Static.OtherContact value)
-    {
-
-
-        state.WriteString(1, value.Id);
-        state.WriteString(2, value.ChanlTp);
-    } 
-    ISO20022.Static.Contact ISerializer<ISO20022.Static.Contact>.Read(ref ProtoReader.State state, ISO20022.Static.Contact value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-
-                case 1:
-                    value._value.PrefrdMtd = state.ReadString();
-                    break;
-                case 2:
-                    value._value.Othr = RepeatedSerializer.CreateList<global::System.Collections.Generic.List<ISO20022.Static.OtherContact>, global::ISO20022.Static.OtherContact>().ReadRepeated(ref state, SerializerFeatures.WireTypeString | SerializerFeatures.OptionPackedDisabled, value._value.Othr!, this);
-                    break;
-                case 3:
-                    value._value.Dept = state.ReadString();
-                    break;
-                case 4:
-                    value._value.Rspnsblty = state.ReadString();
-                    break;
-                case 5:
-                    value._value.JobTitl = state.ReadString();
-                    break;
-                case 6:
-                    value._value.EmailPurp = state.ReadString();
-                    break;
-                case 7:
-                    value._value.EmailAdr = state.ReadString();
-                    break;
-                case 8:
-                    value._value.URLAdr = state.ReadString();
-                    break;
-                case 9:
-                    value._value.FaxNb = state.ReadString();
-                    break;
-                case 10:
-                    value._value.MobNb = state.ReadString();
-                    break;
-                case 11:
-                    value._value.PhneNb = state.ReadString();
-                    break;
-                case 12:
-                    value._value.Nm = state.ReadString();
-                    break;
-                case 13:
-                    value._value.NmPrfx = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.Contact>.Write(ref ProtoWriter.State state, global::ISO20022.Static.Contact value)
-    {
-
-
-        state.WriteString(1, value.PrefrdMtd);
-        if (value.Othr is not null)
-        {
-		    RepeatedSerializer.CreateList<global::System.Collections.Generic.List<ISO20022.Static.OtherContact>, global::ISO20022.Static.OtherContact>().WriteRepeated(ref state, 2, SerializerFeatures.WireTypeString | SerializerFeatures.OptionPackedDisabled, value.Othr, this);
-        }
-        state.WriteString(3, value.Dept);
-        state.WriteString(4, value.Rspnsblty);
-        state.WriteString(5, value.JobTitl);
-        state.WriteString(6, value.EmailPurp);
-        state.WriteString(7, value.EmailAdr);
-        state.WriteString(8, value.URLAdr);
-        state.WriteString(9, value.FaxNb);
-        state.WriteString(10, value.MobNb);
-        state.WriteString(11, value.PhneNb);
-        state.WriteString(12, value.Nm);
-        state.WriteString(13, value.NmPrfx);
-    } 
-    ISO20022.Static.GenericIdentification ISerializer<ISO20022.Static.GenericIdentification>.Read(ref ProtoReader.State state, ISO20022.Static.GenericIdentification value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-
-                case 1:
-                    value._value.SchmeNm = state.ReadString();
-                    break;
-                case 2:
-                    value._value.Issr = state.ReadString();
-                    break;
-                case 3:
-                    value._value.Id = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.GenericIdentification>.Write(ref ProtoWriter.State state, global::ISO20022.Static.GenericIdentification value)
-    {
-
-
-        state.WriteString(1, value.SchmeNm);
-        state.WriteString(2, value.Issr);
-        state.WriteString(3, value.Id);
-    } 
-    ISO20022.Static.AddressType ISerializer<ISO20022.Static.AddressType>.Read(ref ProtoReader.State state, ISO20022.Static.AddressType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-
-                case 1:
-                    {
-                        global::ISO20022.Static.GenericIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.GenericIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value._value.Prtry = o;
-                    }
-                    break;
-                case 2:
-                    value._value.Cd = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.AddressType>.Write(ref ProtoWriter.State state, global::ISO20022.Static.AddressType value)
-    {
-
-     
-        if (value._value.Prtry is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.GenericIdentification>(1, SerializerFeatures.CategoryRepeated, value._value.Prtry.Value, this);
-        }
-        state.WriteString(2, value.Cd);
-    } 
-    ISO20022.Static.PostalAddress ISerializer<ISO20022.Static.PostalAddress>.Read(ref ProtoReader.State state, ISO20022.Static.PostalAddress value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-
-                case 1:
-                    value._value.AdrLine = RepeatedSerializer.CreateList<global::System.Collections.Generic.List<String>, String>().ReadRepeated(ref state, SerializerFeatures.WireTypeString | SerializerFeatures.OptionPackedDisabled, value._value.AdrLine!);
-                    break;
-                case 2:
-                    value._value.Ctry = state.ReadString();
-                    break;
-                case 3:
-                    value._value.CtrySubDvsn = state.ReadString();
-                    break;
-                case 4:
-                    value._value.DstrctNm = state.ReadString();
-                    break;
-                case 5:
-                    value._value.TwnLctnNm = state.ReadString();
-                    break;
-                case 6:
-                    value._value.TwnNm = state.ReadString();
-                    break;
-                case 7:
-                    value._value.PstCd = state.ReadString();
-                    break;
-                case 8:
-                    value._value.Room = state.ReadString();
-                    break;
-                case 9:
-                    value._value.PstBx = state.ReadString();
-                    break;
-                case 10:
-                    value._value.UnitNb = state.ReadString();
-                    break;
-                case 11:
-                    value._value.Flr = state.ReadString();
-                    break;
-                case 12:
-                    value._value.BldgNm = state.ReadString();
-                    break;
-                case 13:
-                    value._value.BldgNb = state.ReadString();
-                    break;
-                case 14:
-                    value._value.StrtNm = state.ReadString();
-                    break;
-                case 15:
-                    value._value.SubDept = state.ReadString();
-                    break;
-                case 16:
-                    value._value.Dept = state.ReadString();
-                    break;
-                case 17:
-                    value._value.CareOf = state.ReadString();
-                    break;
-                case 18:
-                    {
-                        global::ISO20022.Static.AddressType o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.AddressType>(SerializerFeatures.CategoryRepeated, o, this);
-                        value._value.AdrTp = o;
-                    }
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.PostalAddress>.Write(ref ProtoWriter.State state, global::ISO20022.Static.PostalAddress value)
-    {
-
-
-        if (value.AdrLine is not null)
-        {
-		    RepeatedSerializer.CreateList<global::System.Collections.Generic.List<String>, String>().WriteRepeated(ref state, 1, SerializerFeatures.WireTypeString | SerializerFeatures.OptionPackedDisabled, value.AdrLine!);
-        }
-        state.WriteString(2, value.Ctry);
-        state.WriteString(3, value.CtrySubDvsn);
-        state.WriteString(4, value.DstrctNm);
-        state.WriteString(5, value.TwnLctnNm);
-        state.WriteString(6, value.TwnNm);
-        state.WriteString(7, value.PstCd);
-        state.WriteString(8, value.Room);
-        state.WriteString(9, value.PstBx);
-        state.WriteString(10, value.UnitNb);
-        state.WriteString(11, value.Flr);
-        state.WriteString(12, value.BldgNm);
-        state.WriteString(13, value.BldgNb);
-        state.WriteString(14, value.StrtNm);
-        state.WriteString(15, value.SubDept);
-        state.WriteString(16, value.Dept);
-        state.WriteString(17, value.CareOf);     
-        if (value._value.AdrTp is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.AddressType>(18, SerializerFeatures.CategoryRepeated, value._value.AdrTp.Value, this);
-        }
-    } 
-    ISO20022.Static.Bank.KeyType ISerializer<global::ISO20022.Static.Bank.KeyType>.Read(ref ProtoReader.State state, global::ISO20022.Static.Bank.KeyType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    value.AnyBIC = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.Bank.KeyType>.Write(ref ProtoWriter.State state, global::ISO20022.Static.Bank.KeyType value)
-    {
-
-        state.WriteString(1, value.AnyBIC);
-    }
-
-    ISO20022.Static.Bank.ValueType ISerializer<global::ISO20022.Static.Bank.ValueType>.Read(ref ProtoReader.State state, global::ISO20022.Static.Bank.ValueType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 2:
-                    value.Name = state.ReadString();
-                    break;
-                case 3:
-                    value.External_Reference = state.ReadString();
-                    break;
-                case 4:
-                    {
-                        KeyRef<global::ISO20022.Static.Bank.KeyType, global::ISO20022.Static.Bank> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Bank.KeyType, global::ISO20022.Static.Bank>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.Parent = key;
-                    }
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.Bank.ValueType>.Write(ref ProtoWriter.State state, global::ISO20022.Static.Bank.ValueType value)
-    {
-
-        state.WriteString(2, value.Name);
-        state.WriteString(3, value.External_Reference);
-        if (value.Parent is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.Bank.KeyType, global::ISO20022.Static.Bank>>(4, SerializerFeatures.CategoryRepeated, value.Parent.Value, this);
-        }
-    }
-
-    KeyRef<global::ISO20022.Static.Bank.KeyType, global::ISO20022.Static.Bank> ISerializer<KeyRef<global::ISO20022.Static.Bank.KeyType, global::ISO20022.Static.Bank>>.Read(ref ProtoReader.State state, KeyRef<global::ISO20022.Static.Bank.KeyType, global::ISO20022.Static.Bank> item)
-    {
-        var value = item.Key;
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    value.AnyBIC = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return new KeyRef<global::ISO20022.Static.Bank.KeyType, global::ISO20022.Static.Bank>(value);
-    }
-
-    void ISerializer<KeyRef<global::ISO20022.Static.Bank.KeyType, global::ISO20022.Static.Bank>>.Write(ref ProtoWriter.State state, KeyRef<global::ISO20022.Static.Bank.KeyType, global::ISO20022.Static.Bank> item)
-    {
-        var value = item.Key;
-
-        state.WriteString(1, value.AnyBIC);
-    }
-    
-    global::ISO20022.Static.Bank ISerializer<global::ISO20022.Static.Bank>.Read(ref ProtoReader.State state, global::ISO20022.Static.Bank item)
-    {
-        item = item ?? new ();
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    item._key.AnyBIC = state.ReadString();
-                    break;
-
-                case 2:
-                    item._value.Name = state.ReadString();
-                    break;
-                case 3:
-                    item._value.External_Reference = state.ReadString();
-                    break;
-                case 4:
-                    {
-                        KeyRef<global::ISO20022.Static.Bank.KeyType, global::ISO20022.Static.Bank> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Bank.KeyType, global::ISO20022.Static.Bank>>(SerializerFeatures.CategoryRepeated, key, this);
-                        item._value.Parent = key;
-                    }
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return item;
-    }
-    void ISerializer<global::ISO20022.Static.Bank>.Write(ref ProtoWriter.State state, global::ISO20022.Static.Bank item)
-    {
-        ((ISerializer<global::ISO20022.Static.Bank.KeyType>)this).Write(ref state, item._key);
-        ((ISerializer<global::ISO20022.Static.Bank.ValueType>)this).Write(ref state, item._value);
-    } 
-    global::ISO20022.Internal.BankBranchesPath.Index ISerializer<global::ISO20022.Internal.BankBranchesPath.Index>.Read(ref ProtoReader.State state, global::ISO20022.Internal.BankBranchesPath.Index value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        KeyRef<global::ISO20022.Static.Bank.KeyType, global::ISO20022.Static.Bank> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Bank.KeyType, global::ISO20022.Static.Bank>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.Parent = key;
-                    }
-                    break;
-                case 2:
-                    {
-                        ISO20022.Static.Bank.KeyType key = new();
-                        key = state.ReadMessage<global::ISO20022.Static.Bank.KeyType>(SerializerFeatures.CategoryMessage, key, this);
-                        value.Key = key;
-                    }
-                    break;
-
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<ISO20022.Internal.BankBranchesPath.Index>.Write(ref ProtoWriter.State state, ISO20022.Internal.BankBranchesPath.Index value)
-    {
-
-        if (value.Parent is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.Bank.KeyType, global::ISO20022.Static.Bank>>(1, SerializerFeatures.CategoryRepeated, value.Parent.Value, this);
-        }
-        state.WriteMessage<global::ISO20022.Static.Bank.KeyType>(2, SerializerFeatures.CategoryMessage, value.Key!.Value, this);
-    } 
-    ISO20022.Static.Party.KeyType ISerializer<global::ISO20022.Static.Party.KeyType>.Read(ref ProtoReader.State state, global::ISO20022.Static.Party.KeyType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        global::ISO20022.Static.PersonIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.PersonIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.PrvtId = o;
-                    }
-                    break;
-                case 2:
-                    {
-                        global::ISO20022.Static.OrganisationIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.OrganisationIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.OrgId = o;
-                    }
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.Party.KeyType>.Write(ref ProtoWriter.State state, global::ISO20022.Static.Party.KeyType value)
-    {
-     
-        if (value.PrvtId is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.PersonIdentification>(1, SerializerFeatures.CategoryRepeated, value.PrvtId.Value, this);
-        }     
-        if (value.OrgId is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.OrganisationIdentification>(2, SerializerFeatures.CategoryRepeated, value.OrgId.Value, this);
-        }
-    }
-
-    ISO20022.Static.Party.ValueType ISerializer<global::ISO20022.Static.Party.ValueType>.Read(ref ProtoReader.State state, global::ISO20022.Static.Party.ValueType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.Party.ValueType>.Write(ref ProtoWriter.State state, global::ISO20022.Static.Party.ValueType value)
-    {
-
-    }
-
-    KeyRef<global::ISO20022.Static.Party.KeyType, global::ISO20022.Static.Party> ISerializer<KeyRef<global::ISO20022.Static.Party.KeyType, global::ISO20022.Static.Party>>.Read(ref ProtoReader.State state, KeyRef<global::ISO20022.Static.Party.KeyType, global::ISO20022.Static.Party> item)
-    {
-        var value = item.Key;
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        global::ISO20022.Static.PersonIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.PersonIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.PrvtId = o;
-                    }
-                    break;
-                case 2:
-                    {
-                        global::ISO20022.Static.OrganisationIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.OrganisationIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.OrgId = o;
-                    }
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return new KeyRef<global::ISO20022.Static.Party.KeyType, global::ISO20022.Static.Party>(value);
-    }
-
-    void ISerializer<KeyRef<global::ISO20022.Static.Party.KeyType, global::ISO20022.Static.Party>>.Write(ref ProtoWriter.State state, KeyRef<global::ISO20022.Static.Party.KeyType, global::ISO20022.Static.Party> item)
-    {
-        var value = item.Key;
-     
-        if (value.PrvtId is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.PersonIdentification>(1, SerializerFeatures.CategoryRepeated, value.PrvtId.Value, this);
-        }     
-        if (value.OrgId is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.OrganisationIdentification>(2, SerializerFeatures.CategoryRepeated, value.OrgId.Value, this);
-        }
-    }
-    
-    global::ISO20022.Static.Party ISerializer<global::ISO20022.Static.Party>.Read(ref ProtoReader.State state, global::ISO20022.Static.Party item)
-    {
-        item = item ?? new ();
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        global::ISO20022.Static.PersonIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.PersonIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        item._key.PrvtId = o;
-                    }
-                    break;
-                case 2:
-                    {
-                        global::ISO20022.Static.OrganisationIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.OrganisationIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        item._key.OrgId = o;
-                    }
-                    break;
-
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return item;
-    }
-    void ISerializer<global::ISO20022.Static.Party>.Write(ref ProtoWriter.State state, global::ISO20022.Static.Party item)
-    {
-        ((ISerializer<global::ISO20022.Static.Party.KeyType>)this).Write(ref state, item._key);
-        ((ISerializer<global::ISO20022.Static.Party.ValueType>)this).Write(ref state, item._value);
-    } 
-    ISO20022.Static.PartyIdentification ISerializer<ISO20022.Static.PartyIdentification>.Read(ref ProtoReader.State state, ISO20022.Static.PartyIdentification value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        KeyRef<global::ISO20022.Static.Party.KeyType, global::ISO20022.Static.Party> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Party.KeyType, global::ISO20022.Static.Party>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value._key.Id = key;
-                    }
-                    break;
-                case 2:
-                    {
-                        global::ISO20022.Static.Contact o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.Contact>(SerializerFeatures.CategoryRepeated, o, this);
-                        value._key.CtctDtls = o;
-                    }
-                    break;
-                case 3:
-                    value._key.CtryOfRes = state.ReadString();
-                    break;
-                case 4:
-                    {
-                        global::ISO20022.Static.PostalAddress o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.PostalAddress>(SerializerFeatures.CategoryRepeated, o, this);
-                        value._key.PstlAdr = o;
-                    }
-                    break;
-                case 5:
-                    value._key.Nm = state.ReadString();
-                    break;
-
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.PartyIdentification>.Write(ref ProtoWriter.State state, global::ISO20022.Static.PartyIdentification value)
-    {
-
-        if (value._key.Id is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.Party.KeyType, global::ISO20022.Static.Party>>(1, SerializerFeatures.CategoryRepeated, value._key.Id.Value, this);
-        }     
-        if (value._key.CtctDtls is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.Contact>(2, SerializerFeatures.CategoryRepeated, value._key.CtctDtls.Value, this);
-        }
-        state.WriteString(3, value.CtryOfRes);     
-        if (value._key.PstlAdr is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.PostalAddress>(4, SerializerFeatures.CategoryRepeated, value._key.PstlAdr.Value, this);
-        }
-        state.WriteString(5, value.Nm);
-
-    } 
-    ISO20022.Static.ProxyAccountType ISerializer<ISO20022.Static.ProxyAccountType>.Read(ref ProtoReader.State state, ISO20022.Static.ProxyAccountType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-
-                case 1:
-                    value._value.Prtry = state.ReadString();
-                    break;
-                case 2:
-                    value._value.Cd = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.ProxyAccountType>.Write(ref ProtoWriter.State state, global::ISO20022.Static.ProxyAccountType value)
-    {
-
-
-        state.WriteString(1, value.Prtry);
-        state.WriteString(2, value.Cd);
-    } 
-    ISO20022.Static.ProxyAccountIdentification ISerializer<ISO20022.Static.ProxyAccountIdentification>.Read(ref ProtoReader.State state, ISO20022.Static.ProxyAccountIdentification value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-
-                case 1:
-                    value._value.Id = state.ReadString();
-                    break;
-                case 2:
-                    {
-                        global::ISO20022.Static.ProxyAccountType o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.ProxyAccountType>(SerializerFeatures.CategoryRepeated, o, this);
-                        value._value.Tp = o;
-                    }
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.ProxyAccountIdentification>.Write(ref ProtoWriter.State state, global::ISO20022.Static.ProxyAccountIdentification value)
-    {
-
-
-        state.WriteString(1, value.Id);     
-        if (value._value.Tp is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.ProxyAccountType>(2, SerializerFeatures.CategoryRepeated, value._value.Tp.Value, this);
-        }
-    } 
-    ISO20022.Static.CashAccountType ISerializer<ISO20022.Static.CashAccountType>.Read(ref ProtoReader.State state, ISO20022.Static.CashAccountType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    value._key.Prtry = state.ReadString();
-                    break;
-                case 2:
-                    value._key.Cd = state.ReadString();
-                    break;
-
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.CashAccountType>.Write(ref ProtoWriter.State state, global::ISO20022.Static.CashAccountType value)
-    {
-
-        state.WriteString(1, value.Prtry);
-        state.WriteString(2, value.Cd);
-
-    } 
-    ISO20022.Static.AccountSchemeName ISerializer<ISO20022.Static.AccountSchemeName>.Read(ref ProtoReader.State state, ISO20022.Static.AccountSchemeName value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-
-                case 1:
-                    value._value.Prtry = state.ReadString();
-                    break;
-                case 2:
-                    value._value.Cd = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.AccountSchemeName>.Write(ref ProtoWriter.State state, global::ISO20022.Static.AccountSchemeName value)
-    {
-
-
-        state.WriteString(1, value.Prtry);
-        state.WriteString(2, value.Cd);
-    } 
-    ISO20022.Static.GenericAccountIdentification ISerializer<ISO20022.Static.GenericAccountIdentification>.Read(ref ProtoReader.State state, ISO20022.Static.GenericAccountIdentification value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-
-                case 1:
-                    value._value.Issr = state.ReadString();
-                    break;
-                case 2:
-                    {
-                        global::ISO20022.Static.AccountSchemeName o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.AccountSchemeName>(SerializerFeatures.CategoryRepeated, o, this);
-                        value._value.SchmeNm = o;
-                    }
-                    break;
-                case 3:
-                    value._value.Id = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.GenericAccountIdentification>.Write(ref ProtoWriter.State state, global::ISO20022.Static.GenericAccountIdentification value)
-    {
-
-
-        state.WriteString(1, value.Issr);     
-        if (value._value.SchmeNm is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.AccountSchemeName>(2, SerializerFeatures.CategoryRepeated, value._value.SchmeNm.Value, this);
-        }
-        state.WriteString(3, value.Id);
-    } 
-    ISO20022.Static.AccountIdentification ISerializer<ISO20022.Static.AccountIdentification>.Read(ref ProtoReader.State state, ISO20022.Static.AccountIdentification value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-
-                case 1:
-                    {
-                        global::ISO20022.Static.GenericAccountIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.GenericAccountIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value._value.Othr = o;
-                    }
-                    break;
-                case 2:
-                    value._value.IBAN = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.AccountIdentification>.Write(ref ProtoWriter.State state, global::ISO20022.Static.AccountIdentification value)
-    {
-
-     
-        if (value._value.Othr is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.GenericAccountIdentification>(1, SerializerFeatures.CategoryRepeated, value._value.Othr.Value, this);
-        }
-        state.WriteString(2, value.IBAN);
-    } 
-    ISO20022.Static.Account.KeyType ISerializer<global::ISO20022.Static.Account.KeyType>.Read(ref ProtoReader.State state, global::ISO20022.Static.Account.KeyType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    value.IBAN = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.Account.KeyType>.Write(ref ProtoWriter.State state, global::ISO20022.Static.Account.KeyType value)
-    {
-
-        state.WriteString(1, value.IBAN);
-    }
-
-    ISO20022.Static.Account.ValueType ISerializer<global::ISO20022.Static.Account.ValueType>.Read(ref ProtoReader.State state, global::ISO20022.Static.Account.ValueType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 2:
-                    value.Name = state.ReadString();
-                    break;
-                case 3:
-                    value.External_Reference = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.Account.ValueType>.Write(ref ProtoWriter.State state, global::ISO20022.Static.Account.ValueType value)
-    {
-
-        state.WriteString(2, value.Name);
-        state.WriteString(3, value.External_Reference);
-    }
-
-    KeyRef<global::ISO20022.Static.Account.KeyType, global::ISO20022.Static.Account> ISerializer<KeyRef<global::ISO20022.Static.Account.KeyType, global::ISO20022.Static.Account>>.Read(ref ProtoReader.State state, KeyRef<global::ISO20022.Static.Account.KeyType, global::ISO20022.Static.Account> item)
-    {
-        var value = item.Key;
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    value.IBAN = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return new KeyRef<global::ISO20022.Static.Account.KeyType, global::ISO20022.Static.Account>(value);
-    }
-
-    void ISerializer<KeyRef<global::ISO20022.Static.Account.KeyType, global::ISO20022.Static.Account>>.Write(ref ProtoWriter.State state, KeyRef<global::ISO20022.Static.Account.KeyType, global::ISO20022.Static.Account> item)
-    {
-        var value = item.Key;
-
-        state.WriteString(1, value.IBAN);
-    }
-    
-    global::ISO20022.Static.Account ISerializer<global::ISO20022.Static.Account>.Read(ref ProtoReader.State state, global::ISO20022.Static.Account item)
-    {
-        item = item ?? new ();
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    item._key.IBAN = state.ReadString();
-                    break;
-
-                case 2:
-                    item._value.Name = state.ReadString();
-                    break;
-                case 3:
-                    item._value.External_Reference = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return item;
-    }
-    void ISerializer<global::ISO20022.Static.Account>.Write(ref ProtoWriter.State state, global::ISO20022.Static.Account item)
-    {
-        ((ISerializer<global::ISO20022.Static.Account.KeyType>)this).Write(ref state, item._key);
-        ((ISerializer<global::ISO20022.Static.Account.ValueType>)this).Write(ref state, item._value);
-    } 
-    ISO20022.Static.LegalEntity.KeyType ISerializer<global::ISO20022.Static.LegalEntity.KeyType>.Read(ref ProtoReader.State state, global::ISO20022.Static.LegalEntity.KeyType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    value.LEI = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.LegalEntity.KeyType>.Write(ref ProtoWriter.State state, global::ISO20022.Static.LegalEntity.KeyType value)
-    {
-
-        state.WriteString(1, value.LEI);
-    }
-
-    ISO20022.Static.LegalEntity.ValueType ISerializer<global::ISO20022.Static.LegalEntity.ValueType>.Read(ref ProtoReader.State state, global::ISO20022.Static.LegalEntity.ValueType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 2:
-                    value.Name = state.ReadString();
-                    break;
-                case 3:
-                    value.External_Reference = state.ReadString();
-                    break;
-                case 4:
-                    {
-                        KeyRef<global::ISO20022.Static.LegalEntity.KeyType, global::ISO20022.Static.LegalEntity> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.LegalEntity.KeyType, global::ISO20022.Static.LegalEntity>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.Parent = key;
-                    }
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.LegalEntity.ValueType>.Write(ref ProtoWriter.State state, global::ISO20022.Static.LegalEntity.ValueType value)
-    {
-
-        state.WriteString(2, value.Name);
-        state.WriteString(3, value.External_Reference);
-        if (value.Parent is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.LegalEntity.KeyType, global::ISO20022.Static.LegalEntity>>(4, SerializerFeatures.CategoryRepeated, value.Parent.Value, this);
-        }
-    }
-
-    KeyRef<global::ISO20022.Static.LegalEntity.KeyType, global::ISO20022.Static.LegalEntity> ISerializer<KeyRef<global::ISO20022.Static.LegalEntity.KeyType, global::ISO20022.Static.LegalEntity>>.Read(ref ProtoReader.State state, KeyRef<global::ISO20022.Static.LegalEntity.KeyType, global::ISO20022.Static.LegalEntity> item)
-    {
-        var value = item.Key;
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    value.LEI = state.ReadString();
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return new KeyRef<global::ISO20022.Static.LegalEntity.KeyType, global::ISO20022.Static.LegalEntity>(value);
-    }
-
-    void ISerializer<KeyRef<global::ISO20022.Static.LegalEntity.KeyType, global::ISO20022.Static.LegalEntity>>.Write(ref ProtoWriter.State state, KeyRef<global::ISO20022.Static.LegalEntity.KeyType, global::ISO20022.Static.LegalEntity> item)
-    {
-        var value = item.Key;
-
-        state.WriteString(1, value.LEI);
-    }
-    
-    global::ISO20022.Static.LegalEntity ISerializer<global::ISO20022.Static.LegalEntity>.Read(ref ProtoReader.State state, global::ISO20022.Static.LegalEntity item)
-    {
-        item = item ?? new ();
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    item._key.LEI = state.ReadString();
-                    break;
-
-                case 2:
-                    item._value.Name = state.ReadString();
-                    break;
-                case 3:
-                    item._value.External_Reference = state.ReadString();
-                    break;
-                case 4:
-                    {
-                        KeyRef<global::ISO20022.Static.LegalEntity.KeyType, global::ISO20022.Static.LegalEntity> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.LegalEntity.KeyType, global::ISO20022.Static.LegalEntity>>(SerializerFeatures.CategoryRepeated, key, this);
-                        item._value.Parent = key;
-                    }
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return item;
-    }
-    void ISerializer<global::ISO20022.Static.LegalEntity>.Write(ref ProtoWriter.State state, global::ISO20022.Static.LegalEntity item)
-    {
-        ((ISerializer<global::ISO20022.Static.LegalEntity.KeyType>)this).Write(ref state, item._key);
-        ((ISerializer<global::ISO20022.Static.LegalEntity.ValueType>)this).Write(ref state, item._value);
-    } 
-    global::ISO20022.Internal.LegalEntityPartsPath.Index ISerializer<global::ISO20022.Internal.LegalEntityPartsPath.Index>.Read(ref ProtoReader.State state, global::ISO20022.Internal.LegalEntityPartsPath.Index value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        KeyRef<global::ISO20022.Static.LegalEntity.KeyType, global::ISO20022.Static.LegalEntity> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.LegalEntity.KeyType, global::ISO20022.Static.LegalEntity>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value.Parent = key;
-                    }
-                    break;
-                case 2:
-                    {
-                        ISO20022.Static.LegalEntity.KeyType key = new();
-                        key = state.ReadMessage<global::ISO20022.Static.LegalEntity.KeyType>(SerializerFeatures.CategoryMessage, key, this);
-                        value.Key = key;
-                    }
-                    break;
-
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<ISO20022.Internal.LegalEntityPartsPath.Index>.Write(ref ProtoWriter.State state, ISO20022.Internal.LegalEntityPartsPath.Index value)
-    {
-
-        if (value.Parent is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.LegalEntity.KeyType, global::ISO20022.Static.LegalEntity>>(1, SerializerFeatures.CategoryRepeated, value.Parent.Value, this);
-        }
-        state.WriteMessage<global::ISO20022.Static.LegalEntity.KeyType>(2, SerializerFeatures.CategoryMessage, value.Key!.Value, this);
-    } 
-    ISO20022.Static.Party_Dbtr.KeyType ISerializer<global::ISO20022.Static.Party_Dbtr.KeyType>.Read(ref ProtoReader.State state, global::ISO20022.Static.Party_Dbtr.KeyType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        global::ISO20022.Static.PersonIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.PersonIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.PrvtId = o;
-                    }
-                    break;
-                case 2:
-                    {
-                        global::ISO20022.Static.OrganisationIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.OrganisationIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.OrgId = o;
-                    }
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.Party_Dbtr.KeyType>.Write(ref ProtoWriter.State state, global::ISO20022.Static.Party_Dbtr.KeyType value)
-    {
-     
-        if (value.PrvtId is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.PersonIdentification>(1, SerializerFeatures.CategoryRepeated, value.PrvtId.Value, this);
-        }     
-        if (value.OrgId is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.OrganisationIdentification>(2, SerializerFeatures.CategoryRepeated, value.OrgId.Value, this);
-        }
-    }
-
-    ISO20022.Static.Party_Dbtr.ValueType ISerializer<global::ISO20022.Static.Party_Dbtr.ValueType>.Read(ref ProtoReader.State state, global::ISO20022.Static.Party_Dbtr.ValueType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.Party_Dbtr.ValueType>.Write(ref ProtoWriter.State state, global::ISO20022.Static.Party_Dbtr.ValueType value)
-    {
-
-    }
-
-    KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr> ISerializer<KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr>>.Read(ref ProtoReader.State state, KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr> item)
-    {
-        var value = item.Key;
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        global::ISO20022.Static.PersonIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.PersonIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.PrvtId = o;
-                    }
-                    break;
-                case 2:
-                    {
-                        global::ISO20022.Static.OrganisationIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.OrganisationIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.OrgId = o;
-                    }
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return new KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr>(value);
-    }
-
-    void ISerializer<KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr>>.Write(ref ProtoWriter.State state, KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr> item)
-    {
-        var value = item.Key;
-     
-        if (value.PrvtId is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.PersonIdentification>(1, SerializerFeatures.CategoryRepeated, value.PrvtId.Value, this);
-        }     
-        if (value.OrgId is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.OrganisationIdentification>(2, SerializerFeatures.CategoryRepeated, value.OrgId.Value, this);
-        }
-    }
-    
-    global::ISO20022.Static.Party_Dbtr ISerializer<global::ISO20022.Static.Party_Dbtr>.Read(ref ProtoReader.State state, global::ISO20022.Static.Party_Dbtr item)
-    {
-        item = item ?? new ();
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        global::ISO20022.Static.PersonIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.PersonIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        item._key.PrvtId = o;
-                    }
-                    break;
-                case 2:
-                    {
-                        global::ISO20022.Static.OrganisationIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.OrganisationIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        item._key.OrgId = o;
-                    }
-                    break;
-
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return item;
-    }
-    void ISerializer<global::ISO20022.Static.Party_Dbtr>.Write(ref ProtoWriter.State state, global::ISO20022.Static.Party_Dbtr item)
-    {
-        ((ISerializer<global::ISO20022.Static.Party_Dbtr.KeyType>)this).Write(ref state, item._key);
-        ((ISerializer<global::ISO20022.Static.Party_Dbtr.ValueType>)this).Write(ref state, item._value);
-    } 
-    ISO20022.Static.Party_UltmtDbtr.KeyType ISerializer<global::ISO20022.Static.Party_UltmtDbtr.KeyType>.Read(ref ProtoReader.State state, global::ISO20022.Static.Party_UltmtDbtr.KeyType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        global::ISO20022.Static.PersonIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.PersonIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.PrvtId = o;
-                    }
-                    break;
-                case 2:
-                    {
-                        global::ISO20022.Static.OrganisationIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.OrganisationIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.OrgId = o;
-                    }
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.Party_UltmtDbtr.KeyType>.Write(ref ProtoWriter.State state, global::ISO20022.Static.Party_UltmtDbtr.KeyType value)
-    {
-     
-        if (value.PrvtId is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.PersonIdentification>(1, SerializerFeatures.CategoryRepeated, value.PrvtId.Value, this);
-        }     
-        if (value.OrgId is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.OrganisationIdentification>(2, SerializerFeatures.CategoryRepeated, value.OrgId.Value, this);
-        }
-    }
-
-    ISO20022.Static.Party_UltmtDbtr.ValueType ISerializer<global::ISO20022.Static.Party_UltmtDbtr.ValueType>.Read(ref ProtoReader.State state, global::ISO20022.Static.Party_UltmtDbtr.ValueType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.Party_UltmtDbtr.ValueType>.Write(ref ProtoWriter.State state, global::ISO20022.Static.Party_UltmtDbtr.ValueType value)
-    {
-
-    }
-
-    KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr> ISerializer<KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr>>.Read(ref ProtoReader.State state, KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr> item)
-    {
-        var value = item.Key;
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        global::ISO20022.Static.PersonIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.PersonIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.PrvtId = o;
-                    }
-                    break;
-                case 2:
-                    {
-                        global::ISO20022.Static.OrganisationIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.OrganisationIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.OrgId = o;
-                    }
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return new KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr>(value);
-    }
-
-    void ISerializer<KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr>>.Write(ref ProtoWriter.State state, KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr> item)
-    {
-        var value = item.Key;
-     
-        if (value.PrvtId is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.PersonIdentification>(1, SerializerFeatures.CategoryRepeated, value.PrvtId.Value, this);
-        }     
-        if (value.OrgId is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.OrganisationIdentification>(2, SerializerFeatures.CategoryRepeated, value.OrgId.Value, this);
-        }
-    }
-    
-    global::ISO20022.Static.Party_UltmtDbtr ISerializer<global::ISO20022.Static.Party_UltmtDbtr>.Read(ref ProtoReader.State state, global::ISO20022.Static.Party_UltmtDbtr item)
-    {
-        item = item ?? new ();
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        global::ISO20022.Static.PersonIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.PersonIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        item._key.PrvtId = o;
-                    }
-                    break;
-                case 2:
-                    {
-                        global::ISO20022.Static.OrganisationIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.OrganisationIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        item._key.OrgId = o;
-                    }
-                    break;
-
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return item;
-    }
-    void ISerializer<global::ISO20022.Static.Party_UltmtDbtr>.Write(ref ProtoWriter.State state, global::ISO20022.Static.Party_UltmtDbtr item)
-    {
-        ((ISerializer<global::ISO20022.Static.Party_UltmtDbtr.KeyType>)this).Write(ref state, item._key);
-        ((ISerializer<global::ISO20022.Static.Party_UltmtDbtr.ValueType>)this).Write(ref state, item._value);
-    } 
-    ISO20022.Static.Party_Cdtr.KeyType ISerializer<global::ISO20022.Static.Party_Cdtr.KeyType>.Read(ref ProtoReader.State state, global::ISO20022.Static.Party_Cdtr.KeyType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        global::ISO20022.Static.PersonIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.PersonIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.PrvtId = o;
-                    }
-                    break;
-                case 2:
-                    {
-                        global::ISO20022.Static.OrganisationIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.OrganisationIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.OrgId = o;
-                    }
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.Party_Cdtr.KeyType>.Write(ref ProtoWriter.State state, global::ISO20022.Static.Party_Cdtr.KeyType value)
-    {
-     
-        if (value.PrvtId is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.PersonIdentification>(1, SerializerFeatures.CategoryRepeated, value.PrvtId.Value, this);
-        }     
-        if (value.OrgId is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.OrganisationIdentification>(2, SerializerFeatures.CategoryRepeated, value.OrgId.Value, this);
-        }
-    }
-
-    ISO20022.Static.Party_Cdtr.ValueType ISerializer<global::ISO20022.Static.Party_Cdtr.ValueType>.Read(ref ProtoReader.State state, global::ISO20022.Static.Party_Cdtr.ValueType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.Party_Cdtr.ValueType>.Write(ref ProtoWriter.State state, global::ISO20022.Static.Party_Cdtr.ValueType value)
-    {
-
-    }
-
-    KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr> ISerializer<KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr>>.Read(ref ProtoReader.State state, KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr> item)
-    {
-        var value = item.Key;
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        global::ISO20022.Static.PersonIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.PersonIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.PrvtId = o;
-                    }
-                    break;
-                case 2:
-                    {
-                        global::ISO20022.Static.OrganisationIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.OrganisationIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.OrgId = o;
-                    }
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return new KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr>(value);
-    }
-
-    void ISerializer<KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr>>.Write(ref ProtoWriter.State state, KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr> item)
-    {
-        var value = item.Key;
-     
-        if (value.PrvtId is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.PersonIdentification>(1, SerializerFeatures.CategoryRepeated, value.PrvtId.Value, this);
-        }     
-        if (value.OrgId is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.OrganisationIdentification>(2, SerializerFeatures.CategoryRepeated, value.OrgId.Value, this);
-        }
-    }
-    
-    global::ISO20022.Static.Party_Cdtr ISerializer<global::ISO20022.Static.Party_Cdtr>.Read(ref ProtoReader.State state, global::ISO20022.Static.Party_Cdtr item)
-    {
-        item = item ?? new ();
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        global::ISO20022.Static.PersonIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.PersonIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        item._key.PrvtId = o;
-                    }
-                    break;
-                case 2:
-                    {
-                        global::ISO20022.Static.OrganisationIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.OrganisationIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        item._key.OrgId = o;
-                    }
-                    break;
-
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return item;
-    }
-    void ISerializer<global::ISO20022.Static.Party_Cdtr>.Write(ref ProtoWriter.State state, global::ISO20022.Static.Party_Cdtr item)
-    {
-        ((ISerializer<global::ISO20022.Static.Party_Cdtr.KeyType>)this).Write(ref state, item._key);
-        ((ISerializer<global::ISO20022.Static.Party_Cdtr.ValueType>)this).Write(ref state, item._value);
-    } 
-    ISO20022.Static.Party_UltmtCdtr.KeyType ISerializer<global::ISO20022.Static.Party_UltmtCdtr.KeyType>.Read(ref ProtoReader.State state, global::ISO20022.Static.Party_UltmtCdtr.KeyType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        global::ISO20022.Static.PersonIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.PersonIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.PrvtId = o;
-                    }
-                    break;
-                case 2:
-                    {
-                        global::ISO20022.Static.OrganisationIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.OrganisationIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.OrgId = o;
-                    }
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.Party_UltmtCdtr.KeyType>.Write(ref ProtoWriter.State state, global::ISO20022.Static.Party_UltmtCdtr.KeyType value)
-    {
-     
-        if (value.PrvtId is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.PersonIdentification>(1, SerializerFeatures.CategoryRepeated, value.PrvtId.Value, this);
-        }     
-        if (value.OrgId is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.OrganisationIdentification>(2, SerializerFeatures.CategoryRepeated, value.OrgId.Value, this);
-        }
-    }
-
-    ISO20022.Static.Party_UltmtCdtr.ValueType ISerializer<global::ISO20022.Static.Party_UltmtCdtr.ValueType>.Read(ref ProtoReader.State state, global::ISO20022.Static.Party_UltmtCdtr.ValueType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.Party_UltmtCdtr.ValueType>.Write(ref ProtoWriter.State state, global::ISO20022.Static.Party_UltmtCdtr.ValueType value)
-    {
-
-    }
-
-    KeyRef<global::ISO20022.Static.Party_UltmtCdtr.KeyType, global::ISO20022.Static.Party_UltmtCdtr> ISerializer<KeyRef<global::ISO20022.Static.Party_UltmtCdtr.KeyType, global::ISO20022.Static.Party_UltmtCdtr>>.Read(ref ProtoReader.State state, KeyRef<global::ISO20022.Static.Party_UltmtCdtr.KeyType, global::ISO20022.Static.Party_UltmtCdtr> item)
-    {
-        var value = item.Key;
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        global::ISO20022.Static.PersonIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.PersonIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.PrvtId = o;
-                    }
-                    break;
-                case 2:
-                    {
-                        global::ISO20022.Static.OrganisationIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.OrganisationIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.OrgId = o;
-                    }
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return new KeyRef<global::ISO20022.Static.Party_UltmtCdtr.KeyType, global::ISO20022.Static.Party_UltmtCdtr>(value);
-    }
-
-    void ISerializer<KeyRef<global::ISO20022.Static.Party_UltmtCdtr.KeyType, global::ISO20022.Static.Party_UltmtCdtr>>.Write(ref ProtoWriter.State state, KeyRef<global::ISO20022.Static.Party_UltmtCdtr.KeyType, global::ISO20022.Static.Party_UltmtCdtr> item)
-    {
-        var value = item.Key;
-     
-        if (value.PrvtId is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.PersonIdentification>(1, SerializerFeatures.CategoryRepeated, value.PrvtId.Value, this);
-        }     
-        if (value.OrgId is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.OrganisationIdentification>(2, SerializerFeatures.CategoryRepeated, value.OrgId.Value, this);
-        }
-    }
-    
-    global::ISO20022.Static.Party_UltmtCdtr ISerializer<global::ISO20022.Static.Party_UltmtCdtr>.Read(ref ProtoReader.State state, global::ISO20022.Static.Party_UltmtCdtr item)
-    {
-        item = item ?? new ();
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        global::ISO20022.Static.PersonIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.PersonIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        item._key.PrvtId = o;
-                    }
-                    break;
-                case 2:
-                    {
-                        global::ISO20022.Static.OrganisationIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.OrganisationIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        item._key.OrgId = o;
-                    }
-                    break;
-
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return item;
-    }
-    void ISerializer<global::ISO20022.Static.Party_UltmtCdtr>.Write(ref ProtoWriter.State state, global::ISO20022.Static.Party_UltmtCdtr item)
-    {
-        ((ISerializer<global::ISO20022.Static.Party_UltmtCdtr.KeyType>)this).Write(ref state, item._key);
-        ((ISerializer<global::ISO20022.Static.Party_UltmtCdtr.ValueType>)this).Write(ref state, item._value);
-    } 
-    ISO20022.Static.PartyIdentification_Dbtr ISerializer<ISO20022.Static.PartyIdentification_Dbtr>.Read(ref ProtoReader.State state, ISO20022.Static.PartyIdentification_Dbtr value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value._key.Id = key;
-                    }
-                    break;
-                case 2:
-                    {
-                        global::ISO20022.Static.Contact o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.Contact>(SerializerFeatures.CategoryRepeated, o, this);
-                        value._key.CtctDtls = o;
-                    }
-                    break;
-                case 3:
-                    value._key.CtryOfRes = state.ReadString();
-                    break;
-                case 4:
-                    {
-                        global::ISO20022.Static.PostalAddress o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.PostalAddress>(SerializerFeatures.CategoryRepeated, o, this);
-                        value._key.PstlAdr = o;
-                    }
-                    break;
-                case 5:
-                    value._key.Nm = state.ReadString();
-                    break;
-
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.PartyIdentification_Dbtr>.Write(ref ProtoWriter.State state, global::ISO20022.Static.PartyIdentification_Dbtr value)
-    {
-
-        if (value._key.Id is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr>>(1, SerializerFeatures.CategoryRepeated, value._key.Id.Value, this);
-        }     
-        if (value._key.CtctDtls is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.Contact>(2, SerializerFeatures.CategoryRepeated, value._key.CtctDtls.Value, this);
-        }
-        state.WriteString(3, value.CtryOfRes);     
-        if (value._key.PstlAdr is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.PostalAddress>(4, SerializerFeatures.CategoryRepeated, value._key.PstlAdr.Value, this);
-        }
-        state.WriteString(5, value.Nm);
-
-    } 
-    ISO20022.Static.PartyIdentification_UltmtDbtr ISerializer<ISO20022.Static.PartyIdentification_UltmtDbtr>.Read(ref ProtoReader.State state, ISO20022.Static.PartyIdentification_UltmtDbtr value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value._key.Id = key;
-                    }
-                    break;
-                case 2:
-                    {
-                        global::ISO20022.Static.Contact o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.Contact>(SerializerFeatures.CategoryRepeated, o, this);
-                        value._key.CtctDtls = o;
-                    }
-                    break;
-                case 3:
-                    value._key.CtryOfRes = state.ReadString();
-                    break;
-                case 4:
-                    {
-                        global::ISO20022.Static.PostalAddress o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.PostalAddress>(SerializerFeatures.CategoryRepeated, o, this);
-                        value._key.PstlAdr = o;
-                    }
-                    break;
-                case 5:
-                    value._key.Nm = state.ReadString();
-                    break;
-
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.PartyIdentification_UltmtDbtr>.Write(ref ProtoWriter.State state, global::ISO20022.Static.PartyIdentification_UltmtDbtr value)
-    {
-
-        if (value._key.Id is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr>>(1, SerializerFeatures.CategoryRepeated, value._key.Id.Value, this);
-        }     
-        if (value._key.CtctDtls is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.Contact>(2, SerializerFeatures.CategoryRepeated, value._key.CtctDtls.Value, this);
-        }
-        state.WriteString(3, value.CtryOfRes);     
-        if (value._key.PstlAdr is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.PostalAddress>(4, SerializerFeatures.CategoryRepeated, value._key.PstlAdr.Value, this);
-        }
-        state.WriteString(5, value.Nm);
-
-    } 
-    ISO20022.Static.PartyIdentification_Cdtr ISerializer<ISO20022.Static.PartyIdentification_Cdtr>.Read(ref ProtoReader.State state, ISO20022.Static.PartyIdentification_Cdtr value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value._key.Id = key;
-                    }
-                    break;
-                case 2:
-                    {
-                        global::ISO20022.Static.Contact o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.Contact>(SerializerFeatures.CategoryRepeated, o, this);
-                        value._key.CtctDtls = o;
-                    }
-                    break;
-                case 3:
-                    value._key.CtryOfRes = state.ReadString();
-                    break;
-                case 4:
-                    {
-                        global::ISO20022.Static.PostalAddress o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.PostalAddress>(SerializerFeatures.CategoryRepeated, o, this);
-                        value._key.PstlAdr = o;
-                    }
-                    break;
-                case 5:
-                    value._key.Nm = state.ReadString();
-                    break;
-
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.PartyIdentification_Cdtr>.Write(ref ProtoWriter.State state, global::ISO20022.Static.PartyIdentification_Cdtr value)
-    {
-
-        if (value._key.Id is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr>>(1, SerializerFeatures.CategoryRepeated, value._key.Id.Value, this);
-        }     
-        if (value._key.CtctDtls is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.Contact>(2, SerializerFeatures.CategoryRepeated, value._key.CtctDtls.Value, this);
-        }
-        state.WriteString(3, value.CtryOfRes);     
-        if (value._key.PstlAdr is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.PostalAddress>(4, SerializerFeatures.CategoryRepeated, value._key.PstlAdr.Value, this);
-        }
-        state.WriteString(5, value.Nm);
-
-    } 
-    ISO20022.Static.PartyIdentification_UltmtCdtr ISerializer<ISO20022.Static.PartyIdentification_UltmtCdtr>.Read(ref ProtoReader.State state, ISO20022.Static.PartyIdentification_UltmtCdtr value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        KeyRef<global::ISO20022.Static.Party_UltmtCdtr.KeyType, global::ISO20022.Static.Party_UltmtCdtr> key = new();
-                        key = state.ReadMessage<KeyRef<global::ISO20022.Static.Party_UltmtCdtr.KeyType, global::ISO20022.Static.Party_UltmtCdtr>>(SerializerFeatures.CategoryRepeated, key, this);
-                        value._key.Id = key;
-                    }
-                    break;
-                case 2:
-                    {
-                        global::ISO20022.Static.Contact o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.Contact>(SerializerFeatures.CategoryRepeated, o, this);
-                        value._key.CtctDtls = o;
-                    }
-                    break;
-                case 3:
-                    value._key.CtryOfRes = state.ReadString();
-                    break;
-                case 4:
-                    {
-                        global::ISO20022.Static.PostalAddress o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.PostalAddress>(SerializerFeatures.CategoryRepeated, o, this);
-                        value._key.PstlAdr = o;
-                    }
-                    break;
-                case 5:
-                    value._key.Nm = state.ReadString();
-                    break;
-
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.PartyIdentification_UltmtCdtr>.Write(ref ProtoWriter.State state, global::ISO20022.Static.PartyIdentification_UltmtCdtr value)
-    {
-
-        if (value._key.Id is not null)
-        {
-            state.WriteMessage<KeyRef<global::ISO20022.Static.Party_UltmtCdtr.KeyType, global::ISO20022.Static.Party_UltmtCdtr>>(1, SerializerFeatures.CategoryRepeated, value._key.Id.Value, this);
-        }     
-        if (value._key.CtctDtls is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.Contact>(2, SerializerFeatures.CategoryRepeated, value._key.CtctDtls.Value, this);
-        }
-        state.WriteString(3, value.CtryOfRes);     
-        if (value._key.PstlAdr is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.PostalAddress>(4, SerializerFeatures.CategoryRepeated, value._key.PstlAdr.Value, this);
-        }
-        state.WriteString(5, value.Nm);
-
-    } 
-    ISO20022.Static.CashAccount_ChrgsAcct.KeyType ISerializer<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType>.Read(ref ProtoReader.State state, global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        global::ISO20022.Static.ProxyAccountIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.ProxyAccountIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.Prxy = o;
-                    }
-                    break;
-                case 2:
-                    value.Nm = state.ReadString();
-                    break;
-                case 3:
-                    value.Ccy = state.ReadString();
-                    break;
-                case 4:
-                    {
-                        global::ISO20022.Static.CashAccountType o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.CashAccountType>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.Tp = o;
-                    }
-                    break;
-                case 5:
-                    {
-                        global::ISO20022.Static.AccountIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.AccountIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.Id = o;
-                    }
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType>.Write(ref ProtoWriter.State state, global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType value)
-    {
-     
-        if (value.Prxy is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.ProxyAccountIdentification>(1, SerializerFeatures.CategoryRepeated, value.Prxy.Value, this);
-        }
-        state.WriteString(2, value.Nm);
-        state.WriteString(3, value.Ccy);     
-        if (value.Tp is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.CashAccountType>(4, SerializerFeatures.CategoryRepeated, value.Tp.Value, this);
-        }     
-        if (value.Id is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.AccountIdentification>(5, SerializerFeatures.CategoryRepeated, value.Id.Value, this);
-        }
-    }
-
-    ISO20022.Static.CashAccount_ChrgsAcct.ValueType ISerializer<global::ISO20022.Static.CashAccount_ChrgsAcct.ValueType>.Read(ref ProtoReader.State state, global::ISO20022.Static.CashAccount_ChrgsAcct.ValueType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.CashAccount_ChrgsAcct.ValueType>.Write(ref ProtoWriter.State state, global::ISO20022.Static.CashAccount_ChrgsAcct.ValueType value)
-    {
-
-    }
-
-    KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct> ISerializer<KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct>>.Read(ref ProtoReader.State state, KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct> item)
-    {
-        var value = item.Key;
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        global::ISO20022.Static.ProxyAccountIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.ProxyAccountIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.Prxy = o;
-                    }
-                    break;
-                case 2:
-                    value.Nm = state.ReadString();
-                    break;
-                case 3:
-                    value.Ccy = state.ReadString();
-                    break;
-                case 4:
-                    {
-                        global::ISO20022.Static.CashAccountType o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.CashAccountType>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.Tp = o;
-                    }
-                    break;
-                case 5:
-                    {
-                        global::ISO20022.Static.AccountIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.AccountIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.Id = o;
-                    }
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return new KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct>(value);
-    }
-
-    void ISerializer<KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct>>.Write(ref ProtoWriter.State state, KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct> item)
-    {
-        var value = item.Key;
-     
-        if (value.Prxy is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.ProxyAccountIdentification>(1, SerializerFeatures.CategoryRepeated, value.Prxy.Value, this);
-        }
-        state.WriteString(2, value.Nm);
-        state.WriteString(3, value.Ccy);     
-        if (value.Tp is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.CashAccountType>(4, SerializerFeatures.CategoryRepeated, value.Tp.Value, this);
-        }     
-        if (value.Id is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.AccountIdentification>(5, SerializerFeatures.CategoryRepeated, value.Id.Value, this);
-        }
-    }
-    
-    global::ISO20022.Static.CashAccount_ChrgsAcct ISerializer<global::ISO20022.Static.CashAccount_ChrgsAcct>.Read(ref ProtoReader.State state, global::ISO20022.Static.CashAccount_ChrgsAcct item)
-    {
-        item = item ?? new ();
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        global::ISO20022.Static.ProxyAccountIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.ProxyAccountIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        item._key.Prxy = o;
-                    }
-                    break;
-                case 2:
-                    item._key.Nm = state.ReadString();
-                    break;
-                case 3:
-                    item._key.Ccy = state.ReadString();
-                    break;
-                case 4:
-                    {
-                        global::ISO20022.Static.CashAccountType o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.CashAccountType>(SerializerFeatures.CategoryRepeated, o, this);
-                        item._key.Tp = o;
-                    }
-                    break;
-                case 5:
-                    {
-                        global::ISO20022.Static.AccountIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.AccountIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        item._key.Id = o;
-                    }
-                    break;
-
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return item;
-    }
-    void ISerializer<global::ISO20022.Static.CashAccount_ChrgsAcct>.Write(ref ProtoWriter.State state, global::ISO20022.Static.CashAccount_ChrgsAcct item)
-    {
-        ((ISerializer<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType>)this).Write(ref state, item._key);
-        ((ISerializer<global::ISO20022.Static.CashAccount_ChrgsAcct.ValueType>)this).Write(ref state, item._value);
-    } 
-    ISO20022.Static.CashAccount_CdtrAcct.KeyType ISerializer<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType>.Read(ref ProtoReader.State state, global::ISO20022.Static.CashAccount_CdtrAcct.KeyType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        global::ISO20022.Static.ProxyAccountIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.ProxyAccountIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.Prxy = o;
-                    }
-                    break;
-                case 2:
-                    value.Nm = state.ReadString();
-                    break;
-                case 3:
-                    value.Ccy = state.ReadString();
-                    break;
-                case 4:
-                    {
-                        global::ISO20022.Static.CashAccountType o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.CashAccountType>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.Tp = o;
-                    }
-                    break;
-                case 5:
-                    {
-                        global::ISO20022.Static.AccountIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.AccountIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.Id = o;
-                    }
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType>.Write(ref ProtoWriter.State state, global::ISO20022.Static.CashAccount_CdtrAcct.KeyType value)
-    {
-     
-        if (value.Prxy is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.ProxyAccountIdentification>(1, SerializerFeatures.CategoryRepeated, value.Prxy.Value, this);
-        }
-        state.WriteString(2, value.Nm);
-        state.WriteString(3, value.Ccy);     
-        if (value.Tp is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.CashAccountType>(4, SerializerFeatures.CategoryRepeated, value.Tp.Value, this);
-        }     
-        if (value.Id is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.AccountIdentification>(5, SerializerFeatures.CategoryRepeated, value.Id.Value, this);
-        }
-    }
-
-    ISO20022.Static.CashAccount_CdtrAcct.ValueType ISerializer<global::ISO20022.Static.CashAccount_CdtrAcct.ValueType>.Read(ref ProtoReader.State state, global::ISO20022.Static.CashAccount_CdtrAcct.ValueType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.CashAccount_CdtrAcct.ValueType>.Write(ref ProtoWriter.State state, global::ISO20022.Static.CashAccount_CdtrAcct.ValueType value)
-    {
-
-    }
-
-    KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct> ISerializer<KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct>>.Read(ref ProtoReader.State state, KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct> item)
-    {
-        var value = item.Key;
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        global::ISO20022.Static.ProxyAccountIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.ProxyAccountIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.Prxy = o;
-                    }
-                    break;
-                case 2:
-                    value.Nm = state.ReadString();
-                    break;
-                case 3:
-                    value.Ccy = state.ReadString();
-                    break;
-                case 4:
-                    {
-                        global::ISO20022.Static.CashAccountType o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.CashAccountType>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.Tp = o;
-                    }
-                    break;
-                case 5:
-                    {
-                        global::ISO20022.Static.AccountIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.AccountIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.Id = o;
-                    }
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return new KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct>(value);
-    }
-
-    void ISerializer<KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct>>.Write(ref ProtoWriter.State state, KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct> item)
-    {
-        var value = item.Key;
-     
-        if (value.Prxy is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.ProxyAccountIdentification>(1, SerializerFeatures.CategoryRepeated, value.Prxy.Value, this);
-        }
-        state.WriteString(2, value.Nm);
-        state.WriteString(3, value.Ccy);     
-        if (value.Tp is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.CashAccountType>(4, SerializerFeatures.CategoryRepeated, value.Tp.Value, this);
-        }     
-        if (value.Id is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.AccountIdentification>(5, SerializerFeatures.CategoryRepeated, value.Id.Value, this);
-        }
-    }
-    
-    global::ISO20022.Static.CashAccount_CdtrAcct ISerializer<global::ISO20022.Static.CashAccount_CdtrAcct>.Read(ref ProtoReader.State state, global::ISO20022.Static.CashAccount_CdtrAcct item)
-    {
-        item = item ?? new ();
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        global::ISO20022.Static.ProxyAccountIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.ProxyAccountIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        item._key.Prxy = o;
-                    }
-                    break;
-                case 2:
-                    item._key.Nm = state.ReadString();
-                    break;
-                case 3:
-                    item._key.Ccy = state.ReadString();
-                    break;
-                case 4:
-                    {
-                        global::ISO20022.Static.CashAccountType o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.CashAccountType>(SerializerFeatures.CategoryRepeated, o, this);
-                        item._key.Tp = o;
-                    }
-                    break;
-                case 5:
-                    {
-                        global::ISO20022.Static.AccountIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.AccountIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        item._key.Id = o;
-                    }
-                    break;
-
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return item;
-    }
-    void ISerializer<global::ISO20022.Static.CashAccount_CdtrAcct>.Write(ref ProtoWriter.State state, global::ISO20022.Static.CashAccount_CdtrAcct item)
-    {
-        ((ISerializer<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType>)this).Write(ref state, item._key);
-        ((ISerializer<global::ISO20022.Static.CashAccount_CdtrAcct.ValueType>)this).Write(ref state, item._value);
-    } 
-    ISO20022.Static.CashAccount_DbtrAcct.KeyType ISerializer<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType>.Read(ref ProtoReader.State state, global::ISO20022.Static.CashAccount_DbtrAcct.KeyType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        global::ISO20022.Static.ProxyAccountIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.ProxyAccountIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.Prxy = o;
-                    }
-                    break;
-                case 2:
-                    value.Nm = state.ReadString();
-                    break;
-                case 3:
-                    value.Ccy = state.ReadString();
-                    break;
-                case 4:
-                    {
-                        global::ISO20022.Static.CashAccountType o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.CashAccountType>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.Tp = o;
-                    }
-                    break;
-                case 5:
-                    {
-                        global::ISO20022.Static.AccountIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.AccountIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.Id = o;
-                    }
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType>.Write(ref ProtoWriter.State state, global::ISO20022.Static.CashAccount_DbtrAcct.KeyType value)
-    {
-     
-        if (value.Prxy is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.ProxyAccountIdentification>(1, SerializerFeatures.CategoryRepeated, value.Prxy.Value, this);
-        }
-        state.WriteString(2, value.Nm);
-        state.WriteString(3, value.Ccy);     
-        if (value.Tp is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.CashAccountType>(4, SerializerFeatures.CategoryRepeated, value.Tp.Value, this);
-        }     
-        if (value.Id is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.AccountIdentification>(5, SerializerFeatures.CategoryRepeated, value.Id.Value, this);
-        }
-    }
-
-    ISO20022.Static.CashAccount_DbtrAcct.ValueType ISerializer<global::ISO20022.Static.CashAccount_DbtrAcct.ValueType>.Read(ref ProtoReader.State state, global::ISO20022.Static.CashAccount_DbtrAcct.ValueType value)
-    {
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return value;
-    }
-    void ISerializer<global::ISO20022.Static.CashAccount_DbtrAcct.ValueType>.Write(ref ProtoWriter.State state, global::ISO20022.Static.CashAccount_DbtrAcct.ValueType value)
-    {
-
-    }
-
-    KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct> ISerializer<KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct>>.Read(ref ProtoReader.State state, KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct> item)
-    {
-        var value = item.Key;
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        global::ISO20022.Static.ProxyAccountIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.ProxyAccountIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.Prxy = o;
-                    }
-                    break;
-                case 2:
-                    value.Nm = state.ReadString();
-                    break;
-                case 3:
-                    value.Ccy = state.ReadString();
-                    break;
-                case 4:
-                    {
-                        global::ISO20022.Static.CashAccountType o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.CashAccountType>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.Tp = o;
-                    }
-                    break;
-                case 5:
-                    {
-                        global::ISO20022.Static.AccountIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.AccountIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        value.Id = o;
-                    }
-                    break;
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return new KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct>(value);
-    }
-
-    void ISerializer<KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct>>.Write(ref ProtoWriter.State state, KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct> item)
-    {
-        var value = item.Key;
-     
-        if (value.Prxy is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.ProxyAccountIdentification>(1, SerializerFeatures.CategoryRepeated, value.Prxy.Value, this);
-        }
-        state.WriteString(2, value.Nm);
-        state.WriteString(3, value.Ccy);     
-        if (value.Tp is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.CashAccountType>(4, SerializerFeatures.CategoryRepeated, value.Tp.Value, this);
-        }     
-        if (value.Id is not null)
-        { 
-            state.WriteMessage<global::ISO20022.Static.AccountIdentification>(5, SerializerFeatures.CategoryRepeated, value.Id.Value, this);
-        }
-    }
-    
-    global::ISO20022.Static.CashAccount_DbtrAcct ISerializer<global::ISO20022.Static.CashAccount_DbtrAcct>.Read(ref ProtoReader.State state, global::ISO20022.Static.CashAccount_DbtrAcct item)
-    {
-        item = item ?? new ();
-        int num;
-        while ((num = state.ReadFieldHeader()) > 0)
-        {
-            switch (num)
-            {
-
-                case 1:
-                    {
-                        global::ISO20022.Static.ProxyAccountIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.ProxyAccountIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        item._key.Prxy = o;
-                    }
-                    break;
-                case 2:
-                    item._key.Nm = state.ReadString();
-                    break;
-                case 3:
-                    item._key.Ccy = state.ReadString();
-                    break;
-                case 4:
-                    {
-                        global::ISO20022.Static.CashAccountType o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.CashAccountType>(SerializerFeatures.CategoryRepeated, o, this);
-                        item._key.Tp = o;
-                    }
-                    break;
-                case 5:
-                    {
-                        global::ISO20022.Static.AccountIdentification o = new();
-                        o = state.ReadMessage<global::ISO20022.Static.AccountIdentification>(SerializerFeatures.CategoryRepeated, o, this);
-                        item._key.Id = o;
-                    }
-                    break;
-
-                default:
-                    state.SkipField();
-                    break;
-            }
-        }
-        return item;
-    }
-    void ISerializer<global::ISO20022.Static.CashAccount_DbtrAcct>.Write(ref ProtoWriter.State state, global::ISO20022.Static.CashAccount_DbtrAcct item)
-    {
-        ((ISerializer<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType>)this).Write(ref state, item._key);
-        ((ISerializer<global::ISO20022.Static.CashAccount_DbtrAcct.ValueType>)this).Write(ref state, item._value);
     }
 
     Space.Key ISerializer<Space.Key>.Read(ref ProtoReader.State state, Space.Key value)
     {
+        value = value ?? new ();
         int num;
         while ((num = state.ReadFieldHeader()) > 0)
         {
@@ -25354,68 +20878,8 @@ internal sealed class ISO20022TypeModel
                 case 999999:
                     value.PathMessage = state.ReadMessage<global::ISO20022.PathMessage.KeyType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.PathMessage.KeyType(), this);
                     break; 
-                case 23:
-                    value.Edge_ = state.ReadMessage<global::ISO20022.Edge_.KeyType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Edge_.KeyType(), this);
-                    break; 
-                case 24:
-                    value.Edges = state.ReadMessage<global::ISO20022.Edges.KeyType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Edges.KeyType(), this);
-                    break; 
-                case 25:
-                    value.Edges2 = state.ReadMessage<global::ISO20022.Edges2.KeyType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Edges2.KeyType(), this);
-                    break; 
                 case 20:
-                    value.Document = state.ReadMessage<global::ISO20022.Document.KeyType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Document.KeyType(), this);
-                    break; 
-                case 80575:
-                    value.CreditTransferTransaction = state.ReadMessage<global::ISO20022.Cube.CreditTransferTransaction.KeyType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Cube.CreditTransferTransaction.KeyType(), this);
-                    break; 
-                case 80576:
-                    value.FX_Close = state.ReadMessage<global::ISO20022.Cube.FX_Close.KeyType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Cube.FX_Close.KeyType(), this);
-                    break; 
-                case 80697:
-                    value.CreditTransferTransaction_Cube = state.ReadMessage<global::ISO20022.Cube.CreditTransferTransaction_Cube.KeyType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Cube.CreditTransferTransaction_Cube.KeyType(), this);
-                    break; 
-                case 80701:
-                    value.CreditTransferTransaction_Fact = state.ReadMessage<global::ISO20022.Cube.CreditTransferTransaction_Fact.KeyType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Cube.CreditTransferTransaction_Fact.KeyType(), this);
-                    break; 
-                case 80605:
-                    value.Bank = state.ReadMessage<global::ISO20022.Static.Bank.KeyType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Static.Bank.KeyType(), this);
-                    break; 
-                case 80602:
-                    value.BankBranchesIndex = state.ReadMessage<BankBranchesPath.Index>(SerializerFeatures.CategoryRepeated, new BankBranchesPath.Index(), this);
-                    break; 
-                case 80613:
-                    value.Party = state.ReadMessage<global::ISO20022.Static.Party.KeyType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Static.Party.KeyType(), this);
-                    break; 
-                case 80630:
-                    value.Account = state.ReadMessage<global::ISO20022.Static.Account.KeyType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Static.Account.KeyType(), this);
-                    break; 
-                case 80635:
-                    value.LegalEntity = state.ReadMessage<global::ISO20022.Static.LegalEntity.KeyType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Static.LegalEntity.KeyType(), this);
-                    break; 
-                case 80632:
-                    value.LegalEntityPartsIndex = state.ReadMessage<LegalEntityPartsPath.Index>(SerializerFeatures.CategoryRepeated, new LegalEntityPartsPath.Index(), this);
-                    break; 
-                case 80643:
-                    value.Party_Dbtr = state.ReadMessage<global::ISO20022.Static.Party_Dbtr.KeyType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Static.Party_Dbtr.KeyType(), this);
-                    break; 
-                case 80651:
-                    value.Party_UltmtDbtr = state.ReadMessage<global::ISO20022.Static.Party_UltmtDbtr.KeyType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Static.Party_UltmtDbtr.KeyType(), this);
-                    break; 
-                case 80659:
-                    value.Party_Cdtr = state.ReadMessage<global::ISO20022.Static.Party_Cdtr.KeyType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Static.Party_Cdtr.KeyType(), this);
-                    break; 
-                case 80667:
-                    value.Party_UltmtCdtr = state.ReadMessage<global::ISO20022.Static.Party_UltmtCdtr.KeyType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Static.Party_UltmtCdtr.KeyType(), this);
-                    break; 
-                case 80678:
-                    value.CashAccount_ChrgsAcct = state.ReadMessage<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType(), this);
-                    break; 
-                case 80681:
-                    value.CashAccount_CdtrAcct = state.ReadMessage<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Static.CashAccount_CdtrAcct.KeyType(), this);
-                    break; 
-                case 80684:
-                    value.CashAccount_DbtrAcct = state.ReadMessage<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Static.CashAccount_DbtrAcct.KeyType(), this);
+                    value.ISO20022Document = state.ReadMessage<global::ISO20022.Document.KeyType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Document.KeyType(), this);
                     break;
                 default:
                     state.SkipField();
@@ -25429,31 +20893,12 @@ internal sealed class ISO20022TypeModel
     {
 
         if (value.PathMessage is not null) state.WriteMessage<global::ISO20022.PathMessage.KeyType>(999999, SerializerFeatures.CategoryRepeated, value.PathMessage.Value, this);
-        else if (value.Edge_ is not null) state.WriteMessage<global::ISO20022.Edge_.KeyType>(23, SerializerFeatures.CategoryRepeated, value.Edge_.Value, this);
-        else if (value.Edges is not null) state.WriteMessage<global::ISO20022.Edges.KeyType>(24, SerializerFeatures.CategoryRepeated, value.Edges.Value, this);
-        else if (value.Edges2 is not null) state.WriteMessage<global::ISO20022.Edges2.KeyType>(25, SerializerFeatures.CategoryRepeated, value.Edges2.Value, this);
-        else if (value.Document is not null) state.WriteMessage<global::ISO20022.Document.KeyType>(20, SerializerFeatures.CategoryRepeated, value.Document.Value, this);
-        else if (value.CreditTransferTransaction is not null) state.WriteMessage<global::ISO20022.Cube.CreditTransferTransaction.KeyType>(80575, SerializerFeatures.CategoryRepeated, value.CreditTransferTransaction.Value, this);
-        else if (value.FX_Close is not null) state.WriteMessage<global::ISO20022.Cube.FX_Close.KeyType>(80576, SerializerFeatures.CategoryRepeated, value.FX_Close.Value, this);
-        else if (value.CreditTransferTransaction_Cube is not null) state.WriteMessage<global::ISO20022.Cube.CreditTransferTransaction_Cube.KeyType>(80697, SerializerFeatures.CategoryRepeated, value.CreditTransferTransaction_Cube.Value, this);
-        else if (value.CreditTransferTransaction_Fact is not null) state.WriteMessage<global::ISO20022.Cube.CreditTransferTransaction_Fact.KeyType>(80701, SerializerFeatures.CategoryRepeated, value.CreditTransferTransaction_Fact.Value, this);
-        else if (value.Bank is not null) state.WriteMessage<global::ISO20022.Static.Bank.KeyType>(80605, SerializerFeatures.CategoryRepeated, value.Bank.Value, this);
-        else if (value.BankBranchesIndex is not null) state.WriteMessage<BankBranchesPath.Index>(80602, SerializerFeatures.CategoryRepeated, value.BankBranchesIndex.Value, this);
-        else if (value.Party is not null) state.WriteMessage<global::ISO20022.Static.Party.KeyType>(80613, SerializerFeatures.CategoryRepeated, value.Party.Value, this);
-        else if (value.Account is not null) state.WriteMessage<global::ISO20022.Static.Account.KeyType>(80630, SerializerFeatures.CategoryRepeated, value.Account.Value, this);
-        else if (value.LegalEntity is not null) state.WriteMessage<global::ISO20022.Static.LegalEntity.KeyType>(80635, SerializerFeatures.CategoryRepeated, value.LegalEntity.Value, this);
-        else if (value.LegalEntityPartsIndex is not null) state.WriteMessage<LegalEntityPartsPath.Index>(80632, SerializerFeatures.CategoryRepeated, value.LegalEntityPartsIndex.Value, this);
-        else if (value.Party_Dbtr is not null) state.WriteMessage<global::ISO20022.Static.Party_Dbtr.KeyType>(80643, SerializerFeatures.CategoryRepeated, value.Party_Dbtr.Value, this);
-        else if (value.Party_UltmtDbtr is not null) state.WriteMessage<global::ISO20022.Static.Party_UltmtDbtr.KeyType>(80651, SerializerFeatures.CategoryRepeated, value.Party_UltmtDbtr.Value, this);
-        else if (value.Party_Cdtr is not null) state.WriteMessage<global::ISO20022.Static.Party_Cdtr.KeyType>(80659, SerializerFeatures.CategoryRepeated, value.Party_Cdtr.Value, this);
-        else if (value.Party_UltmtCdtr is not null) state.WriteMessage<global::ISO20022.Static.Party_UltmtCdtr.KeyType>(80667, SerializerFeatures.CategoryRepeated, value.Party_UltmtCdtr.Value, this);
-        else if (value.CashAccount_ChrgsAcct is not null) state.WriteMessage<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType>(80678, SerializerFeatures.CategoryRepeated, value.CashAccount_ChrgsAcct.Value, this);
-        else if (value.CashAccount_CdtrAcct is not null) state.WriteMessage<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType>(80681, SerializerFeatures.CategoryRepeated, value.CashAccount_CdtrAcct.Value, this);
-        else if (value.CashAccount_DbtrAcct is not null) state.WriteMessage<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType>(80684, SerializerFeatures.CategoryRepeated, value.CashAccount_DbtrAcct.Value, this);
+        else if (value.ISO20022Document is not null) state.WriteMessage<global::ISO20022.Document.KeyType>(20, SerializerFeatures.CategoryRepeated, value.ISO20022Document.Value, this);
     }
 
     Space.Value ISerializer<Space.Value>.Read(ref ProtoReader.State state, Space.Value value)
     {
+        value = value ?? new ();
         int num;
         while ((num = state.ReadFieldHeader()) > 0)
         {
@@ -25463,62 +20908,8 @@ internal sealed class ISO20022TypeModel
                 case 999999:
                     value.PathMessage = state.ReadMessage<global::ISO20022.PathMessage.ValueType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.PathMessage.ValueType(), this);
                     break; 
-                case 23:
-                    value.Edge_ = state.ReadMessage<global::ISO20022.Edge_.ValueType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Edge_.ValueType(), this);
-                    break; 
-                case 24:
-                    value.Edges = state.ReadMessage<global::ISO20022.Edges.ValueType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Edges.ValueType(), this);
-                    break; 
-                case 25:
-                    value.Edges2 = state.ReadMessage<global::ISO20022.Edges2.ValueType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Edges2.ValueType(), this);
-                    break; 
                 case 20:
-                    value.Document = state.ReadMessage<global::ISO20022.Document.ValueType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Document.ValueType(), this);
-                    break; 
-                case 80575:
-                    value.CreditTransferTransaction = state.ReadMessage<global::ISO20022.Cube.CreditTransferTransaction.ValueType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Cube.CreditTransferTransaction.ValueType(), this);
-                    break; 
-                case 80576:
-                    value.FX_Close = state.ReadMessage<global::ISO20022.Cube.FX_Close.ValueType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Cube.FX_Close.ValueType(), this);
-                    break; 
-                case 80697:
-                    value.CreditTransferTransaction_Cube = state.ReadMessage<global::ISO20022.Cube.CreditTransferTransaction_Cube.ValueType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Cube.CreditTransferTransaction_Cube.ValueType(), this);
-                    break; 
-                case 80701:
-                    value.CreditTransferTransaction_Fact = state.ReadMessage<global::ISO20022.Cube.CreditTransferTransaction_Fact.ValueType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Cube.CreditTransferTransaction_Fact.ValueType(), this);
-                    break; 
-                case 80605:
-                    value.Bank = state.ReadMessage<global::ISO20022.Static.Bank.ValueType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Static.Bank.ValueType(), this);
-                    break; 
-                case 80613:
-                    value.Party = state.ReadMessage<global::ISO20022.Static.Party.ValueType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Static.Party.ValueType(), this);
-                    break; 
-                case 80630:
-                    value.Account = state.ReadMessage<global::ISO20022.Static.Account.ValueType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Static.Account.ValueType(), this);
-                    break; 
-                case 80635:
-                    value.LegalEntity = state.ReadMessage<global::ISO20022.Static.LegalEntity.ValueType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Static.LegalEntity.ValueType(), this);
-                    break; 
-                case 80643:
-                    value.Party_Dbtr = state.ReadMessage<global::ISO20022.Static.Party_Dbtr.ValueType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Static.Party_Dbtr.ValueType(), this);
-                    break; 
-                case 80651:
-                    value.Party_UltmtDbtr = state.ReadMessage<global::ISO20022.Static.Party_UltmtDbtr.ValueType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Static.Party_UltmtDbtr.ValueType(), this);
-                    break; 
-                case 80659:
-                    value.Party_Cdtr = state.ReadMessage<global::ISO20022.Static.Party_Cdtr.ValueType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Static.Party_Cdtr.ValueType(), this);
-                    break; 
-                case 80667:
-                    value.Party_UltmtCdtr = state.ReadMessage<global::ISO20022.Static.Party_UltmtCdtr.ValueType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Static.Party_UltmtCdtr.ValueType(), this);
-                    break; 
-                case 80678:
-                    value.CashAccount_ChrgsAcct = state.ReadMessage<global::ISO20022.Static.CashAccount_ChrgsAcct.ValueType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Static.CashAccount_ChrgsAcct.ValueType(), this);
-                    break; 
-                case 80681:
-                    value.CashAccount_CdtrAcct = state.ReadMessage<global::ISO20022.Static.CashAccount_CdtrAcct.ValueType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Static.CashAccount_CdtrAcct.ValueType(), this);
-                    break; 
-                case 80684:
-                    value.CashAccount_DbtrAcct = state.ReadMessage<global::ISO20022.Static.CashAccount_DbtrAcct.ValueType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Static.CashAccount_DbtrAcct.ValueType(), this);
+                    value.ISO20022Document = state.ReadMessage<global::ISO20022.Document.ValueType>(SerializerFeatures.CategoryRepeated, new global::ISO20022.Document.ValueType(), this);
                     break;
                 default:
                     state.SkipField();
@@ -25532,25 +20923,7 @@ internal sealed class ISO20022TypeModel
     {
 
         if (value.PathMessage is not null) state.WriteMessage<global::ISO20022.PathMessage.ValueType>(999999, SerializerFeatures.CategoryRepeated, value.PathMessage.Value, this);
-        else if (value.Edge_ is not null) state.WriteMessage<global::ISO20022.Edge_.ValueType>(23, SerializerFeatures.CategoryRepeated, value.Edge_.Value, this);
-        else if (value.Edges is not null) state.WriteMessage<global::ISO20022.Edges.ValueType>(24, SerializerFeatures.CategoryRepeated, value.Edges.Value, this);
-        else if (value.Edges2 is not null) state.WriteMessage<global::ISO20022.Edges2.ValueType>(25, SerializerFeatures.CategoryRepeated, value.Edges2.Value, this);
-        else if (value.Document is not null) state.WriteMessage<global::ISO20022.Document.ValueType>(20, SerializerFeatures.CategoryRepeated, value.Document.Value, this);
-        else if (value.CreditTransferTransaction is not null) state.WriteMessage<global::ISO20022.Cube.CreditTransferTransaction.ValueType>(80575, SerializerFeatures.CategoryRepeated, value.CreditTransferTransaction.Value, this);
-        else if (value.FX_Close is not null) state.WriteMessage<global::ISO20022.Cube.FX_Close.ValueType>(80576, SerializerFeatures.CategoryRepeated, value.FX_Close.Value, this);
-        else if (value.CreditTransferTransaction_Cube is not null) state.WriteMessage<global::ISO20022.Cube.CreditTransferTransaction_Cube.ValueType>(80697, SerializerFeatures.CategoryRepeated, value.CreditTransferTransaction_Cube.Value, this);
-        else if (value.CreditTransferTransaction_Fact is not null) state.WriteMessage<global::ISO20022.Cube.CreditTransferTransaction_Fact.ValueType>(80701, SerializerFeatures.CategoryRepeated, value.CreditTransferTransaction_Fact.Value, this);
-        else if (value.Bank is not null) state.WriteMessage<global::ISO20022.Static.Bank.ValueType>(80605, SerializerFeatures.CategoryRepeated, value.Bank.Value, this);
-        else if (value.Party is not null) state.WriteMessage<global::ISO20022.Static.Party.ValueType>(80613, SerializerFeatures.CategoryRepeated, value.Party.Value, this);
-        else if (value.Account is not null) state.WriteMessage<global::ISO20022.Static.Account.ValueType>(80630, SerializerFeatures.CategoryRepeated, value.Account.Value, this);
-        else if (value.LegalEntity is not null) state.WriteMessage<global::ISO20022.Static.LegalEntity.ValueType>(80635, SerializerFeatures.CategoryRepeated, value.LegalEntity.Value, this);
-        else if (value.Party_Dbtr is not null) state.WriteMessage<global::ISO20022.Static.Party_Dbtr.ValueType>(80643, SerializerFeatures.CategoryRepeated, value.Party_Dbtr.Value, this);
-        else if (value.Party_UltmtDbtr is not null) state.WriteMessage<global::ISO20022.Static.Party_UltmtDbtr.ValueType>(80651, SerializerFeatures.CategoryRepeated, value.Party_UltmtDbtr.Value, this);
-        else if (value.Party_Cdtr is not null) state.WriteMessage<global::ISO20022.Static.Party_Cdtr.ValueType>(80659, SerializerFeatures.CategoryRepeated, value.Party_Cdtr.Value, this);
-        else if (value.Party_UltmtCdtr is not null) state.WriteMessage<global::ISO20022.Static.Party_UltmtCdtr.ValueType>(80667, SerializerFeatures.CategoryRepeated, value.Party_UltmtCdtr.Value, this);
-        else if (value.CashAccount_ChrgsAcct is not null) state.WriteMessage<global::ISO20022.Static.CashAccount_ChrgsAcct.ValueType>(80678, SerializerFeatures.CategoryRepeated, value.CashAccount_ChrgsAcct.Value, this);
-        else if (value.CashAccount_CdtrAcct is not null) state.WriteMessage<global::ISO20022.Static.CashAccount_CdtrAcct.ValueType>(80681, SerializerFeatures.CategoryRepeated, value.CashAccount_CdtrAcct.Value, this);
-        else if (value.CashAccount_DbtrAcct is not null) state.WriteMessage<global::ISO20022.Static.CashAccount_DbtrAcct.ValueType>(80684, SerializerFeatures.CategoryRepeated, value.CashAccount_DbtrAcct.Value, this);
+        else if (value.ISO20022Document is not null) state.WriteMessage<global::ISO20022.Document.ValueType>(20, SerializerFeatures.CategoryRepeated, value.ISO20022Document.Value, this);
     }
     ISO20022.Any ISerializer<ISO20022.Any>.Read(ref ProtoReader.State state, ISO20022.Any item)
     {

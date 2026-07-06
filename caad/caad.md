@@ -7,7 +7,7 @@ classDiagram
         # TypeName  : String
         + Name  : String
     }
-    class ISO20022.Document {
+    class ISO20022.Caad.Document {
         # BtchMgmtInitn  : ISO20022.Caad001001.BatchManagementInitiationV03
         # BtchMgmtRspn  : ISO20022.Caad002001.BatchManagementResponseV03
         # BtchTrfInitn  : ISO20022.Caad003001.BatchTransferInitiationV03
@@ -19,22 +19,22 @@ classDiagram
         # AdmstvRspn  : ISO20022.Caad009001.AdministrativeResponseV02
         # CstmRpt  : ISO20022.Caad010001.CustomReportV02
     }
-    ISO20022.Document --> ISO20022.Caad001001.BatchManagementInitiationV03
-    ISO20022.Document --> ISO20022.Caad002001.BatchManagementResponseV03
-    ISO20022.Document --> ISO20022.Caad003001.BatchTransferInitiationV03
-    ISO20022.Document --> ISO20022.Caad004001.BatchTransferResponseV03
-    ISO20022.Document --> ISO20022.Caad005001.ReconciliationInitiationV04
-    ISO20022.Document --> ISO20022.Caad006001.ReconciliationResponseV04
-    ISO20022.Document --> ISO20022.Caad007001.ErrorV04
-    ISO20022.Document --> ISO20022.Caad008001.AdministrativeInitiationV02
-    ISO20022.Document --> ISO20022.Caad009001.AdministrativeResponseV02
-    ISO20022.Document --> ISO20022.Caad010001.CustomReportV02
+    ISO20022.Caad.Document --> ISO20022.Caad001001.BatchManagementInitiationV03
+    ISO20022.Caad.Document --> ISO20022.Caad002001.BatchManagementResponseV03
+    ISO20022.Caad.Document --> ISO20022.Caad003001.BatchTransferInitiationV03
+    ISO20022.Caad.Document --> ISO20022.Caad004001.BatchTransferResponseV03
+    ISO20022.Caad.Document --> ISO20022.Caad005001.ReconciliationInitiationV04
+    ISO20022.Caad.Document --> ISO20022.Caad006001.ReconciliationResponseV04
+    ISO20022.Caad.Document --> ISO20022.Caad007001.ErrorV04
+    ISO20022.Caad.Document --> ISO20022.Caad008001.AdministrativeInitiationV02
+    ISO20022.Caad.Document --> ISO20022.Caad009001.AdministrativeResponseV02
+    ISO20022.Caad.Document --> ISO20022.Caad010001.CustomReportV02
     class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Hiperspace.Edge
-        + Tos (To = this) : Hiperspace.Edge
+        + Froms (From = ) : Hiperspace.Edge
+        + Tos (To = ) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -58,7 +58,7 @@ edge between nodes
 
 ---
 
-## Entity ISO20022.Document
+## Entity ISO20022.Caad.Document
 
 
 | |Name|Type|*|@|=|
@@ -85,6 +85,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Hiperspace.Edge|||From = this|
-||Tos|Hiperspace.Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = |
+||Tos|Hiperspace.Edge|||To = |
 

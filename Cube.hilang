@@ -32,22 +32,22 @@ view ISO20022.Cube.CreditTransferTransaction #80575
     InstdAmt           : Decimal
 }
 [
-    FX_Close           : ISO20022.Cube.FX_Close (Ccy = InstdAmt_Ccy),
+    Close              : ISO20022.Cube.FX_Close (Ccy = InstdAmt_Ccy),
 
     @CubeMeasure(Aggregate.Sum) 
-    InstdAmt_Close     = InstdAmt * FX_Close.Rate,
+    InstdAmt_Close     = InstdAmt * Close.Rate,
 
     @CubeMeasure(Aggregate.Sum) 
     InstdAmt_Spot      = XchgRate = null ?
-                         InstdAmt * FX_Close.Rate : 
+                         InstdAmt * Close.Rate : 
                          InstdAmt * XchgRate, 
 
     @CubeMeasure(Aggregate.Sum) 
-    EqvtAmt_Close      = EqvtAmt * FX_Close.Rate,
+    EqvtAmt_Close      = EqvtAmt * Close.Rate,
 
     @CubeMeasure(Aggregate.Sum) 
     EqvtAmt_Spot       = XchgRate = null ?
-                         EqvtAmt * FX_Close.Rate : 
+                         EqvtAmt * Close.Rate : 
                          EqvtAmt * XchgRate 
 
 ];

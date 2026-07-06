@@ -1,7 +1,7 @@
 # caaa-physical
 ```mermaid
 classDiagram
-    class ISO20022.Document {
+    class ISO20022.Caaa.Document {
         # AccptrAuthstnReq  : ISO20022.Caaa001001.AcceptorAuthorisationRequestV14
         # AccptrAuthstnRspn  : ISO20022.Caaa002001.AcceptorAuthorisationResponseV14
         # AccptrCmpltnAdvc  : ISO20022.Caaa003001.AcceptorCompletionAdviceV14
@@ -30,33 +30,33 @@ classDiagram
         # AccptrToAcqrrBtchFileXchg  : ISO20022.Caaa026001.AcceptorToAcquirerBatchFileExchangeV02
         # AcqrrToAccptrBtchFileXchg  : ISO20022.Caaa027001.AcquirerToAcceptorBatchFileExchangeV02
     }
-    ISO20022.Document --> ISO20022.Caaa001001.AcceptorAuthorisationRequestV14
-    ISO20022.Document --> ISO20022.Caaa002001.AcceptorAuthorisationResponseV14
-    ISO20022.Document --> ISO20022.Caaa003001.AcceptorCompletionAdviceV14
-    ISO20022.Document --> ISO20022.Caaa004001.AcceptorCompletionAdviceResponseV13
-    ISO20022.Document --> ISO20022.Caaa005001.AcceptorCancellationRequestV14
-    ISO20022.Document --> ISO20022.Caaa006001.AcceptorCancellationResponseV13
-    ISO20022.Document --> ISO20022.Caaa007001.AcceptorCancellationAdviceV14
-    ISO20022.Document --> ISO20022.Caaa008001.AcceptorCancellationAdviceResponseV13
-    ISO20022.Document --> ISO20022.Caaa009001.AcceptorReconciliationRequestV13
-    ISO20022.Document --> ISO20022.Caaa010001.AcceptorReconciliationResponseV12
-    ISO20022.Document --> ISO20022.Caaa011001.AcceptorBatchTransferV14
-    ISO20022.Document --> ISO20022.Caaa012001.AcceptorBatchTransferResponseV13
-    ISO20022.Document --> ISO20022.Caaa013001.AcceptorDiagnosticRequestV13
-    ISO20022.Document --> ISO20022.Caaa014001.AcceptorDiagnosticResponseV12
-    ISO20022.Document --> ISO20022.Caaa015001.AcceptorRejectionV06
-    ISO20022.Document --> ISO20022.Caaa016001.AcceptorCurrencyConversionRequestV12
-    ISO20022.Document --> ISO20022.Caaa017001.AcceptorCurrencyConversionResponseV12
-    ISO20022.Document --> ISO20022.Caaa018001.AcceptorCurrencyConversionAdviceV09
-    ISO20022.Document --> ISO20022.Caaa019001.AcceptorCurrencyConversionAdviceResponseV08
-    ISO20022.Document --> ISO20022.Caaa020001.TransactionAdviceV06
-    ISO20022.Document --> ISO20022.Caaa021001.TransactionAdviceResponseV06
-    ISO20022.Document --> ISO20022.Caaa022001.AcceptorNonFinancialRequestV05
-    ISO20022.Document --> ISO20022.Caaa023001.AcceptorNonFinancialResponseV05
-    ISO20022.Document --> ISO20022.Caaa024001.AcceptorTransactionLogReportRequestV05
-    ISO20022.Document --> ISO20022.Caaa025001.AcceptorTransactionLogReportResponseV05
-    ISO20022.Document --> ISO20022.Caaa026001.AcceptorToAcquirerBatchFileExchangeV02
-    ISO20022.Document --> ISO20022.Caaa027001.AcquirerToAcceptorBatchFileExchangeV02
+    ISO20022.Caaa.Document --> ISO20022.Caaa001001.AcceptorAuthorisationRequestV14
+    ISO20022.Caaa.Document --> ISO20022.Caaa002001.AcceptorAuthorisationResponseV14
+    ISO20022.Caaa.Document --> ISO20022.Caaa003001.AcceptorCompletionAdviceV14
+    ISO20022.Caaa.Document --> ISO20022.Caaa004001.AcceptorCompletionAdviceResponseV13
+    ISO20022.Caaa.Document --> ISO20022.Caaa005001.AcceptorCancellationRequestV14
+    ISO20022.Caaa.Document --> ISO20022.Caaa006001.AcceptorCancellationResponseV13
+    ISO20022.Caaa.Document --> ISO20022.Caaa007001.AcceptorCancellationAdviceV14
+    ISO20022.Caaa.Document --> ISO20022.Caaa008001.AcceptorCancellationAdviceResponseV13
+    ISO20022.Caaa.Document --> ISO20022.Caaa009001.AcceptorReconciliationRequestV13
+    ISO20022.Caaa.Document --> ISO20022.Caaa010001.AcceptorReconciliationResponseV12
+    ISO20022.Caaa.Document --> ISO20022.Caaa011001.AcceptorBatchTransferV14
+    ISO20022.Caaa.Document --> ISO20022.Caaa012001.AcceptorBatchTransferResponseV13
+    ISO20022.Caaa.Document --> ISO20022.Caaa013001.AcceptorDiagnosticRequestV13
+    ISO20022.Caaa.Document --> ISO20022.Caaa014001.AcceptorDiagnosticResponseV12
+    ISO20022.Caaa.Document --> ISO20022.Caaa015001.AcceptorRejectionV06
+    ISO20022.Caaa.Document --> ISO20022.Caaa016001.AcceptorCurrencyConversionRequestV12
+    ISO20022.Caaa.Document --> ISO20022.Caaa017001.AcceptorCurrencyConversionResponseV12
+    ISO20022.Caaa.Document --> ISO20022.Caaa018001.AcceptorCurrencyConversionAdviceV09
+    ISO20022.Caaa.Document --> ISO20022.Caaa019001.AcceptorCurrencyConversionAdviceResponseV08
+    ISO20022.Caaa.Document --> ISO20022.Caaa020001.TransactionAdviceV06
+    ISO20022.Caaa.Document --> ISO20022.Caaa021001.TransactionAdviceResponseV06
+    ISO20022.Caaa.Document --> ISO20022.Caaa022001.AcceptorNonFinancialRequestV05
+    ISO20022.Caaa.Document --> ISO20022.Caaa023001.AcceptorNonFinancialResponseV05
+    ISO20022.Caaa.Document --> ISO20022.Caaa024001.AcceptorTransactionLogReportRequestV05
+    ISO20022.Caaa.Document --> ISO20022.Caaa025001.AcceptorTransactionLogReportResponseV05
+    ISO20022.Caaa.Document --> ISO20022.Caaa026001.AcceptorToAcquirerBatchFileExchangeV02
+    ISO20022.Caaa.Document --> ISO20022.Caaa027001.AcquirerToAcceptorBatchFileExchangeV02
 ```
 > The tables below contain descriptions of the members of each Element. 
 > The first column indicates the type of the member:
@@ -67,7 +67,7 @@ classDiagram
 
 ---
 
-## EntityImpl ISO20022.Document
+## EntityImpl ISO20022.Caaa.Document
 
 
 | |Name|Type|*|@|=|

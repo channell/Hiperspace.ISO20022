@@ -1,12 +1,12 @@
 # remt-physical
 ```mermaid
 classDiagram
-    class ISO20022.Document {
+    class ISO20022.Remt.Document {
         # RmtAdvc  : ISO20022.Remt001001.RemittanceAdviceV06
         # RmtLctnAdvc  : ISO20022.Remt002001.RemittanceLocationAdviceV03
     }
-    ISO20022.Document --> ISO20022.Remt001001.RemittanceAdviceV06
-    ISO20022.Document --> ISO20022.Remt002001.RemittanceLocationAdviceV03
+    ISO20022.Remt.Document --> ISO20022.Remt001001.RemittanceAdviceV06
+    ISO20022.Remt.Document --> ISO20022.Remt002001.RemittanceLocationAdviceV03
 ```
 > The tables below contain descriptions of the members of each Element. 
 > The first column indicates the type of the member:
@@ -17,7 +17,7 @@ classDiagram
 
 ---
 
-## EntityImpl ISO20022.Document
+## EntityImpl ISO20022.Remt.Document
 
 
 | |Name|Type|*|@|=|

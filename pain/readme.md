@@ -144,15 +144,15 @@ var alter = from tran in read.CreditTransferTransaction61s
 The equvilent SQL for [Parquet](https://parquet.apache.org/) export using [Hiperspace.SQL](https://www.nuget.org/packages/Hiperspace.SQL) directly or via **Hiperspace.DB** is
 
 ```sql
-SELECT  tran.owner.owner.GrpHdr.CtrlSum
-     ,  tran.Cdtr
-     ,  tran.CdtrAcct
-     ,  tran.owner.Dbtr
-     ,  tran.owner.DbtrAcct
-     ,  tran.Amt.Value.InstdAmt.Value.Ccy
-     ,  tran.Amt.Value.InstdAmt.Value.Value
-FROM    CreditTransferTransaction61s AS tran
-WHERE   tran.owner.owner.GrpHdr.MsgId = 'Message-Id';
+SELECT tran.owner.owner.GrpHdr.CtrlSum
+     , tran.Cdtr
+     , tran.CdtrAcct
+     , tran.owner.Dbtr
+     , tran.owner.DbtrAcct
+     , tran.Amt.Value.InstdAmt.Value.Ccy
+     , tran.Amt.Value.InstdAmt.Value.Value
+FROM   CreditTransferTransaction61s AS tran
+WHERE  tran.owner.owner.GrpHdr.MsgId = 'Message-Id';
 ```
 > The second query is preferable since it is a single *key/value* lookup in Hiperspace, but the first is better if XML/JSON is needed
 

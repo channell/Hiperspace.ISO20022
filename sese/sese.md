@@ -7,7 +7,7 @@ classDiagram
         # TypeName  : String
         + Name  : String
     }
-    class ISO20022.Document {
+    class ISO20022.Sese.Document {
         # TrfOutInstr  : ISO20022.Sese001001.TransferOutInstructionV09
         # TrfOutCxlReq  : ISO20022.Sese002001.TransferOutCancellationRequestV09
         # TrfOutConf  : ISO20022.Sese003001.TransferOutConfirmationV09
@@ -49,52 +49,52 @@ classDiagram
         # BuyInRgltryAdvcRspn  : ISO20022.Sese042001.BuyInRegulatoryAdviceResponseV02
         # PrtflTrfCmpltn  : ISO20022.Sese043001.PortfolioTransferCompletionV01
     }
-    ISO20022.Document --> ISO20022.Sese001001.TransferOutInstructionV09
-    ISO20022.Document --> ISO20022.Sese002001.TransferOutCancellationRequestV09
-    ISO20022.Document --> ISO20022.Sese003001.TransferOutConfirmationV09
-    ISO20022.Document --> ISO20022.Sese004001.ReversalOfTransferOutConfirmationV09
-    ISO20022.Document --> ISO20022.Sese005001.TransferInInstructionV09
-    ISO20022.Document --> ISO20022.Sese006001.TransferInCancellationRequestV09
-    ISO20022.Document --> ISO20022.Sese007001.TransferInConfirmationV09
-    ISO20022.Document --> ISO20022.Sese008001.ReversalOfTransferInConfirmationV09
-    ISO20022.Document --> ISO20022.Sese009001.RequestForTransferStatusReportV08
-    ISO20022.Document --> ISO20022.Sese010001.TransferCancellationStatusReportV07
-    ISO20022.Document --> ISO20022.Sese011001.TransferInstructionStatusReportV09
-    ISO20022.Document --> ISO20022.Sese012001.PortfolioTransferInstructionV11
-    ISO20022.Document --> ISO20022.Sese013001.PortfolioTransferConfirmationV11
-    ISO20022.Document --> ISO20022.Sese014001.PortfolioTransferCancellationRequestV09
-    ISO20022.Document --> ISO20022.Sese018001.AccountHoldingInformationV09
-    ISO20022.Document --> ISO20022.Sese019001.AccountHoldingInformationRequestV08
-    ISO20022.Document --> ISO20022.Sese020002.SecuritiesTransactionCancellationRequest002V07
-    ISO20022.Document --> ISO20022.Sese021002.SecuritiesTransactionStatusQuery002V06
-    ISO20022.Document --> ISO20022.Sese022002.SecuritiesStatusOrStatementQueryStatusAdvice002V06
-    ISO20022.Document --> ISO20022.Sese023002.SecuritiesSettlementTransactionInstruction002V11
-    ISO20022.Document --> ISO20022.Sese024002.SecuritiesSettlementTransactionStatusAdvice002V12
-    ISO20022.Document --> ISO20022.Sese025002.SecuritiesSettlementTransactionConfirmation002V11
-    ISO20022.Document --> ISO20022.Sese026002.SecuritiesSettlementTransactionReversalAdvice002V10
-    ISO20022.Document --> ISO20022.Sese027002.SecuritiesTransactionCancellationRequestStatusAdvice002V07
-    ISO20022.Document --> ISO20022.Sese028002.SecuritiesSettlementTransactionAllegementNotification002V10
-    ISO20022.Document --> ISO20022.Sese029002.SecuritiesSettlementAllegementRemovalAdvice002V06
-    ISO20022.Document --> ISO20022.Sese030002.SecuritiesSettlementConditionsModificationRequest002V09
-    ISO20022.Document --> ISO20022.Sese031002.SecuritiesSettlementConditionModificationStatusAdvice002V09
-    ISO20022.Document --> ISO20022.Sese032002.SecuritiesSettlementTransactionGenerationNotification002V11
-    ISO20022.Document --> ISO20022.Sese033002.SecuritiesFinancingInstruction002V11
-    ISO20022.Document --> ISO20022.Sese034002.SecuritiesFinancingStatusAdvice002V09
-    ISO20022.Document --> ISO20022.Sese035002.SecuritiesFinancingConfirmation002V11
-    ISO20022.Document --> ISO20022.Sese036002.SecuritiesFinancingModificationInstruction002V08
-    ISO20022.Document --> ISO20022.Sese037002.PortfolioTransferNotification002V07
-    ISO20022.Document --> ISO20022.Sese038002.SecuritiesSettlementTransactionModificationRequest002V09
-    ISO20022.Document --> ISO20022.Sese039002.SecuritiesSettlementTransactionModificationRequestStatusAdvice002V06
-    ISO20022.Document --> ISO20022.Sese040002.SecuritiesSettlementTransactionCounterpartyResponse002V04
-    ISO20022.Document --> ISO20022.Sese041001.BuyInRegulatoryAdviceV02
-    ISO20022.Document --> ISO20022.Sese042001.BuyInRegulatoryAdviceResponseV02
-    ISO20022.Document --> ISO20022.Sese043001.PortfolioTransferCompletionV01
+    ISO20022.Sese.Document --> ISO20022.Sese001001.TransferOutInstructionV09
+    ISO20022.Sese.Document --> ISO20022.Sese002001.TransferOutCancellationRequestV09
+    ISO20022.Sese.Document --> ISO20022.Sese003001.TransferOutConfirmationV09
+    ISO20022.Sese.Document --> ISO20022.Sese004001.ReversalOfTransferOutConfirmationV09
+    ISO20022.Sese.Document --> ISO20022.Sese005001.TransferInInstructionV09
+    ISO20022.Sese.Document --> ISO20022.Sese006001.TransferInCancellationRequestV09
+    ISO20022.Sese.Document --> ISO20022.Sese007001.TransferInConfirmationV09
+    ISO20022.Sese.Document --> ISO20022.Sese008001.ReversalOfTransferInConfirmationV09
+    ISO20022.Sese.Document --> ISO20022.Sese009001.RequestForTransferStatusReportV08
+    ISO20022.Sese.Document --> ISO20022.Sese010001.TransferCancellationStatusReportV07
+    ISO20022.Sese.Document --> ISO20022.Sese011001.TransferInstructionStatusReportV09
+    ISO20022.Sese.Document --> ISO20022.Sese012001.PortfolioTransferInstructionV11
+    ISO20022.Sese.Document --> ISO20022.Sese013001.PortfolioTransferConfirmationV11
+    ISO20022.Sese.Document --> ISO20022.Sese014001.PortfolioTransferCancellationRequestV09
+    ISO20022.Sese.Document --> ISO20022.Sese018001.AccountHoldingInformationV09
+    ISO20022.Sese.Document --> ISO20022.Sese019001.AccountHoldingInformationRequestV08
+    ISO20022.Sese.Document --> ISO20022.Sese020002.SecuritiesTransactionCancellationRequest002V07
+    ISO20022.Sese.Document --> ISO20022.Sese021002.SecuritiesTransactionStatusQuery002V06
+    ISO20022.Sese.Document --> ISO20022.Sese022002.SecuritiesStatusOrStatementQueryStatusAdvice002V06
+    ISO20022.Sese.Document --> ISO20022.Sese023002.SecuritiesSettlementTransactionInstruction002V11
+    ISO20022.Sese.Document --> ISO20022.Sese024002.SecuritiesSettlementTransactionStatusAdvice002V12
+    ISO20022.Sese.Document --> ISO20022.Sese025002.SecuritiesSettlementTransactionConfirmation002V11
+    ISO20022.Sese.Document --> ISO20022.Sese026002.SecuritiesSettlementTransactionReversalAdvice002V10
+    ISO20022.Sese.Document --> ISO20022.Sese027002.SecuritiesTransactionCancellationRequestStatusAdvice002V07
+    ISO20022.Sese.Document --> ISO20022.Sese028002.SecuritiesSettlementTransactionAllegementNotification002V10
+    ISO20022.Sese.Document --> ISO20022.Sese029002.SecuritiesSettlementAllegementRemovalAdvice002V06
+    ISO20022.Sese.Document --> ISO20022.Sese030002.SecuritiesSettlementConditionsModificationRequest002V09
+    ISO20022.Sese.Document --> ISO20022.Sese031002.SecuritiesSettlementConditionModificationStatusAdvice002V09
+    ISO20022.Sese.Document --> ISO20022.Sese032002.SecuritiesSettlementTransactionGenerationNotification002V11
+    ISO20022.Sese.Document --> ISO20022.Sese033002.SecuritiesFinancingInstruction002V11
+    ISO20022.Sese.Document --> ISO20022.Sese034002.SecuritiesFinancingStatusAdvice002V09
+    ISO20022.Sese.Document --> ISO20022.Sese035002.SecuritiesFinancingConfirmation002V11
+    ISO20022.Sese.Document --> ISO20022.Sese036002.SecuritiesFinancingModificationInstruction002V08
+    ISO20022.Sese.Document --> ISO20022.Sese037002.PortfolioTransferNotification002V07
+    ISO20022.Sese.Document --> ISO20022.Sese038002.SecuritiesSettlementTransactionModificationRequest002V09
+    ISO20022.Sese.Document --> ISO20022.Sese039002.SecuritiesSettlementTransactionModificationRequestStatusAdvice002V06
+    ISO20022.Sese.Document --> ISO20022.Sese040002.SecuritiesSettlementTransactionCounterpartyResponse002V04
+    ISO20022.Sese.Document --> ISO20022.Sese041001.BuyInRegulatoryAdviceV02
+    ISO20022.Sese.Document --> ISO20022.Sese042001.BuyInRegulatoryAdviceResponseV02
+    ISO20022.Sese.Document --> ISO20022.Sese043001.PortfolioTransferCompletionV01
     class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Hiperspace.Edge
-        + Tos (To = this) : Hiperspace.Edge
+        + Froms (From = ) : Hiperspace.Edge
+        + Tos (To = ) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -118,7 +118,7 @@ edge between nodes
 
 ---
 
-## Entity ISO20022.Document
+## Entity ISO20022.Sese.Document
 
 
 | |Name|Type|*|@|=|
@@ -175,6 +175,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Hiperspace.Edge|||From = this|
-||Tos|Hiperspace.Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = |
+||Tos|Hiperspace.Edge|||To = |
 

@@ -7,7 +7,7 @@ classDiagram
         # TypeName  : String
         + Name  : String
     }
-    class ISO20022.Document {
+    class ISO20022.Acmt.Document {
         # AcctOpngInstr  : ISO20022.Acmt001001.AccountOpeningInstructionV08
         # AcctDtlsConf  : ISO20022.Acmt002001.AccountDetailsConfirmationV08
         # AcctModInstr  : ISO20022.Acmt003001.AccountModificationInstructionV08
@@ -43,46 +43,46 @@ classDiagram
         # AcctSwtchTermntnSwtch  : ISO20022.Acmt036001.AccountSwitchTerminationSwitchV01
         # AcctSwtchTechRjctn  : ISO20022.Acmt037001.AccountSwitchTechnicalRejectionV02
     }
-    ISO20022.Document --> ISO20022.Acmt001001.AccountOpeningInstructionV08
-    ISO20022.Document --> ISO20022.Acmt002001.AccountDetailsConfirmationV08
-    ISO20022.Document --> ISO20022.Acmt003001.AccountModificationInstructionV08
-    ISO20022.Document --> ISO20022.Acmt005001.RequestForAccountManagementStatusReportV06
-    ISO20022.Document --> ISO20022.Acmt006001.AccountManagementStatusReportV07
-    ISO20022.Document --> ISO20022.Acmt007001.AccountOpeningRequestV05
-    ISO20022.Document --> ISO20022.Acmt008001.AccountOpeningAmendmentRequestV05
-    ISO20022.Document --> ISO20022.Acmt009001.AccountOpeningAdditionalInformationRequestV04
-    ISO20022.Document --> ISO20022.Acmt010001.AccountRequestAcknowledgementV04
-    ISO20022.Document --> ISO20022.Acmt011001.AccountRequestRejectionV04
-    ISO20022.Document --> ISO20022.Acmt012001.AccountAdditionalInformationRequestV04
-    ISO20022.Document --> ISO20022.Acmt013001.AccountReportRequestV04
-    ISO20022.Document --> ISO20022.Acmt014001.AccountReportV05
-    ISO20022.Document --> ISO20022.Acmt015001.AccountExcludedMandateMaintenanceRequestV04
-    ISO20022.Document --> ISO20022.Acmt016001.AccountExcludedMandateMaintenanceAmendmentRequestV04
-    ISO20022.Document --> ISO20022.Acmt017001.AccountMandateMaintenanceRequestV04
-    ISO20022.Document --> ISO20022.Acmt018001.AccountMandateMaintenanceAmendmentRequestV04
-    ISO20022.Document --> ISO20022.Acmt019001.AccountClosingRequestV04
-    ISO20022.Document --> ISO20022.Acmt020001.AccountClosingAmendmentRequestV04
-    ISO20022.Document --> ISO20022.Acmt021001.AccountClosingAdditionalInformationRequestV04
-    ISO20022.Document --> ISO20022.Acmt022001.IdentificationModificationAdviceV04
-    ISO20022.Document --> ISO20022.Acmt023001.IdentificationVerificationRequestV04
-    ISO20022.Document --> ISO20022.Acmt024001.IdentificationVerificationReportV04
-    ISO20022.Document --> ISO20022.Acmt027001.AccountSwitchInformationRequestV05
-    ISO20022.Document --> ISO20022.Acmt028001.AccountSwitchInformationResponseV05
-    ISO20022.Document --> ISO20022.Acmt029001.AccountSwitchCancelExistingPaymentV05
-    ISO20022.Document --> ISO20022.Acmt030001.AccountSwitchRequestRedirectionV04
-    ISO20022.Document --> ISO20022.Acmt031001.AccountSwitchRequestBalanceTransferV05
-    ISO20022.Document --> ISO20022.Acmt032001.AccountSwitchBalanceTransferAcknowledgementV05
-    ISO20022.Document --> ISO20022.Acmt033001.AccountSwitchNotifyAccountSwitchCompleteV02
-    ISO20022.Document --> ISO20022.Acmt034001.AccountSwitchRequestPaymentV05
-    ISO20022.Document --> ISO20022.Acmt035001.AccountSwitchPaymentResponseV02
-    ISO20022.Document --> ISO20022.Acmt036001.AccountSwitchTerminationSwitchV01
-    ISO20022.Document --> ISO20022.Acmt037001.AccountSwitchTechnicalRejectionV02
+    ISO20022.Acmt.Document --> ISO20022.Acmt001001.AccountOpeningInstructionV08
+    ISO20022.Acmt.Document --> ISO20022.Acmt002001.AccountDetailsConfirmationV08
+    ISO20022.Acmt.Document --> ISO20022.Acmt003001.AccountModificationInstructionV08
+    ISO20022.Acmt.Document --> ISO20022.Acmt005001.RequestForAccountManagementStatusReportV06
+    ISO20022.Acmt.Document --> ISO20022.Acmt006001.AccountManagementStatusReportV07
+    ISO20022.Acmt.Document --> ISO20022.Acmt007001.AccountOpeningRequestV05
+    ISO20022.Acmt.Document --> ISO20022.Acmt008001.AccountOpeningAmendmentRequestV05
+    ISO20022.Acmt.Document --> ISO20022.Acmt009001.AccountOpeningAdditionalInformationRequestV04
+    ISO20022.Acmt.Document --> ISO20022.Acmt010001.AccountRequestAcknowledgementV04
+    ISO20022.Acmt.Document --> ISO20022.Acmt011001.AccountRequestRejectionV04
+    ISO20022.Acmt.Document --> ISO20022.Acmt012001.AccountAdditionalInformationRequestV04
+    ISO20022.Acmt.Document --> ISO20022.Acmt013001.AccountReportRequestV04
+    ISO20022.Acmt.Document --> ISO20022.Acmt014001.AccountReportV05
+    ISO20022.Acmt.Document --> ISO20022.Acmt015001.AccountExcludedMandateMaintenanceRequestV04
+    ISO20022.Acmt.Document --> ISO20022.Acmt016001.AccountExcludedMandateMaintenanceAmendmentRequestV04
+    ISO20022.Acmt.Document --> ISO20022.Acmt017001.AccountMandateMaintenanceRequestV04
+    ISO20022.Acmt.Document --> ISO20022.Acmt018001.AccountMandateMaintenanceAmendmentRequestV04
+    ISO20022.Acmt.Document --> ISO20022.Acmt019001.AccountClosingRequestV04
+    ISO20022.Acmt.Document --> ISO20022.Acmt020001.AccountClosingAmendmentRequestV04
+    ISO20022.Acmt.Document --> ISO20022.Acmt021001.AccountClosingAdditionalInformationRequestV04
+    ISO20022.Acmt.Document --> ISO20022.Acmt022001.IdentificationModificationAdviceV04
+    ISO20022.Acmt.Document --> ISO20022.Acmt023001.IdentificationVerificationRequestV04
+    ISO20022.Acmt.Document --> ISO20022.Acmt024001.IdentificationVerificationReportV04
+    ISO20022.Acmt.Document --> ISO20022.Acmt027001.AccountSwitchInformationRequestV05
+    ISO20022.Acmt.Document --> ISO20022.Acmt028001.AccountSwitchInformationResponseV05
+    ISO20022.Acmt.Document --> ISO20022.Acmt029001.AccountSwitchCancelExistingPaymentV05
+    ISO20022.Acmt.Document --> ISO20022.Acmt030001.AccountSwitchRequestRedirectionV04
+    ISO20022.Acmt.Document --> ISO20022.Acmt031001.AccountSwitchRequestBalanceTransferV05
+    ISO20022.Acmt.Document --> ISO20022.Acmt032001.AccountSwitchBalanceTransferAcknowledgementV05
+    ISO20022.Acmt.Document --> ISO20022.Acmt033001.AccountSwitchNotifyAccountSwitchCompleteV02
+    ISO20022.Acmt.Document --> ISO20022.Acmt034001.AccountSwitchRequestPaymentV05
+    ISO20022.Acmt.Document --> ISO20022.Acmt035001.AccountSwitchPaymentResponseV02
+    ISO20022.Acmt.Document --> ISO20022.Acmt036001.AccountSwitchTerminationSwitchV01
+    ISO20022.Acmt.Document --> ISO20022.Acmt037001.AccountSwitchTechnicalRejectionV02
     class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Hiperspace.Edge
-        + Tos (To = this) : Hiperspace.Edge
+        + Froms (From = ) : Hiperspace.Edge
+        + Tos (To = ) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -106,7 +106,7 @@ edge between nodes
 
 ---
 
-## Entity ISO20022.Document
+## Entity ISO20022.Acmt.Document
 
 
 | |Name|Type|*|@|=|
@@ -157,6 +157,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Hiperspace.Edge|||From = this|
-||Tos|Hiperspace.Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = |
+||Tos|Hiperspace.Edge|||To = |
 

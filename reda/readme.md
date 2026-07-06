@@ -147,3 +147,16 @@ Hiperspace LINQ and SQL automatically insert *null coalescing* logic so that
 * A query of a document containing a CustomerPaymentReversal will not fail if the document does not have a CstmrCdtTrfInitn.GrpHdr.MsgId
 * a query of `trans.Amt.Value.InstdAmt.Value.Ccy` will not fail if a different kind of payment is included
 
+[Hiperspace.SQL](https://www.nuget.org/packages/Hiperspace.SQL) enables standard SQL to query hiperspace directly and output the result as a data-frame or [Parquet](https://parquet.apache.org/) file
+
+the following SQL is translated into a cached query-plan that internally uses LINQ expressions to retrieve data.
+```sql 
+    SELECT tran.Cdtr.Value.Nm
+         , tran.CdtrAcct.Id.Value.Othr.Value.Id
+         , tran.Amt.Value.InstdAmt.Value.Ccy
+         , tran.Amt.Value.InstdAmt.Value.Value
+    FROM   CreditTransferTransaction61s AS tran;
+```
+
+> HiperSpace.SQL does not require the data to be flattened to a table prior to the query `tran.Cdtr.Value.Nm` returns text, but `tran.Cdtr.Value` could be selected instead and would return 
+the JSON equivilent JSON structure

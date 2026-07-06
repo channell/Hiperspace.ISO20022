@@ -7,7 +7,7 @@ classDiagram
         # TypeName  : String
         + Name  : String
     }
-    class ISO20022.Document {
+    class ISO20022.Catp.Document {
         # ATMWdrwlReq  : ISO20022.Catp001001.ATMWithdrawalRequestV03
         # ATMWdrwlRspn  : ISO20022.Catp002001.ATMWithdrawalResponseV03
         # ATMWdrwlCmpltnAdvc  : ISO20022.Catp003001.ATMWithdrawalCompletionAdviceV03
@@ -26,29 +26,29 @@ classDiagram
         # ATMTrfReq  : ISO20022.Catp016001.ATMTransferRequestV02
         # ATMTrfRspn  : ISO20022.Catp017001.ATMTransferResponseV02
     }
-    ISO20022.Document --> ISO20022.Catp001001.ATMWithdrawalRequestV03
-    ISO20022.Document --> ISO20022.Catp002001.ATMWithdrawalResponseV03
-    ISO20022.Document --> ISO20022.Catp003001.ATMWithdrawalCompletionAdviceV03
-    ISO20022.Document --> ISO20022.Catp004001.ATMWithdrawalCompletionAcknowledgementV03
-    ISO20022.Document --> ISO20022.Catp005001.ATMRejectV02
-    ISO20022.Document --> ISO20022.Catp006001.ATMInquiryRequestV03
-    ISO20022.Document --> ISO20022.Catp007001.ATMInquiryResponseV03
-    ISO20022.Document --> ISO20022.Catp008001.ATMCompletionAdviceV03
-    ISO20022.Document --> ISO20022.Catp009001.ATMCompletionAcknowledgementV03
-    ISO20022.Document --> ISO20022.Catp010001.ATMPINManagementRequestV03
-    ISO20022.Document --> ISO20022.Catp011001.ATMPINManagementResponseV03
-    ISO20022.Document --> ISO20022.Catp012001.ATMDepositRequestV02
-    ISO20022.Document --> ISO20022.Catp013001.ATMDepositResponseV02
-    ISO20022.Document --> ISO20022.Catp014001.ATMDepositCompletionAdviceV02
-    ISO20022.Document --> ISO20022.Catp015001.ATMDepositCompletionAcknowledgementV02
-    ISO20022.Document --> ISO20022.Catp016001.ATMTransferRequestV02
-    ISO20022.Document --> ISO20022.Catp017001.ATMTransferResponseV02
+    ISO20022.Catp.Document --> ISO20022.Catp001001.ATMWithdrawalRequestV03
+    ISO20022.Catp.Document --> ISO20022.Catp002001.ATMWithdrawalResponseV03
+    ISO20022.Catp.Document --> ISO20022.Catp003001.ATMWithdrawalCompletionAdviceV03
+    ISO20022.Catp.Document --> ISO20022.Catp004001.ATMWithdrawalCompletionAcknowledgementV03
+    ISO20022.Catp.Document --> ISO20022.Catp005001.ATMRejectV02
+    ISO20022.Catp.Document --> ISO20022.Catp006001.ATMInquiryRequestV03
+    ISO20022.Catp.Document --> ISO20022.Catp007001.ATMInquiryResponseV03
+    ISO20022.Catp.Document --> ISO20022.Catp008001.ATMCompletionAdviceV03
+    ISO20022.Catp.Document --> ISO20022.Catp009001.ATMCompletionAcknowledgementV03
+    ISO20022.Catp.Document --> ISO20022.Catp010001.ATMPINManagementRequestV03
+    ISO20022.Catp.Document --> ISO20022.Catp011001.ATMPINManagementResponseV03
+    ISO20022.Catp.Document --> ISO20022.Catp012001.ATMDepositRequestV02
+    ISO20022.Catp.Document --> ISO20022.Catp013001.ATMDepositResponseV02
+    ISO20022.Catp.Document --> ISO20022.Catp014001.ATMDepositCompletionAdviceV02
+    ISO20022.Catp.Document --> ISO20022.Catp015001.ATMDepositCompletionAcknowledgementV02
+    ISO20022.Catp.Document --> ISO20022.Catp016001.ATMTransferRequestV02
+    ISO20022.Catp.Document --> ISO20022.Catp017001.ATMTransferResponseV02
     class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Hiperspace.Edge
-        + Tos (To = this) : Hiperspace.Edge
+        + Froms (From = ) : Hiperspace.Edge
+        + Tos (To = ) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -72,7 +72,7 @@ edge between nodes
 
 ---
 
-## Entity ISO20022.Document
+## Entity ISO20022.Catp.Document
 
 
 | |Name|Type|*|@|=|
@@ -106,6 +106,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Hiperspace.Edge|||From = this|
-||Tos|Hiperspace.Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = |
+||Tos|Hiperspace.Edge|||To = |
 

@@ -24,7 +24,8 @@ classDiagram
         + Name  : String
         + Froms (From = this) : Edge
         + Tos (To = this) : Edge
-    }
+    }
+
 ```
 > The tables below contain descriptions of the members of each Element. 
 > The first column indicates the type of the member:
@@ -46,7 +47,7 @@ edge between nodes
 |+|Name|String||||
 
 ---
-
+@AnyKey entity ISO20022.Document
 ## Entity ISO20022.Document
 
 

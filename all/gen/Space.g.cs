@@ -18,7 +18,7 @@ namespace ISO20022.Internal
     {
 
         [ProtoContract]
-        internal struct Key
+        internal class Key
         {
 
             [ProtoMember(999999)]
@@ -31,49 +31,9 @@ namespace ISO20022.Internal
             public VectorNode.KeyType? VectorNode { get; set; }
             [ProtoMember(999998)]
             public global::Graph.HiperEdge.KeyType? HiperEdge { get; set; }
-            [ProtoMember(23)]
-            public global::ISO20022.Edge_.KeyType? Edge_ { get; set; }
-            [ProtoMember(24)]
-            public global::ISO20022.Edges.KeyType? Edges { get; set; }
-            [ProtoMember(25)]
-            public global::ISO20022.Edges2.KeyType? Edges2 { get; set; }
             [ProtoMember(20)]
-            public global::ISO20022.Document.KeyType? Document { get; set; }
-            [ProtoMember(80575)]
-            public global::ISO20022.Cube.CreditTransferTransaction.KeyType? CreditTransferTransaction { get; set; }
-            [ProtoMember(80576)]
-            public global::ISO20022.Cube.FX_Close.KeyType? FX_Close { get; set; }
-            [ProtoMember(80697)]
-            public global::ISO20022.Cube.CreditTransferTransaction_Cube.KeyType? CreditTransferTransaction_Cube { get; set; }
-            [ProtoMember(80701)]
-            public global::ISO20022.Cube.CreditTransferTransaction_Fact.KeyType? CreditTransferTransaction_Fact { get; set; }
-            [ProtoMember(80605)]
-            public global::ISO20022.Static.Bank.KeyType? Bank { get; set; }
-            [ProtoMember(80613)]
-            public global::ISO20022.Static.Party.KeyType? Party { get; set; }
-            [ProtoMember(80630)]
-            public global::ISO20022.Static.Account.KeyType? Account { get; set; }
-            [ProtoMember(80635)]
-            public global::ISO20022.Static.LegalEntity.KeyType? LegalEntity { get; set; }
-            [ProtoMember(80643)]
-            public global::ISO20022.Static.Party_Dbtr.KeyType? Party_Dbtr { get; set; }
-            [ProtoMember(80651)]
-            public global::ISO20022.Static.Party_UltmtDbtr.KeyType? Party_UltmtDbtr { get; set; }
-            [ProtoMember(80659)]
-            public global::ISO20022.Static.Party_Cdtr.KeyType? Party_Cdtr { get; set; }
-            [ProtoMember(80667)]
-            public global::ISO20022.Static.Party_UltmtCdtr.KeyType? Party_UltmtCdtr { get; set; }
-            [ProtoMember(80678)]
-            public global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType? CashAccount_ChrgsAcct { get; set; }
-            [ProtoMember(80681)]
-            public global::ISO20022.Static.CashAccount_CdtrAcct.KeyType? CashAccount_CdtrAcct { get; set; }
-            [ProtoMember(80684)]
-            public global::ISO20022.Static.CashAccount_DbtrAcct.KeyType? CashAccount_DbtrAcct { get; set; }
+            public global::ISO20022.Document.KeyType? ISO20022Document { get; set; }
 
-            [ProtoMember(80602)]
-            internal BankBranchesPath.Index? BankBranchesIndex { get; set; }
-            [ProtoMember(80632)]
-            internal LegalEntityPartsPath.Index? LegalEntityPartsIndex { get; set; }
             public Key() { }
 
             public Key (ref global::ISO20022.PathMessage.KeyType key)
@@ -101,113 +61,15 @@ namespace ISO20022.Internal
                 HiperEdge = key;
             }
 
-            public Key (ref global::ISO20022.Edge_.KeyType key)
-            {
-                Edge_ = key;
-            }
-
-            public Key (ref global::ISO20022.Edges.KeyType key)
-            {
-                Edges = key;
-            }
-
-            public Key (ref global::ISO20022.Edges2.KeyType key)
-            {
-                Edges2 = key;
-            }
-
             public Key (ref global::ISO20022.Document.KeyType key)
             {
-                Document = key;
-            }
-
-            public Key (ref global::ISO20022.Cube.CreditTransferTransaction.KeyType key)
-            {
-                CreditTransferTransaction = key;
-            }
-
-            public Key (ref global::ISO20022.Cube.FX_Close.KeyType key)
-            {
-                FX_Close = key;
-            }
-
-            public Key (ref global::ISO20022.Cube.CreditTransferTransaction_Cube.KeyType key)
-            {
-                CreditTransferTransaction_Cube = key;
-            }
-
-            public Key (ref global::ISO20022.Cube.CreditTransferTransaction_Fact.KeyType key)
-            {
-                CreditTransferTransaction_Fact = key;
-            }
-
-            public Key (ref global::ISO20022.Static.Bank.KeyType key)
-            {
-                Bank = key;
-            }
-
-            public Key(ref BankBranchesPath.Index key)
-            {
-                BankBranchesIndex = key;
-            }
-            public Key (ref global::ISO20022.Static.Party.KeyType key)
-            {
-                Party = key;
-            }
-
-            public Key (ref global::ISO20022.Static.Account.KeyType key)
-            {
-                Account = key;
-            }
-
-            public Key (ref global::ISO20022.Static.LegalEntity.KeyType key)
-            {
-                LegalEntity = key;
-            }
-
-            public Key(ref LegalEntityPartsPath.Index key)
-            {
-                LegalEntityPartsIndex = key;
-            }
-            public Key (ref global::ISO20022.Static.Party_Dbtr.KeyType key)
-            {
-                Party_Dbtr = key;
-            }
-
-            public Key (ref global::ISO20022.Static.Party_UltmtDbtr.KeyType key)
-            {
-                Party_UltmtDbtr = key;
-            }
-
-            public Key (ref global::ISO20022.Static.Party_Cdtr.KeyType key)
-            {
-                Party_Cdtr = key;
-            }
-
-            public Key (ref global::ISO20022.Static.Party_UltmtCdtr.KeyType key)
-            {
-                Party_UltmtCdtr = key;
-            }
-
-            public Key (ref global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType key)
-            {
-                CashAccount_ChrgsAcct = key;
-            }
-
-            public Key (ref global::ISO20022.Static.CashAccount_CdtrAcct.KeyType key)
-            {
-                CashAccount_CdtrAcct = key;
-            }
-
-            public Key (ref global::ISO20022.Static.CashAccount_DbtrAcct.KeyType key)
-            {
-                CashAccount_DbtrAcct = key;
+                ISO20022Document = key;
             }
 
         }
 
         [ProtoContract]
-        internal struct Value
+        internal class Value
         {
 
             [ProtoMember(999999)]
@@ -220,44 +82,8 @@ namespace ISO20022.Internal
             public VectorNode.ValueType? VectorNode { get; set; }
             [ProtoMember(999998)]
             public global::Graph.HiperEdge.ValueType? HiperEdge { get; set; }
-            [ProtoMember(23)]
-            public global::ISO20022.Edge_.ValueType? Edge_ { get; set; }
-            [ProtoMember(24)]
-            public global::ISO20022.Edges.ValueType? Edges { get; set; }
-            [ProtoMember(25)]
-            public global::ISO20022.Edges2.ValueType? Edges2 { get; set; }
             [ProtoMember(20)]
-            public global::ISO20022.Document.ValueType? Document { get; set; }
-            [ProtoMember(80575)]
-            public global::ISO20022.Cube.CreditTransferTransaction.ValueType? CreditTransferTransaction { get; set; }
-            [ProtoMember(80576)]
-            public global::ISO20022.Cube.FX_Close.ValueType? FX_Close { get; set; }
-            [ProtoMember(80697)]
-            public global::ISO20022.Cube.CreditTransferTransaction_Cube.ValueType? CreditTransferTransaction_Cube { get; set; }
-            [ProtoMember(80701)]
-            public global::ISO20022.Cube.CreditTransferTransaction_Fact.ValueType? CreditTransferTransaction_Fact { get; set; }
-            [ProtoMember(80605)]
-            public global::ISO20022.Static.Bank.ValueType? Bank { get; set; }
-            [ProtoMember(80613)]
-            public global::ISO20022.Static.Party.ValueType? Party { get; set; }
-            [ProtoMember(80630)]
-            public global::ISO20022.Static.Account.ValueType? Account { get; set; }
-            [ProtoMember(80635)]
-            public global::ISO20022.Static.LegalEntity.ValueType? LegalEntity { get; set; }
-            [ProtoMember(80643)]
-            public global::ISO20022.Static.Party_Dbtr.ValueType? Party_Dbtr { get; set; }
-            [ProtoMember(80651)]
-            public global::ISO20022.Static.Party_UltmtDbtr.ValueType? Party_UltmtDbtr { get; set; }
-            [ProtoMember(80659)]
-            public global::ISO20022.Static.Party_Cdtr.ValueType? Party_Cdtr { get; set; }
-            [ProtoMember(80667)]
-            public global::ISO20022.Static.Party_UltmtCdtr.ValueType? Party_UltmtCdtr { get; set; }
-            [ProtoMember(80678)]
-            public global::ISO20022.Static.CashAccount_ChrgsAcct.ValueType? CashAccount_ChrgsAcct { get; set; }
-            [ProtoMember(80681)]
-            public global::ISO20022.Static.CashAccount_CdtrAcct.ValueType? CashAccount_CdtrAcct { get; set; }
-            [ProtoMember(80684)]
-            public global::ISO20022.Static.CashAccount_DbtrAcct.ValueType? CashAccount_DbtrAcct { get; set; }
+            public global::ISO20022.Document.ValueType? ISO20022Document { get; set; }
 
             public Value () { }
 
@@ -282,88 +108,16 @@ namespace ISO20022.Internal
             {
                 HiperEdge = value;
             }
-            public Value (ref global::ISO20022.Edge_.ValueType value)
-            {
-                Edge_ = value;
-            }
-            public Value (ref global::ISO20022.Edges.ValueType value)
-            {
-                Edges = value;
-            }
-            public Value (ref global::ISO20022.Edges2.ValueType value)
-            {
-                Edges2 = value;
-            }
             public Value (ref global::ISO20022.Document.ValueType value)
             {
-                Document = value;
-            }
-            public Value (ref global::ISO20022.Cube.CreditTransferTransaction.ValueType value)
-            {
-                CreditTransferTransaction = value;
-            }
-            public Value (ref global::ISO20022.Cube.FX_Close.ValueType value)
-            {
-                FX_Close = value;
-            }
-            public Value (ref global::ISO20022.Cube.CreditTransferTransaction_Cube.ValueType value)
-            {
-                CreditTransferTransaction_Cube = value;
-            }
-            public Value (ref global::ISO20022.Cube.CreditTransferTransaction_Fact.ValueType value)
-            {
-                CreditTransferTransaction_Fact = value;
-            }
-            public Value (ref global::ISO20022.Static.Bank.ValueType value)
-            {
-                Bank = value;
-            }
-            public Value (ref global::ISO20022.Static.Party.ValueType value)
-            {
-                Party = value;
-            }
-            public Value (ref global::ISO20022.Static.Account.ValueType value)
-            {
-                Account = value;
-            }
-            public Value (ref global::ISO20022.Static.LegalEntity.ValueType value)
-            {
-                LegalEntity = value;
-            }
-            public Value (ref global::ISO20022.Static.Party_Dbtr.ValueType value)
-            {
-                Party_Dbtr = value;
-            }
-            public Value (ref global::ISO20022.Static.Party_UltmtDbtr.ValueType value)
-            {
-                Party_UltmtDbtr = value;
-            }
-            public Value (ref global::ISO20022.Static.Party_Cdtr.ValueType value)
-            {
-                Party_Cdtr = value;
-            }
-            public Value (ref global::ISO20022.Static.Party_UltmtCdtr.ValueType value)
-            {
-                Party_UltmtCdtr = value;
-            }
-            public Value (ref global::ISO20022.Static.CashAccount_ChrgsAcct.ValueType value)
-            {
-                CashAccount_ChrgsAcct = value;
-            }
-            public Value (ref global::ISO20022.Static.CashAccount_CdtrAcct.ValueType value)
-            {
-                CashAccount_CdtrAcct = value;
-            }
-            public Value (ref global::ISO20022.Static.CashAccount_DbtrAcct.ValueType value)
-            {
-                CashAccount_DbtrAcct = value;
+                ISO20022Document = value;
             }
         }
-        internal struct KeyValue
+        internal class KeyValue
         {
-            public Key Key;
-            public DateTime? AsAt;
-            public Value Value;
+            public required Key Key;
+            public DateTime? AsAt = default;
+            public required Value Value;
         }
 
         internal static string KeyToSKey(this Key key, string? label)
@@ -377,7 +131,7 @@ namespace ISO20022.Internal
 
         internal static Key SKeyToKey(this string key, string? label)
         {
-            if (key is null) return default;
+            if (key is null) return new Key();
             var parts = key.Split('.');
             if (parts.Length == 1)
             {
@@ -387,7 +141,7 @@ namespace ISO20022.Internal
                 }
                 catch (Hiperspace.Meta.MetaModelException)
                 {
-                    return default;
+                    return new Key();
                 }
             }
             else
@@ -402,11 +156,11 @@ namespace ISO20022.Internal
                     }
                     catch (Hiperspace.Meta.MetaModelException)
                     {
-                        return default;
+                        return new Key();
                     }
                 }
                 else
-                    return default;
+                    return new Key();
             }
         }
 
@@ -21300,6 +21054,7 @@ namespace ISO20022.Internal
                     (42489, 42489),
                     (42491, 42491),
                     (42493, 42493),
+                    (42493, 42493),
                     (42495, 42495),
                     (42497, 42497),
                     (42499, 42499),
@@ -40352,7 +40107,6 @@ namespace ISO20022.Internal
                     (80596, 80596),
                     (80598, 80598),
                     (80600, 80600),
-                    (80602, 80602),
                     (80605, 80605),
                     (80613, 80613),
                     (80615, 80615),
@@ -40363,7 +40117,6 @@ namespace ISO20022.Internal
                     (80625, 80625),
                     (80627, 80627),
                     (80630, 80630),
-                    (80632, 80632),
                     (80635, 80635),
                     (80643, 80643),
                     (80651, 80651),
@@ -40378,7 +40131,6 @@ namespace ISO20022.Internal
                     (80684, 80684),
                     (80697, 80697),
                     (80701, 80701),
-                    (80757, 80757),
                     (999994, 999994),
                     (999995, 999995),
                     (999996, 999996),
@@ -45739,6 +45491,20 @@ namespace ISO20022.Internal
                 }
             ),
             (
+                42493,
+                new (int member, int key)[]
+                {
+                    (41215, 41215),
+                    (41289, 41289),
+                    (41407, 41407),
+                    (41611, 41611),
+                    (41783, 41783),
+                    (41793, 41793),
+                    (42079, 42079),
+                    (42463, 42463),
+                }
+            ),
+            (
                 42569,
                 new (int member, int key)[]
                 {
@@ -49323,14 +49089,6 @@ namespace ISO20022.Internal
                 }
             ),
             (
-                80602,
-                new (int member, int key)[]
-                {
-                    (1, 80605),
-                    (2, 80605),
-                }
-            ),
-            (
                 80605,
                 new (int member, int key)[]
                 {
@@ -49348,14 +49106,6 @@ namespace ISO20022.Internal
                 80630,
                 new (int member, int key)[]
                 {
-                }
-            ),
-            (
-                80632,
-                new (int member, int key)[]
-                {
-                    (1, 80635),
-                    (2, 80635),
                 }
             ),
             (
@@ -49537,194 +49287,14 @@ namespace ISO20022
             _key.HiperEdge = source.Key;
             if (source.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
         }
-        public Any(global::ISO20022.Edge_ source) : this()
-        {
-            _key.Edge_ = source?._key;
-            if (source?.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(KeyRef<global::ISO20022.Edge_.KeyType,global::ISO20022.Edge_> source) : this()
-        {
-            _key.Edge_ = source.Key;
-            if (source.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(global::ISO20022.Edges source) : this()
-        {
-            _key.Edges = source?._key;
-            if (source?.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(KeyRef<global::ISO20022.Edges.KeyType,global::ISO20022.Edges> source) : this()
-        {
-            _key.Edges = source.Key;
-            if (source.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(global::ISO20022.Edges2 source) : this()
-        {
-            _key.Edges2 = source?._key;
-            if (source?.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(KeyRef<global::ISO20022.Edges2.KeyType,global::ISO20022.Edges2> source) : this()
-        {
-            _key.Edges2 = source.Key;
-            if (source.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
         public Any(global::ISO20022.Document source) : this()
         {
-            _key.Document = source?._key;
+            _key.ISO20022Document = source?._key;
             if (source?.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
         }
         public Any(KeyRef<global::ISO20022.Document.KeyType,global::ISO20022.Document> source) : this()
         {
-            _key.Document = source.Key;
-            if (source.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(global::ISO20022.Cube.CreditTransferTransaction source) : this()
-        {
-            _key.CreditTransferTransaction = source?._key;
-            if (source?.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(KeyRef<global::ISO20022.Cube.CreditTransferTransaction.KeyType,global::ISO20022.Cube.CreditTransferTransaction> source) : this()
-        {
-            _key.CreditTransferTransaction = source.Key;
-            if (source.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(global::ISO20022.Cube.FX_Close source) : this()
-        {
-            _key.FX_Close = source?._key;
-            if (source?.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(KeyRef<global::ISO20022.Cube.FX_Close.KeyType,global::ISO20022.Cube.FX_Close> source) : this()
-        {
-            _key.FX_Close = source.Key;
-            if (source.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(global::ISO20022.Cube.CreditTransferTransaction_Cube source) : this()
-        {
-            _key.CreditTransferTransaction_Cube = source?._key;
-            if (source?.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(KeyRef<global::ISO20022.Cube.CreditTransferTransaction_Cube.KeyType,global::ISO20022.Cube.CreditTransferTransaction_Cube> source) : this()
-        {
-            _key.CreditTransferTransaction_Cube = source.Key;
-            if (source.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(global::ISO20022.Cube.CreditTransferTransaction_Fact source) : this()
-        {
-            _key.CreditTransferTransaction_Fact = source?._key;
-            if (source?.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(KeyRef<global::ISO20022.Cube.CreditTransferTransaction_Fact.KeyType,global::ISO20022.Cube.CreditTransferTransaction_Fact> source) : this()
-        {
-            _key.CreditTransferTransaction_Fact = source.Key;
-            if (source.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(global::ISO20022.Static.Bank source) : this()
-        {
-            _key.Bank = source?._key;
-            if (source?.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(KeyRef<global::ISO20022.Static.Bank.KeyType,global::ISO20022.Static.Bank> source) : this()
-        {
-            _key.Bank = source.Key;
-            if (source.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(global::ISO20022.Static.Party source) : this()
-        {
-            _key.Party = source?._key;
-            if (source?.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(KeyRef<global::ISO20022.Static.Party.KeyType,global::ISO20022.Static.Party> source) : this()
-        {
-            _key.Party = source.Key;
-            if (source.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(global::ISO20022.Static.Account source) : this()
-        {
-            _key.Account = source?._key;
-            if (source?.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(KeyRef<global::ISO20022.Static.Account.KeyType,global::ISO20022.Static.Account> source) : this()
-        {
-            _key.Account = source.Key;
-            if (source.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(global::ISO20022.Static.LegalEntity source) : this()
-        {
-            _key.LegalEntity = source?._key;
-            if (source?.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(KeyRef<global::ISO20022.Static.LegalEntity.KeyType,global::ISO20022.Static.LegalEntity> source) : this()
-        {
-            _key.LegalEntity = source.Key;
-            if (source.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(global::ISO20022.Static.Party_Dbtr source) : this()
-        {
-            _key.Party_Dbtr = source?._key;
-            if (source?.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType,global::ISO20022.Static.Party_Dbtr> source) : this()
-        {
-            _key.Party_Dbtr = source.Key;
-            if (source.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(global::ISO20022.Static.Party_UltmtDbtr source) : this()
-        {
-            _key.Party_UltmtDbtr = source?._key;
-            if (source?.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType,global::ISO20022.Static.Party_UltmtDbtr> source) : this()
-        {
-            _key.Party_UltmtDbtr = source.Key;
-            if (source.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(global::ISO20022.Static.Party_Cdtr source) : this()
-        {
-            _key.Party_Cdtr = source?._key;
-            if (source?.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType,global::ISO20022.Static.Party_Cdtr> source) : this()
-        {
-            _key.Party_Cdtr = source.Key;
-            if (source.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(global::ISO20022.Static.Party_UltmtCdtr source) : this()
-        {
-            _key.Party_UltmtCdtr = source?._key;
-            if (source?.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(KeyRef<global::ISO20022.Static.Party_UltmtCdtr.KeyType,global::ISO20022.Static.Party_UltmtCdtr> source) : this()
-        {
-            _key.Party_UltmtCdtr = source.Key;
-            if (source.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(global::ISO20022.Static.CashAccount_ChrgsAcct source) : this()
-        {
-            _key.CashAccount_ChrgsAcct = source?._key;
-            if (source?.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType,global::ISO20022.Static.CashAccount_ChrgsAcct> source) : this()
-        {
-            _key.CashAccount_ChrgsAcct = source.Key;
-            if (source.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(global::ISO20022.Static.CashAccount_CdtrAcct source) : this()
-        {
-            _key.CashAccount_CdtrAcct = source?._key;
-            if (source?.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType,global::ISO20022.Static.CashAccount_CdtrAcct> source) : this()
-        {
-            _key.CashAccount_CdtrAcct = source.Key;
-            if (source.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(global::ISO20022.Static.CashAccount_DbtrAcct source) : this()
-        {
-            _key.CashAccount_DbtrAcct = source?._key;
-            if (source?.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
-        }
-        public Any(KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType,global::ISO20022.Static.CashAccount_DbtrAcct> source) : this()
-        {
-            _key.CashAccount_DbtrAcct = source.Key;
+            _key.ISO20022Document = source.Key;
             if (source.SetSpace?.Space is not null) Bind(source.SetSpace.Space);
         }
 
@@ -49804,366 +49374,24 @@ namespace ISO20022
         {
             return item?.HiperEdge()!;
         }
-        public global::ISO20022.Edge_? Edge_() 
+        public global::ISO20022.Document? ISO20022Document() 
         {
-            if (!_key.Edge_.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Edge_.KeyType, global::ISO20022.Edge_>(_key.Edge_.Value);
-            if (_space is not null) result.Bind(_space.Edge_s);
+            if (!_key.ISO20022Document.HasValue) return null;
+            var result = new KeyRef<global::ISO20022.Document.KeyType, global::ISO20022.Document>(_key.ISO20022Document.Value);
+            if (_space is not null) result.Bind(_space.ISO20022Documents);
             return result.Value;
         }
-        public async Task<global::ISO20022.Edge_?> Edge_Async()
+        public async Task<global::ISO20022.Document?> ISO20022DocumentAsync()
         {
-            if (!_key.Edge_.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Edge_.KeyType, global::ISO20022.Edge_>(_key.Edge_.Value);
-            if (_space is not null) result.Bind(_space.Edge_s);
-            return await result.ValueAsync();
-        }
-
-        public static implicit operator global::ISO20022.Edge_(Any item)
-        {
-            return item?.Edge_()!;
-        }
-        public global::ISO20022.Edges? Edges() 
-        {
-            if (!_key.Edges.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Edges.KeyType, global::ISO20022.Edges>(_key.Edges.Value);
-            if (_space is not null) result.Bind(_space.Edgess);
-            return result.Value;
-        }
-        public async Task<global::ISO20022.Edges?> EdgesAsync()
-        {
-            if (!_key.Edges.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Edges.KeyType, global::ISO20022.Edges>(_key.Edges.Value);
-            if (_space is not null) result.Bind(_space.Edgess);
-            return await result.ValueAsync();
-        }
-
-        public static implicit operator global::ISO20022.Edges(Any item)
-        {
-            return item?.Edges()!;
-        }
-        public global::ISO20022.Edges2? Edges2() 
-        {
-            if (!_key.Edges2.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Edges2.KeyType, global::ISO20022.Edges2>(_key.Edges2.Value);
-            if (_space is not null) result.Bind(_space.Edges2s);
-            return result.Value;
-        }
-        public async Task<global::ISO20022.Edges2?> Edges2Async()
-        {
-            if (!_key.Edges2.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Edges2.KeyType, global::ISO20022.Edges2>(_key.Edges2.Value);
-            if (_space is not null) result.Bind(_space.Edges2s);
-            return await result.ValueAsync();
-        }
-
-        public static implicit operator global::ISO20022.Edges2(Any item)
-        {
-            return item?.Edges2()!;
-        }
-        public global::ISO20022.Document? Document() 
-        {
-            if (!_key.Document.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Document.KeyType, global::ISO20022.Document>(_key.Document.Value);
-            if (_space is not null) result.Bind(_space.Documents);
-            return result.Value;
-        }
-        public async Task<global::ISO20022.Document?> DocumentAsync()
-        {
-            if (!_key.Document.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Document.KeyType, global::ISO20022.Document>(_key.Document.Value);
-            if (_space is not null) result.Bind(_space.Documents);
+            if (!_key.ISO20022Document.HasValue) return null;
+            var result = new KeyRef<global::ISO20022.Document.KeyType, global::ISO20022.Document>(_key.ISO20022Document.Value);
+            if (_space is not null) result.Bind(_space.ISO20022Documents);
             return await result.ValueAsync();
         }
 
         public static implicit operator global::ISO20022.Document(Any item)
         {
-            return item?.Document()!;
-        }
-        public global::ISO20022.Cube.CreditTransferTransaction? CreditTransferTransaction() 
-        {
-            if (!_key.CreditTransferTransaction.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Cube.CreditTransferTransaction.KeyType, global::ISO20022.Cube.CreditTransferTransaction>(_key.CreditTransferTransaction.Value);
-            if (_space is not null) result.Bind(_space.CreditTransferTransactions);
-            return result.Value;
-        }
-        public async Task<global::ISO20022.Cube.CreditTransferTransaction?> CreditTransferTransactionAsync()
-        {
-            if (!_key.CreditTransferTransaction.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Cube.CreditTransferTransaction.KeyType, global::ISO20022.Cube.CreditTransferTransaction>(_key.CreditTransferTransaction.Value);
-            if (_space is not null) result.Bind(_space.CreditTransferTransactions);
-            return await result.ValueAsync();
-        }
-
-        public static implicit operator global::ISO20022.Cube.CreditTransferTransaction(Any item)
-        {
-            return item?.CreditTransferTransaction()!;
-        }
-        public global::ISO20022.Cube.FX_Close? FX_Close() 
-        {
-            if (!_key.FX_Close.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Cube.FX_Close.KeyType, global::ISO20022.Cube.FX_Close>(_key.FX_Close.Value);
-            if (_space is not null) result.Bind(_space.FX_Closes);
-            return result.Value;
-        }
-        public async Task<global::ISO20022.Cube.FX_Close?> FX_CloseAsync()
-        {
-            if (!_key.FX_Close.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Cube.FX_Close.KeyType, global::ISO20022.Cube.FX_Close>(_key.FX_Close.Value);
-            if (_space is not null) result.Bind(_space.FX_Closes);
-            return await result.ValueAsync();
-        }
-
-        public static implicit operator global::ISO20022.Cube.FX_Close(Any item)
-        {
-            return item?.FX_Close()!;
-        }
-        public global::ISO20022.Cube.CreditTransferTransaction_Cube? CreditTransferTransaction_Cube() 
-        {
-            if (!_key.CreditTransferTransaction_Cube.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Cube.CreditTransferTransaction_Cube.KeyType, global::ISO20022.Cube.CreditTransferTransaction_Cube>(_key.CreditTransferTransaction_Cube.Value);
-            if (_space is not null) result.Bind(_space.CreditTransferTransaction_Cubes);
-            return result.Value;
-        }
-        public async Task<global::ISO20022.Cube.CreditTransferTransaction_Cube?> CreditTransferTransaction_CubeAsync()
-        {
-            if (!_key.CreditTransferTransaction_Cube.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Cube.CreditTransferTransaction_Cube.KeyType, global::ISO20022.Cube.CreditTransferTransaction_Cube>(_key.CreditTransferTransaction_Cube.Value);
-            if (_space is not null) result.Bind(_space.CreditTransferTransaction_Cubes);
-            return await result.ValueAsync();
-        }
-
-        public static implicit operator global::ISO20022.Cube.CreditTransferTransaction_Cube(Any item)
-        {
-            return item?.CreditTransferTransaction_Cube()!;
-        }
-        public global::ISO20022.Cube.CreditTransferTransaction_Fact? CreditTransferTransaction_Fact() 
-        {
-            if (!_key.CreditTransferTransaction_Fact.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Cube.CreditTransferTransaction_Fact.KeyType, global::ISO20022.Cube.CreditTransferTransaction_Fact>(_key.CreditTransferTransaction_Fact.Value);
-            if (_space is not null) result.Bind(_space.CreditTransferTransaction_Facts);
-            return result.Value;
-        }
-        public async Task<global::ISO20022.Cube.CreditTransferTransaction_Fact?> CreditTransferTransaction_FactAsync()
-        {
-            if (!_key.CreditTransferTransaction_Fact.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Cube.CreditTransferTransaction_Fact.KeyType, global::ISO20022.Cube.CreditTransferTransaction_Fact>(_key.CreditTransferTransaction_Fact.Value);
-            if (_space is not null) result.Bind(_space.CreditTransferTransaction_Facts);
-            return await result.ValueAsync();
-        }
-
-        public static implicit operator global::ISO20022.Cube.CreditTransferTransaction_Fact(Any item)
-        {
-            return item?.CreditTransferTransaction_Fact()!;
-        }
-        public global::ISO20022.Static.Bank? Bank() 
-        {
-            if (!_key.Bank.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Static.Bank.KeyType, global::ISO20022.Static.Bank>(_key.Bank.Value);
-            if (_space is not null) result.Bind(_space.Banks);
-            return result.Value;
-        }
-        public async Task<global::ISO20022.Static.Bank?> BankAsync()
-        {
-            if (!_key.Bank.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Static.Bank.KeyType, global::ISO20022.Static.Bank>(_key.Bank.Value);
-            if (_space is not null) result.Bind(_space.Banks);
-            return await result.ValueAsync();
-        }
-
-        public static implicit operator global::ISO20022.Static.Bank(Any item)
-        {
-            return item?.Bank()!;
-        }
-        public global::ISO20022.Static.Party? Party() 
-        {
-            if (!_key.Party.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Static.Party.KeyType, global::ISO20022.Static.Party>(_key.Party.Value);
-            if (_space is not null) result.Bind(_space.Partys);
-            return result.Value;
-        }
-        public async Task<global::ISO20022.Static.Party?> PartyAsync()
-        {
-            if (!_key.Party.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Static.Party.KeyType, global::ISO20022.Static.Party>(_key.Party.Value);
-            if (_space is not null) result.Bind(_space.Partys);
-            return await result.ValueAsync();
-        }
-
-        public static implicit operator global::ISO20022.Static.Party(Any item)
-        {
-            return item?.Party()!;
-        }
-        public global::ISO20022.Static.Account? Account() 
-        {
-            if (!_key.Account.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Static.Account.KeyType, global::ISO20022.Static.Account>(_key.Account.Value);
-            if (_space is not null) result.Bind(_space.Accounts);
-            return result.Value;
-        }
-        public async Task<global::ISO20022.Static.Account?> AccountAsync()
-        {
-            if (!_key.Account.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Static.Account.KeyType, global::ISO20022.Static.Account>(_key.Account.Value);
-            if (_space is not null) result.Bind(_space.Accounts);
-            return await result.ValueAsync();
-        }
-
-        public static implicit operator global::ISO20022.Static.Account(Any item)
-        {
-            return item?.Account()!;
-        }
-        public global::ISO20022.Static.LegalEntity? LegalEntity() 
-        {
-            if (!_key.LegalEntity.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Static.LegalEntity.KeyType, global::ISO20022.Static.LegalEntity>(_key.LegalEntity.Value);
-            if (_space is not null) result.Bind(_space.LegalEntitys);
-            return result.Value;
-        }
-        public async Task<global::ISO20022.Static.LegalEntity?> LegalEntityAsync()
-        {
-            if (!_key.LegalEntity.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Static.LegalEntity.KeyType, global::ISO20022.Static.LegalEntity>(_key.LegalEntity.Value);
-            if (_space is not null) result.Bind(_space.LegalEntitys);
-            return await result.ValueAsync();
-        }
-
-        public static implicit operator global::ISO20022.Static.LegalEntity(Any item)
-        {
-            return item?.LegalEntity()!;
-        }
-        public global::ISO20022.Static.Party_Dbtr? Party_Dbtr() 
-        {
-            if (!_key.Party_Dbtr.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr>(_key.Party_Dbtr.Value);
-            if (_space is not null) result.Bind(_space.Party_Dbtrs);
-            return result.Value;
-        }
-        public async Task<global::ISO20022.Static.Party_Dbtr?> Party_DbtrAsync()
-        {
-            if (!_key.Party_Dbtr.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Static.Party_Dbtr.KeyType, global::ISO20022.Static.Party_Dbtr>(_key.Party_Dbtr.Value);
-            if (_space is not null) result.Bind(_space.Party_Dbtrs);
-            return await result.ValueAsync();
-        }
-
-        public static implicit operator global::ISO20022.Static.Party_Dbtr(Any item)
-        {
-            return item?.Party_Dbtr()!;
-        }
-        public global::ISO20022.Static.Party_UltmtDbtr? Party_UltmtDbtr() 
-        {
-            if (!_key.Party_UltmtDbtr.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr>(_key.Party_UltmtDbtr.Value);
-            if (_space is not null) result.Bind(_space.Party_UltmtDbtrs);
-            return result.Value;
-        }
-        public async Task<global::ISO20022.Static.Party_UltmtDbtr?> Party_UltmtDbtrAsync()
-        {
-            if (!_key.Party_UltmtDbtr.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Static.Party_UltmtDbtr.KeyType, global::ISO20022.Static.Party_UltmtDbtr>(_key.Party_UltmtDbtr.Value);
-            if (_space is not null) result.Bind(_space.Party_UltmtDbtrs);
-            return await result.ValueAsync();
-        }
-
-        public static implicit operator global::ISO20022.Static.Party_UltmtDbtr(Any item)
-        {
-            return item?.Party_UltmtDbtr()!;
-        }
-        public global::ISO20022.Static.Party_Cdtr? Party_Cdtr() 
-        {
-            if (!_key.Party_Cdtr.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr>(_key.Party_Cdtr.Value);
-            if (_space is not null) result.Bind(_space.Party_Cdtrs);
-            return result.Value;
-        }
-        public async Task<global::ISO20022.Static.Party_Cdtr?> Party_CdtrAsync()
-        {
-            if (!_key.Party_Cdtr.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Static.Party_Cdtr.KeyType, global::ISO20022.Static.Party_Cdtr>(_key.Party_Cdtr.Value);
-            if (_space is not null) result.Bind(_space.Party_Cdtrs);
-            return await result.ValueAsync();
-        }
-
-        public static implicit operator global::ISO20022.Static.Party_Cdtr(Any item)
-        {
-            return item?.Party_Cdtr()!;
-        }
-        public global::ISO20022.Static.Party_UltmtCdtr? Party_UltmtCdtr() 
-        {
-            if (!_key.Party_UltmtCdtr.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Static.Party_UltmtCdtr.KeyType, global::ISO20022.Static.Party_UltmtCdtr>(_key.Party_UltmtCdtr.Value);
-            if (_space is not null) result.Bind(_space.Party_UltmtCdtrs);
-            return result.Value;
-        }
-        public async Task<global::ISO20022.Static.Party_UltmtCdtr?> Party_UltmtCdtrAsync()
-        {
-            if (!_key.Party_UltmtCdtr.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Static.Party_UltmtCdtr.KeyType, global::ISO20022.Static.Party_UltmtCdtr>(_key.Party_UltmtCdtr.Value);
-            if (_space is not null) result.Bind(_space.Party_UltmtCdtrs);
-            return await result.ValueAsync();
-        }
-
-        public static implicit operator global::ISO20022.Static.Party_UltmtCdtr(Any item)
-        {
-            return item?.Party_UltmtCdtr()!;
-        }
-        public global::ISO20022.Static.CashAccount_ChrgsAcct? CashAccount_ChrgsAcct() 
-        {
-            if (!_key.CashAccount_ChrgsAcct.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct>(_key.CashAccount_ChrgsAcct.Value);
-            if (_space is not null) result.Bind(_space.CashAccount_ChrgsAccts);
-            return result.Value;
-        }
-        public async Task<global::ISO20022.Static.CashAccount_ChrgsAcct?> CashAccount_ChrgsAcctAsync()
-        {
-            if (!_key.CashAccount_ChrgsAcct.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Static.CashAccount_ChrgsAcct.KeyType, global::ISO20022.Static.CashAccount_ChrgsAcct>(_key.CashAccount_ChrgsAcct.Value);
-            if (_space is not null) result.Bind(_space.CashAccount_ChrgsAccts);
-            return await result.ValueAsync();
-        }
-
-        public static implicit operator global::ISO20022.Static.CashAccount_ChrgsAcct(Any item)
-        {
-            return item?.CashAccount_ChrgsAcct()!;
-        }
-        public global::ISO20022.Static.CashAccount_CdtrAcct? CashAccount_CdtrAcct() 
-        {
-            if (!_key.CashAccount_CdtrAcct.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct>(_key.CashAccount_CdtrAcct.Value);
-            if (_space is not null) result.Bind(_space.CashAccount_CdtrAccts);
-            return result.Value;
-        }
-        public async Task<global::ISO20022.Static.CashAccount_CdtrAcct?> CashAccount_CdtrAcctAsync()
-        {
-            if (!_key.CashAccount_CdtrAcct.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Static.CashAccount_CdtrAcct.KeyType, global::ISO20022.Static.CashAccount_CdtrAcct>(_key.CashAccount_CdtrAcct.Value);
-            if (_space is not null) result.Bind(_space.CashAccount_CdtrAccts);
-            return await result.ValueAsync();
-        }
-
-        public static implicit operator global::ISO20022.Static.CashAccount_CdtrAcct(Any item)
-        {
-            return item?.CashAccount_CdtrAcct()!;
-        }
-        public global::ISO20022.Static.CashAccount_DbtrAcct? CashAccount_DbtrAcct() 
-        {
-            if (!_key.CashAccount_DbtrAcct.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct>(_key.CashAccount_DbtrAcct.Value);
-            if (_space is not null) result.Bind(_space.CashAccount_DbtrAccts);
-            return result.Value;
-        }
-        public async Task<global::ISO20022.Static.CashAccount_DbtrAcct?> CashAccount_DbtrAcctAsync()
-        {
-            if (!_key.CashAccount_DbtrAcct.HasValue) return null;
-            var result = new KeyRef<global::ISO20022.Static.CashAccount_DbtrAcct.KeyType, global::ISO20022.Static.CashAccount_DbtrAcct>(_key.CashAccount_DbtrAcct.Value);
-            if (_space is not null) result.Bind(_space.CashAccount_DbtrAccts);
-            return await result.ValueAsync();
-        }
-
-        public static implicit operator global::ISO20022.Static.CashAccount_DbtrAcct(Any item)
-        {
-            return item?.CashAccount_DbtrAcct()!;
+            return item?.ISO20022Document()!;
         }
 
         public static bool operator ==(Any? left, Any? right)
@@ -50219,25 +49447,7 @@ namespace ISO20022
             if (_key.Edge.HasValue && other is not null && other._key.Edge.HasValue) return _key.Edge.Value.CompareTo(other._key.Edge.Value);
             if (_key.VectorNode.HasValue && other is not null && other._key.VectorNode.HasValue) return _key.VectorNode.Value.CompareTo(other._key.VectorNode.Value);
             if (_key.HiperEdge.HasValue && other is not null && other._key.HiperEdge.HasValue) return _key.HiperEdge.Value.CompareTo(other._key.HiperEdge.Value);
-            if (_key.Edge_.HasValue && other is not null && other._key.Edge_.HasValue) return _key.Edge_.Value.CompareTo(other._key.Edge_.Value);
-            if (_key.Edges.HasValue && other is not null && other._key.Edges.HasValue) return _key.Edges.Value.CompareTo(other._key.Edges.Value);
-            if (_key.Edges2.HasValue && other is not null && other._key.Edges2.HasValue) return _key.Edges2.Value.CompareTo(other._key.Edges2.Value);
-            if (_key.Document.HasValue && other is not null && other._key.Document.HasValue) return _key.Document.Value.CompareTo(other._key.Document.Value);
-            if (_key.CreditTransferTransaction.HasValue && other is not null && other._key.CreditTransferTransaction.HasValue) return _key.CreditTransferTransaction.Value.CompareTo(other._key.CreditTransferTransaction.Value);
-            if (_key.FX_Close.HasValue && other is not null && other._key.FX_Close.HasValue) return _key.FX_Close.Value.CompareTo(other._key.FX_Close.Value);
-            if (_key.CreditTransferTransaction_Cube.HasValue && other is not null && other._key.CreditTransferTransaction_Cube.HasValue) return _key.CreditTransferTransaction_Cube.Value.CompareTo(other._key.CreditTransferTransaction_Cube.Value);
-            if (_key.CreditTransferTransaction_Fact.HasValue && other is not null && other._key.CreditTransferTransaction_Fact.HasValue) return _key.CreditTransferTransaction_Fact.Value.CompareTo(other._key.CreditTransferTransaction_Fact.Value);
-            if (_key.Bank.HasValue && other is not null && other._key.Bank.HasValue) return _key.Bank.Value.CompareTo(other._key.Bank.Value);
-            if (_key.Party.HasValue && other is not null && other._key.Party.HasValue) return _key.Party.Value.CompareTo(other._key.Party.Value);
-            if (_key.Account.HasValue && other is not null && other._key.Account.HasValue) return _key.Account.Value.CompareTo(other._key.Account.Value);
-            if (_key.LegalEntity.HasValue && other is not null && other._key.LegalEntity.HasValue) return _key.LegalEntity.Value.CompareTo(other._key.LegalEntity.Value);
-            if (_key.Party_Dbtr.HasValue && other is not null && other._key.Party_Dbtr.HasValue) return _key.Party_Dbtr.Value.CompareTo(other._key.Party_Dbtr.Value);
-            if (_key.Party_UltmtDbtr.HasValue && other is not null && other._key.Party_UltmtDbtr.HasValue) return _key.Party_UltmtDbtr.Value.CompareTo(other._key.Party_UltmtDbtr.Value);
-            if (_key.Party_Cdtr.HasValue && other is not null && other._key.Party_Cdtr.HasValue) return _key.Party_Cdtr.Value.CompareTo(other._key.Party_Cdtr.Value);
-            if (_key.Party_UltmtCdtr.HasValue && other is not null && other._key.Party_UltmtCdtr.HasValue) return _key.Party_UltmtCdtr.Value.CompareTo(other._key.Party_UltmtCdtr.Value);
-            if (_key.CashAccount_ChrgsAcct.HasValue && other is not null && other._key.CashAccount_ChrgsAcct.HasValue) return _key.CashAccount_ChrgsAcct.Value.CompareTo(other._key.CashAccount_ChrgsAcct.Value);
-            if (_key.CashAccount_CdtrAcct.HasValue && other is not null && other._key.CashAccount_CdtrAcct.HasValue) return _key.CashAccount_CdtrAcct.Value.CompareTo(other._key.CashAccount_CdtrAcct.Value);
-            if (_key.CashAccount_DbtrAcct.HasValue && other is not null && other._key.CashAccount_DbtrAcct.HasValue) return _key.CashAccount_DbtrAcct.Value.CompareTo(other._key.CashAccount_DbtrAcct.Value);
+            if (_key.ISO20022Document.HasValue && other is not null && other._key.ISO20022Document.HasValue) return _key.ISO20022Document.Value.CompareTo(other._key.ISO20022Document.Value);
             throw new ArgumentException("objects cannot be compared if they are of different types");
         }
 
@@ -50255,25 +49465,7 @@ namespace ISO20022
             if (_key.Edge.HasValue && other is not null && other._key.Edge.HasValue) return _key.Edge.Value.Equals(other._key.Edge.Value);
             if (_key.VectorNode.HasValue && other is not null && other._key.VectorNode.HasValue) return _key.VectorNode.Value.Equals(other._key.VectorNode.Value);
             if (_key.HiperEdge.HasValue && other is not null && other._key.HiperEdge.HasValue) return _key.HiperEdge.Value.Equals(other._key.HiperEdge.Value);
-            if (_key.Edge_.HasValue && other is not null && other._key.Edge_.HasValue) return _key.Edge_.Value.Equals(other._key.Edge_.Value);
-            if (_key.Edges.HasValue && other is not null && other._key.Edges.HasValue) return _key.Edges.Value.Equals(other._key.Edges.Value);
-            if (_key.Edges2.HasValue && other is not null && other._key.Edges2.HasValue) return _key.Edges2.Value.Equals(other._key.Edges2.Value);
-            if (_key.Document.HasValue && other is not null && other._key.Document.HasValue) return _key.Document.Value.Equals(other._key.Document.Value);
-            if (_key.CreditTransferTransaction.HasValue && other is not null && other._key.CreditTransferTransaction.HasValue) return _key.CreditTransferTransaction.Value.Equals(other._key.CreditTransferTransaction.Value);
-            if (_key.FX_Close.HasValue && other is not null && other._key.FX_Close.HasValue) return _key.FX_Close.Value.Equals(other._key.FX_Close.Value);
-            if (_key.CreditTransferTransaction_Cube.HasValue && other is not null && other._key.CreditTransferTransaction_Cube.HasValue) return _key.CreditTransferTransaction_Cube.Value.Equals(other._key.CreditTransferTransaction_Cube.Value);
-            if (_key.CreditTransferTransaction_Fact.HasValue && other is not null && other._key.CreditTransferTransaction_Fact.HasValue) return _key.CreditTransferTransaction_Fact.Value.Equals(other._key.CreditTransferTransaction_Fact.Value);
-            if (_key.Bank.HasValue && other is not null && other._key.Bank.HasValue) return _key.Bank.Value.Equals(other._key.Bank.Value);
-            if (_key.Party.HasValue && other is not null && other._key.Party.HasValue) return _key.Party.Value.Equals(other._key.Party.Value);
-            if (_key.Account.HasValue && other is not null && other._key.Account.HasValue) return _key.Account.Value.Equals(other._key.Account.Value);
-            if (_key.LegalEntity.HasValue && other is not null && other._key.LegalEntity.HasValue) return _key.LegalEntity.Value.Equals(other._key.LegalEntity.Value);
-            if (_key.Party_Dbtr.HasValue && other is not null && other._key.Party_Dbtr.HasValue) return _key.Party_Dbtr.Value.Equals(other._key.Party_Dbtr.Value);
-            if (_key.Party_UltmtDbtr.HasValue && other is not null && other._key.Party_UltmtDbtr.HasValue) return _key.Party_UltmtDbtr.Value.Equals(other._key.Party_UltmtDbtr.Value);
-            if (_key.Party_Cdtr.HasValue && other is not null && other._key.Party_Cdtr.HasValue) return _key.Party_Cdtr.Value.Equals(other._key.Party_Cdtr.Value);
-            if (_key.Party_UltmtCdtr.HasValue && other is not null && other._key.Party_UltmtCdtr.HasValue) return _key.Party_UltmtCdtr.Value.Equals(other._key.Party_UltmtCdtr.Value);
-            if (_key.CashAccount_ChrgsAcct.HasValue && other is not null && other._key.CashAccount_ChrgsAcct.HasValue) return _key.CashAccount_ChrgsAcct.Value.Equals(other._key.CashAccount_ChrgsAcct.Value);
-            if (_key.CashAccount_CdtrAcct.HasValue && other is not null && other._key.CashAccount_CdtrAcct.HasValue) return _key.CashAccount_CdtrAcct.Value.Equals(other._key.CashAccount_CdtrAcct.Value);
-            if (_key.CashAccount_DbtrAcct.HasValue && other is not null && other._key.CashAccount_DbtrAcct.HasValue) return _key.CashAccount_DbtrAcct.Value.Equals(other._key.CashAccount_DbtrAcct.Value);
+            if (_key.ISO20022Document.HasValue && other is not null && other._key.ISO20022Document.HasValue) return _key.ISO20022Document.Value.Equals(other._key.ISO20022Document.Value);
             return false;
         }
 
@@ -50284,25 +49476,7 @@ namespace ISO20022
             if (_key.Edge.HasValue) return typeof(Edge);
             if (_key.VectorNode.HasValue) return typeof(VectorNode);
             if (_key.HiperEdge.HasValue) return typeof(global::Graph.HiperEdge);
-            if (_key.Edge_.HasValue) return typeof(global::ISO20022.Edge_);
-            if (_key.Edges.HasValue) return typeof(global::ISO20022.Edges);
-            if (_key.Edges2.HasValue) return typeof(global::ISO20022.Edges2);
-            if (_key.Document.HasValue) return typeof(global::ISO20022.Document);
-            if (_key.CreditTransferTransaction.HasValue) return typeof(global::ISO20022.Cube.CreditTransferTransaction);
-            if (_key.FX_Close.HasValue) return typeof(global::ISO20022.Cube.FX_Close);
-            if (_key.CreditTransferTransaction_Cube.HasValue) return typeof(global::ISO20022.Cube.CreditTransferTransaction_Cube);
-            if (_key.CreditTransferTransaction_Fact.HasValue) return typeof(global::ISO20022.Cube.CreditTransferTransaction_Fact);
-            if (_key.Bank.HasValue) return typeof(global::ISO20022.Static.Bank);
-            if (_key.Party.HasValue) return typeof(global::ISO20022.Static.Party);
-            if (_key.Account.HasValue) return typeof(global::ISO20022.Static.Account);
-            if (_key.LegalEntity.HasValue) return typeof(global::ISO20022.Static.LegalEntity);
-            if (_key.Party_Dbtr.HasValue) return typeof(global::ISO20022.Static.Party_Dbtr);
-            if (_key.Party_UltmtDbtr.HasValue) return typeof(global::ISO20022.Static.Party_UltmtDbtr);
-            if (_key.Party_Cdtr.HasValue) return typeof(global::ISO20022.Static.Party_Cdtr);
-            if (_key.Party_UltmtCdtr.HasValue) return typeof(global::ISO20022.Static.Party_UltmtCdtr);
-            if (_key.CashAccount_ChrgsAcct.HasValue) return typeof(global::ISO20022.Static.CashAccount_ChrgsAcct);
-            if (_key.CashAccount_CdtrAcct.HasValue) return typeof(global::ISO20022.Static.CashAccount_CdtrAcct);
-            if (_key.CashAccount_DbtrAcct.HasValue) return typeof(global::ISO20022.Static.CashAccount_DbtrAcct);
+            if (_key.ISO20022Document.HasValue) return typeof(global::ISO20022.Document);
             return typeof(Any);
         }
         public bool Is<T>() where T : Element<T>, new()
@@ -50317,25 +49491,7 @@ namespace ISO20022
             if (_key.Edge.HasValue && typeof(T) == typeof(Edge)) return Edge() as T;
             if (_key.VectorNode.HasValue && typeof(T) == typeof(VectorNode)) return VectorNode() as T;
             if (_key.HiperEdge.HasValue && typeof(T) == typeof(global::Graph.HiperEdge)) return HiperEdge() as T;
-            if (_key.Edge_.HasValue && typeof(T) == typeof(global::ISO20022.Edge_)) return Edge_() as T;
-            if (_key.Edges.HasValue && typeof(T) == typeof(global::ISO20022.Edges)) return Edges() as T;
-            if (_key.Edges2.HasValue && typeof(T) == typeof(global::ISO20022.Edges2)) return Edges2() as T;
-            if (_key.Document.HasValue && typeof(T) == typeof(global::ISO20022.Document)) return Document() as T;
-            if (_key.CreditTransferTransaction.HasValue && typeof(T) == typeof(global::ISO20022.Cube.CreditTransferTransaction)) return CreditTransferTransaction() as T;
-            if (_key.FX_Close.HasValue && typeof(T) == typeof(global::ISO20022.Cube.FX_Close)) return FX_Close() as T;
-            if (_key.CreditTransferTransaction_Cube.HasValue && typeof(T) == typeof(global::ISO20022.Cube.CreditTransferTransaction_Cube)) return CreditTransferTransaction_Cube() as T;
-            if (_key.CreditTransferTransaction_Fact.HasValue && typeof(T) == typeof(global::ISO20022.Cube.CreditTransferTransaction_Fact)) return CreditTransferTransaction_Fact() as T;
-            if (_key.Bank.HasValue && typeof(T) == typeof(global::ISO20022.Static.Bank)) return Bank() as T;
-            if (_key.Party.HasValue && typeof(T) == typeof(global::ISO20022.Static.Party)) return Party() as T;
-            if (_key.Account.HasValue && typeof(T) == typeof(global::ISO20022.Static.Account)) return Account() as T;
-            if (_key.LegalEntity.HasValue && typeof(T) == typeof(global::ISO20022.Static.LegalEntity)) return LegalEntity() as T;
-            if (_key.Party_Dbtr.HasValue && typeof(T) == typeof(global::ISO20022.Static.Party_Dbtr)) return Party_Dbtr() as T;
-            if (_key.Party_UltmtDbtr.HasValue && typeof(T) == typeof(global::ISO20022.Static.Party_UltmtDbtr)) return Party_UltmtDbtr() as T;
-            if (_key.Party_Cdtr.HasValue && typeof(T) == typeof(global::ISO20022.Static.Party_Cdtr)) return Party_Cdtr() as T;
-            if (_key.Party_UltmtCdtr.HasValue && typeof(T) == typeof(global::ISO20022.Static.Party_UltmtCdtr)) return Party_UltmtCdtr() as T;
-            if (_key.CashAccount_ChrgsAcct.HasValue && typeof(T) == typeof(global::ISO20022.Static.CashAccount_ChrgsAcct)) return CashAccount_ChrgsAcct() as T;
-            if (_key.CashAccount_CdtrAcct.HasValue && typeof(T) == typeof(global::ISO20022.Static.CashAccount_CdtrAcct)) return CashAccount_CdtrAcct() as T;
-            if (_key.CashAccount_DbtrAcct.HasValue && typeof(T) == typeof(global::ISO20022.Static.CashAccount_DbtrAcct)) return CashAccount_DbtrAcct() as T;
+            if (_key.ISO20022Document.HasValue && typeof(T) == typeof(global::ISO20022.Document)) return ISO20022Document() as T;
             return (T?)null;
         }
 #pragma warning disable CS1998 // creates warning if there are no stored items
@@ -50346,25 +49502,7 @@ namespace ISO20022
             if (_key.Edge.HasValue && typeof(T) == typeof(Edge)) return await EdgeAsync() as T;
             if (_key.VectorNode.HasValue && typeof(T) == typeof(VectorNode)) return await VectorNodeAsync() as T;
             if (_key.HiperEdge.HasValue && typeof(T) == typeof(global::Graph.HiperEdge)) return await HiperEdgeAsync() as T;
-            if (_key.Edge_.HasValue && typeof(T) == typeof(global::ISO20022.Edge_)) return await Edge_Async() as T;
-            if (_key.Edges.HasValue && typeof(T) == typeof(global::ISO20022.Edges)) return await EdgesAsync() as T;
-            if (_key.Edges2.HasValue && typeof(T) == typeof(global::ISO20022.Edges2)) return await Edges2Async() as T;
-            if (_key.Document.HasValue && typeof(T) == typeof(global::ISO20022.Document)) return await DocumentAsync() as T;
-            if (_key.CreditTransferTransaction.HasValue && typeof(T) == typeof(global::ISO20022.Cube.CreditTransferTransaction)) return await CreditTransferTransactionAsync() as T;
-            if (_key.FX_Close.HasValue && typeof(T) == typeof(global::ISO20022.Cube.FX_Close)) return await FX_CloseAsync() as T;
-            if (_key.CreditTransferTransaction_Cube.HasValue && typeof(T) == typeof(global::ISO20022.Cube.CreditTransferTransaction_Cube)) return await CreditTransferTransaction_CubeAsync() as T;
-            if (_key.CreditTransferTransaction_Fact.HasValue && typeof(T) == typeof(global::ISO20022.Cube.CreditTransferTransaction_Fact)) return await CreditTransferTransaction_FactAsync() as T;
-            if (_key.Bank.HasValue && typeof(T) == typeof(global::ISO20022.Static.Bank)) return await BankAsync() as T;
-            if (_key.Party.HasValue && typeof(T) == typeof(global::ISO20022.Static.Party)) return await PartyAsync() as T;
-            if (_key.Account.HasValue && typeof(T) == typeof(global::ISO20022.Static.Account)) return await AccountAsync() as T;
-            if (_key.LegalEntity.HasValue && typeof(T) == typeof(global::ISO20022.Static.LegalEntity)) return await LegalEntityAsync() as T;
-            if (_key.Party_Dbtr.HasValue && typeof(T) == typeof(global::ISO20022.Static.Party_Dbtr)) return await Party_DbtrAsync() as T;
-            if (_key.Party_UltmtDbtr.HasValue && typeof(T) == typeof(global::ISO20022.Static.Party_UltmtDbtr)) return await Party_UltmtDbtrAsync() as T;
-            if (_key.Party_Cdtr.HasValue && typeof(T) == typeof(global::ISO20022.Static.Party_Cdtr)) return await Party_CdtrAsync() as T;
-            if (_key.Party_UltmtCdtr.HasValue && typeof(T) == typeof(global::ISO20022.Static.Party_UltmtCdtr)) return await Party_UltmtCdtrAsync() as T;
-            if (_key.CashAccount_ChrgsAcct.HasValue && typeof(T) == typeof(global::ISO20022.Static.CashAccount_ChrgsAcct)) return await CashAccount_ChrgsAcctAsync() as T;
-            if (_key.CashAccount_CdtrAcct.HasValue && typeof(T) == typeof(global::ISO20022.Static.CashAccount_CdtrAcct)) return await CashAccount_CdtrAcctAsync() as T;
-            if (_key.CashAccount_DbtrAcct.HasValue && typeof(T) == typeof(global::ISO20022.Static.CashAccount_DbtrAcct)) return await CashAccount_DbtrAcctAsync() as T;
+            if (_key.ISO20022Document.HasValue && typeof(T) == typeof(global::ISO20022.Document)) return await ISO20022DocumentAsync() as T;
             return (T?)null;
         }
 #pragma warning restore CS1998 
@@ -50377,25 +49515,7 @@ namespace ISO20022
             hc.Add(_key.Edge);
             hc.Add(_key.VectorNode);
             hc.Add(_key.HiperEdge);
-            hc.Add(_key.Edge_);
-            hc.Add(_key.Edges);
-            hc.Add(_key.Edges2);
-            hc.Add(_key.Document);
-            hc.Add(_key.CreditTransferTransaction);
-            hc.Add(_key.FX_Close);
-            hc.Add(_key.CreditTransferTransaction_Cube);
-            hc.Add(_key.CreditTransferTransaction_Fact);
-            hc.Add(_key.Bank);
-            hc.Add(_key.Party);
-            hc.Add(_key.Account);
-            hc.Add(_key.LegalEntity);
-            hc.Add(_key.Party_Dbtr);
-            hc.Add(_key.Party_UltmtDbtr);
-            hc.Add(_key.Party_Cdtr);
-            hc.Add(_key.Party_UltmtCdtr);
-            hc.Add(_key.CashAccount_ChrgsAcct);
-            hc.Add(_key.CashAccount_CdtrAcct);
-            hc.Add(_key.CashAccount_DbtrAcct);
+            hc.Add(_key.ISO20022Document);
 
             return hc.ToHashCode();
         }

@@ -1,12 +1,12 @@
 # cafc-physical
 ```mermaid
 classDiagram
-    class ISO20022.Document {
+    class ISO20022.Cafc.Document {
         # FeeColltnInitn  : ISO20022.Cafc001001.FeeCollectionInitiationV03
         # FeeColltnRspn  : ISO20022.Cafc002001.FeeCollectionResponseV03
     }
-    ISO20022.Document --> ISO20022.Cafc001001.FeeCollectionInitiationV03
-    ISO20022.Document --> ISO20022.Cafc002001.FeeCollectionResponseV03
+    ISO20022.Cafc.Document --> ISO20022.Cafc001001.FeeCollectionInitiationV03
+    ISO20022.Cafc.Document --> ISO20022.Cafc002001.FeeCollectionResponseV03
 ```
 > The tables below contain descriptions of the members of each Element. 
 > The first column indicates the type of the member:
@@ -17,7 +17,7 @@ classDiagram
 
 ---
 
-## EntityImpl ISO20022.Document
+## EntityImpl ISO20022.Cafc.Document
 
 
 | |Name|Type|*|@|=|

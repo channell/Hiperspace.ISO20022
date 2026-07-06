@@ -1,7 +1,7 @@
 # pain-physical
 ```mermaid
 classDiagram
-    class ISO20022.Document {
+    class ISO20022.Pain.Document {
         # CstmrCdtTrfInitn  : ISO20022.Pain001001.CustomerCreditTransferInitiationV12
         # CstmrPmtStsRpt  : ISO20022.Pain002001.CustomerPaymentStatusReportV14
         # CstmrPmtRvsl  : ISO20022.Pain007001.CustomerPaymentReversalV12
@@ -15,18 +15,18 @@ classDiagram
         # MndtCpyReq  : ISO20022.Pain017001.MandateCopyRequestV04
         # MndtSspnsnReq  : ISO20022.Pain018001.MandateSuspensionRequestV04
     }
-    ISO20022.Document --> ISO20022.Pain001001.CustomerCreditTransferInitiationV12
-    ISO20022.Document --> ISO20022.Pain002001.CustomerPaymentStatusReportV14
-    ISO20022.Document --> ISO20022.Pain007001.CustomerPaymentReversalV12
-    ISO20022.Document --> ISO20022.Pain008001.CustomerDirectDebitInitiationV11
-    ISO20022.Document --> ISO20022.Pain009001.MandateInitiationRequestV08
-    ISO20022.Document --> ISO20022.Pain010001.MandateAmendmentRequestV08
-    ISO20022.Document --> ISO20022.Pain011001.MandateCancellationRequestV08
-    ISO20022.Document --> ISO20022.Pain012001.MandateAcceptanceReportV08
-    ISO20022.Document --> ISO20022.Pain013001.CreditorPaymentActivationRequestV11
-    ISO20022.Document --> ISO20022.Pain014001.CreditorPaymentActivationRequestStatusReportV11
-    ISO20022.Document --> ISO20022.Pain017001.MandateCopyRequestV04
-    ISO20022.Document --> ISO20022.Pain018001.MandateSuspensionRequestV04
+    ISO20022.Pain.Document --> ISO20022.Pain001001.CustomerCreditTransferInitiationV12
+    ISO20022.Pain.Document --> ISO20022.Pain002001.CustomerPaymentStatusReportV14
+    ISO20022.Pain.Document --> ISO20022.Pain007001.CustomerPaymentReversalV12
+    ISO20022.Pain.Document --> ISO20022.Pain008001.CustomerDirectDebitInitiationV11
+    ISO20022.Pain.Document --> ISO20022.Pain009001.MandateInitiationRequestV08
+    ISO20022.Pain.Document --> ISO20022.Pain010001.MandateAmendmentRequestV08
+    ISO20022.Pain.Document --> ISO20022.Pain011001.MandateCancellationRequestV08
+    ISO20022.Pain.Document --> ISO20022.Pain012001.MandateAcceptanceReportV08
+    ISO20022.Pain.Document --> ISO20022.Pain013001.CreditorPaymentActivationRequestV11
+    ISO20022.Pain.Document --> ISO20022.Pain014001.CreditorPaymentActivationRequestStatusReportV11
+    ISO20022.Pain.Document --> ISO20022.Pain017001.MandateCopyRequestV04
+    ISO20022.Pain.Document --> ISO20022.Pain018001.MandateSuspensionRequestV04
 ```
 > The tables below contain descriptions of the members of each Element. 
 > The first column indicates the type of the member:
@@ -37,7 +37,7 @@ classDiagram
 
 ---
 
-## EntityImpl ISO20022.Document
+## EntityImpl ISO20022.Pain.Document
 
 
 | |Name|Type|*|@|=|

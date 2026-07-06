@@ -1,7 +1,7 @@
 # tsin-physical
 ```mermaid
 classDiagram
-    class ISO20022.Document {
+    class ISO20022.Tsin.Document {
         # InvcFincgReq  : ISO20022.Tsin001001.InvoiceFinancingRequestV01
         # InvcFincgReqSts  : ISO20022.Tsin002001.InvoiceFinancingRequestStatusV01
         # InvcFincgCxlReq  : ISO20022.Tsin003001.InvoiceFinancingCancellationRequestV01
@@ -15,18 +15,18 @@ classDiagram
         # PtyRegnAndGrntAck  : ISO20022.Tsin012001.PartyRegistrationAndGuaranteeAcknowledgementV01
         # InvcAssgnmtAck  : ISO20022.Tsin013001.InvoiceAssignmentAcknowledgementV01
     }
-    ISO20022.Document --> ISO20022.Tsin001001.InvoiceFinancingRequestV01
-    ISO20022.Document --> ISO20022.Tsin002001.InvoiceFinancingRequestStatusV01
-    ISO20022.Document --> ISO20022.Tsin003001.InvoiceFinancingCancellationRequestV01
-    ISO20022.Document --> ISO20022.Tsin005001.UndertakingApplicationV01
-    ISO20022.Document --> ISO20022.Tsin006001.InvoiceAssignmentRequestV01
-    ISO20022.Document --> ISO20022.Tsin007001.InvoiceAssignmentStatusV01
-    ISO20022.Document --> ISO20022.Tsin008001.InvoiceAssignmentNotificationV01
-    ISO20022.Document --> ISO20022.Tsin009001.PartyRegistrationAndGuaranteeRequestV01
-    ISO20022.Document --> ISO20022.Tsin010001.PartyRegistrationAndGuaranteeStatusV01
-    ISO20022.Document --> ISO20022.Tsin011001.PartyRegistrationAndGuaranteeNotificationV01
-    ISO20022.Document --> ISO20022.Tsin012001.PartyRegistrationAndGuaranteeAcknowledgementV01
-    ISO20022.Document --> ISO20022.Tsin013001.InvoiceAssignmentAcknowledgementV01
+    ISO20022.Tsin.Document --> ISO20022.Tsin001001.InvoiceFinancingRequestV01
+    ISO20022.Tsin.Document --> ISO20022.Tsin002001.InvoiceFinancingRequestStatusV01
+    ISO20022.Tsin.Document --> ISO20022.Tsin003001.InvoiceFinancingCancellationRequestV01
+    ISO20022.Tsin.Document --> ISO20022.Tsin005001.UndertakingApplicationV01
+    ISO20022.Tsin.Document --> ISO20022.Tsin006001.InvoiceAssignmentRequestV01
+    ISO20022.Tsin.Document --> ISO20022.Tsin007001.InvoiceAssignmentStatusV01
+    ISO20022.Tsin.Document --> ISO20022.Tsin008001.InvoiceAssignmentNotificationV01
+    ISO20022.Tsin.Document --> ISO20022.Tsin009001.PartyRegistrationAndGuaranteeRequestV01
+    ISO20022.Tsin.Document --> ISO20022.Tsin010001.PartyRegistrationAndGuaranteeStatusV01
+    ISO20022.Tsin.Document --> ISO20022.Tsin011001.PartyRegistrationAndGuaranteeNotificationV01
+    ISO20022.Tsin.Document --> ISO20022.Tsin012001.PartyRegistrationAndGuaranteeAcknowledgementV01
+    ISO20022.Tsin.Document --> ISO20022.Tsin013001.InvoiceAssignmentAcknowledgementV01
 ```
 > The tables below contain descriptions of the members of each Element. 
 > The first column indicates the type of the member:
@@ -37,7 +37,7 @@ classDiagram
 
 ---
 
-## EntityImpl ISO20022.Document
+## EntityImpl ISO20022.Tsin.Document
 
 
 | |Name|Type|*|@|=|

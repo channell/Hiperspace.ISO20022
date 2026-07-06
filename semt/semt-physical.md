@@ -1,7 +1,7 @@
 # semt-physical
 ```mermaid
 classDiagram
-    class ISO20022.Document {
+    class ISO20022.Semt.Document {
         # SctiesMsgRjctn  : ISO20022.Semt001001.SecuritiesMessageRejectionV04
         # SctiesBalCtdyRpt  : ISO20022.Semt002002.SecuritiesBalanceCustodyReport002V11
         # SctiesBalAcctgRpt  : ISO20022.Semt003002.SecuritiesBalanceAccountingReport002V11
@@ -24,27 +24,27 @@ classDiagram
         # SctiesBalTrnsprncyRpt  : ISO20022.Semt041001.SecuritiesBalanceTransparencyReportV02
         # SctiesBalTrnsprncyRptStsAdvc  : ISO20022.Semt042001.SecuritiesBalanceTransparencyReportStatusAdviceV01
     }
-    ISO20022.Document --> ISO20022.Semt001001.SecuritiesMessageRejectionV04
-    ISO20022.Document --> ISO20022.Semt002002.SecuritiesBalanceCustodyReport002V11
-    ISO20022.Document --> ISO20022.Semt003002.SecuritiesBalanceAccountingReport002V11
-    ISO20022.Document --> ISO20022.Semt004001.CustodyStatementOfHoldingsCancellationV02
-    ISO20022.Document --> ISO20022.Semt005001.AccountingStatementOfHoldingsCancellationV02
-    ISO20022.Document --> ISO20022.Semt006001.StatementOfInvestmentFundTransactionsV03
-    ISO20022.Document --> ISO20022.Semt007001.StatementOfInvestmentFundTransactionsCancellationV03
-    ISO20022.Document --> ISO20022.Semt013002.IntraPositionMovementInstruction002V06
-    ISO20022.Document --> ISO20022.Semt014002.IntraPositionMovementStatusAdvice002V07
-    ISO20022.Document --> ISO20022.Semt015002.IntraPositionMovementConfirmation002V09
-    ISO20022.Document --> ISO20022.Semt016002.IntraPositionMovementPostingReport002V09
-    ISO20022.Document --> ISO20022.Semt017002.SecuritiesTransactionPostingReport002V12
-    ISO20022.Document --> ISO20022.Semt018002.SecuritiesTransactionPendingReport002V13
-    ISO20022.Document --> ISO20022.Semt019002.SecuritiesSettlementTransactionAllegementReport002V10
-    ISO20022.Document --> ISO20022.Semt020002.SecuritiesMessageCancellationAdvice002V07
-    ISO20022.Document --> ISO20022.Semt021002.SecuritiesStatementQuery002V08
-    ISO20022.Document --> ISO20022.Semt022002.SecuritiesSettlementTransactionAuditTrailReport002V05
-    ISO20022.Document --> ISO20022.Semt023001.SecuritiesEndOfProcessReportV02
-    ISO20022.Document --> ISO20022.Semt024001.TotalPortfolioValuationReportV01
-    ISO20022.Document --> ISO20022.Semt041001.SecuritiesBalanceTransparencyReportV02
-    ISO20022.Document --> ISO20022.Semt042001.SecuritiesBalanceTransparencyReportStatusAdviceV01
+    ISO20022.Semt.Document --> ISO20022.Semt001001.SecuritiesMessageRejectionV04
+    ISO20022.Semt.Document --> ISO20022.Semt002002.SecuritiesBalanceCustodyReport002V11
+    ISO20022.Semt.Document --> ISO20022.Semt003002.SecuritiesBalanceAccountingReport002V11
+    ISO20022.Semt.Document --> ISO20022.Semt004001.CustodyStatementOfHoldingsCancellationV02
+    ISO20022.Semt.Document --> ISO20022.Semt005001.AccountingStatementOfHoldingsCancellationV02
+    ISO20022.Semt.Document --> ISO20022.Semt006001.StatementOfInvestmentFundTransactionsV03
+    ISO20022.Semt.Document --> ISO20022.Semt007001.StatementOfInvestmentFundTransactionsCancellationV03
+    ISO20022.Semt.Document --> ISO20022.Semt013002.IntraPositionMovementInstruction002V06
+    ISO20022.Semt.Document --> ISO20022.Semt014002.IntraPositionMovementStatusAdvice002V07
+    ISO20022.Semt.Document --> ISO20022.Semt015002.IntraPositionMovementConfirmation002V09
+    ISO20022.Semt.Document --> ISO20022.Semt016002.IntraPositionMovementPostingReport002V09
+    ISO20022.Semt.Document --> ISO20022.Semt017002.SecuritiesTransactionPostingReport002V12
+    ISO20022.Semt.Document --> ISO20022.Semt018002.SecuritiesTransactionPendingReport002V13
+    ISO20022.Semt.Document --> ISO20022.Semt019002.SecuritiesSettlementTransactionAllegementReport002V10
+    ISO20022.Semt.Document --> ISO20022.Semt020002.SecuritiesMessageCancellationAdvice002V07
+    ISO20022.Semt.Document --> ISO20022.Semt021002.SecuritiesStatementQuery002V08
+    ISO20022.Semt.Document --> ISO20022.Semt022002.SecuritiesSettlementTransactionAuditTrailReport002V05
+    ISO20022.Semt.Document --> ISO20022.Semt023001.SecuritiesEndOfProcessReportV02
+    ISO20022.Semt.Document --> ISO20022.Semt024001.TotalPortfolioValuationReportV01
+    ISO20022.Semt.Document --> ISO20022.Semt041001.SecuritiesBalanceTransparencyReportV02
+    ISO20022.Semt.Document --> ISO20022.Semt042001.SecuritiesBalanceTransparencyReportStatusAdviceV01
 ```
 > The tables below contain descriptions of the members of each Element. 
 > The first column indicates the type of the member:
@@ -55,7 +55,7 @@ classDiagram
 
 ---
 
-## EntityImpl ISO20022.Document
+## EntityImpl ISO20022.Semt.Document
 
 
 | |Name|Type|*|@|=|

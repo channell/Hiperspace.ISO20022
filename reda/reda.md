@@ -7,7 +7,7 @@ classDiagram
         # TypeName  : String
         + Name  : String
     }
-    class ISO20022.Document {
+    class ISO20022.Reda.Document {
         # PricRpt  : ISO20022.Reda001001.PriceReportV04
         # PricRptCxl  : ISO20022.Reda002001.PriceReportCancellationV04
         # FndRefDataRpt  : ISO20022.Reda004001.FundReferenceDataReportV07
@@ -73,76 +73,76 @@ classDiagram
         # ElgblSctiesDeltnReq  : ISO20022.Reda075001.EligibleSecuritiesDeletionRequestV01
         # ClsLkDeltnReq  : ISO20022.Reda077001.CloseLinkDeletionRequestV01
     }
-    ISO20022.Document --> ISO20022.Reda001001.PriceReportV04
-    ISO20022.Document --> ISO20022.Reda002001.PriceReportCancellationV04
-    ISO20022.Document --> ISO20022.Reda004001.FundReferenceDataReportV07
-    ISO20022.Document --> ISO20022.Reda005001.InvestmentFundReportRequestV03
-    ISO20022.Document --> ISO20022.Reda006001.SecurityCreationRequestV01
-    ISO20022.Document --> ISO20022.Reda007001.SecurityMaintenanceRequestV01
-    ISO20022.Document --> ISO20022.Reda008001.SecurityCreationStatusAdviceV01
-    ISO20022.Document --> ISO20022.Reda009001.SecurityActivityAdviceV01
-    ISO20022.Document --> ISO20022.Reda010001.SecurityQueryV01
-    ISO20022.Document --> ISO20022.Reda012001.SecurityReportV01
-    ISO20022.Document --> ISO20022.Reda013001.SecurityDeletionRequestV01
-    ISO20022.Document --> ISO20022.Reda014001.PartyCreationRequestV02
-    ISO20022.Document --> ISO20022.Reda015001.PartyQueryV01
-    ISO20022.Document --> ISO20022.Reda016001.PartyStatusAdviceV01
-    ISO20022.Document --> ISO20022.Reda017001.PartyReportV02
-    ISO20022.Document --> ISO20022.Reda018001.SecuritiesAccountCreationRequestV01
-    ISO20022.Document --> ISO20022.Reda019001.SecuritiesAccountQueryV01
-    ISO20022.Document --> ISO20022.Reda020001.SecuritiesAccountStatusAdviceV01
-    ISO20022.Document --> ISO20022.Reda021001.SecuritiesAccountReportV01
-    ISO20022.Document --> ISO20022.Reda022001.PartyModificationRequestV02
-    ISO20022.Document --> ISO20022.Reda023001.SecuritiesAccountModificationRequestV01
-    ISO20022.Document --> ISO20022.Reda024001.CollateralValueCreationRequestV01
-    ISO20022.Document --> ISO20022.Reda025001.EligibleSecuritiesCreationRequestV01
-    ISO20022.Document --> ISO20022.Reda026001.EligibleCounterpartCSDCreationRequestV01
-    ISO20022.Document --> ISO20022.Reda027001.CloseLinkCreationRequestV01
-    ISO20022.Document --> ISO20022.Reda028001.CollateralDataStatusAdviceV01
-    ISO20022.Document --> ISO20022.Reda029001.SecurityMaintenanceStatusAdviceV01
-    ISO20022.Document --> ISO20022.Reda030001.SecurityDeletionStatusAdviceV01
-    ISO20022.Document --> ISO20022.Reda031001.PartyDeletionRequestV01
-    ISO20022.Document --> ISO20022.Reda032001.SecuritiesAccountDeletionRequestV01
-    ISO20022.Document --> ISO20022.Reda033001.SecuritiesAuditTrailQueryV01
-    ISO20022.Document --> ISO20022.Reda034001.SecuritiesAuditTrailReportV01
-    ISO20022.Document --> ISO20022.Reda035001.SecuritiesAccountActivityAdviceV01
-    ISO20022.Document --> ISO20022.Reda036001.SecuritiesAccountAuditTrailQueryV01
-    ISO20022.Document --> ISO20022.Reda037001.SecuritiesAccountAuditTrailReportV01
-    ISO20022.Document --> ISO20022.Reda041001.PartyActivityAdviceV02
-    ISO20022.Document --> ISO20022.Reda042001.PartyAuditTrailQueryV01
-    ISO20022.Document --> ISO20022.Reda043001.PartyAuditTrailReportV02
-    ISO20022.Document --> ISO20022.Reda044001.EligibleCounterpartCSDStatusAdviceV01
-    ISO20022.Document --> ISO20022.Reda045001.SecurityCSDLinkCreationRequestV01
-    ISO20022.Document --> ISO20022.Reda046001.SecurityCSDLinkMaintenanceRequestV01
-    ISO20022.Document --> ISO20022.Reda047001.SecurityCSDLinkStatusAdviceV01
-    ISO20022.Document --> ISO20022.Reda049001.AccountLinkCreationRequestV01
-    ISO20022.Document --> ISO20022.Reda050001.AccountLinkMaintenanceRequestV01
-    ISO20022.Document --> ISO20022.Reda051001.AccountLinkStatusAdviceV01
-    ISO20022.Document --> ISO20022.Reda056001.StandingSettlementInstructionV01
-    ISO20022.Document --> ISO20022.Reda057001.StandingSettlementInstructionDeletionV01
-    ISO20022.Document --> ISO20022.Reda058001.StandingSettlementInstructionStatusAdviceV01
-    ISO20022.Document --> ISO20022.Reda059001.StandingSettlementInstructionCancellationV01
-    ISO20022.Document --> ISO20022.Reda060001.NettingCutOffReferenceDataUpdateRequestV02
-    ISO20022.Document --> ISO20022.Reda061001.NettingCutOffReferenceDataReportV02
-    ISO20022.Document --> ISO20022.Reda064001.CalendarQueryV02
-    ISO20022.Document --> ISO20022.Reda065001.CalendarReportV02
-    ISO20022.Document --> ISO20022.Reda066001.RequestToPayCreditorEnrolmentRequestV02
-    ISO20022.Document --> ISO20022.Reda067001.RequestToPayCreditorEnrolmentAmendmentRequestV02
-    ISO20022.Document --> ISO20022.Reda068001.RequestToPayCreditorEnrolmentCancellationRequestV02
-    ISO20022.Document --> ISO20022.Reda069001.RequestToPayCreditorEnrolmentStatusReportV02
-    ISO20022.Document --> ISO20022.Reda070001.RequestToPayDebtorActivationRequestV02
-    ISO20022.Document --> ISO20022.Reda071001.RequestToPayDebtorActivationAmendmentRequestV02
-    ISO20022.Document --> ISO20022.Reda072001.RequestToPayDebtorActivationCancellationRequestV02
-    ISO20022.Document --> ISO20022.Reda073001.RequestToPayDebtorActivationStatusReportV02
-    ISO20022.Document --> ISO20022.Reda074001.TripartyCollateralUnilateralRemovalRequestV01
-    ISO20022.Document --> ISO20022.Reda075001.EligibleSecuritiesDeletionRequestV01
-    ISO20022.Document --> ISO20022.Reda077001.CloseLinkDeletionRequestV01
+    ISO20022.Reda.Document --> ISO20022.Reda001001.PriceReportV04
+    ISO20022.Reda.Document --> ISO20022.Reda002001.PriceReportCancellationV04
+    ISO20022.Reda.Document --> ISO20022.Reda004001.FundReferenceDataReportV07
+    ISO20022.Reda.Document --> ISO20022.Reda005001.InvestmentFundReportRequestV03
+    ISO20022.Reda.Document --> ISO20022.Reda006001.SecurityCreationRequestV01
+    ISO20022.Reda.Document --> ISO20022.Reda007001.SecurityMaintenanceRequestV01
+    ISO20022.Reda.Document --> ISO20022.Reda008001.SecurityCreationStatusAdviceV01
+    ISO20022.Reda.Document --> ISO20022.Reda009001.SecurityActivityAdviceV01
+    ISO20022.Reda.Document --> ISO20022.Reda010001.SecurityQueryV01
+    ISO20022.Reda.Document --> ISO20022.Reda012001.SecurityReportV01
+    ISO20022.Reda.Document --> ISO20022.Reda013001.SecurityDeletionRequestV01
+    ISO20022.Reda.Document --> ISO20022.Reda014001.PartyCreationRequestV02
+    ISO20022.Reda.Document --> ISO20022.Reda015001.PartyQueryV01
+    ISO20022.Reda.Document --> ISO20022.Reda016001.PartyStatusAdviceV01
+    ISO20022.Reda.Document --> ISO20022.Reda017001.PartyReportV02
+    ISO20022.Reda.Document --> ISO20022.Reda018001.SecuritiesAccountCreationRequestV01
+    ISO20022.Reda.Document --> ISO20022.Reda019001.SecuritiesAccountQueryV01
+    ISO20022.Reda.Document --> ISO20022.Reda020001.SecuritiesAccountStatusAdviceV01
+    ISO20022.Reda.Document --> ISO20022.Reda021001.SecuritiesAccountReportV01
+    ISO20022.Reda.Document --> ISO20022.Reda022001.PartyModificationRequestV02
+    ISO20022.Reda.Document --> ISO20022.Reda023001.SecuritiesAccountModificationRequestV01
+    ISO20022.Reda.Document --> ISO20022.Reda024001.CollateralValueCreationRequestV01
+    ISO20022.Reda.Document --> ISO20022.Reda025001.EligibleSecuritiesCreationRequestV01
+    ISO20022.Reda.Document --> ISO20022.Reda026001.EligibleCounterpartCSDCreationRequestV01
+    ISO20022.Reda.Document --> ISO20022.Reda027001.CloseLinkCreationRequestV01
+    ISO20022.Reda.Document --> ISO20022.Reda028001.CollateralDataStatusAdviceV01
+    ISO20022.Reda.Document --> ISO20022.Reda029001.SecurityMaintenanceStatusAdviceV01
+    ISO20022.Reda.Document --> ISO20022.Reda030001.SecurityDeletionStatusAdviceV01
+    ISO20022.Reda.Document --> ISO20022.Reda031001.PartyDeletionRequestV01
+    ISO20022.Reda.Document --> ISO20022.Reda032001.SecuritiesAccountDeletionRequestV01
+    ISO20022.Reda.Document --> ISO20022.Reda033001.SecuritiesAuditTrailQueryV01
+    ISO20022.Reda.Document --> ISO20022.Reda034001.SecuritiesAuditTrailReportV01
+    ISO20022.Reda.Document --> ISO20022.Reda035001.SecuritiesAccountActivityAdviceV01
+    ISO20022.Reda.Document --> ISO20022.Reda036001.SecuritiesAccountAuditTrailQueryV01
+    ISO20022.Reda.Document --> ISO20022.Reda037001.SecuritiesAccountAuditTrailReportV01
+    ISO20022.Reda.Document --> ISO20022.Reda041001.PartyActivityAdviceV02
+    ISO20022.Reda.Document --> ISO20022.Reda042001.PartyAuditTrailQueryV01
+    ISO20022.Reda.Document --> ISO20022.Reda043001.PartyAuditTrailReportV02
+    ISO20022.Reda.Document --> ISO20022.Reda044001.EligibleCounterpartCSDStatusAdviceV01
+    ISO20022.Reda.Document --> ISO20022.Reda045001.SecurityCSDLinkCreationRequestV01
+    ISO20022.Reda.Document --> ISO20022.Reda046001.SecurityCSDLinkMaintenanceRequestV01
+    ISO20022.Reda.Document --> ISO20022.Reda047001.SecurityCSDLinkStatusAdviceV01
+    ISO20022.Reda.Document --> ISO20022.Reda049001.AccountLinkCreationRequestV01
+    ISO20022.Reda.Document --> ISO20022.Reda050001.AccountLinkMaintenanceRequestV01
+    ISO20022.Reda.Document --> ISO20022.Reda051001.AccountLinkStatusAdviceV01
+    ISO20022.Reda.Document --> ISO20022.Reda056001.StandingSettlementInstructionV01
+    ISO20022.Reda.Document --> ISO20022.Reda057001.StandingSettlementInstructionDeletionV01
+    ISO20022.Reda.Document --> ISO20022.Reda058001.StandingSettlementInstructionStatusAdviceV01
+    ISO20022.Reda.Document --> ISO20022.Reda059001.StandingSettlementInstructionCancellationV01
+    ISO20022.Reda.Document --> ISO20022.Reda060001.NettingCutOffReferenceDataUpdateRequestV02
+    ISO20022.Reda.Document --> ISO20022.Reda061001.NettingCutOffReferenceDataReportV02
+    ISO20022.Reda.Document --> ISO20022.Reda064001.CalendarQueryV02
+    ISO20022.Reda.Document --> ISO20022.Reda065001.CalendarReportV02
+    ISO20022.Reda.Document --> ISO20022.Reda066001.RequestToPayCreditorEnrolmentRequestV02
+    ISO20022.Reda.Document --> ISO20022.Reda067001.RequestToPayCreditorEnrolmentAmendmentRequestV02
+    ISO20022.Reda.Document --> ISO20022.Reda068001.RequestToPayCreditorEnrolmentCancellationRequestV02
+    ISO20022.Reda.Document --> ISO20022.Reda069001.RequestToPayCreditorEnrolmentStatusReportV02
+    ISO20022.Reda.Document --> ISO20022.Reda070001.RequestToPayDebtorActivationRequestV02
+    ISO20022.Reda.Document --> ISO20022.Reda071001.RequestToPayDebtorActivationAmendmentRequestV02
+    ISO20022.Reda.Document --> ISO20022.Reda072001.RequestToPayDebtorActivationCancellationRequestV02
+    ISO20022.Reda.Document --> ISO20022.Reda073001.RequestToPayDebtorActivationStatusReportV02
+    ISO20022.Reda.Document --> ISO20022.Reda074001.TripartyCollateralUnilateralRemovalRequestV01
+    ISO20022.Reda.Document --> ISO20022.Reda075001.EligibleSecuritiesDeletionRequestV01
+    ISO20022.Reda.Document --> ISO20022.Reda077001.CloseLinkDeletionRequestV01
     class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Hiperspace.Edge
-        + Tos (To = this) : Hiperspace.Edge
+        + Froms (From = ) : Hiperspace.Edge
+        + Tos (To = ) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -166,7 +166,7 @@ edge between nodes
 
 ---
 
-## Entity ISO20022.Document
+## Entity ISO20022.Reda.Document
 
 
 | |Name|Type|*|@|=|
@@ -247,6 +247,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Hiperspace.Edge|||From = this|
-||Tos|Hiperspace.Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = |
+||Tos|Hiperspace.Edge|||To = |
 

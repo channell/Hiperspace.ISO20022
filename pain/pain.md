@@ -7,7 +7,15 @@ classDiagram
         # TypeName  : String
         + Name  : String
     }
-    class ISO20022.Document {
+    class ISO20022.Edges {
+        # From  : Hiperspace.Node
+        # To  : Hiperspace.Node
+        # FromTypeName  : String
+        # ToTypeName  : String
+        + Name  : String
+    }
+    ISO20022.Edges ..|> Hiperspace.Edge
+    class ISO20022.Pain.Document {
         # CstmrCdtTrfInitn  : ISO20022.Pain001001.CustomerCreditTransferInitiationV12
         # CstmrPmtStsRpt  : ISO20022.Pain002001.CustomerPaymentStatusReportV14
         # CstmrPmtRvsl  : ISO20022.Pain007001.CustomerPaymentReversalV12
@@ -21,32 +29,24 @@ classDiagram
         # MndtCpyReq  : ISO20022.Pain017001.MandateCopyRequestV04
         # MndtSspnsnReq  : ISO20022.Pain018001.MandateSuspensionRequestV04
     }
-    ISO20022.Document --> ISO20022.Pain001001.CustomerCreditTransferInitiationV12
-    ISO20022.Document --> ISO20022.Pain002001.CustomerPaymentStatusReportV14
-    ISO20022.Document --> ISO20022.Pain007001.CustomerPaymentReversalV12
-    ISO20022.Document --> ISO20022.Pain008001.CustomerDirectDebitInitiationV11
-    ISO20022.Document --> ISO20022.Pain009001.MandateInitiationRequestV08
-    ISO20022.Document --> ISO20022.Pain010001.MandateAmendmentRequestV08
-    ISO20022.Document --> ISO20022.Pain011001.MandateCancellationRequestV08
-    ISO20022.Document --> ISO20022.Pain012001.MandateAcceptanceReportV08
-    ISO20022.Document --> ISO20022.Pain013001.CreditorPaymentActivationRequestV11
-    ISO20022.Document --> ISO20022.Pain014001.CreditorPaymentActivationRequestStatusReportV11
-    ISO20022.Document --> ISO20022.Pain017001.MandateCopyRequestV04
-    ISO20022.Document --> ISO20022.Pain018001.MandateSuspensionRequestV04
-    class ISO20022.Edges {
-        # From  : Hiperspace.Node
-        # To  : Hiperspace.Node
-        # FromTypeName  : String
-        # ToTypeName  : String
-        + Name  : String
-    }
-    ISO20022.Edges ..|> Hiperspace.Edge
+    ISO20022.Pain.Document --> ISO20022.Pain001001.CustomerCreditTransferInitiationV12
+    ISO20022.Pain.Document --> ISO20022.Pain002001.CustomerPaymentStatusReportV14
+    ISO20022.Pain.Document --> ISO20022.Pain007001.CustomerPaymentReversalV12
+    ISO20022.Pain.Document --> ISO20022.Pain008001.CustomerDirectDebitInitiationV11
+    ISO20022.Pain.Document --> ISO20022.Pain009001.MandateInitiationRequestV08
+    ISO20022.Pain.Document --> ISO20022.Pain010001.MandateAmendmentRequestV08
+    ISO20022.Pain.Document --> ISO20022.Pain011001.MandateCancellationRequestV08
+    ISO20022.Pain.Document --> ISO20022.Pain012001.MandateAcceptanceReportV08
+    ISO20022.Pain.Document --> ISO20022.Pain013001.CreditorPaymentActivationRequestV11
+    ISO20022.Pain.Document --> ISO20022.Pain014001.CreditorPaymentActivationRequestStatusReportV11
+    ISO20022.Pain.Document --> ISO20022.Pain017001.MandateCopyRequestV04
+    ISO20022.Pain.Document --> ISO20022.Pain018001.MandateSuspensionRequestV04
     class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Hiperspace.Edge
-        + Tos (To = this) : Hiperspace.Edge
+        + Froms (From = ) : Hiperspace.Edge
+        + Tos (To = ) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -70,7 +70,20 @@ edge between nodes
 
 ---
 
-## Entity ISO20022.Document
+## View ISO20022.Edges
+Bidirectional Edge, implemented with two ISO20022.Edges
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|#|From|Hiperspace.Node||||
+|#|To|Hiperspace.Node||||
+|#|FromTypeName|String||||
+|#|ToTypeName|String||||
+|+|Name|String||||
+
+---
+
+## Entity ISO20022.Pain.Document
 
 
 | |Name|Type|*|@|=|
@@ -91,19 +104,6 @@ edge between nodes
 
 ---
 
-## View ISO20022.Edges
-Bidirectional Edge, implemented with two ISO20022.Edges
-
-| |Name|Type|*|@|=|
-|-|-|-|-|-|-|
-|#|From|Hiperspace.Node||||
-|#|To|Hiperspace.Node||||
-|#|FromTypeName|String||||
-|#|ToTypeName|String||||
-|+|Name|String||||
-
----
-
 ## View Hiperspace.Node
 node in a graph view of data
 
@@ -112,6 +112,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Hiperspace.Edge|||From = this|
-||Tos|Hiperspace.Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = |
+||Tos|Hiperspace.Edge|||To = |
 

@@ -7,22 +7,22 @@ classDiagram
         # TypeName  : String
         + Name  : String
     }
-    class ISO20022.Document {
+    class ISO20022.Canm.Document {
         # NtwkMgmtInitn  : ISO20022.Canm001001.NetworkManagementInitiationV04
         # NtwkMgmtRspn  : ISO20022.Canm002001.NetworkManagementResponseV04
         # KeyXchgInitn  : ISO20022.Canm003001.KeyExchangeInitiationV04
         # KeyXchgRspn  : ISO20022.Canm004001.KeyExchangeResponseV04
     }
-    ISO20022.Document --> ISO20022.Canm001001.NetworkManagementInitiationV04
-    ISO20022.Document --> ISO20022.Canm002001.NetworkManagementResponseV04
-    ISO20022.Document --> ISO20022.Canm003001.KeyExchangeInitiationV04
-    ISO20022.Document --> ISO20022.Canm004001.KeyExchangeResponseV04
+    ISO20022.Canm.Document --> ISO20022.Canm001001.NetworkManagementInitiationV04
+    ISO20022.Canm.Document --> ISO20022.Canm002001.NetworkManagementResponseV04
+    ISO20022.Canm.Document --> ISO20022.Canm003001.KeyExchangeInitiationV04
+    ISO20022.Canm.Document --> ISO20022.Canm004001.KeyExchangeResponseV04
     class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Hiperspace.Edge
-        + Tos (To = this) : Hiperspace.Edge
+        + Froms (From = ) : Hiperspace.Edge
+        + Tos (To = ) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -46,7 +46,7 @@ edge between nodes
 
 ---
 
-## Entity ISO20022.Document
+## Entity ISO20022.Canm.Document
 
 
 | |Name|Type|*|@|=|
@@ -67,6 +67,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Hiperspace.Edge|||From = this|
-||Tos|Hiperspace.Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = |
+||Tos|Hiperspace.Edge|||To = |
 

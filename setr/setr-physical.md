@@ -1,7 +1,7 @@
 # setr-physical
 ```mermaid
 classDiagram
-    class ISO20022.Document {
+    class ISO20022.Setr.Document {
         # RedBlkOrdr  : ISO20022.Setr001001.RedemptionBulkOrderV04
         # RedBlkOrdrCxlReq  : ISO20022.Setr002001.RedemptionBulkOrderCancellationRequestV04
         # RedBlkOrdrConf  : ISO20022.Setr003001.RedemptionBulkOrderConfirmationV04
@@ -32,35 +32,35 @@ classDiagram
         # OrdrConfStsRpt  : ISO20022.Setr057001.OrderConfirmationStatusReportV02
         # ReqForOrdrConfStsRpt  : ISO20022.Setr058001.RequestForOrderConfirmationStatusReportV02
     }
-    ISO20022.Document --> ISO20022.Setr001001.RedemptionBulkOrderV04
-    ISO20022.Document --> ISO20022.Setr002001.RedemptionBulkOrderCancellationRequestV04
-    ISO20022.Document --> ISO20022.Setr003001.RedemptionBulkOrderConfirmationV04
-    ISO20022.Document --> ISO20022.Setr004001.RedemptionOrderV04
-    ISO20022.Document --> ISO20022.Setr005001.RedemptionOrderCancellationRequestV04
-    ISO20022.Document --> ISO20022.Setr006001.RedemptionOrderConfirmationV05
-    ISO20022.Document --> ISO20022.Setr007001.SubscriptionBulkOrderV04
-    ISO20022.Document --> ISO20022.Setr008001.SubscriptionBulkOrderCancellationRequestV04
-    ISO20022.Document --> ISO20022.Setr009001.SubscriptionBulkOrderConfirmationV04
-    ISO20022.Document --> ISO20022.Setr010001.SubscriptionOrderV04
-    ISO20022.Document --> ISO20022.Setr011001.SubscriptionOrderCancellationRequestV04
-    ISO20022.Document --> ISO20022.Setr012001.SubscriptionOrderConfirmationV05
-    ISO20022.Document --> ISO20022.Setr013001.SwitchOrderV04
-    ISO20022.Document --> ISO20022.Setr014001.SwitchOrderCancellationRequestV04
-    ISO20022.Document --> ISO20022.Setr015001.SwitchOrderConfirmationV04
-    ISO20022.Document --> ISO20022.Setr016001.OrderInstructionStatusReportV04
-    ISO20022.Document --> ISO20022.Setr017001.OrderCancellationStatusReportV04
-    ISO20022.Document --> ISO20022.Setr018001.RequestForOrderStatusReportV04
-    ISO20022.Document --> ISO20022.Setr027001.SecuritiesTradeConfirmationV05
-    ISO20022.Document --> ISO20022.Setr029001.SecuritiesTradeConfirmationCancellationV02
-    ISO20022.Document --> ISO20022.Setr030001.SecuritiesTradeConfirmationResponseV03
-    ISO20022.Document --> ISO20022.Setr044001.SecuritiesTradeConfirmationStatusAdviceV04
-    ISO20022.Document --> ISO20022.Setr047001.SubscriptionOrderConfirmationCancellationInstructionV02
-    ISO20022.Document --> ISO20022.Setr049001.SubscriptionBulkOrderConfirmationCancellationInstructionV02
-    ISO20022.Document --> ISO20022.Setr051001.RedemptionOrderConfirmationCancellationInstructionV02
-    ISO20022.Document --> ISO20022.Setr053001.RedemptionBulkOrderConfirmationCancellationInstructionV02
-    ISO20022.Document --> ISO20022.Setr055001.SwitchOrderConfirmationCancellationInstructionV02
-    ISO20022.Document --> ISO20022.Setr057001.OrderConfirmationStatusReportV02
-    ISO20022.Document --> ISO20022.Setr058001.RequestForOrderConfirmationStatusReportV02
+    ISO20022.Setr.Document --> ISO20022.Setr001001.RedemptionBulkOrderV04
+    ISO20022.Setr.Document --> ISO20022.Setr002001.RedemptionBulkOrderCancellationRequestV04
+    ISO20022.Setr.Document --> ISO20022.Setr003001.RedemptionBulkOrderConfirmationV04
+    ISO20022.Setr.Document --> ISO20022.Setr004001.RedemptionOrderV04
+    ISO20022.Setr.Document --> ISO20022.Setr005001.RedemptionOrderCancellationRequestV04
+    ISO20022.Setr.Document --> ISO20022.Setr006001.RedemptionOrderConfirmationV05
+    ISO20022.Setr.Document --> ISO20022.Setr007001.SubscriptionBulkOrderV04
+    ISO20022.Setr.Document --> ISO20022.Setr008001.SubscriptionBulkOrderCancellationRequestV04
+    ISO20022.Setr.Document --> ISO20022.Setr009001.SubscriptionBulkOrderConfirmationV04
+    ISO20022.Setr.Document --> ISO20022.Setr010001.SubscriptionOrderV04
+    ISO20022.Setr.Document --> ISO20022.Setr011001.SubscriptionOrderCancellationRequestV04
+    ISO20022.Setr.Document --> ISO20022.Setr012001.SubscriptionOrderConfirmationV05
+    ISO20022.Setr.Document --> ISO20022.Setr013001.SwitchOrderV04
+    ISO20022.Setr.Document --> ISO20022.Setr014001.SwitchOrderCancellationRequestV04
+    ISO20022.Setr.Document --> ISO20022.Setr015001.SwitchOrderConfirmationV04
+    ISO20022.Setr.Document --> ISO20022.Setr016001.OrderInstructionStatusReportV04
+    ISO20022.Setr.Document --> ISO20022.Setr017001.OrderCancellationStatusReportV04
+    ISO20022.Setr.Document --> ISO20022.Setr018001.RequestForOrderStatusReportV04
+    ISO20022.Setr.Document --> ISO20022.Setr027001.SecuritiesTradeConfirmationV05
+    ISO20022.Setr.Document --> ISO20022.Setr029001.SecuritiesTradeConfirmationCancellationV02
+    ISO20022.Setr.Document --> ISO20022.Setr030001.SecuritiesTradeConfirmationResponseV03
+    ISO20022.Setr.Document --> ISO20022.Setr044001.SecuritiesTradeConfirmationStatusAdviceV04
+    ISO20022.Setr.Document --> ISO20022.Setr047001.SubscriptionOrderConfirmationCancellationInstructionV02
+    ISO20022.Setr.Document --> ISO20022.Setr049001.SubscriptionBulkOrderConfirmationCancellationInstructionV02
+    ISO20022.Setr.Document --> ISO20022.Setr051001.RedemptionOrderConfirmationCancellationInstructionV02
+    ISO20022.Setr.Document --> ISO20022.Setr053001.RedemptionBulkOrderConfirmationCancellationInstructionV02
+    ISO20022.Setr.Document --> ISO20022.Setr055001.SwitchOrderConfirmationCancellationInstructionV02
+    ISO20022.Setr.Document --> ISO20022.Setr057001.OrderConfirmationStatusReportV02
+    ISO20022.Setr.Document --> ISO20022.Setr058001.RequestForOrderConfirmationStatusReportV02
 ```
 > The tables below contain descriptions of the members of each Element. 
 > The first column indicates the type of the member:
@@ -71,7 +71,7 @@ classDiagram
 
 ---
 
-## EntityImpl ISO20022.Document
+## EntityImpl ISO20022.Setr.Document
 
 
 | |Name|Type|*|@|=|

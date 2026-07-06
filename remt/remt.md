@@ -7,18 +7,18 @@ classDiagram
         # TypeName  : String
         + Name  : String
     }
-    class ISO20022.Document {
+    class ISO20022.Remt.Document {
         # RmtAdvc  : ISO20022.Remt001001.RemittanceAdviceV06
         # RmtLctnAdvc  : ISO20022.Remt002001.RemittanceLocationAdviceV03
     }
-    ISO20022.Document --> ISO20022.Remt001001.RemittanceAdviceV06
-    ISO20022.Document --> ISO20022.Remt002001.RemittanceLocationAdviceV03
+    ISO20022.Remt.Document --> ISO20022.Remt001001.RemittanceAdviceV06
+    ISO20022.Remt.Document --> ISO20022.Remt002001.RemittanceLocationAdviceV03
     class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Hiperspace.Edge
-        + Tos (To = this) : Hiperspace.Edge
+        + Froms (From = ) : Hiperspace.Edge
+        + Tos (To = ) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -42,7 +42,7 @@ edge between nodes
 
 ---
 
-## Entity ISO20022.Document
+## Entity ISO20022.Remt.Document
 
 
 | |Name|Type|*|@|=|
@@ -61,6 +61,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Hiperspace.Edge|||From = this|
-||Tos|Hiperspace.Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = |
+||Tos|Hiperspace.Edge|||To = |
 

@@ -1,14 +1,14 @@
 # trck-physical
 ```mermaid
 classDiagram
-    class ISO20022.Document {
+    class ISO20022.Trck.Document {
         # PmtStsTrckrUpd  : ISO20022.Trck001001.PaymentStatusTrackerUpdateV04
         # PmtStsTrckrRpt  : ISO20022.Trck002001.PaymentStatusTrackerReportV03
         # PmtStsCstmrTrckrRpt  : ISO20022.Trck004001.PaymentStatusCustomerTrackerReportV03
     }
-    ISO20022.Document --> ISO20022.Trck001001.PaymentStatusTrackerUpdateV04
-    ISO20022.Document --> ISO20022.Trck002001.PaymentStatusTrackerReportV03
-    ISO20022.Document --> ISO20022.Trck004001.PaymentStatusCustomerTrackerReportV03
+    ISO20022.Trck.Document --> ISO20022.Trck001001.PaymentStatusTrackerUpdateV04
+    ISO20022.Trck.Document --> ISO20022.Trck002001.PaymentStatusTrackerReportV03
+    ISO20022.Trck.Document --> ISO20022.Trck004001.PaymentStatusCustomerTrackerReportV03
 ```
 > The tables below contain descriptions of the members of each Element. 
 > The first column indicates the type of the member:
@@ -19,7 +19,7 @@ classDiagram
 
 ---
 
-## EntityImpl ISO20022.Document
+## EntityImpl ISO20022.Trck.Document
 
 
 | |Name|Type|*|@|=|

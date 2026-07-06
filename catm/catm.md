@@ -7,7 +7,7 @@ classDiagram
         # TypeName  : String
         + Name  : String
     }
-    class ISO20022.Document {
+    class ISO20022.Catm.Document {
         # StsRpt  : ISO20022.Catm001001.StatusReportV14
         # MgmtPlanRplcmnt  : ISO20022.Catm002001.ManagementPlanReplacementV13
         # AccptrCfgtnUpd  : ISO20022.Catm003001.AcceptorConfigurationUpdateV14
@@ -17,20 +17,20 @@ classDiagram
         # CertMgmtReq  : ISO20022.Catm007001.CertificateManagementRequestV07
         # CertMgmtRspn  : ISO20022.Catm008001.CertificateManagementResponseV07
     }
-    ISO20022.Document --> ISO20022.Catm001001.StatusReportV14
-    ISO20022.Document --> ISO20022.Catm002001.ManagementPlanReplacementV13
-    ISO20022.Document --> ISO20022.Catm003001.AcceptorConfigurationUpdateV14
-    ISO20022.Document --> ISO20022.Catm004001.TerminalManagementRejectionV05
-    ISO20022.Document --> ISO20022.Catm005001.MaintenanceDelegationRequestV11
-    ISO20022.Document --> ISO20022.Catm006001.MaintenanceDelegationResponseV08
-    ISO20022.Document --> ISO20022.Catm007001.CertificateManagementRequestV07
-    ISO20022.Document --> ISO20022.Catm008001.CertificateManagementResponseV07
+    ISO20022.Catm.Document --> ISO20022.Catm001001.StatusReportV14
+    ISO20022.Catm.Document --> ISO20022.Catm002001.ManagementPlanReplacementV13
+    ISO20022.Catm.Document --> ISO20022.Catm003001.AcceptorConfigurationUpdateV14
+    ISO20022.Catm.Document --> ISO20022.Catm004001.TerminalManagementRejectionV05
+    ISO20022.Catm.Document --> ISO20022.Catm005001.MaintenanceDelegationRequestV11
+    ISO20022.Catm.Document --> ISO20022.Catm006001.MaintenanceDelegationResponseV08
+    ISO20022.Catm.Document --> ISO20022.Catm007001.CertificateManagementRequestV07
+    ISO20022.Catm.Document --> ISO20022.Catm008001.CertificateManagementResponseV07
     class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Hiperspace.Edge
-        + Tos (To = this) : Hiperspace.Edge
+        + Froms (From = ) : Hiperspace.Edge
+        + Tos (To = ) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -54,7 +54,7 @@ edge between nodes
 
 ---
 
-## Entity ISO20022.Document
+## Entity ISO20022.Catm.Document
 
 
 | |Name|Type|*|@|=|
@@ -79,6 +79,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Hiperspace.Edge|||From = this|
-||Tos|Hiperspace.Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = |
+||Tos|Hiperspace.Edge|||To = |
 

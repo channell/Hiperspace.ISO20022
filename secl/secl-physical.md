@@ -1,7 +1,7 @@
 # secl-physical
 ```mermaid
 classDiagram
-    class ISO20022.Document {
+    class ISO20022.Secl.Document {
         # TradLegNtfctn  : ISO20022.Secl001001.TradeLegNotificationV04
         # TradLegNtfctnCxl  : ISO20022.Secl002001.TradeLegNotificationCancellationV04
         # TradLegStmt  : ISO20022.Secl003001.TradeLegStatementV04
@@ -13,16 +13,16 @@ classDiagram
         # BuyInConf  : ISO20022.Secl009001.BuyInConfirmationV03
         # SttlmOblgtnRpt  : ISO20022.Secl010001.SettlementObligationReportV04
     }
-    ISO20022.Document --> ISO20022.Secl001001.TradeLegNotificationV04
-    ISO20022.Document --> ISO20022.Secl002001.TradeLegNotificationCancellationV04
-    ISO20022.Document --> ISO20022.Secl003001.TradeLegStatementV04
-    ISO20022.Document --> ISO20022.Secl004001.NetPositionV04
-    ISO20022.Document --> ISO20022.Secl005001.MarginReportV02
-    ISO20022.Document --> ISO20022.Secl006001.DefaultFundContributionReportV02
-    ISO20022.Document --> ISO20022.Secl007001.BuyInNotificationV03
-    ISO20022.Document --> ISO20022.Secl008001.BuyInResponseV03
-    ISO20022.Document --> ISO20022.Secl009001.BuyInConfirmationV03
-    ISO20022.Document --> ISO20022.Secl010001.SettlementObligationReportV04
+    ISO20022.Secl.Document --> ISO20022.Secl001001.TradeLegNotificationV04
+    ISO20022.Secl.Document --> ISO20022.Secl002001.TradeLegNotificationCancellationV04
+    ISO20022.Secl.Document --> ISO20022.Secl003001.TradeLegStatementV04
+    ISO20022.Secl.Document --> ISO20022.Secl004001.NetPositionV04
+    ISO20022.Secl.Document --> ISO20022.Secl005001.MarginReportV02
+    ISO20022.Secl.Document --> ISO20022.Secl006001.DefaultFundContributionReportV02
+    ISO20022.Secl.Document --> ISO20022.Secl007001.BuyInNotificationV03
+    ISO20022.Secl.Document --> ISO20022.Secl008001.BuyInResponseV03
+    ISO20022.Secl.Document --> ISO20022.Secl009001.BuyInConfirmationV03
+    ISO20022.Secl.Document --> ISO20022.Secl010001.SettlementObligationReportV04
 ```
 > The tables below contain descriptions of the members of each Element. 
 > The first column indicates the type of the member:
@@ -33,7 +33,7 @@ classDiagram
 
 ---
 
-## EntityImpl ISO20022.Document
+## EntityImpl ISO20022.Secl.Document
 
 
 | |Name|Type|*|@|=|

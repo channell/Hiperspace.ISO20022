@@ -1,16 +1,16 @@
 # canm-physical
 ```mermaid
 classDiagram
-    class ISO20022.Document {
+    class ISO20022.Canm.Document {
         # NtwkMgmtInitn  : ISO20022.Canm001001.NetworkManagementInitiationV04
         # NtwkMgmtRspn  : ISO20022.Canm002001.NetworkManagementResponseV04
         # KeyXchgInitn  : ISO20022.Canm003001.KeyExchangeInitiationV04
         # KeyXchgRspn  : ISO20022.Canm004001.KeyExchangeResponseV04
     }
-    ISO20022.Document --> ISO20022.Canm001001.NetworkManagementInitiationV04
-    ISO20022.Document --> ISO20022.Canm002001.NetworkManagementResponseV04
-    ISO20022.Document --> ISO20022.Canm003001.KeyExchangeInitiationV04
-    ISO20022.Document --> ISO20022.Canm004001.KeyExchangeResponseV04
+    ISO20022.Canm.Document --> ISO20022.Canm001001.NetworkManagementInitiationV04
+    ISO20022.Canm.Document --> ISO20022.Canm002001.NetworkManagementResponseV04
+    ISO20022.Canm.Document --> ISO20022.Canm003001.KeyExchangeInitiationV04
+    ISO20022.Canm.Document --> ISO20022.Canm004001.KeyExchangeResponseV04
 ```
 > The tables below contain descriptions of the members of each Element. 
 > The first column indicates the type of the member:
@@ -21,7 +21,7 @@ classDiagram
 
 ---
 
-## EntityImpl ISO20022.Document
+## EntityImpl ISO20022.Canm.Document
 
 
 | |Name|Type|*|@|=|

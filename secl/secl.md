@@ -7,7 +7,7 @@ classDiagram
         # TypeName  : String
         + Name  : String
     }
-    class ISO20022.Document {
+    class ISO20022.Secl.Document {
         # TradLegNtfctn  : ISO20022.Secl001001.TradeLegNotificationV04
         # TradLegNtfctnCxl  : ISO20022.Secl002001.TradeLegNotificationCancellationV04
         # TradLegStmt  : ISO20022.Secl003001.TradeLegStatementV04
@@ -19,22 +19,22 @@ classDiagram
         # BuyInConf  : ISO20022.Secl009001.BuyInConfirmationV03
         # SttlmOblgtnRpt  : ISO20022.Secl010001.SettlementObligationReportV04
     }
-    ISO20022.Document --> ISO20022.Secl001001.TradeLegNotificationV04
-    ISO20022.Document --> ISO20022.Secl002001.TradeLegNotificationCancellationV04
-    ISO20022.Document --> ISO20022.Secl003001.TradeLegStatementV04
-    ISO20022.Document --> ISO20022.Secl004001.NetPositionV04
-    ISO20022.Document --> ISO20022.Secl005001.MarginReportV02
-    ISO20022.Document --> ISO20022.Secl006001.DefaultFundContributionReportV02
-    ISO20022.Document --> ISO20022.Secl007001.BuyInNotificationV03
-    ISO20022.Document --> ISO20022.Secl008001.BuyInResponseV03
-    ISO20022.Document --> ISO20022.Secl009001.BuyInConfirmationV03
-    ISO20022.Document --> ISO20022.Secl010001.SettlementObligationReportV04
+    ISO20022.Secl.Document --> ISO20022.Secl001001.TradeLegNotificationV04
+    ISO20022.Secl.Document --> ISO20022.Secl002001.TradeLegNotificationCancellationV04
+    ISO20022.Secl.Document --> ISO20022.Secl003001.TradeLegStatementV04
+    ISO20022.Secl.Document --> ISO20022.Secl004001.NetPositionV04
+    ISO20022.Secl.Document --> ISO20022.Secl005001.MarginReportV02
+    ISO20022.Secl.Document --> ISO20022.Secl006001.DefaultFundContributionReportV02
+    ISO20022.Secl.Document --> ISO20022.Secl007001.BuyInNotificationV03
+    ISO20022.Secl.Document --> ISO20022.Secl008001.BuyInResponseV03
+    ISO20022.Secl.Document --> ISO20022.Secl009001.BuyInConfirmationV03
+    ISO20022.Secl.Document --> ISO20022.Secl010001.SettlementObligationReportV04
     class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Hiperspace.Edge
-        + Tos (To = this) : Hiperspace.Edge
+        + Froms (From = ) : Hiperspace.Edge
+        + Tos (To = ) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -58,7 +58,7 @@ edge between nodes
 
 ---
 
-## Entity ISO20022.Document
+## Entity ISO20022.Secl.Document
 
 
 | |Name|Type|*|@|=|
@@ -85,6 +85,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Hiperspace.Edge|||From = this|
-||Tos|Hiperspace.Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = |
+||Tos|Hiperspace.Edge|||To = |
 

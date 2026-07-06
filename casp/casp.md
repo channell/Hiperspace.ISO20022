@@ -7,7 +7,7 @@ classDiagram
         # TypeName  : String
         + Name  : String
     }
-    class ISO20022.Document {
+    class ISO20022.Casp.Document {
         # SaleToPOISvcReq  : ISO20022.Casp001001.SaleToPOIServiceRequestV07
         # SaleToPOISvcRspn  : ISO20022.Casp002001.SaleToPOIServiceResponseV07
         # SaleToPOIRcncltnReq  : ISO20022.Casp003001.SaleToPOIReconciliationRequestV07
@@ -26,29 +26,29 @@ classDiagram
         # SaleToPOIDvcReq  : ISO20022.Casp016001.SaleToPOIDeviceRequestV07
         # SaleToPOIDvcRspn  : ISO20022.Casp017001.SaleToPOIDeviceResponseV07
     }
-    ISO20022.Document --> ISO20022.Casp001001.SaleToPOIServiceRequestV07
-    ISO20022.Document --> ISO20022.Casp002001.SaleToPOIServiceResponseV07
-    ISO20022.Document --> ISO20022.Casp003001.SaleToPOIReconciliationRequestV07
-    ISO20022.Document --> ISO20022.Casp004001.SaleToPOIReconciliationResponseV07
-    ISO20022.Document --> ISO20022.Casp005001.SaleToPOISessionManagementRequestV07
-    ISO20022.Document --> ISO20022.Casp006001.SaleToPOISessionManagementResponseV07
-    ISO20022.Document --> ISO20022.Casp007001.SaleToPOIAdministrativeRequestV07
-    ISO20022.Document --> ISO20022.Casp008001.SaleToPOIAdministrativeResponseV07
-    ISO20022.Document --> ISO20022.Casp009001.SaleToPOIReportRequestV07
-    ISO20022.Document --> ISO20022.Casp010001.SaleToPOIReportResponseV07
-    ISO20022.Document --> ISO20022.Casp011001.SaleToPOIAbortV07
-    ISO20022.Document --> ISO20022.Casp012001.SaleToPOIEventNotificationV07
-    ISO20022.Document --> ISO20022.Casp013001.SaleToPOIMessageRejectionV02
-    ISO20022.Document --> ISO20022.Casp014001.SaleToPOIMessageStatusRequestV07
-    ISO20022.Document --> ISO20022.Casp015001.SaleToPOIMessageStatusResponseV07
-    ISO20022.Document --> ISO20022.Casp016001.SaleToPOIDeviceRequestV07
-    ISO20022.Document --> ISO20022.Casp017001.SaleToPOIDeviceResponseV07
+    ISO20022.Casp.Document --> ISO20022.Casp001001.SaleToPOIServiceRequestV07
+    ISO20022.Casp.Document --> ISO20022.Casp002001.SaleToPOIServiceResponseV07
+    ISO20022.Casp.Document --> ISO20022.Casp003001.SaleToPOIReconciliationRequestV07
+    ISO20022.Casp.Document --> ISO20022.Casp004001.SaleToPOIReconciliationResponseV07
+    ISO20022.Casp.Document --> ISO20022.Casp005001.SaleToPOISessionManagementRequestV07
+    ISO20022.Casp.Document --> ISO20022.Casp006001.SaleToPOISessionManagementResponseV07
+    ISO20022.Casp.Document --> ISO20022.Casp007001.SaleToPOIAdministrativeRequestV07
+    ISO20022.Casp.Document --> ISO20022.Casp008001.SaleToPOIAdministrativeResponseV07
+    ISO20022.Casp.Document --> ISO20022.Casp009001.SaleToPOIReportRequestV07
+    ISO20022.Casp.Document --> ISO20022.Casp010001.SaleToPOIReportResponseV07
+    ISO20022.Casp.Document --> ISO20022.Casp011001.SaleToPOIAbortV07
+    ISO20022.Casp.Document --> ISO20022.Casp012001.SaleToPOIEventNotificationV07
+    ISO20022.Casp.Document --> ISO20022.Casp013001.SaleToPOIMessageRejectionV02
+    ISO20022.Casp.Document --> ISO20022.Casp014001.SaleToPOIMessageStatusRequestV07
+    ISO20022.Casp.Document --> ISO20022.Casp015001.SaleToPOIMessageStatusResponseV07
+    ISO20022.Casp.Document --> ISO20022.Casp016001.SaleToPOIDeviceRequestV07
+    ISO20022.Casp.Document --> ISO20022.Casp017001.SaleToPOIDeviceResponseV07
     class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Hiperspace.Edge
-        + Tos (To = this) : Hiperspace.Edge
+        + Froms (From = ) : Hiperspace.Edge
+        + Tos (To = ) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -72,7 +72,7 @@ edge between nodes
 
 ---
 
-## Entity ISO20022.Document
+## Entity ISO20022.Casp.Document
 
 
 | |Name|Type|*|@|=|
@@ -106,6 +106,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Hiperspace.Edge|||From = this|
-||Tos|Hiperspace.Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = |
+||Tos|Hiperspace.Edge|||To = |
 

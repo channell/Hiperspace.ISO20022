@@ -19,11 +19,11 @@ classDiagram
         + EqvtAmt  : Decimal
         + InstdAmt_Ccy  : String
         + InstdAmt  : Decimal
-        + FX_Close (Ccy = InstdAmt_Ccy) : ISO20022.Cube.FX_Close
-        + InstdAmt_Close () = (InstdAmt * FX_Close?.Rate)
-        + InstdAmt_Spot () = ((XchgRate == null) ? (InstdAmt * FX_Close?.Rate) : (InstdAmt * XchgRate))
-        + EqvtAmt_Close () = (EqvtAmt * FX_Close?.Rate)
-        + EqvtAmt_Spot () = ((XchgRate == null) ? (EqvtAmt * FX_Close?.Rate) : (EqvtAmt * XchgRate))
+        + Close (Ccy = InstdAmt_Ccy) : ISO20022.Cube.FX_Close
+        + InstdAmt_Close () = (InstdAmt * Close?.Rate)
+        + InstdAmt_Spot () = ((XchgRate == null) ? (InstdAmt * Close?.Rate) : (InstdAmt * XchgRate))
+        + EqvtAmt_Close () = (EqvtAmt * Close?.Rate)
+        + EqvtAmt_Spot () = ((XchgRate == null) ? (EqvtAmt * Close?.Rate) : (EqvtAmt * XchgRate))
     }
     ISO20022.Cube.CreditTransferTransaction --> ISO20022.Static.Party_Dbtr
     ISO20022.Cube.CreditTransferTransaction --> ISO20022.Static.Party_UltmtDbtr
@@ -39,8 +39,8 @@ classDiagram
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Hiperspace.Edge
-        + Tos (To = this) : Hiperspace.Edge
+        + Froms (From = ) : Hiperspace.Edge
+        + Tos (To = ) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -80,11 +80,11 @@ edge between nodes
 |+|EqvtAmt|Decimal|Amt.EqvtAmt.Amt|||
 |+|InstdAmt_Ccy|String|Amt.InstdAmt.Ccy|||
 |+|InstdAmt|Decimal|Amt.InstdAmt.Value|||
-||FX_Close|ISO20022.Cube.FX_Close|||Ccy = InstdAmt_Ccy|
-||InstdAmt_Close|Some(Decimal)||CubeMeasure(Aggregate?.Sum)|(InstdAmt * FX_Close?.Rate)|
-||InstdAmt_Spot|Some(Decimal)||CubeMeasure(Aggregate?.Sum)|((XchgRate == null) ? (InstdAmt * FX_Close?.Rate) : (InstdAmt * XchgRate))|
-||EqvtAmt_Close|Some(Decimal)||CubeMeasure(Aggregate?.Sum)|(EqvtAmt * FX_Close?.Rate)|
-||EqvtAmt_Spot|Some(Decimal)||CubeMeasure(Aggregate?.Sum)|((XchgRate == null) ? (EqvtAmt * FX_Close?.Rate) : (EqvtAmt * XchgRate))|
+||Close|ISO20022.Cube.FX_Close|||Ccy = InstdAmt_Ccy|
+||InstdAmt_Close|Some(Decimal)||CubeMeasure(Aggregate?.Sum)|(InstdAmt * Close?.Rate)|
+||InstdAmt_Spot|Some(Decimal)||CubeMeasure(Aggregate?.Sum)|((XchgRate == null) ? (InstdAmt * Close?.Rate) : (InstdAmt * XchgRate))|
+||EqvtAmt_Close|Some(Decimal)||CubeMeasure(Aggregate?.Sum)|(EqvtAmt * Close?.Rate)|
+||EqvtAmt_Spot|Some(Decimal)||CubeMeasure(Aggregate?.Sum)|((XchgRate == null) ? (EqvtAmt * Close?.Rate) : (EqvtAmt * XchgRate))|
 
 ---
 
@@ -106,6 +106,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Hiperspace.Edge|||From = this|
-||Tos|Hiperspace.Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = |
+||Tos|Hiperspace.Edge|||To = |
 

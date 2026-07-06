@@ -1,12 +1,12 @@
 # cafm-physical
 ```mermaid
 classDiagram
-    class ISO20022.Document {
+    class ISO20022.Cafm.Document {
         # FileActnInitn  : ISO20022.Cafm001001.FileActionInitiationV03
         # FileActnRspn  : ISO20022.Cafm002001.FileActionResponseV03
     }
-    ISO20022.Document --> ISO20022.Cafm001001.FileActionInitiationV03
-    ISO20022.Document --> ISO20022.Cafm002001.FileActionResponseV03
+    ISO20022.Cafm.Document --> ISO20022.Cafm001001.FileActionInitiationV03
+    ISO20022.Cafm.Document --> ISO20022.Cafm002001.FileActionResponseV03
 ```
 > The tables below contain descriptions of the members of each Element. 
 > The first column indicates the type of the member:
@@ -17,7 +17,7 @@ classDiagram
 
 ---
 
-## EntityImpl ISO20022.Document
+## EntityImpl ISO20022.Cafm.Document
 
 
 | |Name|Type|*|@|=|

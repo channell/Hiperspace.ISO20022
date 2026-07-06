@@ -7,20 +7,20 @@ classDiagram
         # TypeName  : String
         + Name  : String
     }
-    class ISO20022.Document {
+    class ISO20022.Trck.Document {
         # PmtStsTrckrUpd  : ISO20022.Trck001001.PaymentStatusTrackerUpdateV04
         # PmtStsTrckrRpt  : ISO20022.Trck002001.PaymentStatusTrackerReportV03
         # PmtStsCstmrTrckrRpt  : ISO20022.Trck004001.PaymentStatusCustomerTrackerReportV03
     }
-    ISO20022.Document --> ISO20022.Trck001001.PaymentStatusTrackerUpdateV04
-    ISO20022.Document --> ISO20022.Trck002001.PaymentStatusTrackerReportV03
-    ISO20022.Document --> ISO20022.Trck004001.PaymentStatusCustomerTrackerReportV03
+    ISO20022.Trck.Document --> ISO20022.Trck001001.PaymentStatusTrackerUpdateV04
+    ISO20022.Trck.Document --> ISO20022.Trck002001.PaymentStatusTrackerReportV03
+    ISO20022.Trck.Document --> ISO20022.Trck004001.PaymentStatusCustomerTrackerReportV03
     class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Hiperspace.Edge
-        + Tos (To = this) : Hiperspace.Edge
+        + Froms (From = ) : Hiperspace.Edge
+        + Tos (To = ) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -44,7 +44,7 @@ edge between nodes
 
 ---
 
-## Entity ISO20022.Document
+## Entity ISO20022.Trck.Document
 
 
 | |Name|Type|*|@|=|
@@ -64,6 +64,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Hiperspace.Edge|||From = this|
-||Tos|Hiperspace.Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = |
+||Tos|Hiperspace.Edge|||To = |
 

@@ -7,7 +7,7 @@ classDiagram
         # TypeName  : String
         + Name  : String
     }
-    class ISO20022.Document {
+    class ISO20022.Pacs.Document {
         # FIToFIPmtStsRpt  : ISO20022.Pacs002001.FIToFIPaymentStatusReportV15
         # FIToFICstmrDrctDbt  : ISO20022.Pacs003001.FIToFICustomerDirectDebitV11
         # PmtRtr  : ISO20022.Pacs004001.PaymentReturnV14
@@ -18,21 +18,21 @@ classDiagram
         # FIToFIPmtStsReq  : ISO20022.Pacs028001.FIToFIPaymentStatusRequestV06
         # MulSttlmReq  : ISO20022.Pacs029001.MultilateralSettlementRequestV02
     }
-    ISO20022.Document --> ISO20022.Pacs002001.FIToFIPaymentStatusReportV15
-    ISO20022.Document --> ISO20022.Pacs003001.FIToFICustomerDirectDebitV11
-    ISO20022.Document --> ISO20022.Pacs004001.PaymentReturnV14
-    ISO20022.Document --> ISO20022.Pacs007001.FIToFIPaymentReversalV13
-    ISO20022.Document --> ISO20022.Pacs008001.FIToFICustomerCreditTransferV13
-    ISO20022.Document --> ISO20022.Pacs009001.FinancialInstitutionCreditTransferV12
-    ISO20022.Document --> ISO20022.Pacs010001.FinancialInstitutionDirectDebitV06
-    ISO20022.Document --> ISO20022.Pacs028001.FIToFIPaymentStatusRequestV06
-    ISO20022.Document --> ISO20022.Pacs029001.MultilateralSettlementRequestV02
+    ISO20022.Pacs.Document --> ISO20022.Pacs002001.FIToFIPaymentStatusReportV15
+    ISO20022.Pacs.Document --> ISO20022.Pacs003001.FIToFICustomerDirectDebitV11
+    ISO20022.Pacs.Document --> ISO20022.Pacs004001.PaymentReturnV14
+    ISO20022.Pacs.Document --> ISO20022.Pacs007001.FIToFIPaymentReversalV13
+    ISO20022.Pacs.Document --> ISO20022.Pacs008001.FIToFICustomerCreditTransferV13
+    ISO20022.Pacs.Document --> ISO20022.Pacs009001.FinancialInstitutionCreditTransferV12
+    ISO20022.Pacs.Document --> ISO20022.Pacs010001.FinancialInstitutionDirectDebitV06
+    ISO20022.Pacs.Document --> ISO20022.Pacs028001.FIToFIPaymentStatusRequestV06
+    ISO20022.Pacs.Document --> ISO20022.Pacs029001.MultilateralSettlementRequestV02
     class Hiperspace.Node {
         # SKey  : String
         + TypeName  : String
         + Name  : String
-        + Froms (From = this) : Hiperspace.Edge
-        + Tos (To = this) : Hiperspace.Edge
+        + Froms (From = ) : Hiperspace.Edge
+        + Tos (To = ) : Hiperspace.Edge
     }
 ```
 > The tables below contain descriptions of the members of each Element. 
@@ -56,7 +56,7 @@ edge between nodes
 
 ---
 
-## Entity ISO20022.Document
+## Entity ISO20022.Pacs.Document
 
 
 | |Name|Type|*|@|=|
@@ -82,6 +82,6 @@ node in a graph view of data
 |#|SKey|String||||
 |+|TypeName|String||||
 |+|Name|String||||
-||Froms|Hiperspace.Edge|||From = this|
-||Tos|Hiperspace.Edge|||To = this|
+||Froms|Hiperspace.Edge|||From = |
+||Tos|Hiperspace.Edge|||To = |
 
