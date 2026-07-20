@@ -10,6 +10,8 @@ All XSD Validation rules are included via the *Validation* property that can be 
 ## Document interface
 [Hiperspace.ISO20022](Hiperspace.ISO20022.md) contains the top-level document that provides the wrapper for specific messages serialized to XML or JSON format
 
+See [XML Shredding](Documentation/XML-Shredding.md) for an example of the transparent shredding for XML documents
+
 ## [Hiperspace.ISO20022](all/readme.md)
 ## [acmt](acmt/readme.md)
 ## [admi](admi/readme.md)

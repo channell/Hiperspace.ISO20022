@@ -7,6 +7,42 @@ classDiagram
         + External_Reference  : String
         + Parent  : ISO20022.Static.Bank
     }
+    class ISO20022.Static.BranchAndFinancialInstitution_CdtrAgt {
+        # BrnchId  : ISO20022.Static.BranchData
+        # FinInstnId  : ISO20022.Static.FinancialInstitution
+    }
+    ISO20022.Static.BranchAndFinancialInstitution_CdtrAgt *-- ISO20022.Static.BranchData
+    ISO20022.Static.BranchAndFinancialInstitution_CdtrAgt *-- ISO20022.Static.FinancialInstitution
+    class ISO20022.Static.BranchAndFinancialInstitution_ChrgsAcctAgt {
+        # BrnchId  : ISO20022.Static.BranchData
+        # FinInstnId  : ISO20022.Static.FinancialInstitution
+    }
+    ISO20022.Static.BranchAndFinancialInstitution_ChrgsAcctAgt *-- ISO20022.Static.BranchData
+    ISO20022.Static.BranchAndFinancialInstitution_ChrgsAcctAgt *-- ISO20022.Static.FinancialInstitution
+    class ISO20022.Static.BranchAndFinancialInstitution_DbtrAgt {
+        # BrnchId  : ISO20022.Static.BranchData
+        # FinInstnId  : ISO20022.Static.FinancialInstitution
+    }
+    ISO20022.Static.BranchAndFinancialInstitution_DbtrAgt *-- ISO20022.Static.BranchData
+    ISO20022.Static.BranchAndFinancialInstitution_DbtrAgt *-- ISO20022.Static.FinancialInstitution
+    class ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt1 {
+        # BrnchId  : ISO20022.Static.BranchData
+        # FinInstnId  : ISO20022.Static.FinancialInstitution
+    }
+    ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt1 *-- ISO20022.Static.BranchData
+    ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt1 *-- ISO20022.Static.FinancialInstitution
+    class ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt2 {
+        # BrnchId  : ISO20022.Static.BranchData
+        # FinInstnId  : ISO20022.Static.FinancialInstitution
+    }
+    ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt2 *-- ISO20022.Static.BranchData
+    ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt2 *-- ISO20022.Static.FinancialInstitution
+    class ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt3 {
+        # BrnchId  : ISO20022.Static.BranchData
+        # FinInstnId  : ISO20022.Static.FinancialInstitution
+    }
+    ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt3 *-- ISO20022.Static.BranchData
+    ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt3 *-- ISO20022.Static.FinancialInstitution
     class ISO20022.Static.CashAccount_CdtrAcct {
         # Prxy  : ISO20022.Static.ProxyAccountIdentification
         # Nm  : String
@@ -17,6 +53,16 @@ classDiagram
     ISO20022.Static.CashAccount_CdtrAcct *-- ISO20022.Static.ProxyAccountIdentification
     ISO20022.Static.CashAccount_CdtrAcct *-- ISO20022.Static.CashAccountType
     ISO20022.Static.CashAccount_CdtrAcct *-- ISO20022.Static.AccountIdentification
+    class ISO20022.Static.CashAccount_CdtrAgtAcct {
+        # Prxy  : ISO20022.Static.ProxyAccountIdentification
+        # Nm  : String
+        # Ccy  : String
+        # Tp  : ISO20022.Static.CashAccountType
+        # Id  : ISO20022.Static.AccountIdentification
+    }
+    ISO20022.Static.CashAccount_CdtrAgtAcct *-- ISO20022.Static.ProxyAccountIdentification
+    ISO20022.Static.CashAccount_CdtrAgtAcct *-- ISO20022.Static.CashAccountType
+    ISO20022.Static.CashAccount_CdtrAgtAcct *-- ISO20022.Static.AccountIdentification
     class ISO20022.Static.CashAccount_ChrgsAcct {
         # Prxy  : ISO20022.Static.ProxyAccountIdentification
         # Nm  : String
@@ -37,6 +83,46 @@ classDiagram
     ISO20022.Static.CashAccount_DbtrAcct *-- ISO20022.Static.ProxyAccountIdentification
     ISO20022.Static.CashAccount_DbtrAcct *-- ISO20022.Static.CashAccountType
     ISO20022.Static.CashAccount_DbtrAcct *-- ISO20022.Static.AccountIdentification
+    class ISO20022.Static.CashAccount_DbtrAgtAcct {
+        # Prxy  : ISO20022.Static.ProxyAccountIdentification
+        # Nm  : String
+        # Ccy  : String
+        # Tp  : ISO20022.Static.CashAccountType
+        # Id  : ISO20022.Static.AccountIdentification
+    }
+    ISO20022.Static.CashAccount_DbtrAgtAcct *-- ISO20022.Static.ProxyAccountIdentification
+    ISO20022.Static.CashAccount_DbtrAgtAcct *-- ISO20022.Static.CashAccountType
+    ISO20022.Static.CashAccount_DbtrAgtAcct *-- ISO20022.Static.AccountIdentification
+    class ISO20022.Static.CashAccount_IntrmyAgt1Acct {
+        # Prxy  : ISO20022.Static.ProxyAccountIdentification
+        # Nm  : String
+        # Ccy  : String
+        # Tp  : ISO20022.Static.CashAccountType
+        # Id  : ISO20022.Static.AccountIdentification
+    }
+    ISO20022.Static.CashAccount_IntrmyAgt1Acct *-- ISO20022.Static.ProxyAccountIdentification
+    ISO20022.Static.CashAccount_IntrmyAgt1Acct *-- ISO20022.Static.CashAccountType
+    ISO20022.Static.CashAccount_IntrmyAgt1Acct *-- ISO20022.Static.AccountIdentification
+    class ISO20022.Static.CashAccount_IntrmyAgt2Acct {
+        # Prxy  : ISO20022.Static.ProxyAccountIdentification
+        # Nm  : String
+        # Ccy  : String
+        # Tp  : ISO20022.Static.CashAccountType
+        # Id  : ISO20022.Static.AccountIdentification
+    }
+    ISO20022.Static.CashAccount_IntrmyAgt2Acct *-- ISO20022.Static.ProxyAccountIdentification
+    ISO20022.Static.CashAccount_IntrmyAgt2Acct *-- ISO20022.Static.CashAccountType
+    ISO20022.Static.CashAccount_IntrmyAgt2Acct *-- ISO20022.Static.AccountIdentification
+    class ISO20022.Static.CashAccount_IntrmyAgt3Acct {
+        # Prxy  : ISO20022.Static.ProxyAccountIdentification
+        # Nm  : String
+        # Ccy  : String
+        # Tp  : ISO20022.Static.CashAccountType
+        # Id  : ISO20022.Static.AccountIdentification
+    }
+    ISO20022.Static.CashAccount_IntrmyAgt3Acct *-- ISO20022.Static.ProxyAccountIdentification
+    ISO20022.Static.CashAccount_IntrmyAgt3Acct *-- ISO20022.Static.CashAccountType
+    ISO20022.Static.CashAccount_IntrmyAgt3Acct *-- ISO20022.Static.AccountIdentification
     class ISO20022.Static.LegalEntity {
         # LEI  : String
         + Name  : String
@@ -92,6 +178,100 @@ classDiagram
 
 ---
 
+## EntityImpl ISO20022.Static.BranchAndFinancialInstitution_CdtrAgt
+Financial Institution in trhe role of CdtrAgt, providing a distinct dimension
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|#|BrnchId|ISO20022.Static.BranchData||XmlElement()||
+|#|FinInstnId|ISO20022.Static.FinancialInstitution||XmlElement()||
+||CreditTransferTransaction_Cube|ISO20022.Cube.CreditTransferTransaction_Cube|Reference to the dimension|CubeFactReference()|CubeSlice = """81015""", BranchAndFinancialInstitution_CdtrAgt = this, ContextLabel = contextlabel()|
+||Bank|ISO20022.Static.Bank||XmlIgnore(), JsonIgnore()|AnyBIC = FinInstnId?.BICFI|
+||LegalEntity|ISO20022.Static.LegalEntity||XmlIgnore(), JsonIgnore()|LEI = FinInstnId?.LEI|
+||BankName|Some(String)||XmlIgnore(), JsonIgnore()|Bank?.Name|
+||LegalEntityName|Some(String)||XmlIgnore(), JsonIgnore()|LegalEntity?.Name|
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(BrnchId),validElement(FinInstnId))|
+
+---
+
+## EntityImpl ISO20022.Static.BranchAndFinancialInstitution_ChrgsAcctAgt
+Financial Institution in trhe role of CdtrAgt, providing a distinct dimension
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|#|BrnchId|ISO20022.Static.BranchData||XmlElement()||
+|#|FinInstnId|ISO20022.Static.FinancialInstitution||XmlElement()||
+||Bank|ISO20022.Static.Bank||XmlIgnore(), JsonIgnore()|AnyBIC = FinInstnId?.BICFI|
+||LegalEntity|ISO20022.Static.LegalEntity||XmlIgnore(), JsonIgnore()|LEI = FinInstnId?.LEI|
+||BankName|Some(String)||XmlIgnore(), JsonIgnore()|Bank?.Name|
+||LegalEntityName|Some(String)||XmlIgnore(), JsonIgnore()|LegalEntity?.Name|
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(BrnchId),validElement(FinInstnId))|
+
+---
+
+## EntityImpl ISO20022.Static.BranchAndFinancialInstitution_DbtrAgt
+Financial Institution in trhe role of CdtrAgt, providing a distinct dimension
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|#|BrnchId|ISO20022.Static.BranchData||XmlElement()||
+|#|FinInstnId|ISO20022.Static.FinancialInstitution||XmlElement()||
+||Bank|ISO20022.Static.Bank||XmlIgnore(), JsonIgnore()|AnyBIC = FinInstnId?.BICFI|
+||LegalEntity|ISO20022.Static.LegalEntity||XmlIgnore(), JsonIgnore()|LEI = FinInstnId?.LEI|
+||BankName|Some(String)||XmlIgnore(), JsonIgnore()|Bank?.Name|
+||LegalEntityName|Some(String)||XmlIgnore(), JsonIgnore()|LegalEntity?.Name|
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(BrnchId),validElement(FinInstnId))|
+
+---
+
+## EntityImpl ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt1
+Financial Institution in trhe role of IntrmyAgt1, providing a distinct dimension
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|#|BrnchId|ISO20022.Static.BranchData||XmlElement()||
+|#|FinInstnId|ISO20022.Static.FinancialInstitution||XmlElement()||
+||CreditTransferTransaction_Cube|ISO20022.Cube.CreditTransferTransaction_Cube|Reference to the dimension|CubeFactReference()|CubeSlice = """81018""", BranchAndFinancialInstitution_IntrmyAgt1 = this, ContextLabel = contextlabel()|
+||Bank|ISO20022.Static.Bank||XmlIgnore(), JsonIgnore()|AnyBIC = FinInstnId?.BICFI|
+||LegalEntity|ISO20022.Static.LegalEntity||XmlIgnore(), JsonIgnore()|LEI = FinInstnId?.LEI|
+||BankName|Some(String)||XmlIgnore(), JsonIgnore()|Bank?.Name|
+||LegalEntityName|Some(String)||XmlIgnore(), JsonIgnore()|LegalEntity?.Name|
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(BrnchId),validElement(FinInstnId))|
+
+---
+
+## EntityImpl ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt2
+Financial Institution in trhe role of IntrmyAgt2, providing a distinct dimension
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|#|BrnchId|ISO20022.Static.BranchData||XmlElement()||
+|#|FinInstnId|ISO20022.Static.FinancialInstitution||XmlElement()||
+||CreditTransferTransaction_Cube|ISO20022.Cube.CreditTransferTransaction_Cube|Reference to the dimension|CubeFactReference()|CubeSlice = """81017""", BranchAndFinancialInstitution_IntrmyAgt2 = this, ContextLabel = contextlabel()|
+||Bank|ISO20022.Static.Bank||XmlIgnore(), JsonIgnore()|AnyBIC = FinInstnId?.BICFI|
+||LegalEntity|ISO20022.Static.LegalEntity||XmlIgnore(), JsonIgnore()|LEI = FinInstnId?.LEI|
+||BankName|Some(String)||XmlIgnore(), JsonIgnore()|Bank?.Name|
+||LegalEntityName|Some(String)||XmlIgnore(), JsonIgnore()|LegalEntity?.Name|
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(BrnchId),validElement(FinInstnId))|
+
+---
+
+## EntityImpl ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt3
+Financial Institution in trhe role of IntrmyAgt3, providing a distinct dimension
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|#|BrnchId|ISO20022.Static.BranchData||XmlElement()||
+|#|FinInstnId|ISO20022.Static.FinancialInstitution||XmlElement()||
+||CreditTransferTransaction_Cube|ISO20022.Cube.CreditTransferTransaction_Cube|Reference to the dimension|CubeFactReference()|CubeSlice = """81016""", BranchAndFinancialInstitution_IntrmyAgt3 = this, ContextLabel = contextlabel()|
+||Bank|ISO20022.Static.Bank||XmlIgnore(), JsonIgnore()|AnyBIC = FinInstnId?.BICFI|
+||LegalEntity|ISO20022.Static.LegalEntity||XmlIgnore(), JsonIgnore()|LEI = FinInstnId?.LEI|
+||BankName|Some(String)||XmlIgnore(), JsonIgnore()|Bank?.Name|
+||LegalEntityName|Some(String)||XmlIgnore(), JsonIgnore()|LegalEntity?.Name|
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(BrnchId),validElement(FinInstnId))|
+
+---
+
 ## EntityImpl ISO20022.Static.CashAccount_CdtrAcct
 CashAccount in the role of ChrgsAcct, providing a distinct dimension
 
@@ -103,6 +283,22 @@ CashAccount in the role of ChrgsAcct, providing a distinct dimension
 |#|Tp|ISO20022.Static.CashAccountType||XmlElement()||
 |#|Id|ISO20022.Static.AccountIdentification||XmlElement()||
 ||CreditTransferTransaction_Cube|ISO20022.Cube.CreditTransferTransaction_Cube|Reference to the dimension|CubeFactReference()|CubeSlice = """80681""", CashAccount_CdtrAcct = this, ContextLabel = contextlabel()|
+||Account|ISO20022.Static.Account||XmlIgnore(), JsonIgnore()|IBAN = Id?.IBAN|
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(Prxy),validPattern("""Ccy""",Ccy,"""[A-Z]{3,3}"""),validElement(Tp),validElement(Id))|
+
+---
+
+## EntityImpl ISO20022.Static.CashAccount_CdtrAgtAcct
+CashAccount in the role of ChrgsAcct, providing a distinct dimension
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|#|Prxy|ISO20022.Static.ProxyAccountIdentification||XmlElement()||
+|#|Nm|String||XmlElement()||
+|#|Ccy|String||XmlElement()||
+|#|Tp|ISO20022.Static.CashAccountType||XmlElement()||
+|#|Id|ISO20022.Static.AccountIdentification||XmlElement()||
+||CreditTransferTransaction_Cube|ISO20022.Cube.CreditTransferTransaction_Cube|Reference to the dimension|CubeFactReference()|CubeSlice = """81011""", CashAccount_CdtrAgtAcct = this, ContextLabel = contextlabel()|
 ||Account|ISO20022.Static.Account||XmlIgnore(), JsonIgnore()|IBAN = Id?.IBAN|
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(Prxy),validPattern("""Ccy""",Ccy,"""[A-Z]{3,3}"""),validElement(Tp),validElement(Id))|
 
@@ -135,6 +331,69 @@ CashAccount in the role of ChrgsAcct, providing a distinct dimension
 |#|Tp|ISO20022.Static.CashAccountType||XmlElement()||
 |#|Id|ISO20022.Static.AccountIdentification||XmlElement()||
 ||CreditTransferTransaction_Cube|ISO20022.Cube.CreditTransferTransaction_Cube|Reference to the dimension|CubeFactReference()|CubeSlice = """80684""", CashAccount_DbtrAcct = this, ContextLabel = contextlabel()|
+||Account|ISO20022.Static.Account||XmlIgnore(), JsonIgnore()|IBAN = Id?.IBAN|
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(Prxy),validPattern("""Ccy""",Ccy,"""[A-Z]{3,3}"""),validElement(Tp),validElement(Id))|
+
+---
+
+## EntityImpl ISO20022.Static.CashAccount_DbtrAgtAcct
+CashAccount in the role of ChrgsAcct, providing a distinct dimension
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|#|Prxy|ISO20022.Static.ProxyAccountIdentification||XmlElement()||
+|#|Nm|String||XmlElement()||
+|#|Ccy|String||XmlElement()||
+|#|Tp|ISO20022.Static.CashAccountType||XmlElement()||
+|#|Id|ISO20022.Static.AccountIdentification||XmlElement()||
+||Account|ISO20022.Static.Account||XmlIgnore(), JsonIgnore()|IBAN = Id?.IBAN|
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(Prxy),validPattern("""Ccy""",Ccy,"""[A-Z]{3,3}"""),validElement(Tp),validElement(Id))|
+
+---
+
+## EntityImpl ISO20022.Static.CashAccount_IntrmyAgt1Acct
+CashAccount in the role of ChrgsAcct, providing a distinct dimension
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|#|Prxy|ISO20022.Static.ProxyAccountIdentification||XmlElement()||
+|#|Nm|String||XmlElement()||
+|#|Ccy|String||XmlElement()||
+|#|Tp|ISO20022.Static.CashAccountType||XmlElement()||
+|#|Id|ISO20022.Static.AccountIdentification||XmlElement()||
+||CreditTransferTransaction_Cube|ISO20022.Cube.CreditTransferTransaction_Cube|Reference to the dimension|CubeFactReference()|CubeSlice = """81014""", CashAccount_IntrmyAgt1Acct = this, ContextLabel = contextlabel()|
+||Account|ISO20022.Static.Account||XmlIgnore(), JsonIgnore()|IBAN = Id?.IBAN|
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(Prxy),validPattern("""Ccy""",Ccy,"""[A-Z]{3,3}"""),validElement(Tp),validElement(Id))|
+
+---
+
+## EntityImpl ISO20022.Static.CashAccount_IntrmyAgt2Acct
+CashAccount in the role of ChrgsAcct, providing a distinct dimension
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|#|Prxy|ISO20022.Static.ProxyAccountIdentification||XmlElement()||
+|#|Nm|String||XmlElement()||
+|#|Ccy|String||XmlElement()||
+|#|Tp|ISO20022.Static.CashAccountType||XmlElement()||
+|#|Id|ISO20022.Static.AccountIdentification||XmlElement()||
+||CreditTransferTransaction_Cube|ISO20022.Cube.CreditTransferTransaction_Cube|Reference to the dimension|CubeFactReference()|CubeSlice = """81013""", CashAccount_IntrmyAgt2Acct = this, ContextLabel = contextlabel()|
+||Account|ISO20022.Static.Account||XmlIgnore(), JsonIgnore()|IBAN = Id?.IBAN|
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(Prxy),validPattern("""Ccy""",Ccy,"""[A-Z]{3,3}"""),validElement(Tp),validElement(Id))|
+
+---
+
+## EntityImpl ISO20022.Static.CashAccount_IntrmyAgt3Acct
+CashAccount in the role of ChrgsAcct, providing a distinct dimension
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|#|Prxy|ISO20022.Static.ProxyAccountIdentification||XmlElement()||
+|#|Nm|String||XmlElement()||
+|#|Ccy|String||XmlElement()||
+|#|Tp|ISO20022.Static.CashAccountType||XmlElement()||
+|#|Id|ISO20022.Static.AccountIdentification||XmlElement()||
+||CreditTransferTransaction_Cube|ISO20022.Cube.CreditTransferTransaction_Cube|Reference to the dimension|CubeFactReference()|CubeSlice = """81012""", CashAccount_IntrmyAgt3Acct = this, ContextLabel = contextlabel()|
 ||Account|ISO20022.Static.Account||XmlIgnore(), JsonIgnore()|IBAN = Id?.IBAN|
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(Prxy),validPattern("""Ccy""",Ccy,"""[A-Z]{3,3}"""),validElement(Tp),validElement(Id))|
 

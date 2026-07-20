@@ -15,14 +15,14 @@ classDiagram
         + UltmtCdtr  : ISO20022.Static.PartyIdentification_UltmtCdtr
         + CdtrAcct  : ISO20022.Static.CashAccount_CdtrAcct
         + Cdtr  : ISO20022.Static.PartyIdentification_Cdtr
-        + CdtrAgtAcct  : ISO20022.Pain001001.CashAccount40
-        + CdtrAgt  : ISO20022.Pain001001.BranchAndFinancialInstitutionIdentification8
-        + IntrmyAgt3Acct  : ISO20022.Pain001001.CashAccount40
-        + IntrmyAgt3  : ISO20022.Pain001001.BranchAndFinancialInstitutionIdentification8
-        + IntrmyAgt2Acct  : ISO20022.Pain001001.CashAccount40
-        + IntrmyAgt2  : ISO20022.Pain001001.BranchAndFinancialInstitutionIdentification8
-        + IntrmyAgt1Acct  : ISO20022.Pain001001.CashAccount40
-        + IntrmyAgt1  : ISO20022.Pain001001.BranchAndFinancialInstitutionIdentification8
+        + CdtrAgtAcct  : ISO20022.Static.CashAccount_CdtrAgtAcct
+        + CdtrAgt  : ISO20022.Static.BranchAndFinancialInstitution_CdtrAgt
+        + IntrmyAgt3Acct  : ISO20022.Static.CashAccount_IntrmyAgt3Acct
+        + IntrmyAgt3  : ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt3
+        + IntrmyAgt2Acct  : ISO20022.Static.CashAccount_IntrmyAgt2Acct
+        + IntrmyAgt2  : ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt2
+        + IntrmyAgt1Acct  : ISO20022.Static.CashAccount_IntrmyAgt1Acct
+        + IntrmyAgt1  : ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt1
         + UltmtDbtr  : ISO20022.Static.PartyIdentification_UltmtDbtr
         + ChqInstr  : ISO20022.Pain001001.Cheque19
         + MndtRltdInf  : ISO20022.Pain001001.CreditTransferMandateData1
@@ -60,14 +60,14 @@ classDiagram
 |+|UltmtCdtr|ISO20022.Static.PartyIdentification_UltmtCdtr||XmlElement()||
 |+|CdtrAcct|ISO20022.Static.CashAccount_CdtrAcct||XmlElement()||
 |+|Cdtr|ISO20022.Static.PartyIdentification_Cdtr||XmlElement()||
-|+|CdtrAgtAcct|ISO20022.Pain001001.CashAccount40||XmlElement()||
-|+|CdtrAgt|ISO20022.Pain001001.BranchAndFinancialInstitutionIdentification8||XmlElement()||
-|+|IntrmyAgt3Acct|ISO20022.Pain001001.CashAccount40||XmlElement()||
-|+|IntrmyAgt3|ISO20022.Pain001001.BranchAndFinancialInstitutionIdentification8||XmlElement()||
-|+|IntrmyAgt2Acct|ISO20022.Pain001001.CashAccount40||XmlElement()||
-|+|IntrmyAgt2|ISO20022.Pain001001.BranchAndFinancialInstitutionIdentification8||XmlElement()||
-|+|IntrmyAgt1Acct|ISO20022.Pain001001.CashAccount40||XmlElement()||
-|+|IntrmyAgt1|ISO20022.Pain001001.BranchAndFinancialInstitutionIdentification8||XmlElement()||
+|+|CdtrAgtAcct|ISO20022.Static.CashAccount_CdtrAgtAcct||XmlElement()||
+|+|CdtrAgt|ISO20022.Static.BranchAndFinancialInstitution_CdtrAgt||XmlElement()||
+|+|IntrmyAgt3Acct|ISO20022.Static.CashAccount_IntrmyAgt3Acct||XmlElement()||
+|+|IntrmyAgt3|ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt3||XmlElement()||
+|+|IntrmyAgt2Acct|ISO20022.Static.CashAccount_IntrmyAgt2Acct||XmlElement()||
+|+|IntrmyAgt2|ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt2||XmlElement()||
+|+|IntrmyAgt1Acct|ISO20022.Static.CashAccount_IntrmyAgt1Acct||XmlElement()||
+|+|IntrmyAgt1|ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt1||XmlElement()||
 |+|UltmtDbtr|ISO20022.Static.PartyIdentification_UltmtDbtr||XmlElement()||
 |+|ChqInstr|ISO20022.Pain001001.Cheque19||XmlElement()||
 |+|MndtRltdInf|ISO20022.Pain001001.CreditTransferMandateData1||XmlElement()||

@@ -1,12 +1,15 @@
 ﻿using AwesomeAssertions;
 using Hiperspace.Heap;
+using Hiperspace.ISO20022.Test.Samples;
 using ISO20022;
+using ISO20022.Auth031001;
 using ISO20022pain;
 using Microsoft.VisualStudio.TestPlatform.Utilities;
 using System.Text;
 using System.Xml.Serialization;
 using Xunit.Abstractions;
 using Pain = ISO20022.Pain001001;
+
 
 namespace Hiperspace.ISO20022.Test
 {
@@ -18,11 +21,26 @@ namespace Hiperspace.ISO20022.Test
             _output = output;
         }
 
+        private static readonly System.Text.Json.JsonSerializerOptions JsonOptions = new()
+        {
+            DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull,
+            WriteIndented = true
+        };
+
         [Fact]
         public void Test1()
         {
             using var heap = new HeapSpace();
             using var pain = new ISO20022painSpace(heap);
+
+            // Create an external reference to another database for graph edge
+            pain.Banks.Bind(new global::ISO20022.Static.Bank
+            {
+                AnyBIC = "BANK BIC",
+                External_Reference = "Cube.ggIPCg1Hb2xkbWFuIFNhY2hz",
+                Name = "Goldman Sachs"
+            });
+
             var serialiser = new XmlSerializer(typeof(global::ISO20022.Pain.Document),
                 new XmlRootAttribute("Document")
                 {
@@ -63,7 +81,7 @@ namespace Hiperspace.ISO20022.Test
                 			</DbtrAcct>
                 			<DbtrAgt>
                 				<FinInstnId>
-                					<BIC>BANK BIC</BIC>
+                					<BICFI>BANK BIC</BICFI>
                 				</FinInstnId>
                 			</DbtrAgt>
                 			<CdtTrfTxInf>
@@ -75,7 +93,7 @@ namespace Hiperspace.ISO20022.Test
                 				</Amt>
                 				<CdtrAgt>
                 					<FinInstnId>
-                						<BIC>BANK BIC</BIC>
+                						<BICFI>BANK BIC</BICFI>
                 					</FinInstnId>
                 				</CdtrAgt>
                 				<Cdtr>
@@ -95,6 +113,16 @@ namespace Hiperspace.ISO20022.Test
                 """;
             using var stringReader = new StringReader(source);
             var document = serialiser.Deserialize(stringReader) as global::ISO20022.Pain.Document;
+
+            var writer = new StringWriter();
+            serialiser.Serialize(writer, document);
+            var orig = writer.ToString();
+            _output.WriteLine(orig);
+
+          
+            var json = System.Text.Json.JsonSerializer.Serialize<global::ISO20022.Pain.Document>(document!, JsonOptions);
+            _output.WriteLine(json);
+
             document.Should().NotBeNull();
             if (document is not null)
             {
@@ -162,6 +190,19 @@ namespace Hiperspace.ISO20022.Test
                     }
 
                     _output.WriteLine("========================================================================");
+                    _output.WriteLine("Nodes");
+                    _output.WriteLine("-----");
+
+                    foreach (var node in from node in read.Nodes select node)
+                    {
+                        _output.WriteLine($"\nName: {node.Name}, TypeName: {node.TypeName}, SKey: {node.SKey}");
+                        foreach (var edge in node.Froms)
+                        {
+                            _output.WriteLine($"\tName: {edge.Name}, TypeName: {edge.TypeName}, SKey: {edge.SKey}");
+                        }
+                    }
+
+                    _output.WriteLine("========================================================================");
                     _output.WriteLine("Dump");
 
                     foreach (var item in pain.Dump())
@@ -169,6 +210,8 @@ namespace Hiperspace.ISO20022.Test
                         _output.WriteLine($"{item}");
                     }
                     _output.WriteLine("========================================================================");
+                    read.Full();
+                    read.PrintCube(_output);
                 }
             }
         }
@@ -202,10 +245,10 @@ namespace Hiperspace.ISO20022.Test
 #pragma warning disable CS8629 // LINQ does not support null coalescent (?.) in results and raised warnings
             var query = from tran in read.CreditTransferTransaction61s
                         select new
-                        { 
-                            tran.Cdtr, 
-                            tran.CdtrAcct, 
-                            tran.Amt.Value.InstdAmt.Value.Ccy, 
+                        {
+                            tran.Cdtr,
+                            tran.CdtrAcct,
+                            tran.Amt.Value.InstdAmt.Value.Ccy,
                             tran.Amt.Value.InstdAmt.Value.Value
                         };
 #pragma warning restore CS8629 // LINQ does not support null coalescent (?.) in results and raised warnings
@@ -226,6 +269,97 @@ namespace Hiperspace.ISO20022.Test
             var sum = query.Select(row => row.Value).Sum();
             total.Should().Be(sum);
 
+            _output.WriteLine("========================================================================");
+            _output.WriteLine("Nodes");
+            _output.WriteLine("-----");
+
+            foreach (var node in from node in read.Nodes select node)
+            {
+                _output.WriteLine($"\nName: {node.Name}, TypeName: {node.TypeName}, SKey: {node.SKey}");
+                foreach (var edge in node.Froms)
+                {
+                    _output.WriteLine($"\tName: {edge.Name}, TypeName: {edge.TypeName}, SKey: {edge.SKey}");
+                }
+            }
+
+            _output.WriteLine("========================================================================");
+            _output.WriteLine("Dump");
+
+            foreach (var item in pain.Dump())
+            {
+                _output.WriteLine($"{item}");
+            }
+            _output.WriteLine("========================================================================");
+
+            read.Full();
+            read.PrintCube(_output);
+        }
+        [Fact]
+        public void Test2Remote()
+        {
+            var g = new Guid(Convert.FromBase64String("+KVCu5fcfUKcdvs8cfe1Tw=="));
+            using var remote = new global::Hiperspace.Remote.RemoteSpace("ISO20022", new ISO20022pain.MetaModel(), "https://localhost:7011/", "steve.channell@cepheis.com", "+KVCu5fcfUKcdvs8cfe1Tw==");
+            using var pain = new ISO20022painSpace(remote);
+            var serialiser = new XmlSerializer(typeof(global::ISO20022.Pain.Document),
+                new XmlRootAttribute("Document")
+                {
+                    Namespace = "urn:iso:std:iso:20022:tech:xsd:pain.001.001.12"
+                });
+            var path = Path.Combine("..", "..", "..", "Test", "Samples");
+
+            var files = Directory.GetFiles(path, "pain.001.001*");
+
+            for (int c = 0; c < files.Length; c++)
+            {
+                _output.WriteLine($"Loading file {files[c]}");
+                var reader = new StreamReader(files[c]);
+                var document = serialiser.Deserialize(reader) as global::ISO20022.Pain.Document;
+                if (document is not null)
+                    pain.Documents.BindAll(document);
+            }
+
+            using var read = new ISO20022painSpace(pain);
+
+#pragma warning disable CS8602 // LINQ does not support null coalescent (?.) in expressions and raised warnings
+#pragma warning disable CS8629 // LINQ does not support null coalescent (?.) in results and raised warnings
+            var query = from tran in read.CreditTransferTransaction61s
+                        select new
+                        {
+                            tran.Cdtr,
+                            tran.CdtrAcct,
+                            tran.Amt.Value.InstdAmt.Value.Ccy,
+                            tran.Amt.Value.InstdAmt.Value.Value
+                        };
+#pragma warning restore CS8629 // LINQ does not support null coalescent (?.) in results and raised warnings
+#pragma warning restore CS8602 // LINQ does not support null coalescent (?.) in expressions and raised warnings
+
+            _output.WriteLine("Query explain output");
+            var explain = new QueryExplain(query.Expression);
+            _output.WriteLine(explain.ToString());
+
+            decimal total = 0m;
+            foreach (var row in query)
+            {
+                total += row.Value;
+                _output.WriteLine($"{row.Value}\t{row.Ccy}\t{row.Cdtr?.Nm}\t{row.CdtrAcct.Id?.Othr?.Id}");
+            }
+            _output.WriteLine($"==========\n{total}");
+
+            var sum = query.Select(row => row.Value).Sum();
+            total.Should().Be(sum);
+
+            _output.WriteLine("========================================================================");
+            _output.WriteLine("Nodes");
+            _output.WriteLine("-----");
+
+            foreach (var node in from node in read.Nodes select node)
+            {
+                _output.WriteLine($"\nName: {node.Name}, TypeName: {node.TypeName}, SKey: {node.SKey}");
+                foreach (var edge in node.Froms)
+                {
+                    _output.WriteLine($"\tName: {edge.Name}, TypeName: {edge.TypeName}, SKey: {edge.SKey}");
+                }
+            }
             _output.WriteLine("========================================================================");
             _output.WriteLine("Dump");
 
@@ -261,20 +395,6 @@ namespace Hiperspace.ISO20022.Test
 
             using var read = new ISO20022painSpace(pain);
             var engine = new Hiperspace.SQL.Engine(read);
-            /*                    var query = from d in read.Documents               // documents set
-                                            from pay in d.CstmrCdtTrfInitn.PmtInf  // payments set
-                                            from trans in pay.CdtTrfTxInf          // transfers set
-                                            where d.CstmrCdtTrfInitn.GrpHdr.MsgId == "Message-Id"
-                                            select new
-                                            { 
-                                                d.CstmrCdtTrfInitn.GrpHdr.CtrlSum, 
-                                                trans.Cdtr, 
-                                                trans.CdtrAcct, pay.Dbtr,
-                                                pay.DbtrAcct,
-                                                trans.Amt.Value.InstdAmt.Value.Ccy,
-                                                trans.Amt.Value.InstdAmt.Value.Value
-                                            };
-            */
             var sqlQuery = @"
     SELECT tran.Cdtr.Value.Nm
          , tran.CdtrAcct.Id.Value.Othr.Value.Id

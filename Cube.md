@@ -14,6 +14,14 @@ classDiagram
         # ChrgsAcct  : ISO20022.Static.CashAccount_ChrgsAcct
         # CdtrAcct  : ISO20022.Static.CashAccount_CdtrAcct
         # DbtrAcct  : ISO20022.Static.CashAccount_DbtrAcct
+        # CdtrAgtAcct  : ISO20022.Static.CashAccount_CdtrAgtAcct
+        # IntrmyAgt3Acct  : ISO20022.Static.CashAccount_IntrmyAgt3Acct
+        # IntrmyAgt2Acct  : ISO20022.Static.CashAccount_IntrmyAgt2Acct
+        # IntrmyAgt1Acct  : ISO20022.Static.CashAccount_IntrmyAgt1Acct
+        # CdtrAgt  : ISO20022.Static.BranchAndFinancialInstitution_CdtrAgt
+        # IntrmyAgt3  : ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt3
+        # IntrmyAgt2  : ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt2
+        # IntrmyAgt1  : ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt1
         + XchgRate  : Decimal
         + EqvtAmt_Ccy  : String
         + EqvtAmt  : Decimal
@@ -31,6 +39,14 @@ classDiagram
     ISO20022.Cube.CreditTransferTransaction --> ISO20022.Static.CashAccount_ChrgsAcct
     ISO20022.Cube.CreditTransferTransaction --> ISO20022.Static.CashAccount_CdtrAcct
     ISO20022.Cube.CreditTransferTransaction --> ISO20022.Static.CashAccount_DbtrAcct
+    ISO20022.Cube.CreditTransferTransaction --> ISO20022.Static.CashAccount_CdtrAgtAcct
+    ISO20022.Cube.CreditTransferTransaction --> ISO20022.Static.CashAccount_IntrmyAgt3Acct
+    ISO20022.Cube.CreditTransferTransaction --> ISO20022.Static.CashAccount_IntrmyAgt2Acct
+    ISO20022.Cube.CreditTransferTransaction --> ISO20022.Static.CashAccount_IntrmyAgt1Acct
+    ISO20022.Cube.CreditTransferTransaction --> ISO20022.Static.BranchAndFinancialInstitution_CdtrAgt
+    ISO20022.Cube.CreditTransferTransaction --> ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt3
+    ISO20022.Cube.CreditTransferTransaction --> ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt2
+    ISO20022.Cube.CreditTransferTransaction --> ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt1
     class ISO20022.Cube.FX_Close {
         # Ccy  : String
         + Rate  : Decimal
@@ -75,6 +91,14 @@ edge between nodes
 |#|ChrgsAcct|ISO20022.Static.CashAccount_ChrgsAcct||||
 |#|CdtrAcct|ISO20022.Static.CashAccount_CdtrAcct||||
 |#|DbtrAcct|ISO20022.Static.CashAccount_DbtrAcct||||
+|#|CdtrAgtAcct|ISO20022.Static.CashAccount_CdtrAgtAcct||||
+|#|IntrmyAgt3Acct|ISO20022.Static.CashAccount_IntrmyAgt3Acct||||
+|#|IntrmyAgt2Acct|ISO20022.Static.CashAccount_IntrmyAgt2Acct||||
+|#|IntrmyAgt1Acct|ISO20022.Static.CashAccount_IntrmyAgt1Acct||||
+|#|CdtrAgt|ISO20022.Static.BranchAndFinancialInstitution_CdtrAgt||||
+|#|IntrmyAgt3|ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt3||||
+|#|IntrmyAgt2|ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt2||||
+|#|IntrmyAgt1|ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt1||||
 |+|XchgRate|Decimal|XchgRateInf.XchgRate|||
 |+|EqvtAmt_Ccy|String|Amt.EqvtAmt.CcyOfTrf|||
 |+|EqvtAmt|Decimal|Amt.EqvtAmt.Amt|||

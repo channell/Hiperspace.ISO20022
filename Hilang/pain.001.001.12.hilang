@@ -335,17 +335,25 @@ value ISO20022.Pain001001.CreditTransferMandateData1 #35032
 @XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:pain.001.001.12"), ValidationCheck
 segment ISO20022.Pain001001.CreditTransferTransaction61
     = ISO20022.Cube.CreditTransferTransaction
-        ( Dbtr          = OwnerDbtr(owner)
-        , UltmtDbtr     = OwnerUltmtDbtr(owner)
-        , Cdtr          = Cdtr.Id
-        , ChrgsAcct     = OwnerChrgsAcct(owner)
-        , CdtrAcct      = CdtrAcct
-        , DbtrAcct      = OwnerDbtrAcct(owner)
-        , XchgRate      = XchgRateInf.XchgRate
-        , EqvtAmt_Ccy   = Amt.EqvtAmt.Amt.Ccy
-        , EqvtAmt       = Amt.EqvtAmt.Amt.Value
-        , InstdAmt_Ccy  = Amt.InstdAmt.Ccy
-        , InstdAmt      = Amt.InstdAmt.Value
+        ( Dbtr           = OwnerDbtr(owner)
+        , UltmtDbtr      = OwnerUltmtDbtr(owner)
+        , Cdtr           = Cdtr.Id
+        , ChrgsAcct      = OwnerChrgsAcct(owner)
+        , CdtrAcct       = CdtrAcct
+        , DbtrAcct       = OwnerDbtrAcct(owner)
+        , XchgRate       = XchgRateInf.XchgRate
+        , EqvtAmt_Ccy    = Amt.EqvtAmt.Amt.Ccy
+        , EqvtAmt        = Amt.EqvtAmt.Amt.Value
+        , InstdAmt_Ccy   = Amt.InstdAmt.Ccy
+        , InstdAmt       = Amt.InstdAmt.Value
+        , CdtrAgtAcct    = CdtrAgtAcct
+        , IntrmyAgt3Acct = IntrmyAgt3Acct
+        , IntrmyAgt2Acct = IntrmyAgt2Acct
+        , IntrmyAgt1Acct = IntrmyAgt1Acct
+        , CdtrAgt        = CdtrAgt
+        , IntrmyAgt3     = IntrmyAgt3
+        , IntrmyAgt2     = IntrmyAgt2
+        , IntrmyAgt1     = IntrmyAgt1
         )
 (
     "PmtId, including index access without message key"
@@ -364,14 +372,14 @@ segment ISO20022.Pain001001.CreditTransferTransaction61
     @XmlElement UltmtCdtr          : ISO20022.Static.PartyIdentification_UltmtCdtr #12 /*ISO20022.Pain001001.PartyIdentification272*/,
     @XmlElement CdtrAcct           : ISO20022.Static.CashAccount_CdtrAcct #13 /*ISO20022.Pain001001.CashAccount40*/,
     @XmlElement Cdtr               : ISO20022.Static.PartyIdentification_Cdtr #14 /*ISO20022.Pain001001.PartyIdentification272*/,
-    @XmlElement CdtrAgtAcct        : ISO20022.Pain001001.CashAccount40 #15,
-    @XmlElement CdtrAgt            : ISO20022.Pain001001.BranchAndFinancialInstitutionIdentification8 #16,
-    @XmlElement IntrmyAgt3Acct     : ISO20022.Pain001001.CashAccount40 #17,
-    @XmlElement IntrmyAgt3         : ISO20022.Pain001001.BranchAndFinancialInstitutionIdentification8 #18,
-    @XmlElement IntrmyAgt2Acct     : ISO20022.Pain001001.CashAccount40 #19,
-    @XmlElement IntrmyAgt2         : ISO20022.Pain001001.BranchAndFinancialInstitutionIdentification8 #20,
-    @XmlElement IntrmyAgt1Acct     : ISO20022.Pain001001.CashAccount40 #21,
-    @XmlElement IntrmyAgt1         : ISO20022.Pain001001.BranchAndFinancialInstitutionIdentification8 #22,
+    @XmlElement CdtrAgtAcct        : ISO20022.Static.CashAccount_CdtrAgtAcct /*ISO20022.Pain001001.CashAccount40*/ #15,
+    @XmlElement CdtrAgt            : ISO20022.Static.BranchAndFinancialInstitution_CdtrAgt /*ISO20022.Pain001001.BranchAndFinancialInstitutionIdentification8*/ #16,
+    @XmlElement IntrmyAgt3Acct     : ISO20022.Static.CashAccount_IntrmyAgt3Acct /*ISO20022.Pain001001.CashAccount40*/ #17,
+    @XmlElement IntrmyAgt3         : ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt3 /*ISO20022.Pain001001.BranchAndFinancialInstitutionIdentification8*/ #18,
+    @XmlElement IntrmyAgt2Acct     : ISO20022.Static.CashAccount_IntrmyAgt2Acct /*ISO20022.Pain001001.CashAccount40*/ #19,
+    @XmlElement IntrmyAgt2         : ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt2 /*ISO20022.Pain001001.BranchAndFinancialInstitutionIdentification8*/ #20,
+    @XmlElement IntrmyAgt1Acct     : ISO20022.Static.CashAccount_IntrmyAgt1Acct /*ISO20022.Pain001001.CashAccount40*/ #21,
+    @XmlElement IntrmyAgt1         : ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt1 /*ISO20022.Pain001001.BranchAndFinancialInstitutionIdentification8*/ #22,
     @XmlElement UltmtDbtr          : ISO20022.Static.PartyIdentification_UltmtDbtr #23 /*ISO20022.Pain001001.PartyIdentification272*/,
     @XmlElement ChqInstr           : ISO20022.Pain001001.Cheque19 #24,
     @XmlElement MndtRltdInf        : ISO20022.Pain001001.CreditTransferMandateData1 #25,
@@ -1061,13 +1069,13 @@ segment ISO20022.Pain001001.PaymentInstruction44
                 PmtInfId           : String #3,
 )
 {
-    @XmlElement ChrgsAcctAgt       : ISO20022.Pain001001.BranchAndFinancialInstitutionIdentification8 #4,
+    @XmlElement ChrgsAcctAgt       : ISO20022.Static.BranchAndFinancialInstitution_ChrgsAcctAgt /*ISO20022.Pain001001.BranchAndFinancialInstitutionIdentification8*/ #4,
     @XmlElement ChrgsAcct          : ISO20022.Static.CashAccount_ChrgsAcct #5 /*ISO20022.Pain001001.CashAccount40*/,
     @XmlElement ChrgBr             : String #6,
     @XmlElement UltmtDbtr          : ISO20022.Static.PartyIdentification_UltmtDbtr #7 /*ISO20022.Pain001001.PartyIdentification272*/,
     @XmlElement InstrForDbtrAgt    : String #8,
-    @XmlElement DbtrAgtAcct        : ISO20022.Pain001001.CashAccount40 #9,
-    @XmlElement DbtrAgt            : ISO20022.Pain001001.BranchAndFinancialInstitutionIdentification8 #10,
+    @XmlElement DbtrAgtAcct        : ISO20022.Static.CashAccount_DbtrAgtAcct /*ISO20022.Pain001001.CashAccount40*/ #9,
+    @XmlElement DbtrAgt            : ISO20022.Static.BranchAndFinancialInstitution_DbtrAgt /*ISO20022.Pain001001.BranchAndFinancialInstitutionIdentification8*/ #10,
     @XmlElement DbtrAcct           : ISO20022.Static.CashAccount_DbtrAcct #11 /*ISO20022.Pain001001.CashAccount40*/,
     @XmlElement Dbtr               : ISO20022.Static.PartyIdentification_Dbtr #12 /*ISO20022.Pain001001.PartyIdentification272*/,
     @XmlElement PoolgAdjstmntDt    : DateTime #13,

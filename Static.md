@@ -34,6 +34,20 @@ classDiagram
         + Parent  : ISO20022.Static.Bank
     }
     ISO20022.Static.Bank ..|> Hiperspace.Node
+    class ISO20022.Static.BranchAndFinancialInstitution {
+        # BrnchId  : ISO20022.Static.BranchData
+        # FinInstnId  : ISO20022.Static.FinancialInstitution
+    }
+    ISO20022.Static.BranchAndFinancialInstitution *-- ISO20022.Static.BranchData
+    ISO20022.Static.BranchAndFinancialInstitution *-- ISO20022.Static.FinancialInstitution
+    ISO20022.Static.BranchAndFinancialInstitution ..|> Hiperspace.Node
+    class ISO20022.Static.BranchData {
+        + PstlAdr  : ISO20022.Static.PostalAddress
+        + Nm  : String
+        + LEI  : String
+        + Id  : String
+    }
+    ISO20022.Static.BranchData *-- ISO20022.Static.PostalAddress
     class ISO20022.Static.CashAccount {
         # Prxy  : ISO20022.Static.ProxyAccountIdentification
         # Nm  : String
@@ -50,6 +64,15 @@ classDiagram
         # Prtry  : String
         # Cd  : String
     }
+    class ISO20022.Static.ClearingSystemIdentification {
+        + Prtry  : String
+        + Cd  : String
+    }
+    class ISO20022.Static.ClearingSystemMemberIdentification {
+        + MmbId  : String
+        + ClrSysId  : ISO20022.Static.ClearingSystemIdentification
+    }
+    ISO20022.Static.ClearingSystemMemberIdentification *-- ISO20022.Static.ClearingSystemIdentification
     class ISO20022.Static.Contact {
         + PrefrdMtd  : String
         + Othr  : global::System.Collections.Generic.List~ISO20022.Static.OtherContact~
@@ -72,12 +95,33 @@ classDiagram
         + PrvcOfBirth  : String
         + BirthDt  : DateTime
     }
+    class ISO20022.Static.FinancialIdentificationSchemeName {
+        + Prtry  : String
+        + Cd  : String
+    }
+    class ISO20022.Static.FinancialInstitution {
+        # LEI  : String
+        # ClrSysMmbId  : ISO20022.Static.ClearingSystemMemberIdentification
+        # BICFI  : String
+        + Othr  : ISO20022.Static.GenericFinancialIdentification
+        + PstlAdr  : ISO20022.Static.PostalAddress
+        + Nm  : String
+    }
+    ISO20022.Static.FinancialInstitution *-- ISO20022.Static.ClearingSystemMemberIdentification
+    ISO20022.Static.FinancialInstitution *-- ISO20022.Static.GenericFinancialIdentification
+    ISO20022.Static.FinancialInstitution *-- ISO20022.Static.PostalAddress
     class ISO20022.Static.GenericAccountIdentification {
         + Issr  : String
         + SchmeNm  : ISO20022.Static.AccountSchemeName
         + Id  : String
     }
     ISO20022.Static.GenericAccountIdentification *-- ISO20022.Static.AccountSchemeName
+    class ISO20022.Static.GenericFinancialIdentification {
+        + Issr  : String
+        + SchmeNm  : ISO20022.Static.FinancialIdentificationSchemeName
+        + Id  : String
+    }
+    ISO20022.Static.GenericFinancialIdentification *-- ISO20022.Static.FinancialIdentificationSchemeName
     class ISO20022.Static.GenericIdentification {
         + SchmeNm  : String
         + Issr  : String
@@ -272,6 +316,34 @@ edge between nodes
 
 ---
 
+## Entity ISO20022.Static.BranchAndFinancialInstitution
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|#|BrnchId|ISO20022.Static.BranchData||XmlElement()||
+|#|FinInstnId|ISO20022.Static.FinancialInstitution||XmlElement()||
+||Bank|ISO20022.Static.Bank||XmlIgnore(), JsonIgnore()|AnyBIC = FinInstnId?.BICFI|
+||LegalEntity|ISO20022.Static.LegalEntity||XmlIgnore(), JsonIgnore()|LEI = FinInstnId?.LEI|
+||BankName|Some(String)||XmlIgnore(), JsonIgnore()|Bank?.Name|
+||LegalEntityName|Some(String)||XmlIgnore(), JsonIgnore()|LegalEntity?.Name|
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(BrnchId),validElement(FinInstnId))|
+
+---
+
+## Value ISO20022.Static.BranchData
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|PstlAdr|ISO20022.Static.PostalAddress||XmlElement()||
+|+|Nm|String||XmlElement()||
+|+|LEI|String||XmlElement()||
+|+|Id|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(PstlAdr),validPattern("""LEI""",LEI,"""[A-Z0-9]{18,18}[0-9]{2,2}"""))|
+
+---
+
 ## Value ISO20022.Static.CashAccount
 
 
@@ -295,6 +367,28 @@ edge between nodes
 |#|Prtry|String||XmlElement()||
 |#|Cd|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validChoice(Prtry,Cd))|
+
+---
+
+## Value ISO20022.Static.ClearingSystemIdentification
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Prtry|String||XmlElement()||
+|+|Cd|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validChoice(Prtry,Cd))|
+
+---
+
+## Value ISO20022.Static.ClearingSystemMemberIdentification
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|MmbId|String||XmlElement()||
+|+|ClrSysId|ISO20022.Static.ClearingSystemIdentification||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(ClrSysId))|
 
 ---
 
@@ -333,6 +427,32 @@ edge between nodes
 
 ---
 
+## Value ISO20022.Static.FinancialIdentificationSchemeName
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Prtry|String||XmlElement()||
+|+|Cd|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validChoice(Prtry,Cd))|
+
+---
+
+## Value ISO20022.Static.FinancialInstitution
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|#|LEI|String||XmlElement()||
+|#|ClrSysMmbId|ISO20022.Static.ClearingSystemMemberIdentification||XmlElement()||
+|#|BICFI|String||XmlElement()||
+|+|Othr|ISO20022.Static.GenericFinancialIdentification||XmlElement()||
+|+|PstlAdr|ISO20022.Static.PostalAddress||XmlElement()||
+|+|Nm|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(Othr),validElement(PstlAdr),validPattern("""LEI""",LEI,"""[A-Z0-9]{18,18}[0-9]{2,2}"""),validElement(ClrSysMmbId),validPattern("""BICFI""",BICFI,"""[A-Z0-9]{4,4}[A-Z]{2,2}[A-Z0-9]{2,2}([A-Z0-9]{3,3}){0,1}"""))|
+
+---
+
 ## Value ISO20022.Static.GenericAccountIdentification
 
 
@@ -340,6 +460,18 @@ edge between nodes
 |-|-|-|-|-|-|
 |+|Issr|String||XmlElement()||
 |+|SchmeNm|ISO20022.Static.AccountSchemeName||XmlElement()||
+|+|Id|String||XmlElement()||
+||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(SchmeNm))|
+
+---
+
+## Value ISO20022.Static.GenericFinancialIdentification
+
+
+| |Name|Type|*|@|=|
+|-|-|-|-|-|-|
+|+|Issr|String||XmlElement()||
+|+|SchmeNm|ISO20022.Static.FinancialIdentificationSchemeName||XmlElement()||
 |+|Id|String||XmlElement()||
 ||Validation|Some(String)||XmlIgnore(), JsonIgnore()|validation(validElement(SchmeNm))|
 

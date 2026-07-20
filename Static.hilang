@@ -5,6 +5,9 @@
 
  This file is part of Hiperspace and is distributed under the GPL Open Source License. 
  ---------------------------------------------------------------------------------------*/
+%json;
+%markdown;
+%xml;
 
 /************************************* Common types *************************************/
 
@@ -232,19 +235,19 @@ entity ISO20022.Static.Party
          SKey = SKey,
          TypeName = "ISO20022.Party"
         )
- , ISO20022.Edges 
+    , ISO20022.Edges 
         ( From = this
-     , To = Bank
-     , Name = BankName
-     , FromTypeName = "Party-Bank"
-     , ToTypeName =  "Bank-Party"
+        , To = Bank
+        , Name = BankName
+        , FromTypeName = "Party-Bank"
+        , ToTypeName =  "Bank-Party"
         )
- , ISO20022.Edges2
+    , ISO20022.Edges2
         ( From = this
-     , To = LegalEntity
-     , Name = LegalEntityName
-     , FromTypeName = "Party-LegalEntity"
-     , ToTypeName =  "LegalEntity-Party"
+        , To = LegalEntity
+        , Name = LegalEntityName
+        , FromTypeName = "Party-LegalEntity"
+        , ToTypeName =  "LegalEntity-Party"
         ) #80613  
 (
     @XmlElement PrvtId             : ISO20022.Static.PersonIdentification #1,
@@ -423,8 +426,8 @@ entity ISO20022.Static.Account
 ];
 
 /*
-    SWIFT refeences to Cash Account can be anything that the party institution 
-    acceots - AnyKey is used to retrieve the value as stored
+    SWIFT reference to Cash Account can be anything that the party institution 
+    accepts - AnyKey is used to retrieve the value as stored
 */
 @ValidationCheck, AnyKey
 value ISO20022.Static.CashAccount
@@ -491,6 +494,119 @@ entity ISO20022.Static.LegalEntity
         validPattern ("LEI", LEI, "[A-Z0-9]{18,18}[0-9]{2,2}")) #80633  
 ];
 
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:pain.001.001.12"), ValidationCheck
+entity ISO20022.Static.BranchAndFinancialInstitution 
+    = Node (Name = FinInstnId.Nm, SKey = SKey, TypeName = "ISO20022.BranchAndFinancialInstitution")
+    , ISO20022.Edges 
+        ( From = this
+        , To = Bank
+        , Name = BankName
+        , FromTypeName = "BranchAndFinancialInstitution-Bank"
+        , ToTypeName =  "Bank-BranchAndFinancialInstitution"
+        )
+    , ISO20022.Edges2
+        ( From = this
+        , To = LegalEntity
+        , Name = LegalEntityName
+        , FromTypeName = "BranchAndFinancialInstitution-LegalEntity"
+        , ToTypeName =  "LegalEntity-BranchAndFinancialInstitution"
+        ) #81000
+(
+    @XmlElement BrnchId            : ISO20022.Static.BranchData #1,
+    @XmlElement FinInstnId         : ISO20022.Static.FinancialInstitution #2,
+)
+[
+    @XmlIgnore, JsonIgnore 
+    Bank                           : ISO20022.Static.Bank (AnyBIC = FinInstnId.BICFI) #81003,
+    @XmlIgnore, JsonIgnore 
+    LegalEntity                    : ISO20022.Static.LegalEntity (LEI = FinInstnId.LEI) #81004,
+    @XmlIgnore, JsonIgnore 
+    BankName                       = Bank.Name #81005,
+    @XmlIgnore, JsonIgnore 
+    LegalEntityName                = LegalEntity.Name #81006,
+
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(BrnchId), 
+        validElement(FinInstnId)) 
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:pain.001.001.12"), ValidationCheck
+value ISO20022.Static.BranchData #81001
+{
+    @XmlElement PstlAdr            : ISO20022.Static.PostalAddress #1,
+    @XmlElement Nm                 : String #2,
+    @XmlElement LEI                : String #3,
+    @XmlElement Id                 : String #4,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(PstlAdr), 
+        validPattern ("LEI", LEI, "[A-Z0-9]{18,18}[0-9]{2,2}")) 
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:pain.001.001.12"), ValidationCheck, AnyKey
+value ISO20022.Static.FinancialInstitution #81002
+(
+    @XmlElement LEI                : String #4,
+    @XmlElement ClrSysMmbId        : ISO20022.Static.ClearingSystemMemberIdentification #5,
+    @XmlElement BICFI              : String #6,
+)
+{
+    @XmlElement Othr               : ISO20022.Static.GenericFinancialIdentification #1,
+    @XmlElement PstlAdr            : ISO20022.Static.PostalAddress #2,
+    @XmlElement Nm                 : String #3,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(Othr), 
+        validElement(PstlAdr), 
+        validPattern ("LEI", LEI, "[A-Z0-9]{18,18}[0-9]{2,2}"), 
+        validElement(ClrSysMmbId), 
+        validPattern ("BICFI", BICFI, "[A-Z0-9]{4,4}[A-Z]{2,2}[A-Z0-9]{2,2}([A-Z0-9]{3,3}){0,1}")) 
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:pain.001.001.12"), ValidationCheck
+value ISO20022.Static.GenericFinancialIdentification #81007
+{
+    @XmlElement Issr               : String #1,
+    @XmlElement SchmeNm            : ISO20022.Static.FinancialIdentificationSchemeName #2,
+    @XmlElement Id                 : String #3,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(SchmeNm)) 
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:pain.001.001.12"), ValidationCheck, AnyKey
+value ISO20022.Static.FinancialIdentificationSchemeName #81008
+{
+    @XmlElement Prtry              : String #1,
+    @XmlElement Cd                 : String #2,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (validChoice (Prtry, Cd)) 
+];
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:pain.001.001.12"), ValidationCheck
+value ISO20022.Static.ClearingSystemMemberIdentification #81009
+{
+    @XmlElement MmbId              : String #1,
+    @XmlElement ClrSysId           : ISO20022.Static.ClearingSystemIdentification #2,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (
+        validElement(ClrSysId)) 
+];
+
+@XmlNameSpace ("urn:iso:std:iso:20022:tech:xsd:pain.001.001.12"), ValidationCheck, AnyKey
+value ISO20022.Static.ClearingSystemIdentification #81010
+{
+    @XmlElement Prtry              : String #1,
+    @XmlElement Cd                 : String #2,
+}
+[
+    @XmlIgnore, JsonIgnore Validation = validation (validChoice (Prtry, Cd))
+];
+
 /************************************* Roles ********************************************/
 
 "Party in the role of Dbtr, providing a distinct dimension"
@@ -528,4 +644,47 @@ entity ISO20022.Static.CashAccount_CdtrAcct : ISO20022.Static.CashAccount #80681
 "CashAccount in the role of ChrgsAcct, providing a distinct dimension"
 @CubeDimension, Versioned
 entity ISO20022.Static.CashAccount_DbtrAcct : ISO20022.Static.CashAccount #80684  ;
- 
+
+"CashAccount in the role of ChrgsAcct, providing a distinct dimension"
+@CubeDimension, Versioned
+entity ISO20022.Static.CashAccount_CdtrAgtAcct : ISO20022.Static.CashAccount #81011  ;
+
+"CashAccount in the role of ChrgsAcct, providing a distinct dimension"
+@CubeDimension, Versioned
+entity ISO20022.Static.CashAccount_IntrmyAgt3Acct : ISO20022.Static.CashAccount #81012  ;
+
+"CashAccount in the role of ChrgsAcct, providing a distinct dimension"
+@CubeDimension, Versioned
+entity ISO20022.Static.CashAccount_IntrmyAgt2Acct : ISO20022.Static.CashAccount #81013 ;
+
+"CashAccount in the role of ChrgsAcct, providing a distinct dimension"
+@CubeDimension, Versioned
+entity ISO20022.Static.CashAccount_IntrmyAgt1Acct : ISO20022.Static.CashAccount #81014  ;
+
+"Financial Institution in trhe role of CdtrAgt, providing a distinct dimension"
+@CubeDimension, Versioned
+entity ISO20022.Static.BranchAndFinancialInstitution_CdtrAgt : ISO20022.Static.BranchAndFinancialInstitution #81015;
+
+"Financial Institution in trhe role of IntrmyAgt3, providing a distinct dimension"
+@CubeDimension, Versioned
+entity ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt3 : ISO20022.Static.BranchAndFinancialInstitution #81016;
+
+"Financial Institution in trhe role of IntrmyAgt2, providing a distinct dimension"
+@CubeDimension, Versioned
+entity ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt2 : ISO20022.Static.BranchAndFinancialInstitution #81017;
+
+"Financial Institution in trhe role of IntrmyAgt1, providing a distinct dimension"
+@CubeDimension, Versioned
+entity ISO20022.Static.BranchAndFinancialInstitution_IntrmyAgt1 : ISO20022.Static.BranchAndFinancialInstitution #81018;
+
+"Financial Institution in trhe role of CdtrAgt, providing a distinct dimension"
+@CubeDimension, Versioned
+entity ISO20022.Static.BranchAndFinancialInstitution_ChrgsAcctAgt : ISO20022.Static.BranchAndFinancialInstitution #81019;
+
+"Financial Institution in trhe role of CdtrAgt, providing a distinct dimension"
+@CubeDimension, Versioned
+entity ISO20022.Static.BranchAndFinancialInstitution_DbtrAgt : ISO20022.Static.BranchAndFinancialInstitution #81020;
+
+"CashAccount in the role of ChrgsAcct, providing a distinct dimension"
+@CubeDimension, Versioned
+entity ISO20022.Static.CashAccount_DbtrAgtAcct : ISO20022.Static.CashAccount #81021  ;
